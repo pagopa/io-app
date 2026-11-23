@@ -13,7 +13,6 @@ import { Effect } from "redux-saga/effects";
 import { call, take } from "typed-redux-saga/macro";
 
 import { Action } from "../../../../store/actions/types";
-import { isPnRemoteEnabledSelector } from "../../../../store/reducers/backendStatus/remoteConfig";
 import { getServiceDetails } from "../../../services/common/saga/getServiceDetails";
 import * as analytics from "../../analytics";
 import { trackMessageDataLoadFailure } from "../../analytics";
@@ -682,8 +681,6 @@ describe("dispatchSuccessAction", () => {
       thirdPartyMessage
     )
       .next()
-      .select(isPnRemoteEnabledSelector)
-      .next(true)
       .put(getMessageDataAction.success(expectedOutput))
       .next()
       .isDone();
@@ -736,8 +733,6 @@ describe("dispatchSuccessAction", () => {
       thirdPartyMessage
     )
       .next()
-      .select(isPnRemoteEnabledSelector)
-      .next(true)
       .put(getMessageDataAction.success(expectedOutput))
       .next()
       .isDone();
@@ -788,8 +783,6 @@ describe("dispatchSuccessAction", () => {
       thirdPartyMessage
     )
       .next()
-      .select(isPnRemoteEnabledSelector)
-      .next(true)
       .put(getMessageDataAction.success(expectedOutput))
       .next()
       .isDone();
@@ -837,8 +830,6 @@ describe("dispatchSuccessAction", () => {
       undefined
     )
       .next()
-      .select(isPnRemoteEnabledSelector)
-      .next(false)
       .put(getMessageDataAction.success(expectedOutput))
       .next()
       .isDone();
@@ -886,8 +877,6 @@ describe("dispatchSuccessAction", () => {
       undefined
     )
       .next()
-      .select(isPnRemoteEnabledSelector)
-      .next(false)
       .put(getMessageDataAction.success(expectedOutput))
       .next()
       .isDone();
@@ -938,8 +927,6 @@ describe("dispatchSuccessAction", () => {
       undefined
     )
       .next()
-      .select(isPnRemoteEnabledSelector)
-      .next(false)
       .put(getMessageDataAction.success(expectedOutput))
       .next()
       .isDone();
@@ -989,8 +976,6 @@ describe("dispatchSuccessAction", () => {
       undefined
     )
       .next()
-      .select(isPnRemoteEnabledSelector)
-      .next(false)
       .put(getMessageDataAction.success(expectedOutput))
       .next()
       .isDone();
@@ -1046,8 +1031,6 @@ describe("dispatchSuccessAction", () => {
       thirdPartyMessage
     )
       .next()
-      .select(isPnRemoteEnabledSelector)
-      .next(true)
       .put(getMessageDataAction.success(expectedOutput))
       .next()
       .isDone();
