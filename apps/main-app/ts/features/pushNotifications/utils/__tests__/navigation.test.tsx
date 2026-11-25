@@ -8,15 +8,16 @@ import { createStore } from "redux";
 
 import { TestInnerNavigationContainer } from "../../../../navigation/AppStackNavigator";
 import * as linkingSubscription from "../../../../navigation/linkingSubscription";
-import NavigationService from "../../../../navigation/NavigationService";
+import NavigationService, {
+  navigationRef
+} from "../../../../navigation/NavigationService";
+import { AppParamsList } from "../../../../navigation/params/AppParamsList";
 import ROUTES from "../../../../navigation/routes";
 import { applicationChangeState } from "../../../../store/actions/application";
 import { appReducer } from "../../../../store/reducers";
-import { successGetMessageDataFor } from "../../../messages/__mocks__/messageData";
 import { MessagesStackNavigator } from "../../../messages/navigation/MessagesNavigator";
 import { MESSAGES_ROUTES } from "../../../messages/navigation/routes";
-import { getMessageDataAction } from "../../../messages/store/actions";
-import { navigateToMessageRouterAction } from "../navigation";
+import { navigateToMessageDetailsAction } from "../navigation";
 
 jest.mock("../../../messages/screens/MessageDetailsScreen", () => ({
   MessageDetailsScreen: () => {
@@ -39,7 +40,7 @@ const renderMessagesNavigator = () => {
     appReducer,
     appReducer(undefined, applicationChangeState("active")) as any
   );
-  const Stack = createStackNavigator();
+  const Stack = createStackNavigator<AppParamsList>();
   render(
     <Provider store={store}>
       <IOThemeContextProvider theme={"light"}>
@@ -59,12 +60,7 @@ const renderMessagesNavigator = () => {
   const openMessage = (messageId: string, fromNotification: boolean) => {
     act(() => {
       NavigationService.dispatchNavigationAction(
-        navigateToMessageRouterAction({ messageId, fromNotification })
-      );
-    });
-    act(() => {
-      store.dispatch(
-        getMessageDataAction.success(successGetMessageDataFor(messageId))
+        navigateToMessageDetailsAction({ messageId, fromNotification })
       );
     });
   };
@@ -73,7 +69,7 @@ const renderMessagesNavigator = () => {
 };
 
 const messagesNavigatorRouteNames = () => {
-  const rootState = NavigationService.getCurrentState() as NavigationState;
+  const rootState = navigationRef.current?.getRootState() as NavigationState;
   const messagesNavigatorState = rootState.routes[rootState.index]
     .state as NavigationState;
   return messagesNavigatorState.routes.map(({ name }) => name);
@@ -89,7 +85,7 @@ const scenarios: ReadonlyArray<Scenario> = [
   { name: "the same message", nextMessageId: MESSAGE_ID }
 ];
 
-describe("navigateToMessageRouterAction", () => {
+describe("navigateToMessageDetailsAction", () => {
   afterEach(() => {
     jest.restoreAllMocks();
   });
@@ -101,10 +97,10 @@ describe("navigateToMessageRouterAction", () => {
 
     expect(NavigationService.getCurrentRoute()).toMatchObject({
       name: MESSAGES_ROUTES.MESSAGE_DETAIL,
-      params: { messageId: MESSAGE_ID }
+      params: { messageId: MESSAGE_ID, fromNotification: true }
     });
     expect(messagesNavigatorRouteNames()).toEqual([
-      MESSAGES_ROUTES.MESSAGE_ROUTER
+      MESSAGES_ROUTES.MESSAGE_DETAIL
     ]);
   });
 
@@ -118,10 +114,10 @@ describe("navigateToMessageRouterAction", () => {
 
       expect(NavigationService.getCurrentRoute()).toMatchObject({
         name: MESSAGES_ROUTES.MESSAGE_DETAIL,
-        params: { messageId: nextMessageId }
+        params: { messageId: nextMessageId, fromNotification: true }
       });
       expect(messagesNavigatorRouteNames()).toEqual([
-        MESSAGES_ROUTES.MESSAGE_ROUTER
+        MESSAGES_ROUTES.MESSAGE_DETAIL
       ]);
     }
   );

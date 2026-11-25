@@ -12,6 +12,7 @@ import {
   mixpanelTrack
 } from "../../../mixpanel";
 import { Action } from "../../../store/actions/types";
+import { trackScreen } from "../../../store/middlewares/navigation";
 import { GlobalState } from "../../../store/reducers/types";
 import {
   booleanToYesNo,
@@ -90,6 +91,16 @@ export const trackOpenMessage = (
   });
   void mixpanelTrack(eventName, props);
 };
+
+/**
+ * Messages used to be opened through a router screen, which picked the screen
+ * of the message once loaded. To maintain the previous analytics behaviour, a
+ * mock screen view is tracked.
+ */
+const MESSAGE_ROUTER_SCREEN_NAME = "MESSAGE_ROUTER";
+
+export const trackMessageRouterScreen = () =>
+  trackScreen(undefined, MESSAGE_ROUTER_SCREEN_NAME);
 
 export const trackOpenMessageFromSuccessData = (
   data: SuccessGetMessageDataActionType,

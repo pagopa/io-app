@@ -171,7 +171,7 @@ const renderComponent = () => {
         onRetry={mockOnRetry}
       />
     ),
-    MESSAGES_ROUTES.MESSAGE_ROUTER,
+    MESSAGES_ROUTES.MESSAGE_DETAIL,
     {},
     store
   );

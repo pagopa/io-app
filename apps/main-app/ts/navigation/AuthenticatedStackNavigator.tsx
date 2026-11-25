@@ -1,4 +1,3 @@
-import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
 import {
   createStackNavigator,
   TransitionPresets
@@ -58,6 +57,8 @@ import { PaymentsOnboardingNavigator } from "../features/payments/onboarding/nav
 import { PaymentsOnboardingRoutes } from "../features/payments/onboarding/navigation/routes";
 import { PaymentsReceiptNavigator } from "../features/payments/receipts/navigation/navigator";
 import { PaymentsReceiptRoutes } from "../features/payments/receipts/navigation/routes";
+import { PnStackNavigator } from "../features/pn/navigation/navigator";
+import PN_ROUTES from "../features/pn/navigation/routes";
 import { NOTIFICATIONS_ROUTES } from "../features/pushNotifications/navigation/routes";
 import { PushNotificationEngagementScreen } from "../features/pushNotifications/screens/PushNotificationEngagementScreen.tsx";
 import { SystemNotificationPermissionsScreen } from "../features/pushNotifications/screens/SystemNotificationPermissionsScreen";
@@ -123,13 +124,13 @@ const AuthenticatedStackNavigator = () => {
       <Stack.Screen
         component={MessagesStackNavigator}
         name={MESSAGES_ROUTES.MESSAGES_NAVIGATOR}
-        options={({ route }) => ({
-          ...hideHeaderOptions,
-          gestureEnabled:
-            isGestureEnabled &&
-            (getFocusedRouteNameFromRoute(route) ??
-              MESSAGES_ROUTES.MESSAGE_ROUTER) === MESSAGES_ROUTES.MESSAGE_ROUTER
-        })}
+        options={{ ...hideHeaderOptions, gestureEnabled: isGestureEnabled }}
+      />
+
+      <Stack.Screen
+        component={PnStackNavigator}
+        name={PN_ROUTES.MAIN}
+        options={hideHeaderOptions}
       />
       {/* This screen is outside the MessagesNavigator to change gesture and transion behaviour. */}
 

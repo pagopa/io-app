@@ -4,6 +4,7 @@ import NavigationService from "../../../../navigation/NavigationService";
 import { maybeHandlePendingBackgroundActions } from "../../../../sagas/backgroundActions";
 import { navigateToMainNavigatorAction } from "../../../../store/actions/navigation";
 import { handleStoredLinkingUrlIfNeeded } from "../../../linking/sagas";
+import { trackMessageRouterScreen } from "../../../messages/analytics";
 import { resetMessageArchivingAction } from "../../../messages/store/actions/archiving";
 import { isArchivingDisabledSelector } from "../../../messages/store/reducers/archiving";
 import { trackNotificationPermissionsStatus } from "../../analytics";
@@ -15,7 +16,7 @@ import {
   pendingMessageStateSelector
 } from "../../store/reducers/pendingMessage";
 import { checkNotificationPermissions } from "../../utils";
-import { navigateToMessageRouterAction } from "../../utils/navigation";
+import { navigateToMessageDetailsAction } from "../../utils/navigation";
 import {
   checkAndUpdateNotificationPermissionsIfNeeded,
   handlePushNotificationIfNeeded,
@@ -63,7 +64,7 @@ describe("maybeHandlePendingBackgroundActions", () => {
     };
 
     it("make the app navigate to the message detail when the user press on a notification", () => {
-      const dispatchNavigationActionParameter = navigateToMessageRouterAction({
+      const dispatchNavigationActionParameter = navigateToMessageDetailsAction({
         messageId: mockedPendingMessageState.id,
         fromNotification: true
       });
@@ -76,6 +77,8 @@ describe("maybeHandlePendingBackgroundActions", () => {
         .next()
         .select(isArchivingDisabledSelector)
         .next(true)
+        .call(trackMessageRouterScreen)
+        .next()
         .call(
           NavigationService.dispatchNavigationAction,
           dispatchNavigationActionParameter
@@ -85,7 +88,7 @@ describe("maybeHandlePendingBackgroundActions", () => {
     });
 
     it("make the app navigate to the message detail when the user press on a notification, resetting the navigation stack before", () => {
-      const dispatchNavigationActionParameter = navigateToMessageRouterAction({
+      const dispatchNavigationActionParameter = navigateToMessageDetailsAction({
         messageId: mockedPendingMessageState.id,
         fromNotification: true
       });
@@ -100,6 +103,8 @@ describe("maybeHandlePendingBackgroundActions", () => {
         .next()
         .select(isArchivingDisabledSelector)
         .next(true)
+        .call(trackMessageRouterScreen)
+        .next()
         .call(
           NavigationService.dispatchNavigationAction,
           dispatchNavigationActionParameter
@@ -109,7 +114,7 @@ describe("maybeHandlePendingBackgroundActions", () => {
     });
 
     it("make the app navigate to the message detail when the user press on a notification, resetting the message archiving/restoring if such is disabled", () => {
-      const dispatchNavigationActionParameter = navigateToMessageRouterAction({
+      const dispatchNavigationActionParameter = navigateToMessageDetailsAction({
         messageId: mockedPendingMessageState.id,
         fromNotification: true
       });
@@ -123,6 +128,8 @@ describe("maybeHandlePendingBackgroundActions", () => {
         .select(isArchivingDisabledSelector)
         .next(false)
         .put(resetMessageArchivingAction(undefined))
+        .next()
+        .call(trackMessageRouterScreen)
         .next()
         .call(
           NavigationService.dispatchNavigationAction,

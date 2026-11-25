@@ -8,7 +8,6 @@ import {
   cancelGetMessageDataAction,
   getMessageDataAction,
   RequestGetMessageDataActionType,
-  resetGetMessageDataAction,
   SuccessGetMessageDataActionType
 } from "../actions";
 import { getPaginatedMessageById } from "./paginatedById";
@@ -57,7 +56,6 @@ export const messageGetStatusReducer = (
 ): MessageGetStatus => {
   switch (action.type) {
     case getType(cancelGetMessageDataAction):
-    case getType(resetGetMessageDataAction):
       return INITIAL_STATE;
     case getType(getMessageDataAction.failure):
       return {

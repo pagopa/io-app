@@ -202,7 +202,7 @@ exports[`variant: genericError MessageRouterScreenErrorComponent matches snapsho
                       }
                     }
                   >
-                    MESSAGE_ROUTER
+                    MESSAGE_DETAIL
                   </Text>
                 </View>
                 <View
@@ -1244,7 +1244,7 @@ exports[`variant: messageNotFound MessageRouterScreenErrorComponent matches snap
                       }
                     }
                   >
-                    MESSAGE_ROUTER
+                    MESSAGE_DETAIL
                   </Text>
                 </View>
                 <View
@@ -2011,7 +2011,7 @@ exports[`variant: thirdPartyError MessageRouterScreenErrorComponent matches snap
                       }
                     }
                   >
-                    MESSAGE_ROUTER
+                    MESSAGE_DETAIL
                   </Text>
                 </View>
                 <View

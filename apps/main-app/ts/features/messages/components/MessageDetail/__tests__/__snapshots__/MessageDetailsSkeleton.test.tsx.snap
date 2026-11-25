@@ -158,7 +158,7 @@ exports[`MessageDetailsSkeleton should match snapshot 1`] = `
                       }
                     }
                   >
-                    MESSAGE_ROUTER
+                    MESSAGE_DETAIL
                   </Text>
                 </View>
                 <View

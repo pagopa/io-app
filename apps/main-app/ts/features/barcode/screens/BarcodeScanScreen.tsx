@@ -27,7 +27,6 @@ import { FCI_ROUTES } from "../../fci/navigation/routes";
 import { IdPayPaymentRoutes } from "../../idpay/payment/navigation/routes";
 import { ITW_ROUTES } from "../../itwallet/navigation/routes";
 import { ITW_REMOTE_ROUTES } from "../../itwallet/presentation/remote/navigation/routes.ts";
-import { MESSAGES_ROUTES } from "../../messages/navigation/routes.ts";
 import { PaymentsBarcodeRoutes } from "../../payments/barcode/navigation/routes";
 import { usePagoPaPayment } from "../../payments/checkout/hooks/usePagoPaPayment";
 import { PaymentsCheckoutRoutes } from "../../payments/checkout/navigation/routes";
@@ -192,12 +191,9 @@ const BarcodeScanScreen = () => {
 
         break;
       case "SEND":
-        navigation.replace(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
-          screen: PN_ROUTES.MAIN,
-          params: {
-            screen: PN_ROUTES.QR_SCAN_FLOW,
-            params: { aarUrl: barcode.qrCodeContent }
-          }
+        navigation.replace(PN_ROUTES.MAIN, {
+          screen: PN_ROUTES.QR_SCAN_FLOW,
+          params: { aarUrl: barcode.qrCodeContent }
         });
         break;
     }

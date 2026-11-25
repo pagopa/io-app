@@ -18,7 +18,6 @@ import { StyleSheet, View } from "react-native";
 
 import { useIOSelector } from "../../../store/hooks";
 import { MessagePaymentItem } from "../../messages/components/MessageDetail/MessagePaymentItem";
-import { MESSAGES_ROUTES } from "../../messages/navigation/routes";
 import { getBadgeTextByPaymentNoticeStatus } from "../../messages/utils/strings";
 import {
   SendOpeningSource,
@@ -86,15 +85,9 @@ const generateNavigationToPaidPaymentScreenAction = (
       payment => payment.creditorTaxId
     ),
     maybeCreditorTaxId =>
-      CommonActions.navigate(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
-        screen: PN_ROUTES.MAIN,
-        params: {
-          screen: PN_ROUTES.CANCELLED_MESSAGE_PAID_PAYMENT,
-          params: {
-            noticeCode,
-            creditorTaxId: maybeCreditorTaxId
-          }
-        }
+      CommonActions.navigate(PN_ROUTES.CANCELLED_MESSAGE_PAID_PAYMENT, {
+        noticeCode,
+        creditorTaxId: maybeCreditorTaxId
       })
   );
 

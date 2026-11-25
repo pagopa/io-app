@@ -4,7 +4,6 @@ import I18n from "i18next";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { setSecurityAdviceReadyToShow } from "../../../authentication/fastLogin/store/actions/securityAdviceActions";
-import { MESSAGES_ROUTES } from "../../../messages/navigation/routes";
 import { NOTIFICATIONS_ROUTES } from "../../../pushNotifications/navigation/routes";
 import { areNotificationPermissionsEnabledSelector } from "../../../pushNotifications/store/reducers/environment";
 import PN_ROUTES from "../../navigation/routes";
@@ -46,11 +45,8 @@ export const useSendActivationFlow = () => {
       handleRateLimitError();
       return;
     }
-    replace(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
-      screen: PN_ROUTES.MAIN,
-      params: {
-        screen: PN_ROUTES.SEND_ENGAGEMENT_ACTIVATION_ERROR
-      }
+    replace(PN_ROUTES.MAIN, {
+      screen: PN_ROUTES.SEND_ENGAGEMENT_ACTIVATION_ERROR
     });
   };
 

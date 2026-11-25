@@ -1,4 +1,5 @@
 import { fireEvent } from "@testing-library/react-native";
+import { ReactElement } from "react";
 import { createStore } from "redux";
 
 import * as hookSecondLevel from "../../../../hooks/useHeaderSecondLevel";
@@ -18,6 +19,10 @@ jest.mock("@react-navigation/native", () => ({
     goBack: mockGoBack,
     setOptions: jest.fn()
   })
+}));
+
+jest.mock("../../components/MessageDetail/MessageLoader", () => ({
+  MessageLoader: ({ children }: { children: () => ReactElement }) => children()
 }));
 
 describe("MessageGreenPassScreen", () => {
@@ -59,7 +64,7 @@ const renderScreen = () => {
   return renderScreenWithNavigationStoreContext(
     MessageGreenPassScreen,
     MESSAGES_ROUTES.MESSAGE_GREEN_PASS,
-    {},
+    { messageId: "01HGRNT85KP8TC5APFQWAA3HJK", fromNotification: false },
     store
   );
 };

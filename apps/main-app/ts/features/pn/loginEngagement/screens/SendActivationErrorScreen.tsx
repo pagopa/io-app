@@ -21,11 +21,8 @@ export const SendActivationErrorScreen = () => {
         testID: "actionRetryID",
         label: I18n.t("global.buttons.retry"),
         onPress: () => {
-          replace(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
-            screen: PN_ROUTES.MAIN,
-            params: {
-              screen: PN_ROUTES.SEND_ENGAGEMENT_ON_FIRST_APP_OPENING
-            }
+          replace(PN_ROUTES.MAIN, {
+            screen: PN_ROUTES.SEND_ENGAGEMENT_ON_FIRST_APP_OPENING
           });
         }
       }}

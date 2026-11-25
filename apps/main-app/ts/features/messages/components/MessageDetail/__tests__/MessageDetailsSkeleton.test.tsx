@@ -35,7 +35,7 @@ const renderComponent = () => {
   );
   return renderScreenWithNavigationStoreContext(
     MessageDetailsSkeleton,
-    MESSAGES_ROUTES.MESSAGE_ROUTER,
+    MESSAGES_ROUTES.MESSAGE_DETAIL,
     {},
     store
   );

@@ -8,14 +8,18 @@ import { MessageDetailsScreenRouteParams } from "../screens/MessageDetailsScreen
 import { PaidPaymentScreenRouteParams } from "../screens/PaidPaymentScreen";
 import PN_ROUTES from "./routes";
 
-export type PnParamsList = {
-  // ENGAGEMENT BANNER
-  [PN_ROUTES.ACTIVATION_BANNER_FLOW]: undefined;
+/** The screens of a SEND message, opened from the inbox or from an AAR */
+export type PnMessageParamsList = {
   [PN_ROUTES.CANCELLED_MESSAGE_PAID_PAYMENT]: PaidPaymentScreenRouteParams;
-  // SEND ENGAGEMENT
-  [PN_ROUTES.ENGAGEMENT_SCREEN]: SendEngagementScreenNavigationParams;
   [PN_ROUTES.MESSAGE_ATTACHMENT]: MessageAttachmentScreenRouteParams;
   [PN_ROUTES.MESSAGE_DETAILS]: MessageDetailsScreenRouteParams;
+};
+
+export type PnParamsList = PnMessageParamsList & {
+  // ENGAGEMENT BANNER
+  [PN_ROUTES.ACTIVATION_BANNER_FLOW]: undefined;
+  // SEND ENGAGEMENT
+  [PN_ROUTES.ENGAGEMENT_SCREEN]: SendEngagementScreenNavigationParams;
   // SEND AAR FLOW
   [PN_ROUTES.QR_SCAN_FLOW]: SendQRScanFlowScreenProps;
   [PN_ROUTES.SEND_AAR_CIE_CAN_EDUCATIONAL]: AnimationParamType;

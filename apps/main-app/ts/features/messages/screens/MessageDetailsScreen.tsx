@@ -27,10 +27,11 @@ import { MessageDetailsFooter } from "../components/MessageDetail/MessageDetails
 import { MessageDetailsHeader } from "../components/MessageDetail/MessageDetailsHeader";
 import { MessageDetailsPayment } from "../components/MessageDetail/MessageDetailsPayment";
 import { MessageDetailsReminder } from "../components/MessageDetail/MessageDetailsReminder";
+import { MessageLoader } from "../components/MessageDetail/MessageLoader";
 import { RemoteContentBanner } from "../components/MessageDetail/RemoteContentBanner";
 import { StandardMessageSurveyBanner } from "../components/MessageSurveyBanner";
 import { useMessageDetailsFooterActions } from "../hooks/useMessageDetailsFooterActions";
-import { MessageContentParamsList } from "../navigation/params";
+import { MessagesParamsList } from "../navigation/params";
 import {
   cancelPaymentStatusTracking,
   cancelPreviousAttachmentDownload,
@@ -47,6 +48,7 @@ import {
   messageTitleSelector
 } from "../store/reducers/thirdPartyById";
 import { getMessageCTAs } from "../utils/ctas";
+import { MessageGreenPassContent } from "./MessageGreenPassScreen";
 
 const styles = StyleSheet.create({
   scrollContentContainer: {
@@ -58,30 +60,24 @@ const styles = StyleSheet.create({
 });
 
 export type MessageDetailsScreenRouteParams = {
+  fromNotification: boolean;
+  messageId: string;
+};
+
+type MessageDetailsContentProps = {
   messageId: string;
   serviceId: ServiceId;
 };
 
 type MessageDetailsScreenProps = IOStackNavigationRouteProps<
-  MessageContentParamsList,
+  MessagesParamsList,
   "MESSAGE_DETAIL"
 >;
 
-export const MessageDetailsScreen = ({ route }: MessageDetailsScreenProps) => {
-  const { messageId, serviceId } = route.params;
-
-  useHeaderSecondLevel({
-    title: "",
-    supportRequest: true
-  });
-
-  return <MessageDetailsContent messageId={messageId} serviceId={serviceId} />;
-};
-
-export const MessageDetailsContent = ({
+const MessageDetailsContent = ({
   messageId,
   serviceId
-}: MessageDetailsScreenRouteParams) => {
+}: MessageDetailsContentProps) => {
   const dispatch = useIODispatch();
   const message = useIOSelector(state =>
     pot.toUndefined(getPaginatedMessageById(state, messageId))
@@ -123,6 +119,11 @@ export const MessageDetailsContent = ({
     messageId,
     secondCTAIsPNOptInMessage: pnOptInMessageInfo.cta2LinksToPNService,
     serviceId
+  });
+
+  useHeaderSecondLevel({
+    title: "",
+    supportRequest: true
   });
 
   useEffect(() => {
@@ -231,5 +232,22 @@ export const MessageDetailsContent = ({
         testID: "MessageDetailsScrollView"
       }}
     />
+  );
+};
+
+export const MessageDetailsScreen = ({ route }: MessageDetailsScreenProps) => {
+  const { fromNotification, messageId } = route.params;
+
+  return (
+    <MessageLoader fromNotification={fromNotification} messageId={messageId}>
+      {({ isLegacyGreenPass, serviceId }) =>
+        // Messages opened from push notifications can be legacy green passes
+        isLegacyGreenPass ? (
+          <MessageGreenPassContent />
+        ) : (
+          <MessageDetailsContent messageId={messageId} serviceId={serviceId} />
+        )
+      }
+    </MessageLoader>
   );
 };

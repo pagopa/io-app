@@ -2,9 +2,19 @@ import I18n from "i18next";
 
 import { OperationResultScreenContent } from "../../../components/screens/OperationResultScreenContent";
 import { useHeaderSecondLevel } from "../../../hooks/useHeaderSecondLevel";
-import { useIONavigation } from "../../../navigation/params/AppParamsList";
+import {
+  IOStackNavigationRouteProps,
+  useIONavigation
+} from "../../../navigation/params/AppParamsList";
+import { MessageLoader } from "../components/MessageDetail/MessageLoader";
+import { MessagesParamsList } from "../navigation/params";
 
-export const MessageGreenPassScreen = () => {
+type MessageGreenPassScreenProps = IOStackNavigationRouteProps<
+  MessagesParamsList,
+  "MESSAGE_GREEN_PASS"
+>;
+
+export const MessageGreenPassContent = () => {
   const navigation = useIONavigation();
 
   useHeaderSecondLevel({
@@ -25,3 +35,14 @@ export const MessageGreenPassScreen = () => {
     />
   );
 };
+
+export const MessageGreenPassScreen = ({
+  route
+}: MessageGreenPassScreenProps) => (
+  <MessageLoader
+    fromNotification={route.params.fromNotification}
+    messageId={route.params.messageId}
+  >
+    {() => <MessageGreenPassContent />}
+  </MessageLoader>
+);

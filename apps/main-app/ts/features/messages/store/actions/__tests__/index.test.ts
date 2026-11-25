@@ -20,7 +20,6 @@ import {
   reloadAllMessages,
   removeCachedAttachment,
   requestAutomaticMessagesRefresh,
-  resetGetMessageDataAction,
   setMessageSagasRegisteredAction,
   setShownMessageCategoryAction,
   startPaymentStatusTracking,
@@ -195,13 +194,6 @@ describe("index", () => {
       });
       expect(action.type).toBe("THIRD_PARTY_MESSAGE_LOAD_FAILURE");
       expect(action.payload).toEqual({ id: messageId, error });
-    });
-  });
-
-  describe("resetGetMessageDataAction", () => {
-    it("should match expected type and payload", () => {
-      const action = resetGetMessageDataAction();
-      expect(action.type).toBe("GET_MESSAGE_DATA_RESET_REQUEST");
     });
   });
 

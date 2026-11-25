@@ -139,13 +139,13 @@ describe("SendAarMessageDetailBottomSheetComponent", () => {
           expect(mockPopToTop.mock.calls.length).toBe(0);
 
           expect(mockReplace.mock.calls.length).toBe(1);
-          expect(mockReplace).toHaveBeenCalledWith(PN_ROUTES.MAIN, {
-            screen: PN_ROUTES.ENGAGEMENT_SCREEN,
-            params: {
+          expect(mockReplace).toHaveBeenCalledWith(
+            PN_ROUTES.ENGAGEMENT_SCREEN,
+            {
               sendOpeningSource: "aar",
               sendUserType
             }
-          });
+          );
         }
       });
     });

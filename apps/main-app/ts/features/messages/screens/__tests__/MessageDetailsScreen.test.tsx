@@ -1,6 +1,7 @@
 import { ThirdPartyAttachment } from "@io-app/api-types/generated/definitions/communication/ThirdPartyAttachment";
 import { ThirdPartyMessageWithContent } from "@io-app/api-types/generated/definitions/communication/ThirdPartyMessageWithContent";
 import { act } from "@testing-library/react-native";
+import { ReactElement } from "react";
 import { Action, createStore, Store } from "redux";
 
 import { applicationChangeState } from "../../../../store/actions/application";
@@ -20,7 +21,7 @@ import {
   loadMessageById,
   loadMessageDetails,
   loadThirdPartyMessage,
-  resetGetMessageDataAction
+  SuccessGetMessageDataActionType
 } from "../../../messages/store/actions";
 import {
   toUIMessage,
@@ -32,6 +33,15 @@ import { ATTACHMENT_CATEGORY } from "../../types/attachmentCategory";
 import { MessageDetailsScreen } from "../MessageDetailsScreen";
 
 jest.mock("../../components/MessageDetail/MessageDetailsAttachments");
+
+const mockLoadedMessage = jest.fn();
+jest.mock("../../components/MessageDetail/MessageLoader", () => ({
+  MessageLoader: ({
+    children
+  }: {
+    children: (message: SuccessGetMessageDataActionType) => ReactElement;
+  }) => children(mockLoadedMessage())
+}));
 
 const thirdPartyMessage: ThirdPartyMessageWithContent = {
   ...message_1,
@@ -57,6 +67,11 @@ const thirdPartyMessage: ThirdPartyMessageWithContent = {
 };
 
 describe("MessageDetailsScreen", () => {
+  beforeEach(() => {
+    mockLoadedMessage.mockReturnValue(
+      successGetMessageDataFor(message_1.id, { serviceId: service_1.id })
+    );
+  });
   afterEach(() => {
     jest.restoreAllMocks();
   });
@@ -196,12 +211,10 @@ describe("MessageDetailsScreen", () => {
       loadMessageDetails.success(toUIMessageDetails(messageWithValidPayment)),
       getMessageDataAction.success(successGetMessageDataFor(message_1.id))
     ]);
-    const dispatchSpy = jest.spyOn(store, "dispatch");
     const { component } = renderComponent(store);
 
     act(component.unmount);
 
-    expect(dispatchSpy).not.toHaveBeenCalledWith(resetGetMessageDataAction());
     expect(store.getState().entities.messages.messageGetStatus.status).toBe(
       "success"
     );
@@ -215,6 +228,18 @@ describe("MessageDetailsScreen", () => {
     expect(component.getByTestId("message-details-error")).toBeTruthy();
     expect(component.toJSON()).toMatchSnapshot();
   });
+
+  it("should show a legacy green pass loaded from a push notification", () => {
+    mockLoadedMessage.mockReturnValue(
+      successGetMessageDataFor(message_1.id, { isLegacyGreenPass: true })
+    );
+    const store = storeFromSequence([applicationChangeState("active")]);
+
+    const { component } = renderComponent(store);
+
+    expect(component.getByTestId("green-pass-button")).toBeTruthy();
+    expect(component.queryByTestId("MessageDetailsScrollView")).toBeNull();
+  });
 });
 
 const storeFromSequence = (
@@ -225,18 +250,14 @@ const storeFromSequence = (
     reproduceSequence({} as GlobalState, appReducer, sequenceOfActions) as any
   );
 
-const renderComponent = (store: Store<GlobalState>) => {
-  const { id, sender_service_id } = message_1;
-
-  return {
-    component: renderScreenWithNavigationStoreContext<GlobalState>(
-      MessageDetailsScreen,
-      MESSAGES_ROUTES.MESSAGE_DETAIL,
-      {
-        messageId: id,
-        serviceId: sender_service_id
-      },
-      store
-    )
-  };
-};
+const renderComponent = (store: Store<GlobalState>) => ({
+  component: renderScreenWithNavigationStoreContext<GlobalState>(
+    MessageDetailsScreen,
+    MESSAGES_ROUTES.MESSAGE_DETAIL,
+    {
+      messageId: message_1.id,
+      fromNotification: false
+    },
+    store
+  )
+});

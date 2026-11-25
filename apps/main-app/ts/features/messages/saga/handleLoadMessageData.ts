@@ -134,7 +134,7 @@ function* getMessageDetails(messageId: string) {
   ) {
     yield* put(loadMessageDetails.request({ id: messageId }));
 
-    const outputAction = yield* takeCorrectIdMessageRequest(
+    const outputAction = yield* takeOutcomeForMessage(
       loadMessageDetails.success,
       loadMessageDetails.failure,
       messageId
@@ -158,7 +158,7 @@ function* getPaginatedMessage(messageId: string) {
   if (!pot.isSome(initialMessagePot) || pot.isError(initialMessagePot)) {
     yield* put(loadMessageById.request({ id: messageId }));
 
-    const outputAction = yield* takeCorrectIdMessageRequest(
+    const outputAction = yield* takeOutcomeForMessage(
       loadMessageById.success,
       loadMessageById.failure,
       messageId
@@ -190,7 +190,7 @@ function* getThirdPartyDataMessage(
     })
   );
 
-  const outputAction = yield* takeCorrectIdMessageRequest(
+  const outputAction = yield* takeOutcomeForMessage(
     loadThirdPartyMessage.success,
     loadThirdPartyMessage.failure,
     messageId
@@ -368,7 +368,7 @@ function* setMessageReadIfNeeded(paginatedMessage: UIMessage) {
  * opening a previous message can still complete, so outcomes about other
  * messages are skipped.
  */
-function* takeCorrectIdMessageRequest<
+function* takeOutcomeForMessage<
   S extends { id: string },
   F extends { id: string }
 >(

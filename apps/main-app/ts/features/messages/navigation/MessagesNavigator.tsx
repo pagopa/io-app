@@ -1,34 +1,30 @@
 import { createStackNavigator } from "@react-navigation/stack";
 
-import { PnStackNavigator } from "../../pn/navigation/navigator";
+import { isGestureEnabled } from "../../../utils/navigation";
 import PN_ROUTES from "../../pn/navigation/routes";
-import { MessageRouterHeader } from "../components/MessageRouter/MessageRouterHeader";
+import { MessageAttachmentScreen as PnMessageAttachmentScreen } from "../../pn/screens/MessageAttachmentScreen";
+import { MessageDetailsScreen as PnMessageDetailsScreen } from "../../pn/screens/MessageDetailsScreen";
+import { PaidPaymentScreen } from "../../pn/screens/PaidPaymentScreen";
 import { MessageAttachmentScreen } from "../screens/MessageAttachmentScreen";
 import { MessageCalendarScreen } from "../screens/MessageCalendarScreen";
-import { MessageRouterScreen } from "../screens/MessageRouterScreen";
+import { MessageDetailsScreen } from "../screens/MessageDetailsScreen";
+import { MessageGreenPassScreen } from "../screens/MessageGreenPassScreen";
 import { MessagesParamsList } from "./params";
 import { MESSAGES_ROUTES } from "./routes";
 
 const Stack = createStackNavigator<MessagesParamsList>();
 
-// message router defines a default header to avoid UI jump during screen changes
-const messageRouterOptions = {
-  header: () => <MessageRouterHeader />
-};
-
 export const MessagesStackNavigator = () => (
   <Stack.Navigator
-    initialRouteName={MESSAGES_ROUTES.MESSAGE_ROUTER}
     screenOptions={{
-      gestureEnabled: false,
+      gestureEnabled: isGestureEnabled,
       headerMode: "screen"
     }}
   >
     <Stack.Group>
       <Stack.Screen
-        component={MessageRouterScreen}
-        name={MESSAGES_ROUTES.MESSAGE_ROUTER}
-        options={messageRouterOptions}
+        component={MessageDetailsScreen}
+        name={MESSAGES_ROUTES.MESSAGE_DETAIL}
       />
 
       <Stack.Screen
@@ -37,12 +33,23 @@ export const MessagesStackNavigator = () => (
       />
 
       <Stack.Screen
-        component={PnStackNavigator}
-        name={PN_ROUTES.MAIN}
-        options={{
-          gestureEnabled: false,
-          headerShown: false
-        }}
+        component={MessageGreenPassScreen}
+        name={MESSAGES_ROUTES.MESSAGE_GREEN_PASS}
+      />
+
+      <Stack.Screen
+        component={PnMessageDetailsScreen}
+        name={PN_ROUTES.MESSAGE_DETAILS}
+      />
+
+      <Stack.Screen
+        component={PnMessageAttachmentScreen}
+        name={PN_ROUTES.MESSAGE_ATTACHMENT}
+      />
+
+      <Stack.Screen
+        component={PaidPaymentScreen}
+        name={PN_ROUTES.CANCELLED_MESSAGE_PAID_PAYMENT}
       />
     </Stack.Group>
 

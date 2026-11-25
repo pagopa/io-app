@@ -4,7 +4,6 @@ import I18n from "i18next";
 import { memo, useCallback, useMemo, useRef } from "react";
 import { AccessibilityInfo } from "react-native";
 
-import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import {
   useIODispatch,
   useIOSelector,
@@ -14,7 +13,7 @@ import { isScreenReaderEnabledSelector } from "../../../../store/reducers/prefer
 import { isAndroid } from "../../../../utils/platform";
 import { logoForService } from "../../../services/home/utils";
 import { trackMessageSearchSelection } from "../../analytics";
-import { MESSAGES_ROUTES } from "../../navigation/routes";
+import { useOpenMessage } from "../../hooks/useOpenMessage";
 import { toggleScheduledMessageArchivingAction } from "../../store/actions/archiving";
 import {
   scheduledPreconditionStatusAction,
@@ -51,7 +50,7 @@ type WrappedListItemMessageProps = {
 export const WrappedListItemMessage = memo(
   ({ index, message, source }: WrappedListItemMessageProps) => {
     const dispatch = useIODispatch();
-    const navigation = useIONavigation();
+    const openMessage = useOpenMessage();
     const store = useIOStore();
     const lastNavigation = useRef<LastNavigation>(undefined);
 
@@ -172,19 +171,13 @@ export const WrappedListItemMessage = memo(
             trackMessageSearchSelection();
           }
 
-          navigation.navigate(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
-            screen: MESSAGES_ROUTES.MESSAGE_ROUTER,
-            params: {
-              messageId: message.id,
-              fromNotification: false
-            }
-          });
+          openMessage(message.id, message.category.tag);
         }
       }
     }, [
       dispatch,
       message,
-      navigation,
+      openMessage,
       source,
       store,
       toggleScheduledMessageArchivingCallback

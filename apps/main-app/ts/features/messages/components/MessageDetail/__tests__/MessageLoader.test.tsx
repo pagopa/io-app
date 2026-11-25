@@ -1,48 +1,41 @@
 import { act, fireEvent } from "@testing-library/react-native";
+import { Text } from "react-native";
 import { Action, createStore, Store } from "redux";
 
-import * as HEADER_SECOND_LEVEL from "../../../../hooks/useHeaderSecondLevel";
-import ROUTES from "../../../../navigation/routes";
+import * as HEADER_SECOND_LEVEL from "../../../../../hooks/useHeaderSecondLevel";
+import ROUTES from "../../../../../navigation/routes";
 import {
   applicationChangeState,
   startApplicationInitialization
-} from "../../../../store/actions/application";
-import { appReducer } from "../../../../store/reducers";
-import { GlobalState } from "../../../../store/reducers/types";
-import { renderScreenWithNavigationStoreContext } from "../../../../utils/testWrapper";
-import { successGetMessageDataFor } from "../../__mocks__/messageData";
-import * as ANALYTICS from "../../analytics";
-import { MESSAGES_ROUTES } from "../../navigation/routes";
+} from "../../../../../store/actions/application";
+import { appReducer } from "../../../../../store/reducers";
+import { GlobalState } from "../../../../../store/reducers/types";
+import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
+import { successGetMessageDataFor } from "../../../__mocks__/messageData";
+import * as ANALYTICS from "../../../analytics";
+import { MESSAGES_ROUTES } from "../../../navigation/routes";
 import {
   cancelGetMessageDataAction,
   getMessageDataAction
-} from "../../store/actions";
-import { MessageRouterScreen } from "../MessageRouterScreen";
+} from "../../../store/actions";
+import { MessageLoader } from "../MessageLoader";
 
 const mockNavigate = jest.fn();
 const mockGoBack = jest.fn();
 
-jest.mock("../../components/MessageRouter/MessageRouterScreenErrorComponent");
-jest.mock("../../../../navigation/params/AppParamsList", () => ({
+jest.mock("../../../../../navigation/params/AppParamsList", () => ({
+  ...jest.requireActual("../../../../../navigation/params/AppParamsList"),
   useIONavigation: () => ({
-    navigate: mockNavigate,
-    goBack: mockGoBack
+    goBack: mockGoBack,
+    navigate: mockNavigate
   })
 }));
-
-const mockMessageContentNavigator = jest.fn();
-jest.mock("../../navigation/MessageContentNavigator", () => ({
-  MessageContentNavigator: (props: Record<string, unknown>) => {
-    const { View } = jest.requireActual("react-native");
-    mockMessageContentNavigator(props);
-    return <View testID="mock-message-content-navigator" />;
-  }
-}));
+jest.mock("../../MessageRouter/MessageRouterScreenErrorComponent");
 
 const MESSAGE_ID = "01HGRNT85KP8TC5APFQWAA3HJK";
 const OTHER_MESSAGE_ID = "01HGRNT85KP8TC5APFQWAA3HJZ";
 
-describe("MessageRouterScreen", () => {
+describe("MessageLoader", () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
@@ -102,45 +95,29 @@ describe("MessageRouterScreen", () => {
       }
 
       expect(getByTestId("message-details-skeleton")).toBeTruthy();
-      expect(queryByTestId("mock-message-content-navigator")).toBeNull();
       expect(queryByTestId("mock-msgRouterErrorComponent")).toBeNull();
       expect(spiedUseHeaderSecondLevel).toHaveBeenLastCalledWith({
         title: "",
-        supportRequest: true,
-        headerShown: true
+        supportRequest: true
       });
       expect(mockNavigate).not.toHaveBeenCalled();
     }
   );
 
-  it.each([false, true])(
-    "should show the loaded message with the header of its content (fromNotification %s)",
-    fromNotification => {
-      const spiedUseHeaderSecondLevel = jest.spyOn(
-        HEADER_SECOND_LEVEL,
-        "useHeaderSecondLevel"
-      );
-      const { getByTestId, queryByTestId, store } =
-        renderScreen(fromNotification);
-      const successData = successGetMessageDataFor(MESSAGE_ID);
+  it("should show the message once it is loaded", () => {
+    const { getByTestId, queryByTestId, store } = renderScreen(false);
+    const successData = successGetMessageDataFor(MESSAGE_ID);
 
-      act(() => {
-        store.dispatch(getMessageDataAction.success(successData));
-      });
+    act(() => {
+      store.dispatch(getMessageDataAction.success(successData));
+    });
 
-      expect(getByTestId("mock-message-content-navigator")).toBeTruthy();
-      expect(queryByTestId("message-details-skeleton")).toBeNull();
-      expect(mockMessageContentNavigator).toHaveBeenLastCalledWith({
-        message: successData
-      });
-      expect(spiedUseHeaderSecondLevel).toHaveBeenLastCalledWith({
-        title: "",
-        supportRequest: true,
-        headerShown: false
-      });
-      expect(mockNavigate).not.toHaveBeenCalled();
-    }
-  );
+    expect(getByTestId("message-content")).toHaveTextContent(
+      successData.serviceId
+    );
+    expect(queryByTestId("message-details-skeleton")).toBeNull();
+    expect(mockNavigate).not.toHaveBeenCalled();
+  });
 
   it.each([false, true])(
     "should track the opening once the message is loaded (fromNotification %s)",
@@ -246,8 +223,7 @@ describe("MessageRouterScreen", () => {
     expect(queryByTestId("message-details-skeleton")).toBeNull();
     expect(spiedUseHeaderSecondLevel).toHaveBeenLastCalledWith({
       title: "",
-      supportRequest: true,
-      headerShown: true
+      supportRequest: true
     });
   });
 
@@ -349,9 +325,13 @@ const renderScreen = (fromNotification: boolean, previousOutcome?: Action) => {
   const dispatchSpy = jest.spyOn(store, "dispatch");
 
   const renderResult = renderScreenWithNavigationStoreContext(
-    MessageRouterScreen,
-    MESSAGES_ROUTES.MESSAGE_ROUTER,
-    { messageId: MESSAGE_ID, fromNotification },
+    () => (
+      <MessageLoader fromNotification={fromNotification} messageId={MESSAGE_ID}>
+        {({ serviceId }) => <Text testID="message-content">{serviceId}</Text>}
+      </MessageLoader>
+    ),
+    MESSAGES_ROUTES.MESSAGE_DETAIL,
+    {},
     store
   );
   return { ...renderResult, dispatchSpy, store };

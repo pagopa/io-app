@@ -11,8 +11,7 @@ import {
   getMessageDataAction,
   loadMessageById,
   LoadMessageByIdFailureKind,
-  reloadAllMessages,
-  resetGetMessageDataAction
+  reloadAllMessages
 } from "../../actions";
 import {
   INITIAL_STATE,
@@ -97,32 +96,47 @@ describe("messageGetStatusReducer", () => {
     );
     expect(blockedFailureState).toStrictEqual(expectedBlockedFailureState);
   });
-  it("should match initial state after resetGetMessageDataAction action", () => {
-    const failureState = messageGetStatusReducer(
-      undefined,
-      getMessageDataAction.failure({ phase: "paginatedMessage" })
-    );
-    expect(failureState).not.toStrictEqual(INITIAL_STATE);
-    const resetState = messageGetStatusReducer(
-      failureState,
-      resetGetMessageDataAction()
-    );
-    expect(resetState).toStrictEqual(INITIAL_STATE);
-  });
-  it("should match initial state after cancelGetMessageDataAction action", () => {
-    const loadingState = messageGetStatusReducer(
-      undefined,
-      getMessageDataAction.request({
-        messageId: "m1",
-        fromPushNotification: false
-      })
-    );
-    expect(loadingState).not.toStrictEqual(INITIAL_STATE);
+  it.each(["loading", "retry"] as const)(
+    "should match initial state after cancelGetMessageDataAction action while in %s state",
+    status => {
+      const loadingState = messageGetStatusReducer(
+        undefined,
+        getMessageDataAction.request({
+          messageId: "m1",
+          fromPushNotification: false
+        })
+      );
+      const state =
+        status === "retry"
+          ? messageGetStatusReducer(
+              loadingState,
+              startApplicationInitialization({ handleSessionExpiration: true })
+            )
+          : loadingState;
+      expect(state.status).toBe(status);
+      const cancelledState = messageGetStatusReducer(
+        state,
+        cancelGetMessageDataAction()
+      );
+      expect(cancelledState).toStrictEqual(INITIAL_STATE);
+    }
+  );
+  it("should not switch to retry state after a session expiration once cancelled", () => {
     const cancelledState = messageGetStatusReducer(
-      loadingState,
+      messageGetStatusReducer(
+        undefined,
+        getMessageDataAction.request({
+          messageId: "m1",
+          fromPushNotification: false
+        })
+      ),
       cancelGetMessageDataAction()
     );
-    expect(cancelledState).toStrictEqual(INITIAL_STATE);
+    const reinitializedState = messageGetStatusReducer(
+      cancelledState,
+      startApplicationInitialization({ handleSessionExpiration: true })
+    );
+    expect(reinitializedState).toStrictEqual(INITIAL_STATE);
   });
   it("should keep its state after reloadAllMessages.request action", () => {
     // The inbox can be reloaded while a message is being opened, and the
@@ -248,6 +262,12 @@ describe("isLoadingMessageDataSelector", () => {
             blockedFromPushNotificationOpt: true
           })
         ),
+      expected: false
+    },
+    {
+      name: "returns false once the loading has been cancelled",
+      state: () =>
+        appReducer(loadingState(MESSAGE_ID), cancelGetMessageDataAction()),
       expected: false
     }
   ];
