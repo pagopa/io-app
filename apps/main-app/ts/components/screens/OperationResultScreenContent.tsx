@@ -29,6 +29,7 @@ type ButtonProps = Pick<
   IoButtonProps,
   | "accessibilityLabel"
   | "color"
+  | "disabled"
   | "icon"
   | "iconPosition"
   | "label"
