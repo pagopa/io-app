@@ -1,3 +1,7 @@
+## 3.45.0-canary.8245 (2026-11-30)
+
+This was a version bump only for @io-app/main-app to align it with other projects, there were no code changes.
+
 ## 3.45.0-rc.0 (2026-11-30)
 
 This was a version bump only for @io-app/main-app to align it with other projects, there were no code changes.

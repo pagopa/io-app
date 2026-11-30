@@ -9,7 +9,7 @@ releaseDate: "2026-11-30"
 url: "https://github.com/pagopa/io-app"
 applicationSuite: IO
 landingURL: "https://ioapp.it/"
-softwareVersion: 3.45.0-rc.0
+softwareVersion: 3.45.0-canary.8245
 developmentStatus: beta
 softwareType: standalone/mobile
 roadmap: "https://ioapp.it/"
