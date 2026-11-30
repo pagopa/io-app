@@ -114,7 +114,7 @@ describe("encodeQualtricsParameters", () => {
         messageType: MessageKind.SEND,
         firstTimeOpening: "yes",
         openingSource: "message",
-        sendUser: "destinatario"
+        sendUser: "recipient"
       }
     },
     {
@@ -123,25 +123,25 @@ describe("encodeQualtricsParameters", () => {
         messageType: MessageKind.SEND,
         firstTimeOpening: "no",
         openingSource: "message",
-        sendUser: "destinatario"
+        sendUser: "recipient"
       }
     },
     {
-      name: "SEND opening from AAR as delegato",
+      name: "SEND opening from AAR as mandatory",
       parameters: {
         messageType: MessageKind.SEND,
         firstTimeOpening: "unknown",
         openingSource: "aar",
-        sendUser: "delegato"
+        sendUser: "mandatory"
       }
     },
     {
-      name: "SEND opening from AAR as destinatario",
+      name: "SEND opening from AAR as recipient",
       parameters: {
         messageType: MessageKind.SEND,
         firstTimeOpening: "unknown",
         openingSource: "aar",
-        sendUser: "destinatario"
+        sendUser: "recipient"
       }
     }
   ] as const;
@@ -381,7 +381,7 @@ describe("SendMessageSurveyBanner", () => {
       expectedParameters: {
         firstTimeOpening: "yes",
         openingSource: "message",
-        sendUser: "destinatario"
+        sendUser: "recipient"
       }
     },
     {
@@ -394,7 +394,7 @@ describe("SendMessageSurveyBanner", () => {
       expectedParameters: {
         firstTimeOpening: "no",
         openingSource: "message",
-        sendUser: "destinatario"
+        sendUser: "recipient"
       }
     },
     {
@@ -407,7 +407,7 @@ describe("SendMessageSurveyBanner", () => {
       expectedParameters: {
         firstTimeOpening: "unknown",
         openingSource: "aar",
-        sendUser: "delegato"
+        sendUser: "mandatory"
       }
     },
     {
@@ -420,7 +420,7 @@ describe("SendMessageSurveyBanner", () => {
       expectedParameters: {
         firstTimeOpening: "unknown",
         openingSource: "aar",
-        sendUser: "destinatario"
+        sendUser: "recipient"
       }
     }
   ] as const;

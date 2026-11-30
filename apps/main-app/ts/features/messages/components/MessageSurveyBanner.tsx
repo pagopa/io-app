@@ -33,7 +33,7 @@ type QualtricsParameters = {
   openingSource?: "aar" | "message";
   organizationFiscalCode: string;
   sendingDate: string;
-  sendUser?: "delegato" | "destinatario";
+  sendUser?: "mandatory" | "recipient";
   serviceId: ServiceId;
 };
 
@@ -111,7 +111,7 @@ export const SendMessageSurveyBanner = ({
       openingSource={sendOpeningSource === "aar" ? "aar" : "message"}
       organizationFiscalCode={organizationFiscalCode}
       sendingDate={message.created_at.toISOString()}
-      sendUser={sendUserType === "mandatory" ? "delegato" : "destinatario"}
+      sendUser={sendUserType === "mandatory" ? "mandatory" : "recipient"}
       serviceId={serviceId}
     />
   );
