@@ -187,6 +187,47 @@ describe("CgnDiscountCodeScreen", () => {
     ).toBeUndefined();
   });
 
+  it("should show a newly generated valid code immediately", () => {
+    const expiredOtp = {
+      code: "123456" as OtpCode,
+      expires_at: new Date(),
+      ttl: 0
+    };
+    const validOtp = {
+      code: "654321" as OtpCode,
+      expires_at: new Date(Date.now() + 60_000),
+      ttl: 60
+    };
+    const expiredState: GlobalState = {
+      ...defaultState,
+      bonus: {
+        ...defaultState.bonus,
+        cgn: {
+          ...defaultState.bonus.cgn,
+          otp: {
+            ...defaultState.bonus.cgn.otp,
+            data: remoteReady(expiredOtp)
+          }
+        }
+      }
+    };
+    const store = createStore(appReducer, expiredState as any);
+    const component = renderScreenWithNavigationStoreContext(
+      CgnDiscountCodeScreen,
+      CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE,
+      {},
+      store
+    );
+
+    act(() => {
+      store.dispatch(setMerchantDiscountCode(validOtp.code));
+      store.dispatch(cgnGenerateOtp.success(validOtp));
+    });
+
+    expect(component.queryByTestId("expired-screen")).toBeNull();
+    expect(component.getByTestId("copy-button")).toBeTruthy();
+  });
+
   it("should draw the code box border with the dark stroke token in dark mode", () => {
     const state: GlobalState = {
       ...defaultState,
