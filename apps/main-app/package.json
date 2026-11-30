@@ -1,6 +1,6 @@
 {
   "name": "@io-app/main-app",
-  "version": "3.45.0-rc.0",
+  "version": "3.45.0-canary.8243",
   "private": true,
   "scripts": {
     "start": "expo start",
