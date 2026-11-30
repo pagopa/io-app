@@ -139,11 +139,7 @@ describe("CgnDiscountCodeScreen", () => {
       component.getByTestId("generate-button").props.accessibilityState
     ).not.toMatchObject({ disabled: true });
 
-    act(() => {
-      store.dispatch(
-        cgnGenerateOtp.request({ onSuccess: () => null, onError: () => null })
-      );
-    });
+    fireEvent.press(component.getByTestId("generate-button"));
 
     expect(
       component.getByTestId("generate-button").props.accessibilityState
