@@ -53,6 +53,9 @@ const CgnDiscountCodeScreen = () => {
   const colors = useIOColors();
 
   const generateNewDiscountCode = () => {
+    if (isLoading(discountOtp)) {
+      return;
+    }
     dispatch(
       cgnGenerateOtp.request({
         onSuccess: () => null,
@@ -82,10 +85,10 @@ const CgnDiscountCodeScreen = () => {
 
   useEffect(() => {
     // reset discount code if expired to avoid showing it again when server is down
-    if (isDiscountCodeExpired) {
+    if (isReady(discountOtp) && getOtpExpirationTotal(discountOtp.value) <= 0) {
       dispatch(resetMerchantDiscountCode());
     }
-  }, [dispatch, isDiscountCodeExpired]);
+  }, [discountOtp, dispatch]);
 
   if (isDiscountCodeExpired) {
     return (

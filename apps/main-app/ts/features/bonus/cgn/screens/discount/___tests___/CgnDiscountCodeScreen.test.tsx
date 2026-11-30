@@ -13,6 +13,7 @@ import {
 } from "../../../../../../utils/testColors";
 import { renderScreenWithNavigationStoreContext } from "../../../../../../utils/testWrapper";
 import CGN_ROUTES from "../../../navigation/routes";
+import { setMerchantDiscountCode } from "../../../store/actions/merchants";
 import { cgnGenerateOtp } from "../../../store/actions/otp";
 import CgnDiscountCodeScreen from "../CgnDiscountCodeScreen";
 
@@ -147,6 +148,43 @@ describe("CgnDiscountCodeScreen", () => {
     expect(
       component.getByTestId("generate-button").props.accessibilityState
     ).toMatchObject({ disabled: true });
+  });
+
+  it("should reset a newly generated code if it is already expired", () => {
+    const expiredOtp = {
+      code: "123456" as OtpCode,
+      expires_at: new Date(),
+      ttl: 0
+    };
+    const expiredState: GlobalState = {
+      ...defaultState,
+      bonus: {
+        ...defaultState.bonus,
+        cgn: {
+          ...defaultState.bonus.cgn,
+          otp: {
+            ...defaultState.bonus.cgn.otp,
+            data: remoteReady(expiredOtp)
+          }
+        }
+      }
+    };
+    const store = createStore(appReducer, expiredState as any);
+    renderScreenWithNavigationStoreContext(
+      CgnDiscountCodeScreen,
+      CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE,
+      {},
+      store
+    );
+
+    act(() => {
+      store.dispatch(setMerchantDiscountCode("NEW-CODE"));
+      store.dispatch(cgnGenerateOtp.success(expiredOtp));
+    });
+
+    expect(
+      store.getState().bonus.cgn.merchants.selectedDiscountCode
+    ).toBeUndefined();
   });
 
   it("should draw the code box border with the dark stroke token in dark mode", () => {
