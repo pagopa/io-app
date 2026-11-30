@@ -670,7 +670,6 @@ exports[`CgnDiscountCodeScreen should render correctly 1`] = `
                                   >
                                     <View
                                       collapsable={false}
-                                      entering={[Function]}
                                       jestAnimatedProps={
                                         {
                                           "value": {},
@@ -908,7 +907,6 @@ exports[`CgnDiscountCodeScreen should render correctly 1`] = `
                                   >
                                     <View
                                       collapsable={false}
-                                      entering={[Function]}
                                       jestAnimatedProps={
                                         {
                                           "value": {},
