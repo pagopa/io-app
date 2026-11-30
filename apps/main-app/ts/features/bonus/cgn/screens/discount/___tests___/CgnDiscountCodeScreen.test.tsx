@@ -1,6 +1,6 @@
 import { OtpCode } from "@io-app/api-types/generated/definitions/cgn/OtpCode";
 import { IOColors } from "@io-app/design-system";
-import { act, fireEvent } from "@testing-library/react-native";
+import { act, fireEvent, waitFor } from "@testing-library/react-native";
 import { createStore } from "redux";
 
 import { remoteReady } from "../../../../../../common/model/RemoteValue";
@@ -222,6 +222,46 @@ describe("CgnDiscountCodeScreen", () => {
 
     expect(component.queryByTestId("expired-screen")).toBeNull();
     expect(component.getByTestId("copy-button")).toBeTruthy();
+  });
+
+  it("should reset the cached code when the countdown expires", async () => {
+    const otp = {
+      code: "123456" as OtpCode,
+      expires_at: new Date(Date.now() + 1_000),
+      ttl: 1
+    };
+    const state: GlobalState = {
+      ...defaultState,
+      bonus: {
+        ...defaultState.bonus,
+        cgn: {
+          ...defaultState.bonus.cgn,
+          merchants: {
+            ...defaultState.bonus.cgn.merchants,
+            selectedDiscountCode: "ABC123"
+          },
+          otp: {
+            ...defaultState.bonus.cgn.otp,
+            data: remoteReady(otp)
+          }
+        }
+      }
+    };
+    const store = createStore(appReducer, state as any);
+    renderScreenWithNavigationStoreContext(
+      CgnDiscountCodeScreen,
+      CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE,
+      {},
+      store
+    );
+
+    await waitFor(
+      () =>
+        expect(
+          store.getState().bonus.cgn.merchants.selectedDiscountCode
+        ).toBeUndefined(),
+      { timeout: 4_000 }
+    );
   });
 
   it("should draw the code box border with the dark stroke token in dark mode", () => {

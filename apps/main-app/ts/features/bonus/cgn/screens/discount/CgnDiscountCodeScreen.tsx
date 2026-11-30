@@ -84,10 +84,10 @@ const CgnDiscountCodeScreen = () => {
 
   useEffect(() => {
     // reset discount code if expired to avoid showing it again when server is down
-    if (isReady(discountOtp) && getOtpExpirationTotal(discountOtp.value) <= 0) {
+    if (isDiscountCodeExpired) {
       dispatch(resetMerchantDiscountCode());
     }
-  }, [discountOtp, dispatch]);
+  }, [discountOtp, isDiscountCodeExpired, dispatch]);
 
   if (isDiscountCodeExpired) {
     return (
