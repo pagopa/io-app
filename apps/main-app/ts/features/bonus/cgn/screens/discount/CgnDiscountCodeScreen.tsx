@@ -48,7 +48,9 @@ const CgnDiscountCodeScreen = () => {
   const dispatch = useIODispatch();
   const discountCode = useIOSelector(cgnSelectedDiscountCodeSelector);
   const discountOtp = useIOSelector(cgnOtpDataSelector);
-  const [isDiscountCodeExpired, setIsDiscountCodeExpired] = useState(false);
+  const [expiredOtpCode, setExpiredOtpCode] = useState<
+    Otp["code"] | undefined
+  >();
   const navigation = useIONavigation();
   const colors = useIOColors();
 
@@ -77,15 +79,15 @@ const CgnDiscountCodeScreen = () => {
     clipboardSetStringWithFeedback(discountCode);
   };
 
-  useEffect(() => {
-    if (isReady(discountOtp)) {
-      setIsDiscountCodeExpired(getOtpExpirationTotal(discountOtp.value) <= 0);
-    }
-  }, [discountOtp]);
+  const isDiscountCodeExpired = isReady(discountOtp)
+    ? getOtpExpirationTotal(discountOtp.value) <= 0 ||
+      expiredOtpCode === discountOtp.value.code
+    : expiredOtpCode !== undefined;
 
   useEffect(() => {
     // reset discount code if expired to avoid showing it again when server is down
     if (isReady(discountOtp) && getOtpExpirationTotal(discountOtp.value) <= 0) {
+      setExpiredOtpCode(discountOtp.value.code);
       dispatch(resetMerchantDiscountCode());
     }
   }, [discountOtp, dispatch]);
@@ -160,7 +162,11 @@ const CgnDiscountCodeScreen = () => {
                     discountOtp.value
                   )}
                   secondsToExpiration={getOtpTTL(discountOtp.value)}
-                  setIsExpired={setIsDiscountCodeExpired}
+                  setIsExpired={isExpired => {
+                    if (isExpired) {
+                      setExpiredOtpCode(discountOtp.value.code);
+                    }
+                  }}
                 />
               </>
             )}
