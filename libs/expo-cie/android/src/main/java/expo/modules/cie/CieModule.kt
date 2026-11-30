@@ -39,7 +39,11 @@ class CieModule : Module() {
   private val cieSdk: CieSDK
     get() {
       val currentActivity = appContext.currentActivity
-        ?: throw CodedException("Cannot initialize the CIE SDK without an activity")
+        ?: throw CodedException(
+          "UNEXPECTED_ERROR",
+          "Cannot initialize the CIE SDK without an activity",
+          null
+        )
       if (cieSdkInstance == null || sdkActivityRef?.get() != currentActivity) {
         val sdk = CieSDK.withContext(currentActivity)
         customIdpUrl?.let(sdk::withCustomIdpUrl)

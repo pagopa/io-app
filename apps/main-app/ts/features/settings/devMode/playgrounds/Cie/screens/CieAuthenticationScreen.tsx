@@ -151,7 +151,7 @@ export const CieAuthenticationScreen = () => {
         <AuthenticationUrlWebView
           onAuthUrlChange={setAuthUrl}
           uri={
-            "https://app-backend.io.italia.it/login?entityID=xx_servizicie&authLevel=SpidL3"
+            "https://app-backend.io.italia.it/api/auth/v1/login?entityID=xx_servizicie&authLevel=SpidL3"
           }
         />
       </LoadingSpinnerOverlay>
