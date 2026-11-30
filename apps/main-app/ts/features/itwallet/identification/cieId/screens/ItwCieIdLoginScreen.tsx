@@ -151,6 +151,7 @@ const ItwCieIdLoginScreen = () => {
           androidCameraAccessDisabled
           androidMicrophoneAccessDisabled
           cacheEnabled={false}
+          incognito
           javaScriptEnabled
           mediaPlaybackRequiresUserAction
           onError={handleWebViewError}
