@@ -18,10 +18,10 @@ public class CieModule: Module {
       "onCertificateSuccess"
     )
 
-    Function("hasNfcFeature") { true }
-    Function("isNfcEnabled") { CieDigitalId.isNFCEnabled() }
-    Function("isCieAuthenticationSupported") { CieDigitalId.isNFCEnabled() }
-    Function("openNfcSettings") { false }
+    AsyncFunction("hasNfcFeature") { true }
+    AsyncFunction("isNfcEnabled") { CieDigitalId.isNFCEnabled() }
+    AsyncFunction("isCieAuthenticationSupported") { CieDigitalId.isNFCEnabled() }
+    AsyncFunction("openNfcSettings") { false }
 
     Function("setAlertMessage") { (key: String, value: String) in
       self.cieSdk.setAlertMessage(key: key, value: value)
