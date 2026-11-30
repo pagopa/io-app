@@ -491,17 +491,15 @@ Contains CIE certificate data read from the card.
 
 ## Errors
 
-Native promise rejections contain `code` and `message` and can be parsed with `CieErrorSchema`. Expo can also return codes other than those listed below.
+Native promise rejections contain `code` and `message` and can be parsed with `CieErrorSchema`.
 
-| Error Code            | Platform    | Description                       |
-| --------------------- | ----------- | --------------------------------- |
-| `PIN_REGEX_NOT_VALID` | iOS/Android | Invalid PIN format                |
-| `INVALID_AUTH_URL`    | iOS/Android | Invalid auth url format           |
-| `THREADING_ERROR`     | iOS         | Unexpected error                  |
-| `UNSUPPORTED`         | Android     | Feature not supported on platform |
-| `UNKNOWN_EXCEPTION`   | iOS/Android | Unexpected error                  |
-| `UNEXPECTED_ERROR`    | iOS         | Could not retrieve logs           |
-| `ERR_UNEXPECTED`      | iOS/Android | Unexpected native error           |
+| Error Code            | Platform    | Description                                                    |
+| --------------------- | ----------- | -------------------------------------------------------------- |
+| `PIN_REGEX_NOT_VALID` | iOS/Android | Invalid PIN format                                             |
+| `INVALID_AUTH_URL`    | iOS/Android | Invalid auth url format                                        |
+| `UNSUPPORTED`         | Android     | Feature not supported on platform                              |
+| `UNEXPECTED_ERROR`    | iOS/Android | Could not retrieve logs (iOS) or no current Activity (Android) |
+| `ERR_UNEXPECTED`      | iOS/Android | Unexpected native error (Expo fallback)                        |
 
 ## Contributing
 
