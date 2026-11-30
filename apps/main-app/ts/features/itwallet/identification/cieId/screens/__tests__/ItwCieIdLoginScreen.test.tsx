@@ -148,6 +148,12 @@ describe("ItwCieIdLoginScreen", () => {
     });
   });
 
+  it("should start the webview in incognito mode", () => {
+    const { getByTestId } = renderComponent();
+
+    expect(getByTestId("cieid-webview").props.incognito).toBe(true);
+  });
+
   it("should continue in the webview when CieID is not installed", () => {
     (isCieIdAvailable as jest.Mock).mockImplementation(() => false);
 
