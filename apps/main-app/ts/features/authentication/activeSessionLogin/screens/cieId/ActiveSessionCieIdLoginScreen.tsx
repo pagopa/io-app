@@ -29,7 +29,7 @@ import {
   WHITELISTED_DOMAINS
 } from "../../../common/utils/cie";
 import {
-  getAuthErrorKey,
+  getErrorCodeOrMessage,
   LoginFailure
 } from "../../../common/utils/loginFailure";
 import { LoadingOverlay } from "../../../login/cie/shared/LoadingSpinnerOverlay";
@@ -123,18 +123,18 @@ const ActiveSessionCieIdLoginScreen = () => {
 
   const handleLoginFailure = useCallback(
     (failure: LoginFailure) => {
-      const authErrorKey = getAuthErrorKey(failure);
+      const errorCodeOrMessage = getErrorCodeOrMessage(failure);
       const { errorCode, errorMessage } =
         failure.kind === "loginErrorPage" ? failure.details : {};
       if (errorCode !== AUTH_ERRORS.ERROR_1004) {
         dispatch(activeSessionLoginFailure());
       }
       trackLoginFailure({
-        reason: `login failure with code ${authErrorKey ?? "n/a"}`,
+        reason: `login failure with code ${errorCodeOrMessage ?? "n/a"}`,
         idp: "cieid",
         flow: "reauth"
       });
-      trackLoginSpidError(authErrorKey, {
+      trackLoginSpidError(errorCodeOrMessage, {
         idp: IdpCIE_ID.id,
         ...(errorMessage ? { "error message": errorMessage } : {}),
         flow: "reauth"

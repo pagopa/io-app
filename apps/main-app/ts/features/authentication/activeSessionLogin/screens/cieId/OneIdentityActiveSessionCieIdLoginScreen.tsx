@@ -16,7 +16,7 @@ import {
 } from "../../../common/utils";
 import { AUTH_ERRORS } from "../../../common/utils/authError";
 import {
-  getAuthErrorKey,
+  getErrorCodeOrMessage,
   getLoginFailureReason,
   LoginFailure
 } from "../../../common/utils/loginFailure";
@@ -60,7 +60,7 @@ export const OneIdentityActiveSessionCieIdLoginScreen = ({
 
   const handleLoginFailure = useCallback(
     (failure: LoginFailure) => {
-      const authErrorKey = getAuthErrorKey(failure);
+      const errorCodeOrMessage = getErrorCodeOrMessage(failure);
       const { errorMessage } =
         failure.kind === "loginErrorPage" ? failure.details : {};
       const isDifferentFiscalCode =
@@ -76,7 +76,7 @@ export const OneIdentityActiveSessionCieIdLoginScreen = ({
         idp: "cieid",
         flow: LOGIN_TYPES.REAUTH
       });
-      trackLoginSpidError(authErrorKey, {
+      trackLoginSpidError(errorCodeOrMessage, {
         idp: IdpCIE_ID.id,
         flow: LOGIN_TYPES.REAUTH,
         "error message": errorMessage

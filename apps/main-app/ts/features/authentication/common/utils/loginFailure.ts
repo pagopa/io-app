@@ -119,10 +119,13 @@ const describeCodeAndMessage = (
 };
 
 /**
- * The key of the `AuthErrorScreen` content: the error code, or else the
- * message, of a `cieIdApp` or `loginErrorPage` failure.
+ * The error code, or else the message, of a `cieIdApp` or `loginErrorPage`
+ * failure: it selects the `AuthErrorScreen` content and is tracked as the error
+ * code.
  */
-export const getAuthErrorKey = (failure: LoginFailure): string | undefined => {
+export const getErrorCodeOrMessage = (
+  failure: LoginFailure
+): string | undefined => {
   const { errorCode, errorMessage } =
     failure.kind === "cieIdApp" || failure.kind === "loginErrorPage"
       ? failure.details

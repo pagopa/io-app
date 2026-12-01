@@ -4,7 +4,7 @@ import {
 } from "react-native-webview/lib/WebViewTypes";
 
 import {
-  getAuthErrorKey,
+  getErrorCodeOrMessage,
   getLoginFailureReason,
   getWebViewFailure,
   LoginFailure
@@ -178,7 +178,7 @@ describe("getLoginFailureReason", () => {
   });
 });
 
-describe("getAuthErrorKey", () => {
+describe("getErrorCodeOrMessage", () => {
   test.each<{
     expected: string | undefined;
     failure: LoginFailure;
@@ -238,6 +238,6 @@ describe("getAuthErrorKey", () => {
       expected: undefined
     }
   ])("should return $name", ({ expected, failure }) => {
-    expect(getAuthErrorKey(failure)).toBe(expected);
+    expect(getErrorCodeOrMessage(failure)).toBe(expected);
   });
 });

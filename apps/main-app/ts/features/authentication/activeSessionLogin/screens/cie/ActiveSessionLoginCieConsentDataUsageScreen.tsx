@@ -32,7 +32,7 @@ import {
 import { AUTH_ERRORS } from "../../../common/utils/authError";
 import { ReauthLoginType } from "../../../common/utils/index";
 import {
-  getAuthErrorKey,
+  getErrorCodeOrMessage,
   getWebViewFailure,
   LoginFailure
 } from "../../../common/utils/loginFailure";
@@ -118,7 +118,7 @@ const ActiveSessionLoginCieConsentDataUsageScreen = () => {
       setHasError(true);
       navigateToErrorScreen(failure);
       trackLoginFailure({
-        reason: `login CIE failure with code ${getAuthErrorKey(failure) ?? "n/a"}`,
+        reason: `login CIE failure with code ${getErrorCodeOrMessage(failure) ?? "n/a"}`,
         idp: "cie",
         flow: loginType
       });

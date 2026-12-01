@@ -37,7 +37,7 @@ import {
   WHITELISTED_DOMAINS
 } from "../../../common/utils/cie";
 import {
-  getAuthErrorKey,
+  getErrorCodeOrMessage,
   LoginFailure
 } from "../../../common/utils/loginFailure";
 import { IdpCIE_ID } from "../../hooks/useNavigateToLoginMethod";
@@ -119,18 +119,20 @@ const CieIdLoginScreen = ({ navigation }: CieIdLoginScreenProps) => {
 
   const handleLoginFailure = useCallback(
     (failure: LoginFailure) => {
-      const authErrorKey = getAuthErrorKey(failure);
+      const errorCodeOrMessage = getErrorCodeOrMessage(failure);
       const { errorMessage } =
         failure.kind === "loginErrorPage" ? failure.details : {};
       // TODO: move the error tracking in the `AuthErrorScreen`
-      trackLoginSpidError(authErrorKey, {
+      trackLoginSpidError(errorCodeOrMessage, {
         idp: IdpCIE_ID.id,
         ...(errorMessage ? { "error message": errorMessage } : {}),
         flow: "auth"
       });
       dispatch(
         loginFailure({
-          error: new Error(`login failure with code ${authErrorKey ?? "n/a"}`),
+          error: new Error(
+            `login failure with code ${errorCodeOrMessage ?? "n/a"}`
+          ),
           idp: "cieid"
         })
       );
