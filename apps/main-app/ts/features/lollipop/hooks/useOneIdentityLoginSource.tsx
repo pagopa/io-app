@@ -274,7 +274,10 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
           },
           reason => {
             trackLollipopIdpLoginFailure(reason);
-            handleFailure({ kind: "lollipop", details: { reason, url } });
+            handleFailure({
+              kind: "assertionRefVerification",
+              details: { reason, url }
+            });
           }
         );
         return true;

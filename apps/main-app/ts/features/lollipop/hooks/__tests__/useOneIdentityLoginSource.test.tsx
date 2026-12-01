@@ -674,7 +674,7 @@ describe("useOneIdentityLoginSource", () => {
       expect(blocked).toBe(true);
       await waitFor(() => {
         expect(onFailure).toHaveBeenCalledWith({
-          kind: "lollipop",
+          kind: "assertionRefVerification",
           details: { reason: LOLLIPOP_FAILURE_REASONS.MISMATCH, url }
         });
       });
@@ -865,7 +865,7 @@ describe("useOneIdentityLoginSource", () => {
     });
 
     it.each<{
-      failure: LoginFailureOf<"lollipop" | "nativeRedirects">;
+      failure: LoginFailureOf<"assertionRefVerification" | "nativeRedirects">;
       name: string;
     }>([
       {
@@ -878,7 +878,7 @@ describe("useOneIdentityLoginSource", () => {
       {
         name: "a SAML verification error",
         failure: {
-          kind: "lollipop",
+          kind: "assertionRefVerification",
           details: { reason: LOLLIPOP_FAILURE_REASONS.MISMATCH, url: ssoUrl }
         }
       },

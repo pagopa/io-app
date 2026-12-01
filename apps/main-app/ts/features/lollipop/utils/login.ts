@@ -193,7 +193,9 @@ export const followNativeRedirectsAndVerifySaml = async (
   url: string,
   headers: Record<string, string | undefined>,
   publicKey: PublicKey
-): Promise<Result<string, LoginFailureOf<"lollipop" | "nativeRedirects">>> => {
+): Promise<
+  Result<string, LoginFailureOf<"assertionRefVerification" | "nativeRedirects">>
+> => {
   const lastRedirectResult = await getLastRedirect(url, headers);
 
   if (lastRedirectResult.isErr()) {
@@ -218,7 +220,7 @@ export const followNativeRedirectsAndVerifySaml = async (
   if (verificationFailure) {
     trackLollipopIdpLoginFailure(verificationFailure);
     return err({
-      kind: "lollipop",
+      kind: "assertionRefVerification",
       details: { reason: verificationFailure, url: lastRedirectUrl }
     });
   }

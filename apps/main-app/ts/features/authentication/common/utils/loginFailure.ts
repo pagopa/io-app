@@ -64,6 +64,11 @@ export const getWebViewFailure = ({
  */
 export const getLoginFailureReason = (failure: LoginFailure): string => {
   switch (failure.kind) {
+    case "assertionRefVerification":
+    case "idpList":
+    case "nativeRedirects":
+    case "reserve":
+      return failure.details.reason;
     case "backend":
       return describeCodeAndMessage("login failure", failure.details);
     case "cancelled":
@@ -80,11 +85,6 @@ export const getLoginFailureReason = (failure: LoginFailure): string => {
       return failure.details.code
         ? `idp app not opened (${failure.details.code})`
         : "idp app not opened";
-    case "idpList":
-    case "lollipop":
-    case "nativeRedirects":
-    case "reserve":
-      return failure.details.reason;
     case "keyGeneration":
       return "Unable to generate ephemeral public key";
     case "oneIdentityErrorPage":
@@ -125,6 +125,8 @@ export const getAuthErrorKey = (failure: LoginFailure): string | undefined => {
 };
 
 type LoginFailureDetailsMap = {
+  /** The Lollipop check of the `SAMLRequest` failed. */
+  assertionRefVerification: { reason: LollipopFailureReason; url: string };
   /** The Session Manager ended the flow without a token. */
   backend: {
     errorCode?: string;
@@ -159,8 +161,6 @@ type LoginFailureDetailsMap = {
   idpList: { reason: string; url: string };
   /** The ephemeral Lollipop key could not be generated. */
   keyGeneration: { reason: string };
-  /** The Lollipop check of the `SAMLRequest` failed. */
-  lollipop: { reason: LollipopFailureReason; url: string };
   /** Following the `/authorize` redirects natively, outside the WebView, failed. */
   nativeRedirects: {
     reason: string;
