@@ -95,7 +95,7 @@ const CgnDiscountCodeScreen = () => {
         action={{
           label: I18n.t("bonus.cgn.merchantDetail.discount.cta.createNew"),
           onPress: generateNewDiscountCode,
-          disabled: isLoading(discountOtp),
+          loading: isLoading(discountOtp),
           testID: "generate-button"
         }}
         isHeaderVisible
@@ -155,9 +155,7 @@ const CgnDiscountCodeScreen = () => {
               <>
                 <VSpacer size={16} />
                 <CgnDiscountExpireProgressBar
-                  secondsExpirationTotal={getOtpExpirationTotal(
-                    discountOtp.value
-                  )}
+                  secondsExpirationTotal={discountOtp.value.ttl}
                   secondsToExpiration={getOtpTTL(discountOtp.value)}
                   setIsExpired={isExpired => {
                     if (isExpired) {
