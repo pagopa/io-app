@@ -6,7 +6,19 @@ import * as analytics from "../../../../../../utils/analytics";
 import { useNfcAntennaPosition } from "../useNfcAntennaPosition";
 
 describe("useNfcAntennaPosition", () => {
+  beforeEach(() => jest.mocked(getNfcAntennaPosition).mockClear());
   afterEach(jest.restoreAllMocks);
+
+  it("falls back to top when the antenna position is unknown", async () => {
+    jest.replaceProperty(Platform, "OS", "android");
+    jest
+      .mocked(getNfcAntennaPosition)
+      .mockResolvedValueOnce({ position: "unknown" });
+
+    const { result } = renderHook(useNfcAntennaPosition);
+
+    await waitFor(() => expect(result.current).toBe("top"));
+  });
 
   it("reports unexpected native errors and keeps top-position guidance available", async () => {
     jest.replaceProperty(Platform, "OS", "android");

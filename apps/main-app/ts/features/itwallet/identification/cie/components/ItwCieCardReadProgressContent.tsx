@@ -1,5 +1,4 @@
 import { IOButtonProps } from "@io-app/design-system";
-import { NfcAntennaPosition } from "@io-app/expo-nfc-antenna-info";
 import I18n from "i18next";
 import { useEffect } from "react";
 import { ImageSourcePropType, Platform, View } from "react-native";
@@ -16,7 +15,10 @@ import {
   trackItWalletCieCardReadingSuccess
 } from "../../analytics";
 import { CieManagerState } from "../hooks/useCieManager";
-import { useNfcAntennaPosition } from "../hooks/useNfcAntennaPosition";
+import {
+  KnownNfcAntennaPosition,
+  useNfcAntennaPosition
+} from "../hooks/useNfcAntennaPosition";
 
 const ANIMATION_SIZE = 260;
 
@@ -26,7 +28,7 @@ type AnimationSources = Record<AnimationPhase, ImageSourcePropType> & {
   staticFrame: ImageSourcePropType;
 };
 
-const animations: Record<NfcAntennaPosition, AnimationSources> = {
+const animations: Record<KnownNfcAntennaPosition, AnimationSources> = {
   top: {
     searching: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_top_searching.gif"),
     reading: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_top_reading.gif"),
@@ -44,7 +46,7 @@ const animations: Record<NfcAntennaPosition, AnimationSources> = {
   }
 };
 
-const searchingSubtitles: Record<NfcAntennaPosition, () => string> = {
+const searchingSubtitles: Record<KnownNfcAntennaPosition, () => string> = {
   top: () =>
     I18n.t(
       "features.itWallet.identification.cie.readingCard.android.searching.subtitle.top"
@@ -61,7 +63,7 @@ const searchingSubtitles: Record<NfcAntennaPosition, () => string> = {
 
 type CardReadAnimationProps = {
   phase: AnimationPhase;
-  position?: NfcAntennaPosition;
+  position?: KnownNfcAntennaPosition;
 };
 
 /** Renders the card read animation matching the device NFC antenna position */
