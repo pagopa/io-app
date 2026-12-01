@@ -1,6 +1,6 @@
 # main-app-e2e
 
-End-to-end tests for the IO app, written with [e2e](https://e2e.com) (Callstack) on its `@e2e-dev/mobile` engine. They are deterministic: no model is configured.
+End-to-end tests for the IO app, written with [e2e](https://e2e.com) on its `@e2e-dev/mobile` engine. They are deterministic: no model is configured.
 
 ## Requirements
 
