@@ -186,23 +186,6 @@ type LoginFailureDetailsMap = {
 type LoginFailureKind = keyof LoginFailureDetailsMap;
 
 // TODO: remove together with the IO login flow
-/** The `loginErrorPage` failure for an error code and message. */
-export const getBackendFailure = (
-  errorCode?: string,
-  errorMessage?: string
-): LoginFailure => ({
-  kind: "loginErrorPage",
-  details: { errorCode, errorMessage }
-});
-
-// TODO: remove together with the IO login flow
-/** Adapts a handler of an error code and message to a `LoginFailure`. */
-export const withBackendCodeAndMessage =
-  (handler: (errorCode?: string, errorMessage?: string) => void) =>
-  ({ details }: LoginFailureOf<"loginErrorPage">) =>
-    handler(details.errorCode, details.errorMessage);
-
-// TODO: remove together with the IO login flow
 /**
  * The strings the legacy CIE overlay (`CieRequestAuthenticationOverlay`) sends
  * to Mixpanel for these failures.

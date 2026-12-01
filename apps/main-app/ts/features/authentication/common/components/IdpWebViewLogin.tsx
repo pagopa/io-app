@@ -22,7 +22,7 @@ import { useOneIdentityLoginSource } from "../../../lollipop/hooks/useOneIdentit
 import { trackSpidLoginIntent } from "../../activeSessionLogin/screens/analytics";
 import { trackLoginOIConfigurationError } from "../../common/analytics";
 import { LoadingOverlay } from "../../login/cie/shared/LoadingSpinnerOverlay";
-import { getSpidErrorCodeDescription } from "../../login/idp/utils/spidErrorCode";
+import { getSpidErrorAssistanceLog } from "../../login/idp/utils/spidErrorCode";
 import { useOneIdentityPosteIDApp2AppEducational } from "../hooks/useOneIdentityPosteIDApp2AppEducational";
 import { idpLoginUrlChanged } from "../store/actions";
 import {
@@ -43,21 +43,6 @@ import {
 // To ensure the server recognizes the client as a valid mobile device, we use a custom user agent.
 const defaultUserAgent =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 14_0_1 like Mac OS X; Linux; Android 10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1";
-
-/**
- * The text appended to the assistance (Zendesk) log when a SPID login ends on a
- * Session Manager page without a token. Do not change it.
- */
-const getSpidBackendFailureAssistanceLog = ({
-  details: { errorCode, errorMessage }
-}: LoginFailureOf<"loginErrorPage">): string =>
-  errorCode
-    ? `login failed with code (${errorCode}) : ${getSpidErrorCodeDescription(
-        errorCode
-      )}`
-    : errorMessage
-      ? `login failed with message ${errorMessage}`
-      : "login failed with no error code or message available";
 
 export type IdpWebViewLoginProps = {
   /** The login flow this WebView is part of; defaults to a first-time login. */
@@ -109,11 +94,11 @@ export const IdpWebViewLogin = memo(
       [idp.id, onFailure]
     );
 
-    const handleError = useCallback(
+    const handleLoginError = useCallback(
       (failure: LoginFailureOf<"loginErrorPage">) => {
         handleSendAssistanceLog(
           choosenTool,
-          getSpidBackendFailureAssistanceLog(failure)
+          getSpidErrorAssistanceLog(failure)
         );
 
         onFailure(failure);
@@ -150,7 +135,7 @@ export const IdpWebViewLogin = memo(
         }
 
         const isLoginUrlWithToken = onLoginUriChanged(
-          handleError,
+          handleLoginError,
           handleLoginSuccess,
           idp.id as keyof IdpData,
           flow
@@ -160,7 +145,7 @@ export const IdpWebViewLogin = memo(
       },
       [
         flow,
-        handleError,
+        handleLoginError,
         handleLoginSuccess,
         idp,
         shouldBlockUrlNavigationWhileCheckingLollipop

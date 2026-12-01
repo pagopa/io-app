@@ -5,12 +5,10 @@ import {
 
 import {
   getAuthErrorKey,
-  getBackendFailure,
   getLoginFailureReason,
   getWebViewFailure,
   LoginFailure,
-  toRedirectsFailureReason,
-  withBackendCodeAndMessage
+  toRedirectsFailureReason
 } from "../loginFailure";
 
 const URL_WITH_QUERY = "https://example.com/page?token=secret";
@@ -68,22 +66,25 @@ describe("getLoginFailureReason", () => {
   test.each<{ expected: string; failure: LoginFailure; name: string }>([
     {
       name: "code and message",
-      failure: getBackendFailure("1001", "minor"),
+      failure: {
+        kind: "loginErrorPage",
+        details: { errorCode: "1001", errorMessage: "minor" }
+      },
       expected: "login failure with code (1001) and message (minor)"
     },
     {
       name: "code only",
-      failure: getBackendFailure("1001"),
+      failure: { kind: "loginErrorPage", details: { errorCode: "1001" } },
       expected: "login failure with code (1001)"
     },
     {
       name: "message only",
-      failure: getBackendFailure(undefined, "minor"),
+      failure: { kind: "loginErrorPage", details: { errorMessage: "minor" } },
       expected: "login failure with message (minor)"
     },
     {
       name: "no code or message",
-      failure: getBackendFailure(),
+      failure: { kind: "loginErrorPage", details: {} },
       expected: "login failure with no code or message"
     },
     {
@@ -151,23 +152,32 @@ describe("getAuthErrorKey", () => {
     name: string;
   }>([
     {
-      name: "the code of a backend failure",
-      failure: getBackendFailure("1004", "different fiscal code"),
+      name: "the code of a login error page failure",
+      failure: {
+        kind: "loginErrorPage",
+        details: { errorCode: "1004", errorMessage: "different fiscal code" }
+      },
       expected: "1004"
     },
     {
-      name: "the message of a backend failure without code",
-      failure: getBackendFailure(undefined, "Missing SAMLResponse in ACS"),
+      name: "the message of a login error page failure without code",
+      failure: {
+        kind: "loginErrorPage",
+        details: { errorMessage: "Missing SAMLResponse in ACS" }
+      },
       expected: "Missing SAMLResponse in ACS"
     },
     {
-      name: "the message of a backend failure with an empty code",
-      failure: getBackendFailure("", "Missing SAMLResponse in ACS"),
+      name: "the message of a login error page failure with an empty code",
+      failure: {
+        kind: "loginErrorPage",
+        details: { errorCode: "", errorMessage: "Missing SAMLResponse in ACS" }
+      },
       expected: "Missing SAMLResponse in ACS"
     },
     {
-      name: "nothing for a backend failure with no code or message",
-      failure: getBackendFailure(),
+      name: "nothing for a login error page failure with no code or message",
+      failure: { kind: "loginErrorPage", details: {} },
       expected: undefined
     },
     {
@@ -196,20 +206,6 @@ describe("getAuthErrorKey", () => {
     }
   ])("should return $name", ({ expected, failure }) => {
     expect(getAuthErrorKey(failure)).toBe(expected);
-  });
-});
-
-describe("withBackendCodeAndMessage", () => {
-  it("should pass the code and message of a backend failure to the handler", () => {
-    const handler = jest.fn();
-
-    withBackendCodeAndMessage(handler)({
-      kind: "loginErrorPage",
-      details: { errorCode: "1001", errorMessage: "minor" }
-    });
-
-    expect(handler).toHaveBeenCalledTimes(1);
-    expect(handler).toHaveBeenCalledWith("1001", "minor");
   });
 });
 

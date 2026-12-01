@@ -42,13 +42,12 @@ import {
 } from "../../../common/utils";
 import { AUTH_ERRORS } from "../../../common/utils/authError";
 import {
-  getBackendFailure,
   LoginFailure,
-  withBackendCodeAndMessage
+  LoginFailureOf
 } from "../../../common/utils/loginFailure";
 import { usePosteIDApp2AppEducational } from "../../../login/idp/hooks/usePosteIDApp2AppEducational";
 import { ErrorType as SpidLoginErrorType } from "../../../login/idp/store/types";
-import { getSpidErrorCodeDescription } from "../../../login/idp/utils/spidErrorCode";
+import { getSpidErrorAssistanceLog } from "../../../login/idp/utils/spidErrorCode";
 import { ACS_PATH } from "../../shared/utils";
 import {
   activeSessionLoginFailure,
@@ -158,35 +157,21 @@ const ActiveSessionIdpLoginScreen = () => {
   );
 
   const handleLoginFailure = useCallback(
-    (code?: string, message?: string) => {
+    (failure: LoginFailureOf<"loginErrorPage">) => {
+      const { errorCode, errorMessage } = failure.details;
       setIsFinishingLogin(true);
-      if (code !== AUTH_ERRORS.ERROR_1004) {
+      if (errorCode !== AUTH_ERRORS.ERROR_1004) {
         dispatch(activeSessionLoginFailure());
       }
       trackLoginFailure({
-        reason: `login failure with code ${code || message || "n/a"}`,
+        reason: `login failure with code ${errorCode || errorMessage || "n/a"}`,
         idp,
         flow: "reauth"
       });
 
-      const logText = pipe(
-        O.fromNullable(code || message),
-        O.fold(
-          () => "login failed with no error code or message available",
-          _ => {
-            if (code) {
-              return `login failed with code (${code}) : ${getSpidErrorCodeDescription(
-                code
-              )}`;
-            }
-            return `login failed with message ${message}`;
-          }
-        )
-      );
-
-      handleSendAssistanceLog(choosenTool, logText);
+      handleSendAssistanceLog(choosenTool, getSpidErrorAssistanceLog(failure));
       setRequestState(pot.noneError(SpidLoginErrorType.LOGIN_ERROR));
-      setFailure(getBackendFailure(code, message));
+      setFailure(failure);
     },
     [choosenTool, dispatch, idp]
   );
@@ -245,7 +230,7 @@ const ActiveSessionIdpLoginScreen = () => {
       }
 
       const isLoginUrlWithToken = onLoginUriChanged(
-        withBackendCodeAndMessage(handleLoginFailure),
+        handleLoginFailure,
         handleLoginSuccess,
         idp,
         "reauth"

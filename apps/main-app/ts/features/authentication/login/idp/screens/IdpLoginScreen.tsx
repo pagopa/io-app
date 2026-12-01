@@ -54,15 +54,14 @@ import {
   originSchemasWhiteList
 } from "../../../common/utils";
 import {
-  getBackendFailure,
   LoginFailure,
-  withBackendCodeAndMessage
+  LoginFailureOf
 } from "../../../common/utils/loginFailure";
 import { usePosteIDApp2AppEducational } from "../hooks/usePosteIDApp2AppEducational";
 import { setSpidLoginRequestState } from "../store/actions";
 import { spidLoginRequestInfoSelector } from "../store/selectors";
 import { ErrorType as SpidLoginErrorType } from "../store/types";
-import { getSpidErrorCodeDescription } from "../utils/spidErrorCode";
+import { getSpidErrorAssistanceLog } from "../utils/spidErrorCode";
 
 const styles = StyleSheet.create({
   refreshIndicatorContainer: {
@@ -153,33 +152,23 @@ const IdpLoginScreen = () => {
   );
 
   const handleLoginFailure = useCallback(
-    (code?: string, message?: string) => {
+    (loginErrorPageFailure: LoginFailureOf<"loginErrorPage">) => {
+      const { errorCode, errorMessage } = loginErrorPageFailure.details;
       dispatch(
         loginFailure({
           error: new Error(
-            `login failure with code ${code || message || "n/a"}`
+            `login failure with code ${errorCode || errorMessage || "n/a"}`
           ),
           idp
         })
       );
-      const logText = pipe(
-        O.fromNullable(code || message),
-        O.fold(
-          () => "login failed with no error code or message available",
-          _ => {
-            if (code) {
-              return `login failed with code (${code}) : ${getSpidErrorCodeDescription(
-                code
-              )}`;
-            }
-            return `login failed with message ${message}`;
-          }
-        )
-      );
 
-      handleSendAssistanceLog(choosenTool, logText);
+      handleSendAssistanceLog(
+        choosenTool,
+        getSpidErrorAssistanceLog(loginErrorPageFailure)
+      );
       setRequestState(pot.noneError(SpidLoginErrorType.LOGIN_ERROR));
-      setFailure(getBackendFailure(code, message));
+      setFailure(loginErrorPageFailure);
     },
     [dispatch, choosenTool, idp, setRequestState]
   );
@@ -237,7 +226,7 @@ const IdpLoginScreen = () => {
       }
 
       const isLoginUrlWithToken = onLoginUriChanged(
-        withBackendCodeAndMessage(handleLoginFailure),
+        handleLoginFailure,
         handleLoginSuccess,
         idp
       )(event);

@@ -53,13 +53,26 @@ export const runConsentScreenSuite = (cfg: ConsentSuiteConfig) => {
       const { getByTestId } = cfg.render();
       act(() => {
         fireEvent(getByTestId("webview-cie-test"), "error", {
-          nativeEvent: {}
+          nativeEvent: {
+            code: -1009,
+            description: "The Internet connection appears to be offline.",
+            domain: "NSURLErrorDomain",
+            url: "https://example.com/consent"
+          }
         });
       });
 
       expect(cfg.mockNavigation.dispatch).toHaveBeenCalledWith(
         StackActions.replace(AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN, {
-          failure: { kind: "loginErrorPage", details: {} },
+          failure: {
+            kind: "webViewNative",
+            details: {
+              code: -1009,
+              description: "The Internet connection appears to be offline.",
+              domain: "NSURLErrorDomain",
+              url: "https://example.com/consent"
+            }
+          },
           authMethod: "CIE",
           authLevel: AUTH_LEVELS.L3
         })

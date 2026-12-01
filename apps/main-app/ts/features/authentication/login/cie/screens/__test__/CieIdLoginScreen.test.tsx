@@ -11,6 +11,7 @@ import { AUTHENTICATION_ROUTES } from "../../../../common/navigation/routes";
 import { loginFailure, loginSuccess } from "../../../../common/store/actions";
 import * as authSelectors from "../../../../common/store/selectors";
 import { AUTH_LEVELS } from "../../../../common/utils";
+import { LoginFailure } from "../../../../common/utils/loginFailure";
 import CieIdLoginScreen from "../CieIdLoginScreen";
 
 const API_PREFIX_URL = "http://example.com";
@@ -212,7 +213,10 @@ describe(CieIdLoginScreen, () => {
       loginFailure({ idp: "cieid", error: expect.any(Error) })
     );
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
-      authErrorReplaceAction("generic")
+      authErrorReplaceAction({
+        kind: "loginErrorPage",
+        details: { errorCode: "generic" }
+      })
     );
     expect(mockReplace).not.toHaveBeenCalled();
   });
@@ -263,7 +267,7 @@ describe(CieIdLoginScreen, () => {
       loginFailure({ idp: "cieid", error: expect.any(Error) })
     );
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
-      authErrorReplaceAction(undefined)
+      authErrorReplaceAction({ kind: "loginErrorPage", details: {} })
     );
     expect(mockReplace).not.toHaveBeenCalled();
   });
@@ -296,7 +300,7 @@ describe(CieIdLoginScreen, () => {
 
     renderComponent();
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
-      authErrorReplaceAction(undefined)
+      authErrorReplaceAction({ kind: "cieIdApp", details: {} })
     );
     expect(mockReplace).not.toHaveBeenCalled();
   });
@@ -324,11 +328,9 @@ describe(CieIdLoginScreen, () => {
   });
 });
 
-// The legacy flow passes every failure as a backend error code, also the
-// errors of the CieID app
-const authErrorReplaceAction = (errorCode?: string) =>
+const authErrorReplaceAction = (failure: LoginFailure) =>
   StackActions.replace(AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN, {
-    failure: { kind: "loginErrorPage", details: { errorCode } },
+    failure,
     authMethod: "CIE_ID",
     authLevel: AUTH_LEVELS.L2
   });

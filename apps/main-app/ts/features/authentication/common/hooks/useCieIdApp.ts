@@ -2,6 +2,7 @@ import { openCieIdApp } from "@pagopa/io-react-native-cieid";
 import { useCallback, useEffect } from "react";
 import { Linking } from "react-native";
 
+import { getNativeRejectionCode } from "../../../../utils/errors";
 import { isAndroid, isIos } from "../../../../utils/platform";
 import { CIE_ENVS, CieEnv } from "../../login/cie/utils";
 import {
@@ -26,15 +27,6 @@ const extractCieIdErrorFromUrl = (url: string): string | undefined => {
   const [, errorMessage] = url.split(CIE_ID_ERROR_MESSAGE);
   return errorMessage;
 };
-
-/** The `code` of a native module rejection (e.g. `EUNSPECIFIED`), if any. */
-const getErrorCode = (error: unknown): string | undefined =>
-  typeof error === "object" &&
-  error !== null &&
-  "code" in error &&
-  typeof error.code === "string"
-    ? error.code
-    : undefined;
 
 type UseCieIdApp = (params: {
   /** CIE environment targeted by the CieID app. Defaults to production. */
@@ -105,7 +97,7 @@ export const useCieIdApp: UseCieIdApp = ({
           onFailure({
             kind: "idpAppNotOpened",
             // The rejection message is just the URL with a prefix
-            details: { code: getErrorCode(error), url: cieIdAppUrl }
+            details: { code: getNativeRejectionCode(error), url: cieIdAppUrl }
           })
         );
       }

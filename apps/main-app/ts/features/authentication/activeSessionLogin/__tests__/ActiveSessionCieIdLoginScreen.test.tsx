@@ -10,6 +10,7 @@ import { renderScreenWithNavigationStoreContext } from "../../../../utils/testWr
 import * as loginHooks from "../../../lollipop/hooks/useLollipopLoginSource";
 import { AUTHENTICATION_ROUTES } from "../../common/navigation/routes";
 import { AUTH_LEVELS } from "../../common/utils";
+import { LoginFailure } from "../../common/utils/loginFailure";
 import ActiveSessionCieIdLoginScreen from "../screens/cieId/ActiveSessionCieIdLoginScreen";
 import {
   activeSessionLoginFailure,
@@ -129,7 +130,10 @@ describe("ActiveSessionCieIdLoginScreen", () => {
 
     expect(mockDispatch).toHaveBeenCalledWith(activeSessionLoginFailure());
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
-      authErrorReplaceAction("invalid_cf")
+      authErrorReplaceAction({
+        kind: "loginErrorPage",
+        details: { errorCode: "invalid_cf" }
+      })
     );
     expect(mockReplace).not.toHaveBeenCalledWith(
       AUTHENTICATION_ROUTES.MAIN,
@@ -213,7 +217,10 @@ describe("ActiveSessionCieIdLoginScreen", () => {
     renderComponent();
 
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
-      authErrorReplaceAction(message)
+      authErrorReplaceAction({
+        kind: "cieIdApp",
+        details: { errorMessage: message }
+      })
     );
     expect(mockReplace).not.toHaveBeenCalledWith(
       AUTHENTICATION_ROUTES.MAIN,
@@ -243,11 +250,9 @@ describe("ActiveSessionCieIdLoginScreen", () => {
   });
 });
 
-// The legacy flow passes every failure as a backend error code, also the
-// errors of the CieID app
-const authErrorReplaceAction = (errorCode?: string) =>
+const authErrorReplaceAction = (failure: LoginFailure) =>
   StackActions.replace(AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN, {
-    failure: { kind: "loginErrorPage", details: { errorCode } },
+    failure,
     authMethod: "CIE_ID",
     authLevel: AUTH_LEVELS.L2
   });

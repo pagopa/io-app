@@ -17,6 +17,7 @@ import {
 } from "../../../../../hooks/useHeaderSecondLevel";
 import { IOStackNavigationRouteProps } from "../../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../../store/hooks";
+import { getNativeRejectionCode } from "../../../../../utils/errors";
 import { useLollipopLoginSource } from "../../../../lollipop/hooks/useLollipopLoginSource";
 import { useOnboardingAbortAlert } from "../../../../onboarding/hooks/useOnboardingAbortAlert";
 import { remoteApiLoginUrlPrefixSelector } from "../../../activeSessionLogin/store/selectors";
@@ -36,8 +37,8 @@ import {
   WHITELISTED_DOMAINS
 } from "../../../common/utils/cie";
 import {
-  getBackendFailure,
-  withBackendCodeAndMessage
+  getAuthErrorKey,
+  LoginFailure
 } from "../../../common/utils/loginFailure";
 import { IdpCIE_ID } from "../../hooks/useNavigateToLoginMethod";
 import { LoadingOverlay } from "../shared/LoadingSpinnerOverlay";
@@ -117,18 +118,19 @@ const CieIdLoginScreen = ({ navigation }: CieIdLoginScreenProps) => {
     useLollipopLoginSource(navigateToCieIdAuthenticationError, loginUri);
 
   const handleLoginFailure = useCallback(
-    (code?: string, message?: string) => {
+    (failure: LoginFailure) => {
+      const authErrorKey = getAuthErrorKey(failure);
+      const { errorMessage } =
+        failure.kind === "loginErrorPage" ? failure.details : {};
       // TODO: move the error tracking in the `AuthErrorScreen`
-      trackLoginSpidError(code || message, {
+      trackLoginSpidError(authErrorKey, {
         idp: IdpCIE_ID.id,
-        ...(message ? { "error message": message } : {}),
+        ...(errorMessage ? { "error message": errorMessage } : {}),
         flow: "auth"
       });
       dispatch(
         loginFailure({
-          error: new Error(
-            `login failure with code ${code || message || "n/a"}`
-          ),
+          error: new Error(`login failure with code ${authErrorKey ?? "n/a"}`),
           idp: "cieid"
         })
       );
@@ -138,7 +140,7 @@ const CieIdLoginScreen = ({ navigation }: CieIdLoginScreenProps) => {
       // params list.
       navigation.dispatch(
         StackActions.replace(AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN, {
-          failure: getBackendFailure(code, message),
+          failure,
           authMethod: "CIE_ID",
           authLevel: AUTH_LEVELS.L2
         })
@@ -165,9 +167,12 @@ const CieIdLoginScreen = ({ navigation }: CieIdLoginScreenProps) => {
                 // And we extract the error message and show it in an alert
                 const [, errorMessage] =
                   continueUrl.split(CIE_ID_ERROR_MESSAGE);
-                handleLoginFailure(errorMessage);
+                handleLoginFailure({
+                  kind: "cieIdApp",
+                  details: { errorMessage }
+                });
               } else {
-                handleLoginFailure();
+                handleLoginFailure({ kind: "cieIdApp", details: {} });
               }
             } else {
               checkIfUrlIsWhitelisted(continueUrl);
@@ -193,15 +198,22 @@ const CieIdLoginScreen = ({ navigation }: CieIdLoginScreenProps) => {
     (url: string) => {
       if (Platform.OS === "ios") {
         // TODO: error tracking opening url https://pagopa.atlassian.net/browse/IOPID-2079
-        Linking.openURL(
-          `CIEID://${url}&sourceApp=${IO_LOGIN_CIE_SOURCE_APP}`
-        ).catch(handleLoginFailure);
+        const cieIdAppUrl = `CIEID://${url}&sourceApp=${IO_LOGIN_CIE_SOURCE_APP}`;
+        Linking.openURL(cieIdAppUrl).catch((error: unknown) =>
+          handleLoginFailure({
+            kind: "idpAppNotOpened",
+            details: { code: getNativeRejectionCode(error), url: cieIdAppUrl }
+          })
+        );
       } else {
         openCieIdApp(
           url,
           result => {
             if (result.id === "ERROR") {
-              handleLoginFailure(result.code);
+              handleLoginFailure({
+                kind: "cieIdApp",
+                details: { errorCode: result.code }
+              });
             } else {
               checkIfUrlIsWhitelisted(result.url);
             }
@@ -229,7 +241,7 @@ const CieIdLoginScreen = ({ navigation }: CieIdLoginScreenProps) => {
     }
 
     const isLoginUrlWithToken = onLoginUriChanged(
-      withBackendCodeAndMessage(handleLoginFailure),
+      handleLoginFailure,
       handleLoginSuccess,
       "cieid"
     )(event);
