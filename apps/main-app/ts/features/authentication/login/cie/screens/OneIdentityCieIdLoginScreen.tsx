@@ -87,7 +87,7 @@ const OneIdentityCieIdLoginScreenContent = () => {
     (failure: LoginFailure) => {
       const authErrorKey = getAuthErrorKey(failure);
       const { errorMessage } =
-        failure.kind === "backend" ? failure.details : {};
+        failure.kind === "loginErrorPage" ? failure.details : {};
 
       trackLoginSpidError(authErrorKey, {
         idp: IdpCIE_ID.id,
@@ -116,9 +116,9 @@ const OneIdentityCieIdLoginScreenContent = () => {
   const handleFailure = useCallback(
     (failure: LoginFailure) => {
       switch (failure.kind) {
-        case "backend":
         case "cieIdApp":
         case "idpAppNotOpened":
+        case "loginErrorPage":
           handleLoginFailure(failure);
           return;
         case "cieIdUrlNotAllowed":

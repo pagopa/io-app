@@ -95,7 +95,7 @@ const OneIdentityCieAuthorizationWebViewContent = ({
   const handleLoginFailure = useCallback(
     (failure: LoginFailure) => {
       const isDataSharingDenied =
-        failure.kind === "backend" &&
+        failure.kind === "loginErrorPage" &&
         failure.details.errorCode === AUTH_ERRORS.ERROR_22;
       if (isDataSharingDenied) {
         trackLoginCieDataSharingError();

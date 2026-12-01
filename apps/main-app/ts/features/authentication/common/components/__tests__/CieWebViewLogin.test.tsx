@@ -162,7 +162,7 @@ describe("CieWebViewLogin", () => {
     fireEvent(webview, "onShouldStartLoadWithRequest", { url: failureUrl });
 
     expect(onFailure).toHaveBeenCalledWith({
-      kind: "backend",
+      kind: "loginErrorPage",
       details: { errorCode: "19", errorMessage: "annullato" }
     });
   });

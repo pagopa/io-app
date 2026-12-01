@@ -54,8 +54,6 @@ export const getLoginFailureReason = (failure: LoginFailure): string => {
     case "nativeRedirects":
     case "reserve":
       return failure.details.reason;
-    case "backend":
-      return describeCodeAndMessage("login failure", failure.details);
     case "cancelled":
       return "Login cancelled by the user";
     case "cieCard":
@@ -72,6 +70,8 @@ export const getLoginFailureReason = (failure: LoginFailure): string => {
         : "idp app not opened";
     case "keyGeneration":
       return "Unable to generate ephemeral public key";
+    case "loginErrorPage":
+      return describeCodeAndMessage("login failure", failure.details);
     case "oneIdentityErrorPage":
       return "oneidentity error page";
     case "webViewHttp":
@@ -99,11 +99,11 @@ const describeCodeAndMessage = (
 
 /**
  * The key of the `AuthErrorScreen` content: the error code, or else the
- * message, of a `backend` or `cieIdApp` failure.
+ * message, of a `cieIdApp` or `loginErrorPage` failure.
  */
 export const getAuthErrorKey = (failure: LoginFailure): string | undefined => {
   const { errorCode, errorMessage } =
-    failure.kind === "cieIdApp" || failure.kind === "backend"
+    failure.kind === "cieIdApp" || failure.kind === "loginErrorPage"
       ? failure.details
       : {};
   return errorCode || errorMessage;
@@ -112,11 +112,6 @@ export const getAuthErrorKey = (failure: LoginFailure): string | undefined => {
 type LoginFailureDetailsMap = {
   /** The Lollipop check of the `SAMLRequest` failed. */
   assertionRefVerification: { reason: string; url: string };
-  /** The Session Manager ended the flow without a token. */
-  backend: {
-    errorCode?: string;
-    errorMessage?: string;
-  };
   /** The user cancelled the login while it was loading (CieID). */
   cancelled: Record<string, never>;
   /** The CIE SDK reported an event that halts the card reading (CIE + PIN). */
@@ -146,6 +141,14 @@ type LoginFailureDetailsMap = {
   idpList: { reason: string; url: string };
   /** The ephemeral Lollipop key could not be generated. */
   keyGeneration: { reason: string };
+  /**
+   * The Session Manager ended the flow without a token: on its `error.html`
+   * page, or on `profile.html` without a token (no code or message).
+   */
+  loginErrorPage: {
+    errorCode?: string;
+    errorMessage?: string;
+  };
   /** Following the `/authorize` redirects natively, outside the WebView, failed. */
   nativeRedirects: {
     reason: string;
@@ -183,17 +186,20 @@ type LoginFailureDetailsMap = {
 type LoginFailureKind = keyof LoginFailureDetailsMap;
 
 // TODO: remove together with the IO login flow
-/** The `backend` failure for an error code and message. */
+/** The `loginErrorPage` failure for an error code and message. */
 export const getBackendFailure = (
   errorCode?: string,
   errorMessage?: string
-): LoginFailure => ({ kind: "backend", details: { errorCode, errorMessage } });
+): LoginFailure => ({
+  kind: "loginErrorPage",
+  details: { errorCode, errorMessage }
+});
 
 // TODO: remove together with the IO login flow
 /** Adapts a handler of an error code and message to a `LoginFailure`. */
 export const withBackendCodeAndMessage =
   (handler: (errorCode?: string, errorMessage?: string) => void) =>
-  ({ details }: LoginFailureOf<"backend">) =>
+  ({ details }: LoginFailureOf<"loginErrorPage">) =>
     handler(details.errorCode, details.errorMessage);
 
 // TODO: remove together with the IO login flow

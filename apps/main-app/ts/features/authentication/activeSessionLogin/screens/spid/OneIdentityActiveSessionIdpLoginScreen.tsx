@@ -95,7 +95,7 @@ const OneIdentityActiveSessionIdpLoginScreenContent = ({
   const handleLoginFailure = useCallback(
     (failure: LoginFailure) => {
       const isDifferentFiscalCode =
-        failure.kind === "backend" &&
+        failure.kind === "loginErrorPage" &&
         failure.details.errorCode === AUTH_ERRORS.ERROR_1004;
       if (!isDifferentFiscalCode) {
         dispatch(activeSessionLoginFailure());

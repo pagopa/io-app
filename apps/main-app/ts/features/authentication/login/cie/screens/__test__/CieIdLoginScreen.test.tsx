@@ -328,7 +328,7 @@ describe(CieIdLoginScreen, () => {
 // errors of the CieID app
 const authErrorReplaceAction = (errorCode?: string) =>
   StackActions.replace(AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN, {
-    failure: { kind: "backend", details: { errorCode } },
+    failure: { kind: "loginErrorPage", details: { errorCode } },
     authMethod: "CIE_ID",
     authLevel: AUTH_LEVELS.L2
   });

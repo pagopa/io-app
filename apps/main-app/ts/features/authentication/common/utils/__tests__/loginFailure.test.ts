@@ -204,7 +204,7 @@ describe("withBackendCodeAndMessage", () => {
     const handler = jest.fn();
 
     withBackendCodeAndMessage(handler)({
-      kind: "backend",
+      kind: "loginErrorPage",
       details: { errorCode: "1001", errorMessage: "minor" }
     });
 

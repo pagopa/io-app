@@ -139,7 +139,7 @@ describe("OneIdentityCieIdLoginScreen", () => {
 
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
       authErrorReplaceAction({
-        kind: "backend",
+        kind: "loginErrorPage",
         details: { errorCode: "err-code" }
       })
     );

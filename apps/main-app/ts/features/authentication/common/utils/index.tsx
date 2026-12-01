@@ -150,7 +150,7 @@ export const getIdpLoginUri = (
  */
 export const onLoginUriChanged =
   (
-    onFailure: (failure: LoginFailureOf<"backend">) => void,
+    onFailure: (failure: LoginFailureOf<"loginErrorPage">) => void,
     onSuccess: (_: string) => void,
     idp?: keyof IdpData,
     flow: LoginType = "auth"
@@ -167,7 +167,10 @@ export const onLoginUriChanged =
         } else {
           // In case of login failure
           const { errorCode, errorMessage } = loginResult;
-          onFailure({ kind: "backend", details: { errorCode, errorMessage } });
+          onFailure({
+            kind: "loginErrorPage",
+            details: { errorCode, errorMessage }
+          });
         }
       }
     }

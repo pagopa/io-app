@@ -62,9 +62,9 @@ export const OneIdentityActiveSessionCieIdLoginScreen = ({
     (failure: LoginFailure) => {
       const authErrorKey = getAuthErrorKey(failure);
       const { errorMessage } =
-        failure.kind === "backend" ? failure.details : {};
+        failure.kind === "loginErrorPage" ? failure.details : {};
       const isDifferentFiscalCode =
-        failure.kind === "backend" &&
+        failure.kind === "loginErrorPage" &&
         failure.details.errorCode === AUTH_ERRORS.ERROR_1004;
 
       if (!isDifferentFiscalCode) {
@@ -96,9 +96,9 @@ export const OneIdentityActiveSessionCieIdLoginScreen = ({
   const handleFailure = useCallback(
     (failure: LoginFailure) => {
       switch (failure.kind) {
-        case "backend":
         case "cieIdApp":
         case "idpAppNotOpened":
+        case "loginErrorPage":
           handleLoginFailure(failure);
           return;
         case "cieIdUrlNotAllowed":

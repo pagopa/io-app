@@ -46,7 +46,7 @@ jest.mock("../../../../../hooks/useDebugInfo", () => ({
 const mockRouteParams = jest.fn<{ params: AuthErrorScreenParams }, []>();
 
 const backendFailure = (errorCode: string): LoginFailure => ({
-  kind: "backend",
+  kind: "loginErrorPage",
   details: { errorCode }
 });
 

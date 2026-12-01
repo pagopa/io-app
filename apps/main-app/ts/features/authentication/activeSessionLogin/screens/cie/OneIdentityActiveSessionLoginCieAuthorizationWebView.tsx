@@ -76,10 +76,10 @@ export const OneIdentityActiveSessionLoginCieAuthorizationWebView = ({
   const handleLoginFailure = useCallback(
     (failure: LoginFailure) => {
       const isDifferentFiscalCode =
-        failure.kind === "backend" &&
+        failure.kind === "loginErrorPage" &&
         failure.details.errorCode === AUTH_ERRORS.ERROR_1004;
       const isDataSharingDenied =
-        failure.kind === "backend" &&
+        failure.kind === "loginErrorPage" &&
         failure.details.errorCode === AUTH_ERRORS.ERROR_22;
 
       if (!isDifferentFiscalCode) {

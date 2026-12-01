@@ -107,7 +107,7 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
   it("should dispatch activeSessionLoginFailure, track it, and replace with AUTH_ERROR_SCREEN passing L3 level", () => {
     renderComponent();
     const failure: LoginFailure = {
-      kind: "backend",
+      kind: "loginErrorPage",
       details: { errorCode: "19", errorMessage: "annullato" }
     };
 
@@ -129,7 +129,7 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
   it("should NOT dispatch activeSessionLoginFailure for ERROR_1004 (different fiscal code)", () => {
     renderComponent();
     const failure: LoginFailure = {
-      kind: "backend",
+      kind: "loginErrorPage",
       details: { errorCode: AUTH_ERRORS.ERROR_1004 }
     };
 
@@ -146,7 +146,7 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
     renderComponent();
 
     getProps().onFailure({
-      kind: "backend",
+      kind: "loginErrorPage",
       details: { errorCode: AUTH_ERRORS.ERROR_22, errorMessage: "annullato" }
     });
 

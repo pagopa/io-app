@@ -153,7 +153,7 @@ describe("OneIdentityActiveSessionIdpLoginScreen", () => {
       {
         authMethod: "SPID",
         authLevel: MOCK_AUTH_LEVEL_L2,
-        failure: { kind: "backend", details: { errorCode: "err-code" } },
+        failure: { kind: "loginErrorPage", details: { errorCode: "err-code" } },
         idp: mockIdp.id
       }
     );
@@ -175,7 +175,7 @@ describe("OneIdentityActiveSessionIdpLoginScreen", () => {
         authMethod: "SPID",
         authLevel: MOCK_AUTH_LEVEL_L2,
         failure: {
-          kind: "backend",
+          kind: "loginErrorPage",
           details: { errorCode: AUTH_ERRORS.ERROR_1004 }
         },
         idp: mockIdp.id

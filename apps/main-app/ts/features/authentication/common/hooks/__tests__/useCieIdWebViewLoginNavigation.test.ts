@@ -28,7 +28,7 @@ jest.mock("../../../../../store/hooks", () => ({
 describe("useCieIdWebViewLoginNavigation", () => {
   const authLevel = AUTH_LEVELS.L2;
   const failure: LoginFailure = {
-    kind: "backend",
+    kind: "loginErrorPage",
     details: { errorCode: "err-code" }
   };
 

@@ -11,7 +11,7 @@ import AuthErrorComponent, {
 } from "../AuthErrorComponent";
 
 const backendFailure = (errorCode: string): LoginFailure => ({
-  kind: "backend",
+  kind: "loginErrorPage",
   details: { errorCode }
 });
 

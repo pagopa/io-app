@@ -490,7 +490,7 @@ describe("OneIdentityCieAuthenticationWebView", () => {
           url: "https://io.italia.it/error.html?errorCode=19&errorMessage=annullato"
         },
         expectedFailure: {
-          kind: "backend",
+          kind: "loginErrorPage",
           details: { errorCode: "19", errorMessage: "annullato" }
         },
         expectedReason: "login failure with code (19) and message (annullato)"

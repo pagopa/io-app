@@ -50,7 +50,7 @@ const defaultUserAgent =
  */
 const getSpidBackendFailureAssistanceLog = ({
   details: { errorCode, errorMessage }
-}: LoginFailureOf<"backend">): string =>
+}: LoginFailureOf<"loginErrorPage">): string =>
   errorCode
     ? `login failed with code (${errorCode}) : ${getSpidErrorCodeDescription(
         errorCode
@@ -110,7 +110,7 @@ export const IdpWebViewLogin = memo(
     );
 
     const handleError = useCallback(
-      (failure: LoginFailureOf<"backend">) => {
+      (failure: LoginFailureOf<"loginErrorPage">) => {
         handleSendAssistanceLog(
           choosenTool,
           getSpidBackendFailureAssistanceLog(failure)

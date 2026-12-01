@@ -462,7 +462,7 @@ describe("IdpWebViewLogin", () => {
       });
 
       expect(onFailure).toHaveBeenCalledWith({
-        kind: "backend",
+        kind: "loginErrorPage",
         details: { errorCode: "19", errorMessage: "annullato" }
       });
       expect(supportAssistance.handleSendAssistanceLog).toHaveBeenCalledWith(

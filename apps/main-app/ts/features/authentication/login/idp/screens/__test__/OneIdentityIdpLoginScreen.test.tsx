@@ -156,7 +156,7 @@ describe("OneIdentityIdpLoginScreen", () => {
       {
         authMethod: "SPID",
         authLevel: AUTH_LEVELS.L2,
-        failure: { kind: "backend", details: { errorCode: "err-code" } },
+        failure: { kind: "loginErrorPage", details: { errorCode: "err-code" } },
         idp: mockIdp.id
       }
     );

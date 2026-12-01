@@ -109,7 +109,7 @@ describe("OneIdentityActiveSessionCieIdLoginScreen", () => {
   it.each<{ failure: LoginFailure; name: string }>([
     {
       name: "a backend failure",
-      failure: { kind: "backend", details: { errorCode: "err-code" } }
+      failure: { kind: "loginErrorPage", details: { errorCode: "err-code" } }
     },
     {
       name: "a CieID app failure",
@@ -145,7 +145,7 @@ describe("OneIdentityActiveSessionCieIdLoginScreen", () => {
   it("should not dispatch activeSessionLoginFailure but still navigate to AuthErrorScreen on the ERROR_1004 backend failure", () => {
     const { getByTestId } = renderComponent();
     const failure: LoginFailure = {
-      kind: "backend",
+      kind: "loginErrorPage",
       details: { errorCode: AUTH_ERRORS.ERROR_1004 }
     };
 
