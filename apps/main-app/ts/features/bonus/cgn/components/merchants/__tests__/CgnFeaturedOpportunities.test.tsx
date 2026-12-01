@@ -1,6 +1,7 @@
 import { NonEmptyString } from "@pagopa/ts-commons/lib/strings";
 import { fireEvent, render } from "@testing-library/react-native";
 import I18n from "i18next";
+import { StyleSheet } from "react-native";
 
 import { ResolvedCgnFeaturedOpportunity } from "../../../store/actions/merchants";
 import { CgnFeaturedOpportunities } from "../CgnFeaturedOpportunities";
@@ -139,7 +140,11 @@ describe("CgnFeaturedOpportunities", () => {
       />
     );
 
-    expect(getByText(expected).props.numberOfLines).toBe(1);
+    const descriptionText = getByText(expected);
+    expect(descriptionText.props.numberOfLines).toBe(1);
+    expect(StyleSheet.flatten(descriptionText.props.style)).toMatchObject({
+      fontSize: 12
+    });
     fireEvent.press(getByRole("button", { name: `Partner 1. ${expected}` }));
     expect(onSelect).toHaveBeenCalledWith(resolvedOpportunity);
   });
