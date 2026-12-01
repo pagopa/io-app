@@ -1,8 +1,10 @@
 import { IOButtonProps } from "@io-app/design-system";
+import { NfcAntennaPosition } from "@io-app/expo-nfc-antenna-info";
 import I18n from "i18next";
 import { useEffect } from "react";
-import { Platform } from "react-native";
+import { ImageSourcePropType, Platform, View } from "react-native";
 
+import { GifImage } from "../../../../../components/GifImage";
 import { CieCardReadContent } from "../../../../common/components/cie/CieCardReadContent";
 import { ItwEidIssuanceMachineContext } from "../../../machine/eid/provider";
 import {
@@ -14,6 +16,75 @@ import {
   trackItWalletCieCardReadingSuccess
 } from "../../analytics";
 import { CieManagerState } from "../hooks/useCieManager";
+import { useNfcAntennaPosition } from "../hooks/useNfcAntennaPosition";
+
+const ANIMATION_SIZE = 260;
+
+type AnimationPhase = "reading" | "searching";
+
+type AnimationSources = Record<AnimationPhase, ImageSourcePropType> & {
+  staticFrame: ImageSourcePropType;
+};
+
+const animations: Record<NfcAntennaPosition, AnimationSources> = {
+  top: {
+    searching: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_top_searching.gif"),
+    reading: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_top_reading.gif"),
+    staticFrame: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_top_static.png")
+  },
+  center: {
+    searching: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_center_searching.gif"),
+    reading: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_center_reading.gif"),
+    staticFrame: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_center_static.png")
+  },
+  bottom: {
+    searching: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_bottom_searching.gif"),
+    reading: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_bottom_reading.gif"),
+    staticFrame: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_bottom_static.png")
+  }
+};
+
+const searchingSubtitles: Record<NfcAntennaPosition, () => string> = {
+  top: () =>
+    I18n.t(
+      "features.itWallet.identification.cie.readingCard.android.searching.subtitle.top"
+    ),
+  center: () =>
+    I18n.t(
+      "features.itWallet.identification.cie.readingCard.android.searching.subtitle.center"
+    ),
+  bottom: () =>
+    I18n.t(
+      "features.itWallet.identification.cie.readingCard.android.searching.subtitle.bottom"
+    )
+};
+
+type CardReadAnimationProps = {
+  phase: AnimationPhase;
+  position?: NfcAntennaPosition;
+};
+
+/** Renders the card read animation matching the device NFC antenna position */
+const CardReadAnimation = ({ phase, position }: CardReadAnimationProps) => (
+  <View style={{ width: ANIMATION_SIZE, height: ANIMATION_SIZE }}>
+    {position && (
+      <GifImage
+        accessibilityIgnoresInvertColors
+        // Remount to restart playback when the phase changes
+        key={phase}
+        pauseAccessibilityLabel={I18n.t(
+          "features.itWallet.identification.cie.prepare.animation.pause"
+        )}
+        playAccessibilityLabel={I18n.t(
+          "features.itWallet.identification.cie.prepare.animation.play"
+        )}
+        resizeMode="contain"
+        source={animations[position][phase]}
+        staticSource={animations[position].staticFrame}
+      />
+    )}
+  </View>
+);
 
 type ItwCieCardReadProgressContentProps = Exclude<
   CieManagerState,
@@ -33,6 +104,8 @@ export const ItwCieCardReadProgressContent = (
   );
   const identification =
     ItwEidIssuanceMachineContext.useSelector(selectIdentification);
+
+  const antennaPosition = useNfcAntennaPosition();
 
   const itw_flow = isL3 ? "L3" : "L2";
 
@@ -77,13 +150,17 @@ export const ItwCieCardReadProgressContent = (
     case "idle": {
       return (
         <CieCardReadContent
+          hiddenProgressBar
+          illustration={
+            <CardReadAnimation phase="searching" position={antennaPosition} />
+          }
           pictogram="nfcScanGreyAndroid"
-          progress={0}
           secondaryAction={cancelAction}
+          subtitle={antennaPosition && searchingSubtitles[antennaPosition]()}
           title={I18n.t(
             platform === "ios"
-              ? "features.itWallet.identification.cie.readingCard.ios.idle.title"
-              : "features.itWallet.identification.cie.readingCard.android.idle.title"
+              ? "features.itWallet.identification.cie.readingCard.ios.searching.title"
+              : "features.itWallet.identification.cie.readingCard.android.searching.title"
           )}
         />
       );
@@ -91,18 +168,23 @@ export const ItwCieCardReadProgressContent = (
     case "reading": {
       return (
         <CieCardReadContent
+          illustration={
+            <CardReadAnimation phase="reading" position={antennaPosition} />
+          }
           pictogram="nfcScanAndroid"
           progress={props.progress}
           secondaryAction={cancelAction}
-          subtitle={I18n.t(
-            platform === "ios"
-              ? "features.itWallet.identification.cie.readingCard.ios.reading.subtitle"
-              : "features.itWallet.identification.cie.readingCard.android.reading.subtitle"
-          )}
+          subtitle={
+            platform === "android"
+              ? I18n.t(
+                  "features.itWallet.identification.cie.readingCard.android.inProgress.subtitle"
+                )
+              : undefined
+          }
           title={I18n.t(
             platform === "ios"
-              ? "features.itWallet.identification.cie.readingCard.ios.reading.title"
-              : "features.itWallet.identification.cie.readingCard.android.reading.title"
+              ? "features.itWallet.identification.cie.readingCard.ios.inProgress.title"
+              : "features.itWallet.identification.cie.readingCard.android.inProgress.title"
           )}
         />
       );

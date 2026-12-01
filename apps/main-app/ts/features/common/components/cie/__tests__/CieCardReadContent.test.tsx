@@ -1,6 +1,6 @@
 import { IOColors } from "@io-app/design-system";
 import { render } from "@testing-library/react-native";
-import { Platform, processColor } from "react-native";
+import { Platform, processColor, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import {
@@ -129,4 +129,41 @@ describe("CieCardReadContent in dark mode", () => {
       payload: processColor(IOColors.dark.foreground.accent)
     });
   });
+});
+
+describe("CieCardReadContent on Android with an illustration", () => {
+  it.each([
+    { name: "shown", hiddenProgressBar: false, progressBars: 1 },
+    { name: "hidden", hiddenProgressBar: true, progressBars: 0 }
+  ])(
+    "should replace the progress ring with the illustration and the progress bar $name",
+    ({ hiddenProgressBar, progressBars }) => {
+      if (!testable) {
+        throw new Error("testable is not available in test environment");
+      }
+      const { ContentAndroid } = testable;
+      const { getByTestId, queryAllByRole, toJSON } = render(
+        <SafeAreaProvider
+          initialMetrics={{
+            frame: { x: 0, y: 0, width: 0, height: 0 },
+            insets: { top: 0, left: 0, right: 0, bottom: 0 }
+          }}
+        >
+          <ContentAndroid
+            hiddenProgressBar={hiddenProgressBar}
+            illustration={<View testID="illustration" />}
+            pictogram="success"
+            progress={0.5}
+            title="Title"
+          />
+        </SafeAreaProvider>
+      );
+
+      expect(getByTestId("illustration")).toBeTruthy();
+      expect(queryAllByRole("progressbar")).toHaveLength(progressBars);
+      expect(
+        findAllNodes(toJSON(), node => node.type === "RNSVGCircle")
+      ).toHaveLength(0);
+    }
+  );
 });

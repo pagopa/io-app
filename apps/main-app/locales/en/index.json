@@ -1365,28 +1365,12 @@
             "android": {
               "completed": {
                 "title": "Reading completed!"
-              },
-              "idle": {
-                "title": "Place the back of the phone on the CIE."
-              },
-              "reading": {
-                "subtitle": "Do not move the phone.",
-                "title": "Reading..."
               }
             },
             "ios": {
               "completed": {
                 "status": "🔵🔵🔵🔵🔵🔵🔵🔵\nDone!",
                 "title": "Reading completed!"
-              },
-              "idle": {
-                "status": "⚪⚪⚪⚪⚪⚪⚪⚪\nPlace your phone on the CIE to start reading.",
-                "title": "Place the back of the phone on the CIE."
-              },
-              "reading": {
-                "status": "Do not move the phone.",
-                "subtitle": "Do not move the card.",
-                "title": "Reading..."
               }
             }
           },
