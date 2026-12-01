@@ -109,7 +109,8 @@ export const ItwCieCardReadProgressContent = (
   const identification =
     ItwEidIssuanceMachineContext.useSelector(selectIdentification);
 
-  const antennaPosition = useNfcAntennaPosition();
+  const position = useNfcAntennaPosition();
+  const antennaPosition = position === "unknown" ? "top" : position;
 
   const itw_flow = isL3 ? "L3" : "L2";
 

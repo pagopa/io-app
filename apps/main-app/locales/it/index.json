@@ -1351,8 +1351,15 @@
             "nfc": {
               "buttonLink": "Come funziona?",
               "cta": "Inizia lettura CIE",
-              "description": "Dovrai poggiare il retro del telefono sulla carta e tenerlo fermo per la lettura.",
-              "title": "Posiziona la tua CIE su una superficie stabile per la lettura"
+              "placing": {
+                "description": {
+                  "bottom": "Posiziona la CIE su una superficie stabile e avvicina **l’area inferiore** del telefono come in figura. Se usi una cover spessa, rimuovila.",
+                  "center": "Posiziona la CIE su una superficie stabile e avvicina **l’area centrale** del telefono come in figura. Se usi una cover spessa, rimuovila.",
+                  "top": "Posiziona la CIE su una superficie stabile e avvicina **l’area superiore** del telefono come in figura. Se usi una cover spessa, rimuovila.",
+                  "unknown": "Posiziona il retro del telefono sulla CIE, su una superficie stabile. Se usi una cover spessa, rimuovila."
+                },
+                "title": "Poggia il retro del telefono sulla carta"
+              }
             },
             "pin": {
               "buttonLink": "Dove trovo il PIN della CIE?",

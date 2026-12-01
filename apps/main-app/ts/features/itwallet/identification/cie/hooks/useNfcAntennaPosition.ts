@@ -11,27 +11,25 @@ import { unknownToString } from "../../../../../utils/errors";
 export type KnownNfcAntennaPosition = Exclude<NfcAntennaPosition, "unknown">;
 
 /**
- * Returns the device NFC antenna position, falling back to `top` when it cannot
- * be determined. It is `undefined` while resolving and on iOS.
+ * Returns the device NFC antenna position, `unknown` when it cannot be
+ * determined. It is `undefined` while resolving and on iOS.
  */
 export const useNfcAntennaPosition = () => {
-  const [position, setPosition] = useState<KnownNfcAntennaPosition>();
+  const [position, setPosition] = useState<NfcAntennaPosition>();
 
   useEffect(() => {
     if (Platform.OS !== "android") {
       return;
     }
     void getNfcAntennaPosition()
-      .then(info =>
-        setPosition(info.position === "unknown" ? "top" : info.position)
-      )
+      .then(info => setPosition(info.position))
       .catch((error: unknown) => {
         trackAppCaughtError(
           "useNfcAntennaPosition",
           "Could not resolve the NFC antenna position",
           unknownToString(error)
         );
-        setPosition("top");
+        setPosition("unknown");
       });
   }, []);
 

@@ -9,7 +9,7 @@ describe("useNfcAntennaPosition", () => {
   beforeEach(() => jest.mocked(getNfcAntennaPosition).mockClear());
   afterEach(jest.restoreAllMocks);
 
-  it("falls back to top when the antenna position is unknown", async () => {
+  it("returns unknown when the antenna position cannot be determined", async () => {
     jest.replaceProperty(Platform, "OS", "android");
     jest
       .mocked(getNfcAntennaPosition)
@@ -17,10 +17,10 @@ describe("useNfcAntennaPosition", () => {
 
     const { result } = renderHook(useNfcAntennaPosition);
 
-    await waitFor(() => expect(result.current).toBe("top"));
+    await waitFor(() => expect(result.current).toBe("unknown"));
   });
 
-  it("reports unexpected native errors and keeps top-position guidance available", async () => {
+  it("reports unexpected native errors and returns unknown", async () => {
     jest.replaceProperty(Platform, "OS", "android");
     const error = new Error("Native antenna lookup failed");
     jest.mocked(getNfcAntennaPosition).mockRejectedValueOnce(error);
@@ -30,7 +30,7 @@ describe("useNfcAntennaPosition", () => {
 
     const { result } = renderHook(useNfcAntennaPosition);
 
-    await waitFor(() => expect(result.current).toBe("top"));
+    await waitFor(() => expect(result.current).toBe("unknown"));
     expect(trackError).toHaveBeenCalledWith(
       "useNfcAntennaPosition",
       "Could not resolve the NFC antenna position",

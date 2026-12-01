@@ -110,8 +110,13 @@ describe.each([
 
   const positions =
     platform === "android"
-      ? (["top", "center", "bottom"] as const)
-      : (["top"] as const);
+      ? ([
+          { position: "top", guidance: "top" },
+          { position: "center", guidance: "center" },
+          { position: "bottom", guidance: "bottom" },
+          { position: "unknown", guidance: "top" }
+        ] as const)
+      : ([{ position: "top", guidance: "top" }] as const);
 
   const searchingSubtitles = {
     top: "Mantieni il contatto con la carta nell’area superiore del telefono, senza muoverlo.",
@@ -121,9 +126,9 @@ describe.each([
       "Mantieni il contatto con la carta nell’area inferiore del telefono, senza muoverlo."
   };
 
-  it.each(positions.map(position => ({ name: position, position })))(
-    "shows the $name antenna guidance through searching, reading and success",
-    async ({ position }) => {
+  it.each(positions)(
+    "shows the $guidance antenna guidance for a $position position through searching, reading and success",
+    async ({ position, guidance }) => {
       jest.mocked(getNfcAntennaPosition).mockResolvedValue({
         position,
         confidence: "high",
@@ -151,13 +156,13 @@ describe.each([
         ).resolves.toBeTruthy();
         expect(UNSAFE_getByType(GifImage).props.source).toEqual({
           testUri: expect.stringContaining(
-            `itw_cie_nfc_${position}_searching.gif`
+            `itw_cie_nfc_${guidance}_searching.gif`
           )
         });
         expect(UNSAFE_getByType(GifImage).props.staticSource).toEqual({
-          testUri: expect.stringContaining(`itw_cie_nfc_${position}_static.png`)
+          testUri: expect.stringContaining(`itw_cie_nfc_${guidance}_static.png`)
         });
-        expect(getByText(searchingSubtitles[position])).toBeTruthy();
+        expect(getByText(searchingSubtitles[guidance])).toBeTruthy();
       } else {
         expect(getNfcAntennaPosition).not.toHaveBeenCalled();
         expect(UNSAFE_queryByType(GifImage)).toBeNull();
@@ -174,7 +179,7 @@ describe.each([
         ).toBeTruthy();
         expect(UNSAFE_getByType(GifImage).props.source).toEqual({
           testUri: expect.stringContaining(
-            `itw_cie_nfc_${position}_reading.gif`
+            `itw_cie_nfc_${guidance}_reading.gif`
           )
         });
       }
