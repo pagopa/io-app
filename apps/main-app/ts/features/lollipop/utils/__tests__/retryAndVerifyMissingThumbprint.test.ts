@@ -1,7 +1,6 @@
 import { err } from "neverthrow";
 
 import { AppDispatch } from "../../../../App";
-import { toRedirectsFailureReason } from "../../../authentication/common/utils/loginFailure";
 import { regenerateKeyGetRedirectsAndVerifySaml } from "../login";
 
 const url =
@@ -38,9 +37,6 @@ describe("Lollipop regenerate key, get redirects and verification", () => {
         kind: "keyGeneration",
         details: { reason: "Key generation failed" }
       })
-    );
-    expect(result.isErr() && toRedirectsFailureReason(result.error)).toBe(
-      "Missing publicKey"
     );
   });
 });

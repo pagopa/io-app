@@ -5,6 +5,8 @@ import {
   WebViewHttpErrorEvent
 } from "react-native-webview/lib/WebViewTypes";
 
+import { safeUrlParse } from "../../../../utils/url";
+
 /**
  * An event of the CIE SDK. `"Function not supported"` is sent by the iOS SDK
  * but missing from its typings.
@@ -45,7 +47,7 @@ export const getWebViewFailure = ({
 
 /**
  * The `reason` of a login failure, as sent to Mixpanel. It never holds a URL,
- * which may have a query string.
+ * which may have a query string: at most the host of a WebView page.
  */
 export const getLoginFailureReason = (failure: LoginFailure): string => {
   switch (failure.kind) {
@@ -72,13 +74,32 @@ export const getLoginFailureReason = (failure: LoginFailure): string => {
       return "Unable to generate ephemeral public key";
     case "loginErrorPage":
       return describeCodeAndMessage("login failure", failure.details);
-    case "oneIdentityErrorPage":
-      return "oneidentity error page";
-    case "webViewHttp":
-      return `webview http error (${failure.details.statusCode})`;
-    case "webViewNative":
-      return `webview error (${failure.details.code})`;
+    case "webViewHttp": {
+      const { description, statusCode, url } = failure.details;
+      return withHost(
+        description
+          ? `WebView HTTP error ${statusCode} (${description})`
+          : `WebView HTTP error ${statusCode}`,
+        url
+      );
+    }
+    case "webViewNative": {
+      const { code, domain, url } = failure.details;
+      return withHost(
+        domain ? `WebView error ${code} (${domain})` : `WebView error ${code}`,
+        url
+      );
+    }
   }
+};
+
+/** Appends the host of the page, which tells the IdP from the IO backend. */
+const withHost = (reason: string, url: string): string => {
+  const host = safeUrlParse(url).match(
+    parsedUrl => parsedUrl.host,
+    () => ""
+  );
+  return host ? `${reason} on ${host}` : reason;
 };
 
 const describeCodeAndMessage = (
@@ -158,11 +179,6 @@ type LoginFailureDetailsMap = {
      */
     url: string;
   };
-  /**
-   * A URL whose path contains `/login/error`, OneIdentity's error page. Not
-   * produced yet: the flows only track it and let the page load.
-   */
-  oneIdentityErrorPage: { url: string };
   /** The `/reserve` request failed. */
   reserve: { reason: string; url: string };
   /** A page of the flow answered with an HTTP error. */
@@ -184,13 +200,3 @@ type LoginFailureDetailsMap = {
 };
 
 type LoginFailureKind = keyof LoginFailureDetailsMap;
-
-// TODO: remove together with the IO login flow
-/**
- * The strings the legacy CIE overlay (`CieRequestAuthenticationOverlay`) sends
- * to Mixpanel for these failures.
- */
-export const toRedirectsFailureReason = (failure: LoginFailure): string =>
-  failure.kind === "keyGeneration"
-    ? "Missing publicKey"
-    : getLoginFailureReason(failure);

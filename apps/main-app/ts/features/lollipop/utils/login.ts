@@ -10,10 +10,7 @@ import { AppDispatch } from "../../../App";
 import { trackLollipopIdpLoginFailure } from "../../../utils/analytics";
 import { unknownToString } from "../../../utils/errors";
 import { getLoginHeaders } from "../../authentication/common/utils";
-import {
-  LoginFailure,
-  LoginFailureOf
-} from "../../authentication/common/utils/loginFailure";
+import { LoginFailureOf } from "../../authentication/common/utils/loginFailure";
 import { toBase64EncodedThumbprint } from "./crypto";
 
 export const DEFAULT_LOLLIPOP_HASH_ALGORITHM_CLIENT = "SHA-256";
@@ -114,7 +111,14 @@ export const regenerateKeyGetRedirectsAndVerifySaml = async (
   dispatch: AppDispatch,
   idpId?: string,
   hashedFiscalCode?: string
-): Promise<Result<string, LoginFailure>> => {
+): Promise<
+  Result<
+    string,
+    LoginFailureOf<
+      "assertionRefVerification" | "keyGeneration" | "nativeRedirects"
+    >
+  >
+> => {
   const keyResult = await regenerateEphemeralKey(
     keyTag,
     isMixpanelEnabled,

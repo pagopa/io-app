@@ -1,7 +1,7 @@
 import { fireEvent } from "@testing-library/react-native";
 import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
-import { ok } from "neverthrow";
+import { err, ok } from "neverthrow";
 import React from "react";
 import { createStore } from "redux";
 
@@ -14,6 +14,7 @@ import { renderScreenWithNavigationStoreContext } from "../../../../../../utils/
 import { lollipopKeyTagSelector } from "../../../../../lollipop/store/reducers/lollipop";
 import * as LollipopLoginUtils from "../../../../../lollipop/utils/login";
 import { selectedIdentityProviderSelector } from "../../../../common/store/selectors";
+import { LoginFailureOf } from "../../../../common/utils/loginFailure";
 import { isFastLoginEnabledSelector } from "../../../../fastLogin/store/selectors";
 import { cieEnvSelector } from "../../store/selectors";
 import { CieRequestAuthenticationOverlay } from "../CieRequestAuthenticationOverlay";
@@ -123,6 +124,59 @@ describe("CieRequestAuthenticationOverlay", () => {
       errorValue
     );
   });
+
+  it.each<{
+    expected: string;
+    failure: LoginFailureOf<
+      "assertionRefVerification" | "keyGeneration" | "nativeRedirects"
+    >;
+    name: string;
+  }>([
+    {
+      name: "the legacy string for a key generation failure",
+      failure: {
+        kind: "keyGeneration",
+        details: { reason: "Key generation failed" }
+      },
+      expected: "Missing publicKey"
+    },
+    {
+      name: "the reason of a native redirects failure",
+      failure: {
+        kind: "nativeRedirects",
+        details: { reason: "Missing Redirects", url: "https://mock-url.com" }
+      },
+      expected: "Missing Redirects"
+    },
+    {
+      name: "the reason of an assertion ref verification failure",
+      failure: {
+        kind: "assertionRefVerification",
+        details: {
+          reason: "Mismatch between local and remote ID parameter content",
+          url: "https://mock-url.com"
+        }
+      },
+      expected: "Mismatch between local and remote ID parameter content"
+    }
+  ])(
+    "should track $name when the redirects fail",
+    async ({ expected, failure }) => {
+      jest
+        .mocked(LollipopLoginUtils.regenerateKeyGetRedirectsAndVerifySaml)
+        .mockResolvedValueOnce(err(failure));
+
+      const { findByText } = renderComponent();
+
+      await expect(
+        findByText(I18n.t("global.buttons.retry"))
+      ).resolves.toBeTruthy();
+      expect(AnalyticsUtils.trackLoginError).toHaveBeenCalledWith(
+        "cie",
+        new Error(expected)
+      );
+    }
+  );
 });
 
 const renderComponent = (

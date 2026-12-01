@@ -170,7 +170,7 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
 
     expect(mockDispatch).toHaveBeenCalledWith(activeSessionLoginFailure());
     expect(commonAnalytics.trackLoginFailure).toHaveBeenCalledWith({
-      reason: "webview error (-2)",
+      reason: "WebView error -2 on idserver.example.com",
       idp: "cie",
       flow: "reauth"
     });
@@ -231,7 +231,7 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
 
     expect(mockDispatch).toHaveBeenCalledWith(activeSessionLoginFailure());
     expect(commonAnalytics.trackLoginFailure).toHaveBeenCalledWith({
-      reason: "webview http error (500)",
+      reason: "WebView HTTP error 500 on idserver.example.com",
       idp: "cie",
       flow: "reauth"
     });

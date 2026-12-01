@@ -38,7 +38,6 @@ import {
   remoteApiLoginUrlPrefixSelector
 } from "../../../activeSessionLogin/store/selectors";
 import { AUTH_LEVELS, getIdpLoginUri } from "../../../common/utils";
-import { toRedirectsFailureReason } from "../../../common/utils/loginFailure";
 import { isFastLoginEnabledSelector } from "../../../fastLogin/store/selectors";
 import { cieEnvSelector } from "../store/selectors";
 import { cieFlowForDevServerEnabled, getCieEntityId } from "../utils";
@@ -257,8 +256,13 @@ const CieWebView = (props: Props) => {
       );
 
       if (redirectResult.isErr()) {
+        const { error } = redirectResult;
         handleOnError(
-          new Error(toRedirectsFailureReason(redirectResult.error))
+          new Error(
+            error.kind === "keyGeneration"
+              ? "Missing publicKey"
+              : error.details.reason
+          )
         );
         return;
       }

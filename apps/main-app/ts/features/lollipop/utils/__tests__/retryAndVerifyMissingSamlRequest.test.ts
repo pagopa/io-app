@@ -3,7 +3,6 @@ import { getRedirects } from "@io-app/login-utils";
 import { err } from "neverthrow";
 
 import { AppDispatch } from "../../../../App";
-import { toRedirectsFailureReason } from "../../../authentication/common/utils/loginFailure";
 import { regenerateKeyGetRedirectsAndVerifySaml } from "../login";
 
 const jwkPublicKey: PublicKey = {
@@ -61,9 +60,6 @@ describe("Lollipop regenerate key, get redirects and verification", () => {
           kind: "nativeRedirects",
           details: { reason: expectedReason, url: expectedUrl }
         })
-      );
-      expect(result.isErr() && toRedirectsFailureReason(result.error)).toBe(
-        expectedReason
       );
     }
   );

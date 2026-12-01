@@ -7,8 +7,7 @@ import {
   getAuthErrorKey,
   getLoginFailureReason,
   getWebViewFailure,
-  LoginFailure,
-  toRedirectsFailureReason
+  LoginFailure
 } from "../loginFailure";
 
 const URL_WITH_QUERY = "https://example.com/page?token=secret";
@@ -122,26 +121,60 @@ describe("getLoginFailureReason", () => {
       expected: "idp app not opened"
     },
     {
-      name: "a WebView HTTP error",
+      name: "a WebView HTTP error with its reason phrase (Android)",
+      failure: {
+        kind: "webViewHttp",
+        details: {
+          description: "Forbidden",
+          statusCode: 403,
+          url: URL_WITH_QUERY
+        }
+      },
+      expected: "WebView HTTP error 403 (Forbidden) on example.com"
+    },
+    {
+      name: "a WebView HTTP error without its reason phrase (iOS)",
       failure: {
         kind: "webViewHttp",
         details: { description: "", statusCode: 500, url: URL_WITH_QUERY }
       },
-      expected: "webview http error (500)"
+      expected: "WebView HTTP error 500 on example.com"
     },
     {
-      name: "a WebView native error",
+      name: "a WebView native error with its domain (iOS)",
+      failure: {
+        kind: "webViewNative",
+        details: {
+          code: -1009,
+          description: "The Internet connection appears to be offline.",
+          domain: "NSURLErrorDomain",
+          url: URL_WITH_QUERY
+        }
+      },
+      expected: "WebView error -1009 (NSURLErrorDomain) on example.com"
+    },
+    {
+      name: "a WebView native error without its domain (Android)",
       failure: {
         kind: "webViewNative",
         details: { code: -2, description: "offline", url: URL_WITH_QUERY }
       },
-      expected: "webview error (-2)"
+      expected: "WebView error -2 on example.com"
+    },
+    {
+      name: "a WebView error on a page with no host",
+      failure: {
+        kind: "webViewNative",
+        details: { code: -2, description: "offline", url: "" }
+      },
+      expected: "WebView error -2"
     }
   ])("should describe $name without its URL", ({ expected, failure }) => {
     const reason = getLoginFailureReason(failure);
 
     expect(reason).toBe(expected);
     expect(reason).not.toContain(URL_WITH_QUERY);
+    expect(reason).not.toContain("token=secret");
   });
 });
 
@@ -206,31 +239,5 @@ describe("getAuthErrorKey", () => {
     }
   ])("should return $name", ({ expected, failure }) => {
     expect(getAuthErrorKey(failure)).toBe(expected);
-  });
-});
-
-describe("toRedirectsFailureReason", () => {
-  test.each<{ expected: string; failure: LoginFailure; name: string }>([
-    {
-      name: "the legacy string for a key generation failure",
-      failure: {
-        kind: "keyGeneration",
-        details: { reason: "Key generation failed" }
-      },
-      expected: "Missing publicKey"
-    },
-    {
-      name: "the reason of any other failure",
-      failure: {
-        kind: "nativeRedirects",
-        details: {
-          reason: "Missing SAMLRequest parameter in URL",
-          url: URL_WITH_QUERY
-        }
-      },
-      expected: "Missing SAMLRequest parameter in URL"
-    }
-  ])("should return $name", ({ expected, failure }) => {
-    expect(toRedirectsFailureReason(failure)).toBe(expected);
   });
 });
