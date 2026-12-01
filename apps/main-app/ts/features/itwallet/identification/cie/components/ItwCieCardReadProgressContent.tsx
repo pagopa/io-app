@@ -72,6 +72,8 @@ const CardReadAnimation = ({ phase, position }: CardReadAnimationProps) => (
         accessibilityIgnoresInvertColors
         // Remount to restart playback when the phase changes
         key={phase}
+        // Keep guiding the user for as long as the reading takes
+        maxDurationMs={Infinity}
         pauseAccessibilityLabel={I18n.t(
           "features.itWallet.identification.cie.prepare.animation.pause"
         )}
