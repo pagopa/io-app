@@ -108,7 +108,13 @@ const CgnFeaturedOpportunitiesSkeleton = () => (
     style={{ paddingHorizontal: IODimensions.padding.screen.default }}
     testID="CgnFeaturedOpportunitiesSkeleton"
   >
-    <IOSkeleton height={24} radius={4} shape="rectangle" width="50%" />
+    <View
+      style={{
+        paddingVertical: IODimensions.padding.listItem.default.vertical
+      }}
+    >
+      <IOSkeleton height={24} radius={4} shape="rectangle" width="50%" />
+    </View>
     <VSpacer size={CARD_SPACING} />
     <IOSkeleton
       height={CARD_HEIGHT}
@@ -146,12 +152,18 @@ export const CgnFeaturedOpportunities = ({
   return (
     <View testID="CgnFeaturedOpportunitiesSection">
       <View testID="CgnFeaturedOpportunities">
-        <ListItemHeader
-          accessibilityLabel={I18n.t(
-            "bonus.cgn.merchantsList.featuredOpportunities.title"
-          )}
-          label={I18n.t("bonus.cgn.merchantsList.featuredOpportunities.title")}
-        />
+        <View
+          style={{ paddingHorizontal: IODimensions.padding.screen.default }}
+        >
+          <ListItemHeader
+            accessibilityLabel={I18n.t(
+              "bonus.cgn.merchantsList.featuredOpportunities.title"
+            )}
+            label={I18n.t(
+              "bonus.cgn.merchantsList.featuredOpportunities.title"
+            )}
+          />
+        </View>
         <VSpacer size={CARD_SPACING} />
         <FlatList
           contentContainerStyle={{
