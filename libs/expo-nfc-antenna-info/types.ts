@@ -3,6 +3,8 @@ export type AvailableNfcAntenna = {
   locationY: number;
 };
 
+export type KnownNfcAntennaPosition = Exclude<NfcAntennaPosition, "unknown">;
+
 export type NfcAntennaConfidence = "high" | "low" | "medium";
 
 export type NfcAntennaInfoResult = {
@@ -12,10 +14,12 @@ export type NfcAntennaInfoResult = {
   isDeviceFoldable: boolean;
 };
 
-export type NfcAntennaPosition = "bottom" | "center" | "top";
+export type NfcAntennaPosition = "bottom" | "center" | "top" | "unknown";
 
-export type NfcAntennaPositionInfo = {
-  confidence: NfcAntennaConfidence;
-  position: NfcAntennaPosition;
-  source: "api" | "mapping" | undefined;
-};
+export type NfcAntennaPositionInfo =
+  | {
+      confidence: NfcAntennaConfidence;
+      position: KnownNfcAntennaPosition;
+      source: "api" | "mapping";
+    }
+  | { position: "unknown" };

@@ -1,4 +1,8 @@
-import type { NfcAntennaInfoResult, NfcAntennaPosition } from "../../types";
+import type {
+  KnownNfcAntennaPosition,
+  NfcAntennaInfoResult,
+  NfcAntennaPosition
+} from "../../types";
 
 import {
   getMappedNfcAntennaPosition,
@@ -48,9 +52,9 @@ describe("getNfcAntennaBands", () => {
 
 describe("getNfcAntennaPositionFromBands", () => {
   test.each<{
-    bands: ReadonlyArray<NfcAntennaPosition>;
+    bands: ReadonlyArray<KnownNfcAntennaPosition>;
     name: string;
-    position: NfcAntennaPosition | undefined;
+    position: NfcAntennaPosition;
   }>([
     { name: "one antenna", bands: ["top"], position: "top" },
     {
@@ -61,12 +65,14 @@ describe("getNfcAntennaPositionFromBands", () => {
     {
       name: "antennas spanning different thirds",
       bands: ["top", "bottom"],
-      position: undefined
+      position: "unknown"
     },
-    { name: "no antennas", bands: [], position: undefined }
+    { name: "no antennas", bands: [], position: "unknown" }
   ])("resolves $name", ({ bands, position }) => {
-    expect(getNfcAntennaPositionFromBands(bands)).toEqual(
-      position ? { position, source: "api", confidence: "high" } : undefined
+    expect(getNfcAntennaPositionFromBands(bands)).toStrictEqual(
+      position === "unknown"
+        ? { position }
+        : { position, source: "api", confidence: "high" }
     );
   });
 });
@@ -78,9 +84,9 @@ describe("getMappedNfcAntennaPosition", () => {
     ).toEqual({ position: "center", source: "mapping", confidence: "high" });
   });
 
-  it("does not match the same model under a different brand", () => {
+  it("returns only an unknown position for a model under a different brand", () => {
     expect(
       getMappedNfcAntennaPosition({ brand: "Samsung", model: "Pixel 7a" })
-    ).toBeUndefined();
+    ).toStrictEqual({ position: "unknown" });
   });
 });

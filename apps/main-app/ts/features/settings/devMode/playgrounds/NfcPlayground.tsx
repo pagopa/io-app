@@ -76,28 +76,32 @@ const AntennaPosition = () => {
         }}
         value="Position"
       />
-      <Divider />
-      <ListItemInfo
-        endElement={{
-          type: "badge",
-          componentProps: {
-            text: result?.source ?? "undefined",
-            variant: "default"
-          }
-        }}
-        value="Source"
-      />
-      <Divider />
-      <ListItemInfo
-        endElement={{
-          type: "badge",
-          componentProps: {
-            text: result?.confidence ?? "undefined",
-            variant: "default"
-          }
-        }}
-        value="Confidence"
-      />
+      {result && result.position !== "unknown" && (
+        <>
+          <Divider />
+          <ListItemInfo
+            endElement={{
+              type: "badge",
+              componentProps: {
+                text: result.source,
+                variant: "default"
+              }
+            }}
+            value="Source"
+          />
+          <Divider />
+          <ListItemInfo
+            endElement={{
+              type: "badge",
+              componentProps: {
+                text: result.confidence,
+                variant: "default"
+              }
+            }}
+            value="Confidence"
+          />
+        </>
+      )}
     </View>
   );
 };

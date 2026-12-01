@@ -1,10 +1,10 @@
-import type { NfcAntennaConfidence, NfcAntennaPosition } from "../types";
+import type { KnownNfcAntennaPosition, NfcAntennaConfidence } from "../types";
 
 // Based on the internal study and Google Play supported devices; see README.md.
 export const antennaMapping: Readonly<
   Record<
     string,
-    readonly [NfcAntennaPosition, NfcAntennaConfidence] | undefined
+    readonly [KnownNfcAntennaPosition, NfcAntennaConfidence] | undefined
   >
 > = {
   "google|pixel 6a": ["center", "high"],

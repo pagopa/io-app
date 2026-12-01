@@ -64,15 +64,6 @@ const getAvailableNfcAntennaInfo = (): Promise<
     throw error;
   });
 
-/** Looks up the current Android device in the study's brand/model mapping. */
-const getDeviceNfcAntennaPosition = (): NfcAntennaPositionInfo | undefined => {
-  if (Platform.OS !== "android") {
-    return undefined;
-  }
-  const { Brand, Model } = Platform.constants;
-  return getMappedNfcAntennaPosition({ brand: Brand, model: Model });
-};
-
 /**
  * Resolves the antenna's vertical third using Android's NFC antenna API. When
  * the API, adapter, or antenna information is unavailable or has invalid
@@ -80,14 +71,14 @@ const getDeviceNfcAntennaPosition = (): NfcAntennaPositionInfo | undefined => {
  * and model. API results have high confidence; mapping results retain the
  * study's confidence.
  *
- * Defaults to top with low confidence and no source when the position cannot be
- * determined. Unexpected native errors are propagated.
+ * Returns an unknown position without source or confidence when the position
+ * cannot be determined. Unexpected native errors are propagated.
  *
  * @throws If the Android native module is unavailable.
  */
 export const getNfcAntennaPosition =
   async (): Promise<NfcAntennaPositionInfo> => {
-    if (!NfcAntennaInfoModule) {
+    if (Platform.OS !== "android" || !NfcAntennaInfoModule) {
       return Promise.reject(
         new Error("NfcAntennaInfo is only available on Android devices.")
       );
@@ -95,12 +86,12 @@ export const getNfcAntennaPosition =
 
     const info = await getAvailableNfcAntennaInfo();
     const bands = info ? getNfcAntennaBands(info) : undefined;
-    const position = bands
-      ? getNfcAntennaPositionFromBands(bands)
-      : getDeviceNfcAntennaPosition();
-    return (
-      position ?? { position: "top", confidence: "low", source: undefined }
-    );
+    if (bands) {
+      return getNfcAntennaPositionFromBands(bands);
+    }
+
+    const { Brand, Model } = Platform.constants;
+    return getMappedNfcAntennaPosition({ brand: Brand, model: Model });
   };
 
 /**

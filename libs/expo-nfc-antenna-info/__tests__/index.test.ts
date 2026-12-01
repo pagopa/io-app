@@ -168,20 +168,18 @@ describe("getNfcAntennaPosition", () => {
     });
   });
 
-  it("defaults to top for invalid geometry when the device is not mapped", async () => {
+  it("returns unknown for invalid geometry when the device is not mapped", async () => {
     mockGetNfcAntennaInfo.mockResolvedValue({
       ...antennaInfo,
       availableNfcAntennas: [{ locationX: 0, locationY: 20 }]
     });
 
     await expect(getNfcAntennaPosition()).resolves.toStrictEqual({
-      position: "top",
-      confidence: "low",
-      source: undefined
+      position: "unknown"
     });
   });
 
-  it("defaults to top without using the mapping when valid antennas span different thirds", async () => {
+  it("returns unknown without using the mapping when valid antennas span different thirds", async () => {
     setModel("Pixel 8");
     setBrand("Google");
     mockGetNfcAntennaInfo.mockResolvedValue({
@@ -193,9 +191,7 @@ describe("getNfcAntennaPosition", () => {
     });
 
     await expect(getNfcAntennaPosition()).resolves.toStrictEqual({
-      position: "top",
-      confidence: "low",
-      source: undefined
+      position: "unknown"
     });
   });
 
@@ -342,14 +338,12 @@ describe("getNfcAntennaPosition", () => {
         brand: "Redmi",
         model: "Redmi Note 9 Pro"
       }
-    ])("defaults to top for $name", async ({ brand, model }) => {
+    ])("returns unknown for $name", async ({ brand, model }) => {
       setModel(model);
       setBrand(brand);
 
       await expect(getNfcAntennaPosition()).resolves.toStrictEqual({
-        position: "top",
-        confidence: "low",
-        source: undefined
+        position: "unknown"
       });
     });
 
