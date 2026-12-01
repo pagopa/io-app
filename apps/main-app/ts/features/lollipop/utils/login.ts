@@ -13,8 +13,6 @@ import { getLoginHeaders } from "../../authentication/common/utils";
 import {
   LoginFailure,
   LoginFailureOf,
-  LOLLIPOP_FAILURE_REASONS,
-  LollipopFailureReason,
   NATIVE_REDIRECTS_FAILURE_REASONS
 } from "../../authentication/common/utils/loginFailure";
 import { toBase64EncodedThumbprint } from "./crypto";
@@ -53,10 +51,10 @@ const decodeSamlRequest = (
 export const verifySamlRequest = async (
   urlEncodedSamlRequest: string,
   publicKey: PublicKey
-): Promise<LollipopFailureReason | undefined> => {
+): Promise<string | undefined> => {
   const xmlSamlRequest = decodeSamlRequest(urlEncodedSamlRequest);
   if (xmlSamlRequest === undefined) {
-    return LOLLIPOP_FAILURE_REASONS.DECODING_FAILED;
+    return "Unable to decode saml request";
   }
 
   try {
@@ -70,7 +68,7 @@ export const verifySamlRequest = async (
     // {HashAlgorithmName}-{HashedPublicKey}
     const remoteThumbprint = jsonSamlRequest.AuthnRequest?.$?.ID;
     if (!remoteThumbprint) {
-      return LOLLIPOP_FAILURE_REASONS.MISSING_ID;
+      return "Missing ID parameter in AuthnRequest";
     }
 
     // Hash the local public key and prepend the algorithm used to hash it, in
@@ -80,9 +78,9 @@ export const verifySamlRequest = async (
     // If they do not match, the response cannot be trusted
     return localThumbprint === remoteThumbprint
       ? undefined
-      : LOLLIPOP_FAILURE_REASONS.MISMATCH;
+      : "Mismatch between local and remote ID parameter content";
   } catch {
-    return LOLLIPOP_FAILURE_REASONS.CONVERSION_FAILED;
+    return "Unable to convert saml request from xml to json";
   }
 };
 
@@ -91,7 +89,7 @@ export const lollipopSamlVerify = async (
   urlEncodedSamlRequest: string,
   publicKey: PublicKey,
   onSuccess: () => void,
-  onFailure: (reason: LollipopFailureReason) => void
+  onFailure: (reason: string) => void
 ) => {
   const failureReason = await verifySamlRequest(
     urlEncodedSamlRequest,

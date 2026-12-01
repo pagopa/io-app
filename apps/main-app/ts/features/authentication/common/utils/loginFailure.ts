@@ -21,16 +21,6 @@ export type LoginFailureOf<K extends LoginFailureKind> = Extract<
   { kind: K }
 >;
 
-export const LOLLIPOP_FAILURE_REASONS = {
-  CONVERSION_FAILED: "Unable to convert saml request from xml to json",
-  DECODING_FAILED: "Unable to decode saml request",
-  MISMATCH: "Mismatch between local and remote ID parameter content",
-  MISSING_ID: "Missing ID parameter in AuthnRequest"
-} as const;
-
-export type LollipopFailureReason =
-  (typeof LOLLIPOP_FAILURE_REASONS)[keyof typeof LOLLIPOP_FAILURE_REASONS];
-
 export const NATIVE_REDIRECTS_FAILURE_REASONS = {
   MISSING_REDIRECTS: "Missing Redirects",
   MISSING_SAML_REQUEST: "Missing SAMLRequest parameter in URL"
@@ -126,7 +116,7 @@ export const getAuthErrorKey = (failure: LoginFailure): string | undefined => {
 
 type LoginFailureDetailsMap = {
   /** The Lollipop check of the `SAMLRequest` failed. */
-  assertionRefVerification: { reason: LollipopFailureReason; url: string };
+  assertionRefVerification: { reason: string; url: string };
   /** The Session Manager ended the flow without a token. */
   backend: {
     errorCode?: string;

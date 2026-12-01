@@ -1,7 +1,6 @@
 import { PublicKey } from "@io-app/expo-crypto";
 import pako from "pako";
 
-import { LOLLIPOP_FAILURE_REASONS } from "../../../authentication/common/utils/loginFailure";
 import { toBase64EncodedThumbprint } from "../crypto";
 import {
   DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER,
@@ -60,26 +59,26 @@ describe("verifySamlRequest", () => {
       urlEncodedSamlRequest: `$a{${buildUrlEncodedSamlRequest(
         buildAuthnRequestXml("samlp", validThumbprintWithAlgorithm)
       )}}b`,
-      expected: LOLLIPOP_FAILURE_REASONS.DECODING_FAILED
+      expected: "Unable to decode saml request"
     },
     {
       name: "the XML cannot be parsed",
       urlEncodedSamlRequest: buildUrlEncodedSamlRequest("<AuthnRequest"),
-      expected: LOLLIPOP_FAILURE_REASONS.CONVERSION_FAILED
+      expected: "Unable to convert saml request from xml to json"
     },
     {
       name: "the AuthnRequest has no ID",
       urlEncodedSamlRequest: buildUrlEncodedSamlRequest(
         buildAuthnRequestXml("saml2p", undefined)
       ),
-      expected: LOLLIPOP_FAILURE_REASONS.MISSING_ID
+      expected: "Missing ID parameter in AuthnRequest"
     },
     {
       name: "the AuthnRequest ID does not match the local public key thumbprint",
       urlEncodedSamlRequest: buildUrlEncodedSamlRequest(
         buildAuthnRequestXml("saml2p", "sha256-not-matching-value")
       ),
-      expected: LOLLIPOP_FAILURE_REASONS.MISMATCH
+      expected: "Mismatch between local and remote ID parameter content"
     }
   ])(
     "should return the failure reason when $name",

@@ -28,7 +28,6 @@ import {
 import { LoginType } from "../../../authentication/common/utils/index";
 import {
   LoginFailureOf,
-  LOLLIPOP_FAILURE_REASONS,
   NATIVE_REDIRECTS_FAILURE_REASONS
 } from "../../../authentication/common/utils/loginFailure";
 import { isFastLoginEnabledSelector } from "../../../authentication/fastLogin/store/selectors";
@@ -658,7 +657,9 @@ describe("useOneIdentityLoginSource", () => {
       jest
         .mocked(lollipopSamlVerify)
         .mockImplementation(async (_req, _key, _onSuccess, onLollipopFailure) =>
-          onLollipopFailure(LOLLIPOP_FAILURE_REASONS.MISMATCH)
+          onLollipopFailure(
+            "Mismatch between local and remote ID parameter content"
+          )
         );
 
       const { result, onFailure } = await setupReadyState();
@@ -675,7 +676,10 @@ describe("useOneIdentityLoginSource", () => {
       await waitFor(() => {
         expect(onFailure).toHaveBeenCalledWith({
           kind: "assertionRefVerification",
-          details: { reason: LOLLIPOP_FAILURE_REASONS.MISMATCH, url }
+          details: {
+            reason: "Mismatch between local and remote ID parameter content",
+            url
+          }
         });
       });
     });
@@ -879,7 +883,10 @@ describe("useOneIdentityLoginSource", () => {
         name: "a SAML verification error",
         failure: {
           kind: "assertionRefVerification",
-          details: { reason: LOLLIPOP_FAILURE_REASONS.MISMATCH, url: ssoUrl }
+          details: {
+            reason: "Mismatch between local and remote ID parameter content",
+            url: ssoUrl
+          }
         }
       },
       {
