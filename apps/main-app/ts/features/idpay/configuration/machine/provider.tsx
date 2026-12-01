@@ -1,4 +1,5 @@
 import { PreferredLanguageEnum } from "@io-app/api-types/generated/definitions/identity/PreferredLanguage";
+import { inspect } from "@io-app/expo-xstate-inspector";
 import { createActorContext } from "@xstate/react";
 import * as O from "fp-ts/lib/Option";
 import { ReactNode } from "react";
@@ -107,7 +108,10 @@ export const IDPayConfigurationMachineProvider = ({ children }: Props) => {
   });
 
   return (
-    <IdPayConfigurationMachineContext.Provider logic={machine}>
+    <IdPayConfigurationMachineContext.Provider
+      logic={machine}
+      options={{ inspect }}
+    >
       {children}
     </IdPayConfigurationMachineContext.Provider>
   );

@@ -1,3 +1,329 @@
+## 3.45.0-rc.0 (2026-11-30)
+
+This was a version bump only for @io-app/main-app to align it with other projects, there were no code changes.
+
+## 3.44.0-rc.11 (2026-11-27)
+
+### Features
+
+- [[SIW-0000](https://pagopa.atlassian.net/browse/SIW-0000)] track credential upgrade banner ([#8944](https://github.com/pagopa/io-app/pull/8944))
+
+### Bug Fixes
+
+- [[IOPLT-2322](https://pagopa.atlassian.net/browse/IOPLT-2322)] Android calendar permission visibility ([#8946](https://github.com/pagopa/io-app/pull/8946))
+
+### ❤️ Thank You
+
+- Emanuele Dall'Ara @LeleDallas
+- Federico Mastrini @mastro993
+
+## 3.44.0-rc.10 (2026-11-27)
+
+### Features
+
+- [[IEG-3404](https://pagopa.atlassian.net/browse/IEG-3404)] Add inline searchbar to CGN discovery ([#8904](https://github.com/pagopa/io-app/pull/8904))
+
+### ❤️ Thank You
+
+- Angelo Sanfilippo
+
+## 3.44.0-rc.9 (2026-11-26)
+
+### Features
+
+- **IT-Wallet:** [[SIW-5563](https://pagopa.atlassian.net/browse/SIW-5563)] Move add document banner to top of wallet ([#8927](https://github.com/pagopa/io-app/pull/8927))
+- **IT-Wallet:** [[SIW-5565](https://pagopa.atlassian.net/browse/SIW-5565)] Add "Aggiungi" CTA to wallet documents header ([#8934](https://github.com/pagopa/io-app/pull/8934))
+- **IT-Wallet:** [[SIW-5566](https://pagopa.atlassian.net/browse/SIW-5566)] guide users to upgrade their documents ([#8936](https://github.com/pagopa/io-app/pull/8936))
+- **IT-Wallet:** [[SIW-5562](https://pagopa.atlassian.net/browse/SIW-5562)] Add tooltip for PID expiration date ([#8929](https://github.com/pagopa/io-app/pull/8929))
+- **IT-WalleT:** [[SIW-5559](https://pagopa.atlassian.net/browse/SIW-5559)] track CieID native error message in Mixpanel ([#8931](https://github.com/pagopa/io-app/pull/8931))
+- [[IOPLT-2316](https://pagopa.atlassian.net/browse/IOPLT-2316)] Keep guided tour tooltip in light mode ([#8932](https://github.com/pagopa/io-app/pull/8932))
+
+### Bug Fixes
+
+- [[IOCOM-3415](https://pagopa.atlassian.net/browse/IOCOM-3415)] messages list fastLogin softlock ([#8938](https://github.com/pagopa/io-app/pull/8938))
+- **IT-Wallet:** [[SIW-0000](https://pagopa.atlassian.net/browse/SIW-0000)] Open L3 onboarding from wallet ready banner ([#8926](https://github.com/pagopa/io-app/pull/8926))
+
+### Chores
+
+- Update translations from Lokalise ([#8939](https://github.com/pagopa/io-app/pull/8939))
+- **IT-Wallet:** [[SIW-5556](https://pagopa.atlassian.net/browse/SIW-5556)] Track new user discovery screen on empty state ([#8923](https://github.com/pagopa/io-app/pull/8923))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- Damiano Plebani
+- DavideOnano @DavideOnano
+- Federico Mastrini @mastro993
+- Martino Cesari Tomba @forrest57
+- MonicaRungi-EY
+
+## 3.44.0-rc.8 (2026-11-25)
+
+### Features
+
+- [[IOPLT-2315](https://pagopa.atlassian.net/browse/IOPLT-2315)] Increase guided tour overlay contrast ([#8928](https://github.com/pagopa/io-app/pull/8928))
+- **IT-Wallet:** [[SIW-2557](https://pagopa.atlassian.net/browse/SIW-2557)] Add XState inspector support ([#8558](https://github.com/pagopa/io-app/pull/8558))
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-0000](https://pagopa.atlassian.net/browse/SIW-0000)] display all EuropeanDisabilityCard claims in skeuomorphic card ([#8922](https://github.com/pagopa/io-app/pull/8922))
+- **IT-Wallet:** [[SIW-5557](https://pagopa.atlassian.net/browse/SIW-5557)] Fix "Scopri di più" link in proximity verification banner ([#8920](https://github.com/pagopa/io-app/pull/8920))
+
+### Chores
+
+- release 3.43.1-rc.0 ([83f4d60b7](https://github.com/pagopa/io-app/commit/83f4d60b7))
+- Update translations from Lokalise ([#8918](https://github.com/pagopa/io-app/pull/8918))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- Damiano Plebani
+- Emanuele Dall'Ara @LeleDallas
+- Federico Mastrini @mastro993
+- Gianluca Spada
+- MonicaRungi-EY
+
+## 3.43.1-rc.0 (2026-11-25)
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-0000](https://pagopa.atlassian.net/browse/SIW-0000)] display all EuropeanDisabilityCard claims in skeuomorphic card ([#8922](https://github.com/pagopa/io-app/pull/8922))
+- **IT-Wallet:** [[SIW-000](https://pagopa.atlassian.net/browse/SIW-000)] serialize CieID WebView errors in ITW_ID_REQUEST_FAILURE ([#8913](https://github.com/pagopa/io-app/pull/8913))
+- [[SIW-000](https://pagopa.atlassian.net/browse/SIW-000)] Show IT-Wallet upgrade banner in inbox ([#8909](https://github.com/pagopa/io-app/pull/8909))
+
+### Chores
+
+- align Android versionCode for hotfix ([9392f8f6e](https://github.com/pagopa/io-app/commit/9392f8f6e))
+- Update translations from Lokalise ([#8918](https://github.com/pagopa/io-app/pull/8918))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- Emanuele Dall'Ara @LeleDallas
+- Federico Mastrini @mastro993
+- Gianluca Spada
+
+## 3.44.0-rc.7 (2026-11-24)
+
+### Features
+
+- **IT-Wallet:** [[SIW-4415](https://pagopa.atlassian.net/browse/SIW-4415)] Reversed field and label Trust RP ([#8899](https://github.com/pagopa/io-app/pull/8899))
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-4909](https://pagopa.atlassian.net/browse/SIW-4909)] Show IT-Wallet copy after PID reissuance ([#8911](https://github.com/pagopa/io-app/pull/8911))
+- **IT-Wallet:** [[SIW-000](https://pagopa.atlassian.net/browse/SIW-000)] serialize CieID WebView errors in ITW_ID_REQUEST_FAILURE ([#8913](https://github.com/pagopa/io-app/pull/8913))
+- [[SIW-000](https://pagopa.atlassian.net/browse/SIW-000)] Show IT-Wallet upgrade banner in inbox ([#8909](https://github.com/pagopa/io-app/pull/8909))
+
+### Chores
+
+- [[IOPLT-2309](https://pagopa.atlassian.net/browse/IOPLT-2309)] Bump `knip` to `6.48.0` ([#8917](https://github.com/pagopa/io-app/pull/8917))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- Damiano Plebani
+- Federico Mastrini @mastro993
+- MonicaRungi-EY
+- Riccardo Sacco @riccardosacco99
+
+## 3.44.0-rc.6 (2026-11-23)
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-5474](https://pagopa.atlassian.net/browse/SIW-5474)] Track intro events in credential offer ([#8891](https://github.com/pagopa/io-app/pull/8891))
+
+### Chores
+
+- [[IOCOM-3410](https://pagopa.atlassian.net/browse/IOCOM-3410)] removal of SEND feature flag ([#8912](https://github.com/pagopa/io-app/pull/8912))
+
+### ❤️ Thank You
+
+- Martino Cesari Tomba @forrest57
+- MonicaRungi-EY
+
+## 3.44.0-rc.5 (2026-11-20)
+
+### Chores
+
+- release 3.43.0-rc.13 ([353589e67](https://github.com/pagopa/io-app/commit/353589e67))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+
+## 3.43.0-rc.13 (2026-11-20)
+
+### Bug Fixes
+
+- [[IOPLT-000](https://pagopa.atlassian.net/browse/IOPLT-000)] `react-native-screens` patch ([#8905](https://github.com/pagopa/io-app/pull/8905))
+
+### Chores
+
+- bump versionCode to 100155333 for hotfix release ([a0b1e332e](https://github.com/pagopa/io-app/commit/a0b1e332e))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- Emanuele Dall'Ara @LeleDallas
+
+## 3.44.0-rc.4 (2026-11-19)
+
+### Bug Fixes
+
+- [[IOPLT-000](https://pagopa.atlassian.net/browse/IOPLT-000)] `react-native-screens` patch ([#8905](https://github.com/pagopa/io-app/pull/8905))
+
+### Chores
+
+- release 3.42.3-rc.0 ([#8906](https://github.com/pagopa/io-app/pull/8906))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- Emanuele Dall'Ara @LeleDallas
+
+## 3.42.3-rc.0 (2026-11-19)
+
+### Bug Fixes
+
+- update versionCode to 100155331 for release 3.42.2.0 ([c42396e56](https://github.com/pagopa/io-app/commit/c42396e56))
+- [[IOPLT-000](https://pagopa.atlassian.net/browse/IOPLT-000)] `react-native-screens` patch ([#8905](https://github.com/pagopa/io-app/pull/8905))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- Emanuele Dall'Ara @LeleDallas
+
+## 3.44.0-rc.3 (2026-11-18)
+
+### Chores
+
+- [[IOPLT-2300](https://pagopa.atlassian.net/browse/IOPLT-2300)] Enforce the `no-hardcoded-colors` lint rule ([#8894](https://github.com/pagopa/io-app/pull/8894))
+
+### ❤️ Thank You
+
+- Damiano Plebani
+
+## 3.44.0-rc.2 (2026-11-17)
+
+### Features
+
+- [[IOCOM-3154](https://pagopa.atlassian.net/browse/IOCOM-3154)] messages section tab navigation de-anchor ([#8629](https://github.com/pagopa/io-app/pull/8629))
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-5422](https://pagopa.atlassian.net/browse/SIW-5422)] Close proximity flow on Android back ([#8869](https://github.com/pagopa/io-app/pull/8869))
+- [[IOPLT-2283](https://pagopa.atlassian.net/browse/IOPLT-2283)] Universal link redirect ([#8884](https://github.com/pagopa/io-app/pull/8884))
+
+### Chores
+
+- **release:** 3.43.0-rc.12 ([b65a21a06](https://github.com/pagopa/io-app/commit/b65a21a06))
+
+### ❤️ Thank You
+
+- Alessandro Dell'Oste @adelloste
+- Alessandro Mazzon
+- Emanuele Dall'Ara @LeleDallas
+- Martino Cesari Tomba @forrest57
+- MonicaRungi-EY
+
+## 3.44.0-rc.1 (2026-11-16)
+
+### Chores
+
+- [[IOPLT-2196](https://pagopa.atlassian.net/browse/IOPLT-2196)] Add missing `a11y` to `NumberPad` component ([#8764](https://github.com/pagopa/io-app/pull/8764))
+- [[IOPID-4272](https://pagopa.atlassian.net/browse/IOPID-4272)] Upgrade `react-native-webview` to `14.0.1` ([#8773](https://github.com/pagopa/io-app/pull/8773))
+- [[IOPLT-2153](https://pagopa.atlassian.net/browse/IOPLT-2153)] Reintroduce migration of `@pagopa/io-react-native-http-client` to `@io-app/expo-http-client` ([#8880](https://github.com/pagopa/io-app/pull/8880))
+
+### ❤️ Thank You
+
+- Alessandro Dell'Oste @adelloste
+- Andrea
+- Emanuele Dall'Ara @LeleDallas
+- Martino Cesari Tomba @forrest57
+
+## 3.44.0-rc.0 (2026-11-13)
+
+This was a version bump only for @io-app/main-app to align it with other projects, there were no code changes.
+
+## 3.43.0-rc.12 (2026-11-17)
+
+### Bug Fixes
+
+- [[IOPLT-2283](https://pagopa.atlassian.net/browse/IOPLT-2283)] Universal link redirect ([#8884](https://github.com/pagopa/io-app/pull/8884))
+
+### Chores
+
+- align Android versionCode for hotfix ([d51f0808f](https://github.com/pagopa/io-app/commit/d51f0808f))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- Emanuele Dall'Ara @LeleDallas
+
+## 3.43.0-rc.11 (2026-11-13)
+
+### Features
+
+- [[IEG-3311](https://pagopa.atlassian.net/browse/IEG-3311)] Add CGN featured opportunities ([#8866](https://github.com/pagopa/io-app/pull/8866))
+- **IT-Wallet:** [[SIW-5404](https://pagopa.atlassian.net/browse/SIW-5404)] Add verified image handling and logo integration for credentials AS ([#8806](https://github.com/pagopa/io-app/pull/8806))
+- **IT-Wallet:** [[SIW-5498](https://pagopa.atlassian.net/browse/SIW-5498)] Track IT-Wallet activation engagement ([#8871](https://github.com/pagopa/io-app/pull/8871))
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-000](https://pagopa.atlassian.net/browse/SIW-000)] correct IT-Wallet credential colors ([#8881](https://github.com/pagopa/io-app/pull/8881))
+- **IT-Wallet:** [[SIW-5469](https://pagopa.atlassian.net/browse/SIW-5469)] resolve Android BLE error code 2 ([#8878](https://github.com/pagopa/io-app/pull/8878))
+
+### Chores
+
+- [[IEL-912](https://pagopa.atlassian.net/browse/IEL-912)] Added FCI_SIGN_ALL_BOTTOMSHEET event tracking ([#8851](https://github.com/pagopa/io-app/pull/8851))
+- [[IEL-972](https://pagopa.atlassian.net/browse/IEL-972)] Added no-cache and no-store on FCI polling request ([#8846](https://github.com/pagopa/io-app/pull/8846))
+- Update translations from Lokalise ([#8882](https://github.com/pagopa/io-app/pull/8882))
+- [[IEL-927](https://pagopa.atlassian.net/browse/IEL-927)] Added CTA label to IDPay onboarding "beforeContinue" notice ([#8865](https://github.com/pagopa/io-app/pull/8865))
+- [[IOPLT-2153](https://pagopa.atlassian.net/browse/IOPLT-2153)] Migrate `@pagopa/io-react-native-http-client` to `@io-app/expo-http-client` ([#8849](https://github.com/pagopa/io-app/pull/8849))
+
+### ❤️ Thank You
+
+- Alessandro Dell'Oste @adelloste
+- Angelo Sanfilippo
+- Cristiano Tofani
+- DavideOnano @DavideOnano
+- Fabio Bombardi @shadowsheep1
+- Federico Mastrini @mastro993
+- Pawel @soixdev91
+- Riccardo Sacco @riccardosacco99
+
+## 3.43.0-rc.10 (2026-11-12)
+
+### Features
+
+- [[SIW-5483](https://pagopa.atlassian.net/browse/SIW-5483)] Add IT-Wallet What's New login engagement screen ([#8867](https://github.com/pagopa/io-app/pull/8867))
+
+### Bug Fixes
+
+- [[IOAS-163](https://pagopa.atlassian.net/browse/IOAS-163)] message calendar reminder fix ([#8747](https://github.com/pagopa/io-app/pull/8747))
+- [[IOCOM-3384](https://pagopa.atlassian.net/browse/IOCOM-3384)] expo-notifications missing sound ([#8835](https://github.com/pagopa/io-app/pull/8835))
+- [[IOPLT-2246](https://pagopa.atlassian.net/browse/IOPLT-2246)] Android haptic feedback status checker ([#8823](https://github.com/pagopa/io-app/pull/8823))
+- **IT-Wallet:** [[SIW-5435](https://pagopa.atlassian.net/browse/SIW-5435)] Discovery banner and eID lifecycle alert visibility and copy ([#8837](https://github.com/pagopa/io-app/pull/8837))
+- **IT-Wallet:** [[SIW-000](https://pagopa.atlassian.net/browse/SIW-000)] keep proximity transport open for termination ([#8870](https://github.com/pagopa/io-app/pull/8870))
+
+### Chores
+
+- [[IOPLT-2193](https://pagopa.atlassian.net/browse/IOPLT-2193)] Adjust switch access order for `ListItem` component ([#8757](https://github.com/pagopa/io-app/pull/8757))
+- [[IOPLT-2213](https://pagopa.atlassian.net/browse/IOPLT-2213)] Improve `Banner` component a11y ([#8800](https://github.com/pagopa/io-app/pull/8800))
+- **IT-Wallet:** [[SIW-5384](https://pagopa.atlassian.net/browse/SIW-5384)] Use SDK flag for credential offer support ([#8857](https://github.com/pagopa/io-app/pull/8857))
+- **IT-Wallet:** [[SIW-5366](https://pagopa.atlassian.net/browse/SIW-5366)] Track credential status update failures for analytics purposes ([#8873](https://github.com/pagopa/io-app/pull/8873))
+
+### ❤️ Thank You
+
+- Alessandro Dell'Oste @adelloste
+- DavideOnano @DavideOnano
+- Emanuele Dall'Ara @LeleDallas
+- Federico Mastrini @mastro993
+- Gianluca Spada
+- Martino Cesari Tomba @forrest57
+- MonicaRungi-EY
+
 ## 3.43.0-rc.9 (2026-11-11)
 
 ### Bug Fixes
