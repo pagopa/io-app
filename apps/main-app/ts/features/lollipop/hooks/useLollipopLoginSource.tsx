@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { WebViewSource } from "react-native-webview/lib/WebViewTypes";
 import URLParse from "url-parse";
 
-import { handleRegenerateEphemeralKey } from "..";
+import { regenerateEphemeralKey } from "..";
 import { useIODispatch, useIOSelector } from "../../../store/hooks";
 import { hashedProfileFiscalCodeSelector } from "../../../store/reducers/crossSessions";
 import { isMixpanelEnabled } from "../../../store/reducers/persistedPreferences";
@@ -27,6 +27,7 @@ import {
   lollipopSamlVerify
 } from "../utils/login";
 
+// TODO: remove together with the IO login flow
 export const useLollipopLoginSource = (
   onLollipopCheckFailure: () => void,
   loginUri?: string
@@ -89,12 +90,12 @@ export const useLollipopLoginSource = (
      * garantee the public key uniqueness on every login request.
      * https://pagopa.atlassian.net/browse/LLK-37
      */
-    const regeneratedPublickKey = await handleRegenerateEphemeralKey(
+    const keyResult = await regenerateEphemeralKey(
       ephemeralKeyTag,
       mixpanelEnabled,
       dispatch
     );
-    if (!regeneratedPublickKey) {
+    if ("error" in keyResult) {
       setWebviewSource({
         uri: loginUri
       });
@@ -103,7 +104,7 @@ export const useLollipopLoginSource = (
     setWebviewSource({
       uri: loginUri,
       headers: getLoginHeaders(
-        regeneratedPublickKey,
+        keyResult.publicKey,
         DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER,
         isActiveSessionLogin ? isActiveSessionFastLogin : isFastLogin,
         cieFlowForDevServerEnabled ? idp?.id : undefined,

@@ -5,7 +5,7 @@ import pako from "pako";
 import URLParse from "url-parse";
 import { parseStringPromise, processors } from "xml2js";
 
-import { handleRegenerateEphemeralKey } from "..";
+import { regenerateEphemeralKey } from "..";
 import { AppDispatch } from "../../../App";
 import { trackLollipopIdpLoginFailure } from "../../../utils/analytics";
 import { unknownToString } from "../../../utils/errors";
@@ -118,16 +118,20 @@ export const regenerateKeyGetRedirectsAndVerifySaml = async (
   idpId?: string,
   hashedFiscalCode?: string
 ): Promise<Result<string, LoginFailure>> => {
-  const publicKey = await handleRegenerateEphemeralKey(
+  const keyResult = await regenerateEphemeralKey(
     keyTag,
     isMixpanelEnabled,
     dispatch
   );
 
-  if (!publicKey) {
-    return err({ kind: "keyGeneration", details: {} });
+  if ("error" in keyResult) {
+    return err({
+      kind: "keyGeneration",
+      details: { reason: keyResult.error }
+    });
   }
 
+  const { publicKey } = keyResult;
   const headers = getLoginHeaders(
     publicKey,
     DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER,

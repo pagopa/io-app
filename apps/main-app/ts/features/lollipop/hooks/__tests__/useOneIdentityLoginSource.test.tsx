@@ -54,11 +54,11 @@ type RedirectsResult = Awaited<
 >;
 
 const mockPublicKey = { kty: "EC" } as unknown as PublicKey;
-const mockHandleRegenerateEphemeralKey = jest.fn();
+const mockRegenerateEphemeralKey = jest.fn();
 
 jest.mock("../..", () => ({
   ...jest.requireActual("../.."),
-  handleRegenerateEphemeralKey: () => mockHandleRegenerateEphemeralKey()
+  regenerateEphemeralKey: () => mockRegenerateEphemeralKey()
 }));
 
 jest.mock("../../utils/login", () => ({
@@ -164,7 +164,7 @@ describe("useOneIdentityLoginSource", () => {
     jest.resetAllMocks();
 
     jest.mocked(isFastLoginEnabledSelector).mockReturnValue(false);
-    mockHandleRegenerateEphemeralKey.mockResolvedValue(mockPublicKey);
+    mockRegenerateEphemeralKey.mockResolvedValue({ publicKey: mockPublicKey });
     mockIsLocalEnv = false;
   });
 
@@ -434,22 +434,25 @@ describe("useOneIdentityLoginSource", () => {
   });
 
   it("should fail if ephemeral key generation fails", async () => {
-    mockHandleRegenerateEphemeralKey.mockResolvedValueOnce(undefined);
+    mockRegenerateEphemeralKey.mockResolvedValueOnce({
+      error: "Key generation failed"
+    });
 
     const { result, onFailure } = setupTest();
+    const failure = {
+      kind: "keyGeneration",
+      details: { reason: "Key generation failed" }
+    };
 
     await waitFor(() => {
       expect(result.current.loginSourceState).toEqual({
         status: "failure",
-        failure: { kind: "keyGeneration", details: {} }
+        failure
       });
     });
 
     expect(mockRetriableFetch).not.toHaveBeenCalled();
-    expect(onFailure).toHaveBeenCalledWith({
-      kind: "keyGeneration",
-      details: {}
-    });
+    expect(onFailure).toHaveBeenCalledWith(failure);
   });
 
   it("should clear the session cookies before the reserve request when clearSessionCookies is enabled", async () => {

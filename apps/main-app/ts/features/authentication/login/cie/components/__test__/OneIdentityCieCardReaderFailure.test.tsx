@@ -138,7 +138,10 @@ describe("OneIdentityCieCardReaderFailure", () => {
     },
     {
       name: "a failure that is not of the CIE card",
-      failure: { kind: "keyGeneration", details: {} }
+      failure: {
+        kind: "keyGeneration",
+        details: { reason: "Key generation failed" }
+      }
     }
   ])("should render nothing for $name", ({ failure }) => {
     const { toJSON } = render(

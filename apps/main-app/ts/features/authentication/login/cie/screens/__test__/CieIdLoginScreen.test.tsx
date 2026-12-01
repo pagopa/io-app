@@ -1,4 +1,5 @@
 import { SpidLevelEnum } from "@io-app/api-types/generated/definitions/session_manager/SpidLevel";
+import { generate, PublicKey } from "@io-app/expo-crypto";
 import { StackActions } from "@react-navigation/native";
 import { act, fireEvent, render } from "@testing-library/react-native";
 import { ComponentProps } from "react";
@@ -58,6 +59,12 @@ jest.mock("react-native-webview", () => {
     default: WebView,
     __esModule: true
   };
+});
+
+// The global mock of `generate` resolves `undefined`: a real key lets the
+// login go on with the Lollipop headers.
+beforeEach(() => {
+  jest.mocked(generate).mockResolvedValue({ kty: "EC" } as PublicKey);
 });
 
 describe(CieIdLoginScreen, () => {

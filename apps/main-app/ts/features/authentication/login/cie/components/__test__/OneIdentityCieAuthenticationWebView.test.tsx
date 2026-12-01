@@ -193,7 +193,10 @@ describe("OneIdentityCieAuthenticationWebView", () => {
       mockUseOneIdentityLoginSource({
         loginSourceState: {
           status: "failure",
-          failure: { kind: "keyGeneration", details: {} }
+          failure: {
+            kind: "keyGeneration",
+            details: { reason: "Key generation failed" }
+          }
         }
       });
 
@@ -362,7 +365,10 @@ describe("OneIdentityCieAuthenticationWebView", () => {
       mockUseOneIdentityLoginSource({
         loginSourceState: {
           status: "failure",
-          failure: { kind: "keyGeneration", details: {} }
+          failure: {
+            kind: "keyGeneration",
+            details: { reason: "Key generation failed" }
+          }
         }
       });
 
@@ -382,7 +388,10 @@ describe("OneIdentityCieAuthenticationWebView", () => {
       mockUseOneIdentityLoginSource({
         loginSourceState: {
           status: "failure",
-          failure: { kind: "keyGeneration", details: {} }
+          failure: {
+            kind: "keyGeneration",
+            details: { reason: "Key generation failed" }
+          }
         }
       });
 

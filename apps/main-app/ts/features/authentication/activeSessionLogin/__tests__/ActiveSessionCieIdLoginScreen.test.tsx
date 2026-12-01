@@ -1,3 +1,4 @@
+import { generate, PublicKey } from "@io-app/expo-crypto";
 import { StackActions } from "@react-navigation/native";
 import { act, fireEvent } from "@testing-library/react-native";
 import { EmitterSubscription, Linking } from "react-native";
@@ -57,6 +58,12 @@ jest.mock("../../../../hooks/useHeaderSecondLevel", () => ({
   useHeaderSecondLevel: (...args: Array<any>) =>
     mockUseHeaderSecondLevel(...args)
 }));
+
+// The global mock of `generate` resolves `undefined`: a real key lets the
+// login go on with the Lollipop headers.
+beforeEach(() => {
+  jest.mocked(generate).mockResolvedValue({ kty: "EC" } as PublicKey);
+});
 
 describe("ActiveSessionCieIdLoginScreen", () => {
   afterEach(() => {

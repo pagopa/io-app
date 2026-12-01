@@ -4,7 +4,7 @@ import URLParse from "url-parse";
 
 import {
   getSignAlgorithm,
-  handleRegenerateEphemeralKey,
+  regenerateEphemeralKey,
   toSignatureComponents
 } from "..";
 
@@ -56,7 +56,7 @@ describe("getSignAlgorithm", () => {
   });
 });
 
-describe("handleRegenerateEphemeralKey", () => {
+describe("regenerateEphemeralKey", () => {
   it("should dispatch success action and track success on key regeneration", async () => {
     const dispatch = jest.fn();
     const keyTag = "testKey";
@@ -67,8 +67,13 @@ describe("handleRegenerateEphemeralKey", () => {
     } as PublicKey);
     jest.spyOn(global, "deleteKey").mockResolvedValue(undefined);
 
-    await handleRegenerateEphemeralKey(keyTag, isMixpanelEnabled, dispatch);
+    const result = await regenerateEphemeralKey(
+      keyTag,
+      isMixpanelEnabled,
+      dispatch
+    );
 
+    expect(result).toEqual({ publicKey: { kty: "EC" } });
     expect(dispatch).toHaveBeenCalledWith(
       expect.objectContaining({ type: "LOLLIPOP_SET_EPHEMERAL_PUBLIC_KEY" })
     );
@@ -83,8 +88,13 @@ describe("handleRegenerateEphemeralKey", () => {
       .spyOn(global, "deleteKey")
       .mockRejectedValue(new Error("Delete key error"));
 
-    await handleRegenerateEphemeralKey(keyTag, isMixpanelEnabled, dispatch);
+    const result = await regenerateEphemeralKey(
+      keyTag,
+      isMixpanelEnabled,
+      dispatch
+    );
 
+    expect(result).toEqual({ error: "Delete key error" });
     expect(dispatch).toHaveBeenCalledWith(
       expect.objectContaining({ type: "LOLLIPOP_REMOVE_EPHEMERAL_PUBLIC_KEY" })
     );

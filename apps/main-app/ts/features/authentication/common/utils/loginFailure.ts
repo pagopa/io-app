@@ -158,7 +158,7 @@ type LoginFailureDetailsMap = {
   /** The IdP list could not be loaded. */
   idpList: { reason: string; url: string };
   /** The ephemeral Lollipop key could not be generated. */
-  keyGeneration: Record<string, never>;
+  keyGeneration: { reason: string };
   /** The Lollipop check of the `SAMLRequest` failed. */
   lollipop: { reason: LollipopFailureReason; url: string };
   /** Following the `/authorize` redirects natively, outside the WebView, failed. */

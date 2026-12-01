@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { WebViewSourceUri } from "react-native-webview/lib/WebViewTypes";
 import URLParse from "url-parse";
 
-import { handleRegenerateEphemeralKey } from "..";
+import { regenerateEphemeralKey } from "..";
 import { apiUrlPrefix } from "../../../config";
 import { useIODispatch, useIOSelector, useIOStore } from "../../../store/hooks";
 import { hashedProfileFiscalCodeSelector } from "../../../store/reducers/crossSessions";
@@ -300,16 +300,21 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
 
     // A new ephemeral key pair is generated to guarantee
     // the public key uniqueness on every request.
-    const publicKey = await handleRegenerateEphemeralKey(
+    const keyResult = await regenerateEphemeralKey(
       ephemeralKeyTag,
       mixpanelEnabled,
       dispatch
     );
 
-    if (!publicKey) {
-      handleFailure({ kind: "keyGeneration", details: {} });
+    if ("error" in keyResult) {
+      handleFailure({
+        kind: "keyGeneration",
+        details: { reason: keyResult.error }
+      });
       return;
     }
+
+    const { publicKey } = keyResult;
 
     const reserveUrl = `${apiUrlPrefix}${reserveEndpointPath}`;
     const reserveRequestBody = buildReserveRequestBody(

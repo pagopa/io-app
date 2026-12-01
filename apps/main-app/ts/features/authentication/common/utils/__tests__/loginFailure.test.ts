@@ -218,7 +218,10 @@ describe("toRedirectsFailureReason", () => {
   test.each<{ expected: string; failure: LoginFailure; name: string }>([
     {
       name: "the legacy string for a key generation failure",
-      failure: { kind: "keyGeneration", details: {} },
+      failure: {
+        kind: "keyGeneration",
+        details: { reason: "Key generation failed" }
+      },
       expected: "Missing publicKey"
     },
     {

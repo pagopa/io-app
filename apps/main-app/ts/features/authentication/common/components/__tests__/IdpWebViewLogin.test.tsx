@@ -231,7 +231,10 @@ describe("IdpWebViewLogin", () => {
       mockUseOneIdentityLoginSource({
         loginSourceState: {
           status: "failure",
-          failure: { kind: "keyGeneration", details: {} }
+          failure: {
+            kind: "keyGeneration",
+            details: { reason: "Key generation failed" }
+          }
         }
       });
 
