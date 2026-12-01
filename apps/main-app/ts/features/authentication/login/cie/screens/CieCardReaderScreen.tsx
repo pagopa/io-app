@@ -16,9 +16,11 @@ import {
   VSpacer
 } from "@io-app/design-system";
 import {
+  CieError,
   CieErrorSchema,
   CieLogger,
   CieManager,
+  isNfcError,
   NfcError,
   NfcEvent
 } from "@io-app/expo-cie";
@@ -69,8 +71,7 @@ import CieCardReadingAnimation, {
 } from "../components/CieCardReadingAnimation";
 import {
   cieAuthenticationError,
-  CieAuthenticationErrorPayload,
-  CieAuthenticationErrorReason
+  CieAuthenticationErrorPayload
 } from "../store/actions";
 import { cieEnvSelector } from "../store/selectors";
 import { CieEnv } from "../utils";
@@ -96,8 +97,7 @@ const styles = StyleSheet.create({
 });
 
 type SetErrorParameter = {
-  errorDescription?: string;
-  eventReason: CieAuthenticationErrorReason;
+  error: CieError | NfcError;
   navigation?: () => void;
 };
 
@@ -224,11 +224,22 @@ const CieCardReaderScreen = () => {
   );
 
   const setError = useCallback(
-    ({ eventReason, errorDescription, navigation: nav }: SetErrorParameter) => {
-      const cieDescription =
-        errorDescription ?? cieErrorMessagesMap[eventReason] ?? "";
+    ({ error, navigation: nav }: SetErrorParameter) => {
+      const { reason, cieDescription } = isNfcError(error)
+        ? {
+            reason: error.name,
+            cieDescription:
+              error.message ?? cieErrorMessagesMap[error.name] ?? ""
+          }
+        : {
+            reason: error.code,
+            cieDescription: error.message
+          };
+
+      handleSendAssistanceLog(choosenTool, reason);
+
       dispatchAnalyticEvent({
-        reason: eventReason,
+        reason,
         cieDescription,
         flow: "auth"
       });
@@ -236,7 +247,7 @@ const CieCardReaderScreen = () => {
       triggerHaptic("notificationError");
       nav?.();
     },
-    [dispatchAnalyticEvent]
+    [choosenTool, dispatchAnalyticEvent]
   );
 
   // Refs holding the latest callbacks to avoid stale closures inside cieManager event handlers
@@ -249,7 +260,11 @@ const CieCardReaderScreen = () => {
 
   const handleCieEvent = useCallback(
     (event: NfcEvent) => {
-      setReadingState(ReadingState.reading);
+      // Once in error, ignore late SDK events so they don't overwrite the error state.
+      // A new reading resets the state via startCie.
+      setReadingState(prev =>
+        prev === ReadingState.error ? prev : ReadingState.reading
+      );
       handleSendAssistanceLog(choosenTool, event.name);
 
       if (event.name === "ON_TAG_DISCOVERED") {
@@ -270,12 +285,11 @@ const CieCardReaderScreen = () => {
         return;
       }
 
-      handleSendAssistanceLog(choosenTool, error.name);
       const nav = navigationRef.current;
       switch (error.name) {
         case "APDU_ERROR":
           setErrorRef.current({
-            eventReason: error.name,
+            error,
             navigation: () =>
               nav.replace(
                 AUTHENTICATION_ROUTES.CIE_EXTENDED_APDU_NOT_SUPPORTED_SCREEN
@@ -285,9 +299,8 @@ const CieCardReaderScreen = () => {
         case "AUTHENTICATION_ERROR":
         case "GENERIC_ERROR":
         case "NO_INTERNET_CONNECTION":
-        case "WRONG_CAN":
           setErrorRef.current({
-            eventReason: error.name,
+            error,
             navigation: () =>
               nav.replace(AUTHENTICATION_ROUTES.CIE_UNEXPECTED_ERROR)
           });
@@ -295,7 +308,7 @@ const CieCardReaderScreen = () => {
         case "CARD_BLOCKED":
         case "WRONG_PIN":
           setErrorRef.current({
-            eventReason: error.name,
+            error,
             navigation: () =>
               nav.replace(AUTHENTICATION_ROUTES.CIE_WRONG_PIN_SCREEN, {
                 remainingCount:
@@ -306,32 +319,32 @@ const CieCardReaderScreen = () => {
         case "CERTIFICATE_EXPIRED":
         case "CERTIFICATE_REVOKED":
           setErrorRef.current({
-            eventReason: error.name,
+            error,
             navigation: () =>
               nav.replace(AUTHENTICATION_ROUTES.CIE_EXPIRED_SCREEN)
           });
           break;
         case "NOT_A_CIE":
           setErrorRef.current({
-            eventReason: error.name,
+            error,
             navigation: () =>
               nav.replace(AUTHENTICATION_ROUTES.CIE_WRONG_CARD_SCREEN)
           });
           break;
         case "TAG_LOST":
           setErrorRef.current({
-            eventReason: error.name,
-            errorDescription: error.message
+            error
           });
           break;
       }
     },
-    [choosenTool]
+    [navigationRef]
   );
 
   const handleCieSuccess = useCallback(
     (cieConsentUri: string) => {
       setReadingState(ReadingState.completed);
+      handleSendAssistanceLog(choosenTool, "authentication SUCCESS");
       trackLoginCieCardReadingSuccess();
 
       setTimeout(
@@ -344,7 +357,7 @@ const CieCardReaderScreen = () => {
           : WAIT_TIMEOUT_NAVIGATION
       );
     },
-    [navigation, isScreenReaderEnabled]
+    [choosenTool, navigation, isScreenReaderEnabled]
   );
 
   const startCie = useCallback(
@@ -362,15 +375,24 @@ const CieCardReaderScreen = () => {
 
       try {
         await CieManager.startReading(ciePin, cieAuthorizationUri);
-      } catch (error) {
-        const parsed = CieErrorSchema.safeParse(error);
-        handleCieError({
-          name: "GENERIC_ERROR",
-          message: parsed.success ? parsed.data.code : unknownToString(error)
+      } catch (e) {
+        const parsed = CieErrorSchema.safeParse(e);
+        const error: CieError = parsed.success
+          ? parsed.data
+          : {
+              code: "ERR_UNEXPECTED",
+              message: unknownToString(e)
+            };
+        setErrorRef.current({
+          error,
+          navigation: () =>
+            navigationRef.current.replace(
+              AUTHENTICATION_ROUTES.CIE_UNEXPECTED_ERROR
+            )
         });
       }
     },
-    [handleCieError, ciePin, cieAuthorizationUri]
+    [ciePin, cieAuthorizationUri]
   );
 
   // Mount: track screen view + start CIE reading

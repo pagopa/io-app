@@ -1,8 +1,10 @@
 import { triggerHaptic } from "@io-app/design-system";
 import {
+  CieError,
   CieErrorSchema,
   CieLogger,
   CieManager,
+  isNfcError,
   NfcError,
   NfcEvent
 } from "@io-app/expo-cie";
@@ -72,8 +74,10 @@ const safeDecodeURIComponent = (url: string): string => {
   }
 };
 
+export type CieFailure = CieError | NfcError;
+
 export type CieManagerState =
-  | { failure: NfcError; status: "failure" }
+  | { failure: CieFailure; status: "failure" }
   | { progress: number; status: "reading" }
   | { status: "idle" }
   | { status: "success" };
@@ -99,21 +103,33 @@ export const useCieManager: UseCieManager = ({ onSuccess }) => {
   const [state, setState] = useState<CieManagerState>({ status: "idle" });
 
   const commonErrorHandling = useCallback(
-    (error: NfcError, handler: () => void) => {
+    (error: CieFailure, handler: () => void) => {
       trackLoginCieCardReadingError(loginFlow);
+
+      const { reason, cieDescription } = isNfcError(error)
+        ? {
+            reason: error.name,
+            cieDescription:
+              error.message ?? cieErrorMessagesMap[error.name] ?? ""
+          }
+        : {
+            reason: error.code,
+            cieDescription: error.message
+          };
+
+      handleSendAssistanceLog(choosenTool, reason);
 
       dispatch(
         cieAuthenticationError({
-          reason: error.name,
-          cieDescription:
-            error.message ?? cieErrorMessagesMap[error.name] ?? "",
+          reason,
+          cieDescription,
           flow: loginFlow
         })
       );
       triggerHaptic("notificationError");
       handler();
     },
-    [dispatch, loginFlow]
+    [choosenTool, dispatch, loginFlow]
   );
 
   const handleError = useCallback(
@@ -128,20 +144,23 @@ export const useCieManager: UseCieManager = ({ onSuccess }) => {
         return;
       }
 
-      handleSendAssistanceLog(choosenTool, error.name);
-
       commonErrorHandling(error, () =>
         setState({ failure: error, status: "failure" })
       );
     },
-    [choosenTool, commonErrorHandling]
+    [commonErrorHandling]
   );
 
   const handleEvent = useCallback(
     (event: NfcEvent) => {
       handleSendAssistanceLog(choosenTool, event.name);
-
-      setState({ status: "reading", progress: event.progress });
+      // Once in failure, ignore late SDK events so they don't overwrite the error.
+      // A new reading resets the state to idle via startReading.
+      setState(prev =>
+        prev.status === "failure"
+          ? prev
+          : { status: "reading", progress: event.progress }
+      );
 
       // Trigger a light haptic feedback on the start of the reading
       // when the tag is discovered
@@ -189,13 +208,18 @@ export const useCieManager: UseCieManager = ({ onSuccess }) => {
         await CieManager.startReading(pin, authUrl);
       } catch (error) {
         const parsed = CieErrorSchema.safeParse(error);
-        handleError({
-          name: "GENERIC_ERROR",
-          message: parsed.success ? parsed.data.code : unknownToString(error)
-        });
+        const failure: CieError = parsed.success
+          ? parsed.data
+          : {
+              code: "ERR_UNEXPECTED",
+              message: unknownToString(error)
+            };
+        commonErrorHandling(failure, () =>
+          setState({ failure, status: "failure" })
+        );
       }
     },
-    [handleError, store]
+    [commonErrorHandling, store]
   );
 
   useEffect(() => {

@@ -408,6 +408,8 @@ jest.mock("@pagopa/io-react-native-iso18013", () => ({
 }));
 
 jest.mock("@io-app/expo-cie", () => ({
+  isNfcError: jest.requireActual("@io-app/expo-cie/src/manager/utils")
+    .isNfcError,
   CieManager: {
     addListener: jest.fn(() => jest.fn()),
     removeAllListeners: jest.fn(),

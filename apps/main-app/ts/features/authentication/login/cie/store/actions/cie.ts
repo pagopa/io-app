@@ -1,4 +1,4 @@
-import type { NfcError } from "@io-app/expo-cie";
+import type { CieError, NfcError } from "@io-app/expo-cie";
 
 /** Action types and action creator related to authentication by CIE */
 import {
@@ -24,10 +24,8 @@ export const nfcIsEnabled = createAsyncAction(
 export type CieAuthenticationErrorPayload = {
   cieDescription?: string;
   flow: LoginType;
-  reason: CieAuthenticationErrorReason;
+  reason: CieError["code"] | NfcError["name"];
 };
-
-export type CieAuthenticationErrorReason = "GENERIC" | NfcError["name"];
 
 export const cieAuthenticationError = createStandardAction(
   "CIE_AUTHENTICATION_ERROR"

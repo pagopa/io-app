@@ -163,13 +163,24 @@ describe("OneIdentityCieCardReaderFailure", () => {
   });
 
   it.each(["CANCELLED_BY_USER", "WRONG_CAN"] as const)(
-    "should render nothing when the failure is %s",
+    "should render the unexpected error screen when the failure is %s",
     name => {
-      const { toJSON } = render(
+      render(
         <OneIdentityCieCardReaderFailure failure={{ name }} {...actions} />
       );
 
-      expect(toJSON()).toBeNull();
+      expect(screen.getByTestId("CieUnexpectedErrorScreen")).toBeTruthy();
     }
   );
+
+  it("should render the unexpected error screen for a native module error", () => {
+    render(
+      <OneIdentityCieCardReaderFailure
+        failure={{ code: "INVALID_AUTH_URL", message: "Auth URL is invalid" }}
+        {...actions}
+      />
+    );
+
+    expect(screen.getByTestId("CieUnexpectedErrorScreen")).toBeTruthy();
+  });
 });

@@ -1,15 +1,12 @@
+import { NfcError } from "@io-app/expo-cie";
 import { Millisecond } from "@pagopa/ts-commons/lib/units";
 import I18n from "i18next";
-
-import { CieAuthenticationErrorReason } from "../../login/cie/store/actions";
 
 export const WAIT_TIMEOUT_NAVIGATION = 1700 as Millisecond;
 export const WAIT_TIMEOUT_NAVIGATION_ACCESSIBILITY = 5000 as Millisecond;
 export const accessibityTimeout = 100 as Millisecond;
 
-export const cieErrorMessagesMap: Partial<
-  Record<CieAuthenticationErrorReason, string>
-> = {
+export const cieErrorMessagesMap: Partial<Record<NfcError["name"], string>> = {
   AUTHENTICATION_ERROR: I18n.t("authentication.cie.card.error.generic"),
   APDU_ERROR: I18n.t("authentication.cie.nfc.apduNotSupported"),
   CARD_BLOCKED: I18n.t("authentication.cie.card.error.generic"),

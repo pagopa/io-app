@@ -12,10 +12,15 @@ import { useCieManager } from "../useCieManager";
 
 jest.mock("@io-app/expo-cie", () => {
   const { CieErrorSchema } = jest.requireActual("@io-app/expo-cie/src/errors");
+  const { isNfcError } = jest.requireActual(
+    "@io-app/expo-cie/src/manager/utils"
+  );
 
   return {
     CieErrorSchema,
+    isNfcError,
     CieLogger: { setLogMode: jest.fn() },
+    CieUtils: { isNfcEnabled: jest.fn(), openNfcSettings: jest.fn() },
     CieManager: {
       addListener: jest.fn(),
       setAlertMessage: jest.fn(),
@@ -187,7 +192,27 @@ describe("useCieManager", () => {
     );
   });
 
-  it("should replace the failure if a tag event arrives after TAG_LOST", async () => {
+  it("should keep the failure when ON_TAG_DISCOVERED_NOT_CIE arrives after NOT_A_CIE", async () => {
+    const { result } = setupTest();
+
+    await act(async () => {
+      await result.current.startReading("12345678", "https://auth.example.com");
+    });
+
+    act(() => {
+      emitError({ name: "NOT_A_CIE" });
+    });
+    act(() => {
+      emitEvent({ name: "ON_TAG_DISCOVERED_NOT_CIE", progress: 0.04 });
+    });
+
+    expect(result.current.state).toEqual({
+      status: "failure",
+      failure: { name: "NOT_A_CIE" }
+    });
+  });
+
+  it("should keep the failure if a tag event arrives after TAG_LOST", async () => {
     const { result } = setupTest();
 
     await act(async () => {
@@ -202,8 +227,8 @@ describe("useCieManager", () => {
     });
 
     expect(result.current.state).toEqual({
-      status: "reading",
-      progress: 0.2
+      status: "failure",
+      failure: { name: "TAG_LOST" }
     });
     expect(mockedCieManager.stopReading).toHaveBeenCalledTimes(1);
     expect(mockedCieManager.startReading).toHaveBeenCalledTimes(1);
@@ -340,16 +365,19 @@ describe("useCieManager", () => {
     {
       name: "a native module error",
       rejection: { code: "INVALID_AUTH_URL", message: "Auth URL is invalid" },
-      message: "INVALID_AUTH_URL"
+      failure: { code: "INVALID_AUTH_URL", message: "Auth URL is invalid" }
     },
     {
       name: "an unexpected rejection",
       rejection: new Error("boom"),
-      message: expect.stringContaining("boom")
+      failure: {
+        code: "ERR_UNEXPECTED",
+        message: expect.stringContaining("boom")
+      }
     }
   ])(
     "should set a generic failure when starting the reading fails with $name",
-    async ({ rejection, message }) => {
+    async ({ rejection, failure }) => {
       mockedCieManager.startReading.mockRejectedValueOnce(rejection);
 
       const { result } = setupTest();
@@ -363,7 +391,7 @@ describe("useCieManager", () => {
 
       expect(result.current.state).toEqual({
         status: "failure",
-        failure: { name: "GENERIC_ERROR", message }
+        failure
       });
     }
   );
