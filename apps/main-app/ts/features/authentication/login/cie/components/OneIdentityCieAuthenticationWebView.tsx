@@ -93,11 +93,8 @@ export const OneIdentityCieAuthenticationWebView = ({
 
   const handleFailure = useCallback((failure: LoginFailure) => {
     setWebViewState({ status: "failure", failure });
-    // WebView failures are already tracked by `handleWebViewError`: tracking them
-    // here too would double `SPID_ERROR`
-    if (failure.kind !== "webViewHttp" && failure.kind !== "webViewNative") {
-      trackLoginError("cie", new Error(getLoginFailureReason(failure)));
-    }
+
+    trackLoginError("cie", new Error(getLoginFailureReason(failure)));
   }, []);
 
   const {
@@ -165,7 +162,6 @@ export const OneIdentityCieAuthenticationWebView = ({
 
   const handleWebViewError = useCallback(
     (event: WebViewErrorEvent | WebViewHttpErrorEvent): void => {
-      trackLoginError("cie", event);
       handleFailure(getWebViewFailure(event));
     },
     [handleFailure]

@@ -537,7 +537,8 @@ describe("OneIdentityCieAuthenticationWebView", () => {
             description: "net::ERR_INTERNET_DISCONNECTED",
             url: "https://example.com/error?token=secret"
           }
-        }
+        },
+        expectedReason: "WebView error -2 on example.com"
       },
       {
         name: "an HTTP error",
@@ -552,11 +553,12 @@ describe("OneIdentityCieAuthenticationWebView", () => {
             statusCode: 500,
             url: "https://example.com/error?token=secret"
           }
-        }
+        },
+        expectedReason: "WebView HTTP error 500 on example.com"
       }
     ])(
-      "should set the failure and track $name only once, from its event",
-      ({ event, nativeEvent, expectedFailure }) => {
+      "should set the failure and track $name only once, without its URL",
+      ({ event, nativeEvent, expectedFailure, expectedReason }) => {
         jest.spyOn(utilsAnalytics, "trackLoginError").mockImplementation();
         mockUseOneIdentityLoginSource();
 
@@ -573,9 +575,10 @@ describe("OneIdentityCieAuthenticationWebView", () => {
 
         expect(mockUseDebugInfo).toHaveBeenLastCalledWith(expectedFailure);
         expect(utilsAnalytics.trackLoginError).toHaveBeenCalledTimes(1);
-        expect(utilsAnalytics.trackLoginError).toHaveBeenCalledWith("cie", {
-          nativeEvent
-        });
+        expect(utilsAnalytics.trackLoginError).toHaveBeenCalledWith(
+          "cie",
+          new Error(expectedReason)
+        );
       }
     );
   });
