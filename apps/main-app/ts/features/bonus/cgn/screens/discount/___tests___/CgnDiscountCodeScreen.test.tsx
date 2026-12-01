@@ -183,14 +183,14 @@ describe("CgnDiscountCodeScreen", () => {
     ).toBeUndefined();
   });
 
-  it("should show a newly generated valid code immediately", () => {
+  it("should show a renewed code that repeats the expired six-digit code", () => {
     const expiredOtp = {
       code: "123456" as OtpCode,
       expires_at: new Date(),
       ttl: 0
     };
     const validOtp = {
-      code: "654321" as OtpCode,
+      code: "123456" as OtpCode,
       expires_at: new Date(Date.now() + 60_000),
       ttl: 60
     };
@@ -215,8 +215,11 @@ describe("CgnDiscountCodeScreen", () => {
       store
     );
 
+    expect(component.getByTestId("expired-screen")).toBeTruthy();
+    fireEvent.press(component.getByTestId("generate-button"));
+
     act(() => {
-      store.dispatch(setMerchantDiscountCode(validOtp.code));
+      store.dispatch(setMerchantDiscountCode("NEW-CODE"));
       store.dispatch(cgnGenerateOtp.success(validOtp));
     });
 
