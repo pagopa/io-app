@@ -32,6 +32,13 @@ import {
 
 // Screen view events
 
+export const trackItwActivationModalDialog = () => {
+  void mixpanelTrack(
+    ITW_SCREENVIEW_EVENTS.ITW_ACTIVATION_MODAL_DIALOG,
+    buildEventProperties("UX", "screen_view")
+  );
+};
+
 export const trackItwBannerVisualized = (
   properties: TrackItwBannerProperties
 ) => {
@@ -96,6 +103,13 @@ export const trackItwDiscoveryBanner = (
   );
 };
 
+export const trackItwDiscoveryNewUser = () => {
+  void mixpanelTrack(
+    ITW_SCREENVIEW_EVENTS.ITW_DISCOVERY_NEW_USER,
+    buildEventProperties("UX", "screen_view")
+  );
+};
+
 export const trackItwSurveyRequest = (properties: TrackQualtricsSurvey) => {
   void mixpanelTrack(
     ITW_SCREENVIEW_EVENTS.SURVEY_REQUEST,
@@ -111,6 +125,20 @@ export const trackItwSettings = () => {
 };
 
 // Actions events
+
+export const trackItwActivationModalDialogActivationStart = () => {
+  void mixpanelTrack(
+    ITW_ACTIONS_EVENTS.ITW_ACTIVATION_MODAL_DIALOG_ACTIVATION_START,
+    buildEventProperties("UX", "action")
+  );
+};
+
+export const trackItwActivationModalDialogDismissed = () => {
+  void mixpanelTrack(
+    ITW_ACTIONS_EVENTS.ITW_ACTIVATION_MODAL_DIALOG_DISMISSED,
+    buildEventProperties("UX", "action")
+  );
+};
 
 export const trackItwBannerTap = (properties: TrackItwBannerProperties) => {
   void mixpanelTrack(

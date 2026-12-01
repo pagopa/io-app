@@ -4,6 +4,7 @@ import { watchMessagesSaga } from "..";
 import { logoutSuccess } from "../../../authentication/common/store/actions";
 import { clearCache } from "../../../settings/common/store/actions";
 import {
+  addCalendarEventRequest,
   downloadAttachment,
   getMessageDataAction,
   loadMessageById,
@@ -20,11 +21,13 @@ import {
 import { startProcessingMessageArchivingAction } from "../../store/actions/archiving";
 import { retrievingDataPreconditionStatusAction } from "../../store/actions/preconditions";
 import { retryDataAfterFastLoginSessionExpirationSelector } from "../../store/reducers/messageGetStatus";
+import { handleAddCalendarEvent } from "../handleAddCalendarEvent";
 import {
   handleClearAllAttachments,
   handleClearAttachment
 } from "../handleClearAttachments";
 import { handleDownloadAttachment } from "../handleDownloadAttachment";
+import { handleInterruptedMessageListRequests } from "../handleInterruptedMessageListRequests";
 import { handleLoadMessageById } from "../handleLoadMessageById";
 import { handleLoadMessageData } from "../handleLoadMessageData";
 import { handleLoadMessageDetails } from "../handleLoadMessageDetails";
@@ -91,7 +94,11 @@ describe("watchMessagesSaga", () => {
       .next()
       .takeLatest(getMessageDataAction.request, handleLoadMessageData)
       .next()
+      .takeLeading(addCalendarEventRequest, handleAddCalendarEvent)
+      .next()
       .put(setMessageSagasRegisteredAction())
+      .next()
+      .call(handleInterruptedMessageListRequests)
       .next()
       .select(retryDataAfterFastLoginSessionExpirationSelector)
       .next(undefined) // Simulate no retry data
@@ -153,7 +160,11 @@ describe("watchMessagesSaga", () => {
       .next()
       .takeLatest(getMessageDataAction.request, handleLoadMessageData)
       .next()
+      .takeLeading(addCalendarEventRequest, handleAddCalendarEvent)
+      .next()
       .put(setMessageSagasRegisteredAction())
+      .next()
+      .call(handleInterruptedMessageListRequests)
       .next()
       .select(retryDataAfterFastLoginSessionExpirationSelector)
       .next(retryData) // Simulate retry data is present

@@ -1,22 +1,20 @@
 import {
   IOColorMode,
   IOColorPalette,
-  IOColorTheme
+  IOColorTheme,
+  withAlpha
 } from "@io-app/design-system";
 
 /**
- * Tour colors of a mode. Read the current mode's with
+ * Guided tour colors of a mode. Read the current mode's with
  * `useFeatureColors(tourColors)`
  */
-export const tourColors = (s: IOColorTheme, mode: IOColorMode) => {
-  const isDark = mode === "dark";
-  return {
-    /** Dots of the tooltip's step indicator */
-    stepIndicator: {
-      active: s.foreground.accent,
-      inactive: isDark
-        ? IOColorPalette.greyscale[450]
-        : IOColorPalette.greyscale[650]
-    }
-  };
-};
+export const tourColors = (_: IOColorTheme, mode: IOColorMode) => ({
+  /** Backdrop dimming the screen around the cutout */
+  overlay: {
+    background:
+      mode === "dark"
+        ? withAlpha(IOColorPalette.greyscale.black, 0.9)
+        : withAlpha(IOColorPalette.greyscale.black, 0.5)
+  }
+});

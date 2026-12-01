@@ -54,6 +54,13 @@ export const isItwFeedbackBannerEnabledSelector = createSelector(
   ({ feedback_banner_visible }) => feedback_banner_visible ?? false
 );
 
+/** Return whether the IT Wallet credential upgrade banner is remotely enabled. */
+export const isItwUpgradeCredentialsBannerEnabledSelector = createSelector(
+  itwRemoteConfigSelector,
+  ({ upgrade_credentials_banner_visible }) =>
+    upgrade_credentials_banner_visible ?? false
+);
+
 /**
  * Return whether the Wallet activation is disabled. This is purely a "cosmetic"
  * configuration to disable UI elements, it does not disable the entire IT
@@ -149,6 +156,24 @@ export const isItwProximityNfcMinAppVersionSupportedSelector = createSelector(
     }
 
     const version = proximity_nfc?.min_app_version;
+    if (!version) {
+      return false;
+    }
+    return isVersionSupported(
+      Platform.OS === "ios" ? version.ios : version.android,
+      getAppVersion()
+    );
+  }
+);
+
+/**
+ * Returns whether the current app version meets the minimum required to show
+ * the IT-Wallet What's New (login engagement) screen.
+ */
+export const isItwWhatsNewMinAppVersionSupportedSelector = createSelector(
+  itwRemoteConfigSelector,
+  ({ whats_new }): boolean => {
+    const version = whats_new?.min_app_version;
     if (!version) {
       return false;
     }

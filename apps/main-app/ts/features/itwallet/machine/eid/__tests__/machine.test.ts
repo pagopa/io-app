@@ -14,6 +14,7 @@ import {
 import { applicationChangeState } from "../../../../../store/actions/application";
 import { appReducer } from "../../../../../store/reducers";
 import { idps } from "../../../../../utils/idps";
+import * as itwIoWallet from "../../../common/utils/itwIoWallet";
 import { ItwStoredCredentialsMocks } from "../../../common/utils/itwMocksUtils";
 import {
   CredentialAccessToken,
@@ -1278,6 +1279,47 @@ describe("itwEidIssuanceMachine", () => {
       actor.stop();
     }
   );
+
+  // SIW-4909: IT-Wallet (L3) reissuance has no result screen
+  test.each([
+    {
+      name: "goes back to the wallet after an IT-Wallet (L3) reissuance",
+      level: "l3" as const,
+      expectWallet: true
+    },
+    {
+      name: "shows the result screen after a Documenti su IO (L2) reissuance",
+      level: "l2" as const,
+      expectWallet: false
+    }
+  ])("$name", async ({ level, expectWallet }) => {
+    const initialSnapshot: MachineSnapshot = createActor(
+      itwEidIssuanceMachine,
+      { input: { deps: T_DEPS } }
+    ).getSnapshot();
+
+    const snapshot: MachineSnapshot = _.merge(undefined, initialSnapshot, {
+      value: { Issuance: "DisplayingPreview" },
+      context: {
+        mode: "reissuance",
+        level,
+        eid: T_EID_REQUEST_OUTPUT.credential
+      }
+    } as MachineSnapshot);
+
+    const actor = createActor(mockedMachine, {
+      snapshot,
+      input: { deps: T_DEPS }
+    });
+    actor.start();
+    actor.send({ type: "add-to-wallet" });
+
+    await waitForActor(actor, snap => snap.matches("Success"));
+
+    expect(navigateToWallet).toHaveBeenCalledTimes(expectWallet ? 1 : 0);
+    expect(navigateToSuccessScreen).toHaveBeenCalledTimes(expectWallet ? 0 : 1);
+    actor.stop();
+  });
 
   it("Should store banner data on entering Success when EID activation was triggered by a credential request", async () => {
     storeEidCredentialActor.mockResolvedValue(undefined);
@@ -3543,5 +3585,38 @@ describe("itwEidIssuanceMachine credential trigger", () => {
     });
 
     expect(actor.getSnapshot().context.credentialOfferUri).toBe(expected);
+  });
+
+  test.each([
+    {
+      name: "keeps the offer when the SDK supports credential offers",
+      isSupported: true,
+      expected: T_CREDENTIAL_OFFER_URI
+    },
+    {
+      name: "drops the offer when the SDK does not support credential offers",
+      isSupported: false,
+      expected: undefined
+    }
+  ])("$name", ({ isSupported, expected }) => {
+    const getIoWalletSpy = jest
+      .spyOn(itwIoWallet, "getIoWallet")
+      .mockReturnValue({ CredentialsOffer: { isSupported } } as never);
+
+    const actor = createActor(mockedMachine, { input: { deps: T_DEPS } });
+    actor.start();
+
+    actor.send({
+      type: "start",
+      mode: "issuance",
+      level: "l3",
+      credentialType: "MDL",
+      credentialOfferUri: T_CREDENTIAL_OFFER_URI
+    });
+
+    expect(getIoWalletSpy).toHaveBeenCalledWith("1.4.6");
+    expect(actor.getSnapshot().context.credentialOfferUri).toBe(expected);
+
+    getIoWalletSpy.mockRestore();
   });
 });
