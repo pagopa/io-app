@@ -344,7 +344,8 @@ exports[`ItwWalletReadyBanner should render the expected banner when isItWallet 
                           }
                           accessible={false}
                           collapsable={false}
-                          focusable={true}
+                          focusable={false}
+                          importantForAccessibility="no"
                           onBlur={[Function]}
                           onClick={[Function]}
                           onFocus={[Function]}
@@ -413,70 +414,79 @@ exports[`ItwWalletReadyBanner should render the expected banner when isItWallet 
                             }
                           >
                             <View
-                              accessibilityLabel="È tutto pronto! Ora puoi aggiungere il primo documento al Portafoglio di IO. Aggiungi documento"
-                              accessibilityRole="button"
-                              accessible={true}
                               style={
                                 {
                                   "alignSelf": "center",
                                   "flex": 1,
-                                  "gap": 12,
+                                  "gap": 4,
                                 }
                               }
                             >
                               <View
+                                accessibilityLabel="È tutto pronto! Ora puoi aggiungere il primo documento al Portafoglio di IO."
+                                accessibilityRole="text"
+                                accessible={true}
                                 style={
                                   {
-                                    "display": "flex",
-                                    "flexDirection": "column",
                                     "gap": 4,
                                   }
                                 }
                               >
-                                <Text
-                                  allowFontScaling={true}
-                                  dynamicTypeRamp="headline"
-                                  maxFontSizeMultiplier={1.5}
+                                <View
                                   style={
-                                    [
-                                      {},
-                                      {
-                                        "color": "#2B2E38",
-                                        "fontFamily": "Titillio",
-                                        "fontSize": 16,
-                                        "fontStyle": "normal",
-                                        "fontWeight": "600",
-                                        "lineHeight": 24,
-                                      },
-                                    ]
+                                    {
+                                      "display": "flex",
+                                      "flexDirection": "column",
+                                      "gap": 4,
+                                    }
                                   }
                                 >
-                                  È tutto pronto!
-                                </Text>
-                                <Text
-                                  allowFontScaling={true}
-                                  dynamicTypeRamp="footnote"
-                                  maxFontSizeMultiplier={1.5}
-                                  style={
-                                    [
-                                      {},
-                                      {
-                                        "color": "#555C70",
-                                        "fontFamily": "Titillio",
-                                        "fontSize": 14,
-                                        "fontStyle": "normal",
-                                        "fontWeight": "400",
-                                        "lineHeight": 21,
-                                      },
-                                    ]
-                                  }
-                                >
-                                  Ora puoi aggiungere il primo documento al Portafoglio di IO.
-                                </Text>
+                                  <Text
+                                    accessible={false}
+                                    allowFontScaling={true}
+                                    dynamicTypeRamp="headline"
+                                    maxFontSizeMultiplier={1.5}
+                                    style={
+                                      [
+                                        {},
+                                        {
+                                          "color": "#2B2E38",
+                                          "fontFamily": "Titillio",
+                                          "fontSize": 16,
+                                          "fontStyle": "normal",
+                                          "fontWeight": "600",
+                                          "lineHeight": 24,
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    È tutto pronto!
+                                  </Text>
+                                  <Text
+                                    accessible={false}
+                                    allowFontScaling={true}
+                                    dynamicTypeRamp="footnote"
+                                    maxFontSizeMultiplier={1.5}
+                                    style={
+                                      [
+                                        {},
+                                        {
+                                          "color": "#555C70",
+                                          "fontFamily": "Titillio",
+                                          "fontSize": 14,
+                                          "fontStyle": "normal",
+                                          "fontWeight": "400",
+                                          "lineHeight": 21,
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    Ora puoi aggiungere il primo documento al Portafoglio di IO.
+                                  </Text>
+                                </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={true}
-                                accessibilityLabel="Aggiungi documento"
+                                accessibilityLabel="Completa il portafoglio"
                                 accessibilityRole="button"
                                 accessibilityState={
                                   {
@@ -498,7 +508,6 @@ exports[`ItwWalletReadyBanner should render the expected banner when isItWallet 
                                 accessible={true}
                                 collapsable={false}
                                 focusable={true}
-                                importantForAccessibility="no-hide-descendants"
                                 onBlur={[Function]}
                                 onClick={[Function]}
                                 onFocus={[Function]}
@@ -508,7 +517,6 @@ exports[`ItwWalletReadyBanner should render the expected banner when isItWallet 
                                 onResponderTerminate={[Function]}
                                 onResponderTerminationRequest={[Function]}
                                 onStartShouldSetResponder={[Function]}
-                                pointerEvents="none"
                               >
                                 <Text
                                   accessibilityElementsHidden={true}
@@ -532,7 +540,7 @@ exports[`ItwWalletReadyBanner should render the expected banner when isItWallet 
                                     ]
                                   }
                                 >
-                                  Aggiungi documento
+                                  Completa il portafoglio
                                 </Text>
                               </View>
                             </View>
@@ -1060,8 +1068,8 @@ exports[`ItwWalletReadyBanner should render the expected banner when isItWallet 
                       <View
                         style={
                           {
+                            "marginBottom": 16,
                             "marginHorizontal": 0,
-                            "marginTop": 16,
                           }
                         }
                       >
@@ -1085,7 +1093,8 @@ exports[`ItwWalletReadyBanner should render the expected banner when isItWallet 
                           }
                           accessible={false}
                           collapsable={false}
-                          focusable={true}
+                          focusable={false}
+                          importantForAccessibility="no"
                           onBlur={[Function]}
                           onClick={[Function]}
                           onFocus={[Function]}
@@ -1154,70 +1163,79 @@ exports[`ItwWalletReadyBanner should render the expected banner when isItWallet 
                             }
                           >
                             <View
-                              accessibilityLabel="Aggiungi il tuo primo documento Ti bastano pochi secondi per avere i tuoi documenti personali sempre a portata di mano! Aggiungi documento"
-                              accessibilityRole="button"
-                              accessible={true}
                               style={
                                 {
                                   "alignSelf": "center",
                                   "flex": 1,
-                                  "gap": 12,
+                                  "gap": 4,
                                 }
                               }
                             >
                               <View
+                                accessibilityLabel="Ottieni il massimo dal tuo portafoglio IT-⁠Wallet Arricchiscilo con i nuovi documenti disponibili per averli sempre a portata di mano!"
+                                accessibilityRole="text"
+                                accessible={true}
                                 style={
                                   {
-                                    "display": "flex",
-                                    "flexDirection": "column",
                                     "gap": 4,
                                   }
                                 }
                               >
-                                <Text
-                                  allowFontScaling={true}
-                                  dynamicTypeRamp="headline"
-                                  maxFontSizeMultiplier={1.5}
+                                <View
                                   style={
-                                    [
-                                      {},
-                                      {
-                                        "color": "#2B2E38",
-                                        "fontFamily": "Titillio",
-                                        "fontSize": 16,
-                                        "fontStyle": "normal",
-                                        "fontWeight": "600",
-                                        "lineHeight": 24,
-                                      },
-                                    ]
+                                    {
+                                      "display": "flex",
+                                      "flexDirection": "column",
+                                      "gap": 4,
+                                    }
                                   }
                                 >
-                                  Aggiungi il tuo primo documento
-                                </Text>
-                                <Text
-                                  allowFontScaling={true}
-                                  dynamicTypeRamp="footnote"
-                                  maxFontSizeMultiplier={1.5}
-                                  style={
-                                    [
-                                      {},
-                                      {
-                                        "color": "#555C70",
-                                        "fontFamily": "Titillio",
-                                        "fontSize": 14,
-                                        "fontStyle": "normal",
-                                        "fontWeight": "400",
-                                        "lineHeight": 21,
-                                      },
-                                    ]
-                                  }
-                                >
-                                  Ti bastano pochi secondi per avere i tuoi documenti personali sempre a portata di mano!
-                                </Text>
+                                  <Text
+                                    accessible={false}
+                                    allowFontScaling={true}
+                                    dynamicTypeRamp="headline"
+                                    maxFontSizeMultiplier={1.5}
+                                    style={
+                                      [
+                                        {},
+                                        {
+                                          "color": "#2B2E38",
+                                          "fontFamily": "Titillio",
+                                          "fontSize": 16,
+                                          "fontStyle": "normal",
+                                          "fontWeight": "600",
+                                          "lineHeight": 24,
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    Ottieni il massimo dal tuo portafoglio IT-⁠Wallet
+                                  </Text>
+                                  <Text
+                                    accessible={false}
+                                    allowFontScaling={true}
+                                    dynamicTypeRamp="footnote"
+                                    maxFontSizeMultiplier={1.5}
+                                    style={
+                                      [
+                                        {},
+                                        {
+                                          "color": "#555C70",
+                                          "fontFamily": "Titillio",
+                                          "fontSize": 14,
+                                          "fontStyle": "normal",
+                                          "fontWeight": "400",
+                                          "lineHeight": 21,
+                                        },
+                                      ]
+                                    }
+                                  >
+                                    Arricchiscilo con i nuovi documenti disponibili per averli sempre a portata di mano!
+                                  </Text>
+                                </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={true}
-                                accessibilityLabel="Aggiungi documento"
+                                accessibilityLabel="Completa il portafoglio"
                                 accessibilityRole="button"
                                 accessibilityState={
                                   {
@@ -1239,7 +1257,6 @@ exports[`ItwWalletReadyBanner should render the expected banner when isItWallet 
                                 accessible={true}
                                 collapsable={false}
                                 focusable={true}
-                                importantForAccessibility="no-hide-descendants"
                                 onBlur={[Function]}
                                 onClick={[Function]}
                                 onFocus={[Function]}
@@ -1249,7 +1266,6 @@ exports[`ItwWalletReadyBanner should render the expected banner when isItWallet 
                                 onResponderTerminate={[Function]}
                                 onResponderTerminationRequest={[Function]}
                                 onStartShouldSetResponder={[Function]}
-                                pointerEvents="none"
                               >
                                 <Text
                                   accessibilityElementsHidden={true}
@@ -1273,7 +1289,7 @@ exports[`ItwWalletReadyBanner should render the expected banner when isItWallet 
                                     ]
                                   }
                                 >
-                                  Aggiungi documento
+                                  Completa il portafoglio
                                 </Text>
                               </View>
                             </View>

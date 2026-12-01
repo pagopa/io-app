@@ -2,7 +2,7 @@ import { ListItemHeader } from "@io-app/design-system";
 import { within } from "@testing-library/react-native";
 import I18n from "i18next";
 import _ from "lodash";
-import { Alert } from "react-native";
+import { AccessibilityInfo, Alert } from "react-native";
 import configureMockStore from "redux-mock-store";
 
 import ROUTES from "../../../../navigation/routes";
@@ -245,6 +245,52 @@ describe("WalletCardsContainer", () => {
       }
     }
   );
+
+  it("should render the activation success feedback banner below the IT-Wallet cards", () => {
+    jest
+      .spyOn(walletSelectors, "shouldRenderWalletLoadingStateSelector")
+      .mockImplementation(() => false);
+    jest
+      .spyOn(walletSelectors, "shouldRenderWalletEmptyStateSelector")
+      .mockImplementation(() => false);
+    jest
+      .spyOn(walletSelectors, "shouldRenderItwCardsContainerSelector")
+      .mockImplementation(() => true);
+    jest
+      .spyOn(walletSelectors, "selectWalletOtherCards")
+      .mockImplementation(() => [T_CARDS["1"]]);
+    jest
+      .spyOn(
+        itwBannersSelectors,
+        "itwIsActivationSuccessFeedbackBannerVisibleSelector"
+      )
+      .mockImplementation(() => true);
+    jest
+      .spyOn(
+        itwPreferencesSelectors,
+        "itwWalletActivationFeedbackBannerDataSelector"
+      )
+      .mockImplementation(() => ({
+        authMethod: "spid",
+        docStatus: "not_active"
+      }));
+
+    const sectionTestIDs = [
+      "itwWalletCardsSectionTestID",
+      "itwActivationSuccessFeedbackBannerTestID",
+      "otherWalletCardsSectionTestID"
+    ];
+    const { UNSAFE_root } = renderComponent(<WalletCardsContainer />);
+    const renderedOrder = _.uniq(
+      UNSAFE_root.findAll(
+        node =>
+          typeof node.type === "string" &&
+          sectionTestIDs.includes(node.props.testID)
+      ).map(node => node.props.testID)
+    );
+
+    expect(renderedOrder).toEqual(sectionTestIDs);
+  });
 });
 
 describe("ItwWalletCardsContainer", () => {
@@ -260,31 +306,68 @@ describe("ItwWalletCardsContainer", () => {
     expect(queryByTestId("itwWalletReadyBannerTestID")).toBeNull();
   });
 
-  it("should render the wallet ready banner", () => {
-    jest
-      .spyOn(itwLifecycleSelectors, "itwLifecycleIsValidSelector")
-      .mockReturnValue(true);
+  it.each([
+    { name: "upgrade banner visible", upgradeVisible: true },
+    { name: "upgrade banner hidden", upgradeVisible: false }
+  ])(
+    "prioritizes the IT-Wallet upgrade banner when $name",
+    ({ upgradeVisible }) => {
+      jest
+        .spyOn(AccessibilityInfo, "isReduceMotionEnabled")
+        .mockResolvedValue(true);
+      jest
+        .spyOn(itwLifecycleSelectors, "itwLifecycleIsValidSelector")
+        .mockReturnValue(true);
 
-    jest
-      .spyOn(itwUpgradeSelectors, "itwShouldRenderUpgradeBannerSelector")
-      .mockReturnValue(true);
+      jest
+        .spyOn(itwLifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
+        .mockReturnValue(false);
 
-    jest
-      .spyOn(itwSelectors, "itwShouldRenderWalletReadyBannerSelector")
-      .mockReturnValue(true);
+      jest
+        .spyOn(itwUpgradeSelectors, "itwShouldRenderUpgradeBannerSelector")
+        .mockReturnValue(upgradeVisible);
 
-    jest
-      .spyOn(walletSelectors, "shouldRenderItwCardsContainerSelector")
-      .mockReturnValue(true);
+      jest
+        .spyOn(
+          itwUpgradeSelectors,
+          "itwShouldRenderNonDismissibleUpgradeBannerSelector"
+        )
+        .mockReturnValue(false);
 
-    jest
-      .spyOn(walletSelectors, "selectWalletCardsByCategory")
-      .mockReturnValue([]);
+      jest
+        .spyOn(itwSelectors, "shouldRenderDocSuIOEngagementBannerSelector")
+        .mockReturnValue(false);
 
-    const { queryByTestId } = renderComponent(<ItwWalletCardsContainer />);
+      jest
+        .spyOn(itwSelectors, "itwShouldRenderWalletReadyBannerSelector")
+        .mockReturnValue(true);
 
-    expect(queryByTestId("itwWalletReadyBannerTestID")).not.toBeNull();
-  });
+      jest
+        .spyOn(itwWalletInstanceSelectors, "itwIsRemotelyActiveSelector")
+        .mockReturnValue(false);
+
+      jest
+        .spyOn(itwCredentialsSelectors, "itwIsWalletEmptySelector")
+        .mockReturnValue(true);
+
+      jest
+        .spyOn(walletSelectors, "shouldRenderItwCardsContainerSelector")
+        .mockReturnValue(true);
+
+      jest
+        .spyOn(walletSelectors, "selectWalletCardsByCategory")
+        .mockReturnValue([]);
+
+      const { queryByTestId } = renderComponent(<ItwWalletCardsContainer />);
+
+      expect(
+        queryByTestId("itwEngagementBannerActionButtonTestID") !== null
+      ).toBe(upgradeVisible);
+      expect(queryByTestId("itwWalletReadyBannerTestID") !== null).toBe(
+        !upgradeVisible
+      );
+    }
+  );
 
   it("should render the L2 engagement banner and hide the wallet ready banner", () => {
     jest
@@ -296,7 +379,7 @@ describe("ItwWalletCardsContainer", () => {
       .mockReturnValue(true);
 
     const l2BannerSpy = jest
-      .spyOn(itwSelectors, "itwShouldRenderL2EngagementBannerSelector")
+      .spyOn(itwSelectors, "shouldRenderDocSuIOEngagementBannerSelector")
       .mockReturnValue(true);
 
     jest
@@ -388,6 +471,44 @@ describe("ItwWalletCardsContainer", () => {
     expect(queryByTestId("walletCardsCategoryItwHeaderTestID")).toBeNull();
 
     newItWalletSpy.mockRestore();
+  });
+
+  it("should render the wallet ready banner above the IT-Wallet ID card", () => {
+    jest
+      .spyOn(walletSelectors, "shouldRenderItwCardsContainerSelector")
+      .mockReturnValue(true);
+    jest
+      .spyOn(itwSelectors, "itwShouldRenderNewItWalletSelector")
+      .mockReturnValue(true);
+    jest
+      .spyOn(itwSelectors, "itwShouldRenderWalletReadyBannerSelector")
+      .mockReturnValue(true);
+    jest
+      .spyOn(itwSelectors, "shouldRenderDocSuIOEngagementBannerSelector")
+      .mockReturnValue(false);
+    jest
+      .spyOn(itwUpgradeSelectors, "itwShouldRenderUpgradeBannerSelector")
+      .mockReturnValue(false);
+    jest
+      .spyOn(walletSelectors, "selectWalletCardsByCategory")
+      .mockReturnValue([]);
+
+    // Documenti header → wallet ready banner → IT-Wallet ID card
+    const expectedOrder = [
+      "walletCardsCategoryItwIdCardHeaderTestID",
+      "itwWalletReadyBannerTestID",
+      "itwWalletIdCardTestID"
+    ];
+    const { UNSAFE_root } = renderComponent(<ItwWalletCardsContainer />);
+    const renderedOrder = _.uniq(
+      UNSAFE_root.findAll(
+        node =>
+          typeof node.type === "string" &&
+          expectedOrder.includes(node.props.testID)
+      ).map(node => node.props.testID)
+    );
+
+    expect(renderedOrder).toEqual(expectedOrder);
   });
 
   it.each([
