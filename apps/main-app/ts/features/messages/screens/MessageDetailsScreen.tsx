@@ -27,6 +27,7 @@ import { MessageDetailsFooter } from "../components/MessageDetail/MessageDetails
 import { MessageDetailsHeader } from "../components/MessageDetail/MessageDetailsHeader";
 import { MessageDetailsPayment } from "../components/MessageDetail/MessageDetailsPayment";
 import { MessageDetailsReminder } from "../components/MessageDetail/MessageDetailsReminder";
+import { MessageGreenPassContent } from "../components/MessageDetail/MessageGreenPassContent";
 import { MessageLoader } from "../components/MessageDetail/MessageLoader";
 import { RemoteContentBanner } from "../components/MessageDetail/RemoteContentBanner";
 import { StandardMessageSurveyBanner } from "../components/MessageSurveyBanner";
@@ -48,7 +49,6 @@ import {
   messageTitleSelector
 } from "../store/reducers/thirdPartyById";
 import { getMessageCTAs } from "../utils/ctas";
-import { MessageGreenPassContent } from "./MessageGreenPassScreen";
 
 const styles = StyleSheet.create({
   scrollContentContainer: {
@@ -241,7 +241,6 @@ export const MessageDetailsScreen = ({ route }: MessageDetailsScreenProps) => {
   return (
     <MessageLoader fromNotification={fromNotification} messageId={messageId}>
       {({ isLegacyGreenPass, serviceId }) =>
-        // Messages opened from push notifications can be legacy green passes
         isLegacyGreenPass ? (
           <MessageGreenPassContent />
         ) : (

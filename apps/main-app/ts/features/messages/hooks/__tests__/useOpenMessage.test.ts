@@ -4,7 +4,6 @@ import { TagEnum as PaymentTagEnum } from "@io-app/api-types/generated/definitio
 import { TagEnum as PNTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryPN";
 import { renderHook } from "@testing-library/react-native";
 
-import * as MIXPANEL from "../../../../mixpanel";
 import PN_ROUTES from "../../../pn/navigation/routes";
 import { MESSAGES_ROUTES } from "../../navigation/routes";
 import { useOpenMessage } from "../useOpenMessage";
@@ -47,10 +46,7 @@ const scenarios: ReadonlyArray<Scenario> = [
   {
     name: "a green pass",
     categoryTag: BaseTagEnum.EU_COVID_CERT,
-    expectedParams: {
-      screen: MESSAGES_ROUTES.MESSAGE_GREEN_PASS,
-      params: { messageId: MESSAGE_ID, fromNotification: false }
-    }
+    expectedParams: standardParams
   },
   {
     name: "a SEND message",
@@ -88,20 +84,4 @@ describe("useOpenMessage", () => {
       );
     }
   );
-
-  it("should track the message router screen before opening the message", () => {
-    const spiedMixpanelTrack = jest
-      .spyOn(MIXPANEL, "mixpanelTrack")
-      .mockImplementation(() => undefined);
-    const { result } = renderHook(useOpenMessage);
-
-    result.current(MESSAGE_ID, BaseTagEnum.GENERIC);
-
-    expect(spiedMixpanelTrack).toHaveBeenCalledWith("SCREEN_CHANGE", {
-      SCREEN_NAME: "MESSAGE_ROUTER"
-    });
-    expect(spiedMixpanelTrack.mock.invocationCallOrder[0]).toBeLessThan(
-      mockNavigate.mock.invocationCallOrder[0]
-    );
-  });
 });

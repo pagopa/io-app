@@ -8,7 +8,6 @@ import { PaidPaymentScreen } from "../../pn/screens/PaidPaymentScreen";
 import { MessageAttachmentScreen } from "../screens/MessageAttachmentScreen";
 import { MessageCalendarScreen } from "../screens/MessageCalendarScreen";
 import { MessageDetailsScreen } from "../screens/MessageDetailsScreen";
-import { MessageGreenPassScreen } from "../screens/MessageGreenPassScreen";
 import { MessagesParamsList } from "./params";
 import { MESSAGES_ROUTES } from "./routes";
 
@@ -30,11 +29,6 @@ export const MessagesStackNavigator = () => (
       <Stack.Screen
         component={MessageAttachmentScreen}
         name={MESSAGES_ROUTES.MESSAGE_DETAIL_ATTACHMENT}
-      />
-
-      <Stack.Screen
-        component={MessageGreenPassScreen}
-        name={MESSAGES_ROUTES.MESSAGE_GREEN_PASS}
       />
 
       <Stack.Screen

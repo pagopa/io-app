@@ -2,7 +2,6 @@ import { call, put, select } from "typed-redux-saga/macro";
 
 import NavigationService from "../../../navigation/NavigationService";
 import { navigateToMainNavigatorAction } from "../../../store/actions/navigation";
-import { trackMessageRouterScreen } from "../../messages/analytics";
 import { resetMessageArchivingAction } from "../../messages/store/actions/archiving";
 import { isArchivingDisabledSelector } from "../../messages/store/reducers/archiving";
 import { trackNotificationPermissionsStatus } from "../analytics";
@@ -55,7 +54,6 @@ export function* handlePushNotificationIfNeeded(
       yield* put(resetMessageArchivingAction(undefined));
     }
 
-    yield* call(trackMessageRouterScreen);
     yield* call(
       NavigationService.dispatchNavigationAction,
       navigateToMessageDetailsAction({

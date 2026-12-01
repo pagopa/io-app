@@ -4,7 +4,6 @@ import NavigationService from "../../../../navigation/NavigationService";
 import { maybeHandlePendingBackgroundActions } from "../../../../sagas/backgroundActions";
 import { navigateToMainNavigatorAction } from "../../../../store/actions/navigation";
 import { handleStoredLinkingUrlIfNeeded } from "../../../linking/sagas";
-import { trackMessageRouterScreen } from "../../../messages/analytics";
 import { resetMessageArchivingAction } from "../../../messages/store/actions/archiving";
 import { isArchivingDisabledSelector } from "../../../messages/store/reducers/archiving";
 import { trackNotificationPermissionsStatus } from "../../analytics";
@@ -77,8 +76,6 @@ describe("maybeHandlePendingBackgroundActions", () => {
         .next()
         .select(isArchivingDisabledSelector)
         .next(true)
-        .call(trackMessageRouterScreen)
-        .next()
         .call(
           NavigationService.dispatchNavigationAction,
           dispatchNavigationActionParameter
@@ -103,8 +100,6 @@ describe("maybeHandlePendingBackgroundActions", () => {
         .next()
         .select(isArchivingDisabledSelector)
         .next(true)
-        .call(trackMessageRouterScreen)
-        .next()
         .call(
           NavigationService.dispatchNavigationAction,
           dispatchNavigationActionParameter
@@ -128,8 +123,6 @@ describe("maybeHandlePendingBackgroundActions", () => {
         .select(isArchivingDisabledSelector)
         .next(false)
         .put(resetMessageArchivingAction(undefined))
-        .next()
-        .call(trackMessageRouterScreen)
         .next()
         .call(
           NavigationService.dispatchNavigationAction,

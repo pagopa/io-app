@@ -134,11 +134,11 @@ const scenarios: ReadonlyArray<Scenario> = [
   {
     name: "legacy green pass opened from the inbox",
     action: CommonActions.navigate(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
-      screen: MESSAGES_ROUTES.MESSAGE_GREEN_PASS,
+      screen: MESSAGES_ROUTES.MESSAGE_DETAIL,
       params: inboxParams
     }),
     expectedContentTestID: "green-pass-button",
-    expectedRouteName: MESSAGES_ROUTES.MESSAGE_GREEN_PASS,
+    expectedRouteName: MESSAGES_ROUTES.MESSAGE_DETAIL,
     successData: greenPassData
   },
   {
