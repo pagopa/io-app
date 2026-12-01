@@ -23,7 +23,10 @@ import {
   WAIT_TIMEOUT_NAVIGATION,
   WAIT_TIMEOUT_NAVIGATION_ACCESSIBILITY
 } from "../../../common/utils/constants";
-import { CieSdkEvent, LoginFailure } from "../../../common/utils/loginFailure";
+import {
+  CieSdkEvent,
+  LoginFailureOf
+} from "../../../common/utils/loginFailure";
 import { cieAuthenticationError } from "../store/actions";
 import { cieEnvSelector } from "../store/selectors";
 import { getCieIdpUrl } from "../utils/endpoints";
@@ -83,7 +86,7 @@ const safeDecodeURIComponent = (url: string): string => {
 
 export type CieManagerState =
   /** The reading halted: a dedicated failure screen is shown. */
-  | { failure: LoginFailure; status: "failure" }
+  | { failure: LoginFailureOf<"cieCard">; status: "failure" }
   | { status: "idle" }
   | { status: "reading" }
   /** A recoverable reading failure (tag lost, transmission, SDK error). */
@@ -169,7 +172,7 @@ export const useCieManager: UseCieManager = ({ onSuccess }) => {
       // Halt the reading process and transition to a failure state.
       // This delegates the rendering to the specific Failure components.
       if (FAILURE_EVENTS.has(event.event)) {
-        const failure: LoginFailure = {
+        const failure: LoginFailureOf<"cieCard"> = {
           kind: "cieCard",
           details: { attemptsLeft: event.attemptsLeft, event: event.event }
         };

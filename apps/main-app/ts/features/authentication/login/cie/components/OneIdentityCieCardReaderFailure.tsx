@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { useDebugInfo } from "../../../../../hooks/useDebugInfo";
-import { LoginFailure } from "../../../common/utils/loginFailure";
+import { LoginFailureOf } from "../../../common/utils/loginFailure";
 import CieExpiredOrInvalidScreen from "../screens/CieExpiredOrInvalidScreen";
 import CieExtendedApduNotSupportedScreen from "../screens/CieExtendedApduNotSupportedScreen";
 import CieUnexpectedErrorScreen from "../screens/CieUnexpectedErrorScreen";
@@ -9,7 +9,7 @@ import CieWrongCardScreen from "../screens/CieWrongCardScreen";
 import { CieWrongPin } from "./CieWrongPin";
 
 export type OneIdentityCieCardReaderFailureProps = {
-  failure: LoginFailure;
+  failure: LoginFailureOf<"cieCard">;
 };
 
 export const OneIdentityCieCardReaderFailure = ({
@@ -18,9 +18,6 @@ export const OneIdentityCieCardReaderFailure = ({
   const debugInfo = useMemo(() => ({ failure }), [failure]);
   useDebugInfo(debugInfo);
 
-  if (failure.kind !== "cieCard") {
-    return null;
-  }
   const { attemptsLeft, event } = failure.details;
 
   switch (event) {

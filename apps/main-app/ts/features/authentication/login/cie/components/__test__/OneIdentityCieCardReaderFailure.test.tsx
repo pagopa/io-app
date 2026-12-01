@@ -2,14 +2,17 @@ import { render, screen } from "@testing-library/react-native";
 
 import {
   CieSdkEvent,
-  LoginFailure
+  LoginFailureOf
 } from "../../../../common/utils/loginFailure";
 import { OneIdentityCieCardReaderFailure } from "../OneIdentityCieCardReaderFailure";
 
 const cieCardFailure = (
   event: CieSdkEvent,
   attemptsLeft: number
-): LoginFailure => ({ kind: "cieCard", details: { attemptsLeft, event } });
+): LoginFailureOf<"cieCard"> => ({
+  kind: "cieCard",
+  details: { attemptsLeft, event }
+});
 
 const mockUseDebugInfo = jest.fn();
 jest.mock("../../../../../../hooks/useDebugInfo", () => ({
@@ -131,21 +134,11 @@ describe("OneIdentityCieCardReaderFailure", () => {
     expect(mockUseDebugInfo).toHaveBeenLastCalledWith({ failure });
   });
 
-  it.each<{ failure: LoginFailure; name: string }>([
-    {
-      name: "an unhandled failure event",
-      failure: cieCardFailure("Transmission Error", 0)
-    },
-    {
-      name: "a failure that is not of the CIE card",
-      failure: {
-        kind: "keyGeneration",
-        details: { reason: "Key generation failed" }
-      }
-    }
-  ])("should render nothing for $name", ({ failure }) => {
+  it("should render nothing for an unhandled failure event", () => {
     const { toJSON } = render(
-      <OneIdentityCieCardReaderFailure failure={failure} />
+      <OneIdentityCieCardReaderFailure
+        failure={cieCardFailure("Transmission Error", 0)}
+      />
     );
     expect(toJSON()).toBeNull();
   });
