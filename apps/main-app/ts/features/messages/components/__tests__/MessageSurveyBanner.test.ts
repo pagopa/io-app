@@ -42,13 +42,23 @@ const QUALTRICS_URI =
 const PAYMENT_RPT_ID = "01234567890123456789012345678";
 const MESSAGE_SURVEY_BANNER_TEST_ID = "message-survey-banner";
 
-const qualtricsParameters = {
+const baseQualtricsParameters = {
   organizationFiscalCode: "Comune di Tokyo",
   serviceId: "service-id" as ServiceId,
-  sendingDate: "2026-06-18T10:30:00.000Z",
-  messageType: MessageKind.STANDARD,
-  firstTimeOpening: "yes" as const
+  sendingDate: "2026-06-18T10:30:00.000Z"
 };
+
+const qualtricsParameters = {
+  ...baseQualtricsParameters,
+  messageType: MessageKind.STANDARD,
+  firstTimeOpening: true
+};
+
+const expectedSurveyUrl = (parameters: Record<string, string>) =>
+  `${QUALTRICS_URI}?Q_EED=${Buffer.from(
+    JSON.stringify(parameters),
+    "utf8"
+  ).toString("base64url")}`;
 
 const messageId = "01JYW0BM2FSGPP8M5RM8V72WJ8";
 const createdAt = new Date("2026-06-18T10:30:00.000Z");
@@ -80,8 +90,14 @@ describe("encodeQualtricsParameters", () => {
       qualtricsParameters
     );
 
+    const expectedParameters = {
+      ...baseQualtricsParameters,
+      messageType: MessageKind.STANDARD,
+      firstTimeOpening: "yes"
+    };
+
     const parametersBase64Url = Buffer.from(
-      JSON.stringify(qualtricsParameters),
+      JSON.stringify(expectedParameters),
       "utf8"
     ).toString("base64url");
 
@@ -98,6 +114,10 @@ describe("encodeQualtricsParameters", () => {
       name: "standard message first opening",
       parameters: {
         messageType: MessageKind.STANDARD,
+        firstTimeOpening: true
+      },
+      expectedParameters: {
+        messageType: MessageKind.STANDARD,
         firstTimeOpening: "yes"
       }
     },
@@ -105,12 +125,22 @@ describe("encodeQualtricsParameters", () => {
       name: "standard message subsequent opening",
       parameters: {
         messageType: MessageKind.STANDARD,
+        firstTimeOpening: false
+      },
+      expectedParameters: {
+        messageType: MessageKind.STANDARD,
         firstTimeOpening: "no"
       }
     },
     {
       name: "SEND first opening from message",
       parameters: {
+        messageType: MessageKind.SEND,
+        firstTimeOpening: true,
+        sendOpeningSource: "message",
+        sendUserType: "not_set"
+      },
+      expectedParameters: {
         messageType: MessageKind.SEND,
         firstTimeOpening: "yes",
         openingSource: "message",
@@ -121,6 +151,12 @@ describe("encodeQualtricsParameters", () => {
       name: "SEND subsequent opening from message",
       parameters: {
         messageType: MessageKind.SEND,
+        firstTimeOpening: false,
+        sendOpeningSource: "message",
+        sendUserType: "not_set"
+      },
+      expectedParameters: {
+        messageType: MessageKind.SEND,
         firstTimeOpening: "no",
         openingSource: "message",
         sendUser: "recipient"
@@ -129,6 +165,12 @@ describe("encodeQualtricsParameters", () => {
     {
       name: "SEND opening from AAR as mandatory",
       parameters: {
+        messageType: MessageKind.SEND,
+        firstTimeOpening: undefined,
+        sendOpeningSource: "aar",
+        sendUserType: "mandatory"
+      },
+      expectedParameters: {
         messageType: MessageKind.SEND,
         firstTimeOpening: "unknown",
         openingSource: "aar",
@@ -139,6 +181,12 @@ describe("encodeQualtricsParameters", () => {
       name: "SEND opening from AAR as recipient",
       parameters: {
         messageType: MessageKind.SEND,
+        firstTimeOpening: undefined,
+        sendOpeningSource: "aar",
+        sendUserType: "recipient"
+      },
+      expectedParameters: {
+        messageType: MessageKind.SEND,
         firstTimeOpening: "unknown",
         openingSource: "aar",
         sendUser: "recipient"
@@ -148,21 +196,17 @@ describe("encodeQualtricsParameters", () => {
 
   test.each(scenarios)(
     "should encode parameters for $name",
-    ({ parameters }) => {
+    ({ parameters, expectedParameters }) => {
       const encodedParameters = encodeQualtricsParameters(QUALTRICS_URI, {
-        ...qualtricsParameters,
+        ...baseQualtricsParameters,
         ...parameters
       });
-      const parametersBase64Url = Buffer.from(
-        JSON.stringify({
-          ...qualtricsParameters,
-          ...parameters
-        }),
-        "utf8"
-      ).toString("base64url");
 
       expect(encodedParameters).toBe(
-        `${QUALTRICS_URI}?Q_EED=${parametersBase64Url}`
+        expectedSurveyUrl({
+          ...baseQualtricsParameters,
+          ...expectedParameters
+        })
       );
     }
   );
@@ -269,7 +313,11 @@ describe("MessageSurveyBanner", () => {
     fireEvent.press(surveyBanner);
 
     expect(openWebUrl).toHaveBeenCalledWith(
-      encodeQualtricsParameters(QUALTRICS_URI, qualtricsParameters)
+      expectedSurveyUrl({
+        ...baseQualtricsParameters,
+        messageType: MessageKind.STANDARD,
+        firstTimeOpening: "yes"
+      })
     );
   });
 });
@@ -308,7 +356,7 @@ describe("StandardMessageSurveyBanner", () => {
     fireEvent.press(surveyBanner);
 
     expect(openWebUrl).toHaveBeenCalledWith(
-      encodeQualtricsParameters(QUALTRICS_URI, {
+      expectedSurveyUrl({
         organizationFiscalCode: service_1.organization.fiscal_code,
         serviceId: service_1.id,
         sendingDate: createdAt.toISOString(),
@@ -338,7 +386,7 @@ describe("StandardMessageSurveyBanner", () => {
     fireEvent.press(surveyBanner);
 
     expect(openWebUrl).toHaveBeenCalledWith(
-      encodeQualtricsParameters(QUALTRICS_URI, {
+      expectedSurveyUrl({
         organizationFiscalCode: service_1.organization.fiscal_code,
         serviceId: service_1.id,
         sendingDate: createdAt.toISOString(),
@@ -441,7 +489,7 @@ describe("SendMessageSurveyBanner", () => {
       fireEvent.press(surveyBanner);
 
       expect(openWebUrl).toHaveBeenCalledWith(
-        encodeQualtricsParameters(QUALTRICS_URI, {
+        expectedSurveyUrl({
           organizationFiscalCode: service_1.organization.fiscal_code,
           serviceId: service_1.id,
           sendingDate: createdAt.toISOString(),
