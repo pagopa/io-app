@@ -5,6 +5,9 @@ import {
 import { useEffect, useState } from "react";
 import { Platform } from "react-native";
 
+import { trackAppCaughtError } from "../../../../../utils/analytics";
+import { unknownToString } from "../../../../../utils/errors";
+
 /**
  * Returns the device NFC antenna position, falling back to `top` when it cannot
  * be determined. It is `undefined` while resolving and on iOS.
@@ -18,7 +21,14 @@ export const useNfcAntennaPosition = () => {
     }
     void getNfcAntennaPosition()
       .then(info => setPosition(info.position))
-      .catch(() => setPosition("top"));
+      .catch((error: unknown) => {
+        trackAppCaughtError(
+          "useNfcAntennaPosition",
+          "Could not resolve the NFC antenna position",
+          unknownToString(error)
+        );
+        setPosition("top");
+      });
   }, []);
 
   return position;

@@ -2,24 +2,40 @@ import I18n from "i18next";
 
 import { getCieProgressAlertMessage } from "../strings";
 
-describe("getCieProgressAlertMessage", () => {
-  const label = () =>
-    I18n.t("global.accessibility.cieReadingProgress", { percentage: 50 });
+describe.each([
+  {
+    name: "English",
+    language: "en",
+    progressLabel: "Reading 50% completed"
+  },
+  {
+    name: "Italian",
+    language: "it",
+    progressLabel: "Lettura 50% completata"
+  }
+])("getCieProgressAlertMessage in $name", ({ language, progressLabel }) => {
+  beforeEach(async () => {
+    await I18n.changeLanguage(language);
+  });
+
+  afterEach(async () => {
+    await I18n.changeLanguage("it");
+  });
 
   it.each([
     {
       name: "the progress label followed by the emojis",
       isScreenReaderEnabled: false,
-      expected: () => `${label()}\n🔵🔵🔵🔵⚪⚪⚪⚪`
+      expected: `${progressLabel}\n🔵🔵🔵🔵⚪⚪⚪⚪`
     },
     {
       name: "only the progress label when the screen reader is enabled",
       isScreenReaderEnabled: true,
-      expected: label
+      expected: progressLabel
     }
   ])("should return $name", ({ isScreenReaderEnabled, expected }) => {
     expect(getCieProgressAlertMessage(0.5, isScreenReaderEnabled)).toBe(
-      expected()
+      expected
     );
   });
 });
