@@ -113,13 +113,14 @@ const OneIdentityIdpLoginScreenContent = ({
     (failure: LoginFailure) => {
       switch (failure.kind) {
         case "webViewHttp":
-          if (!isForbiddenOutsideIoApi(failure)) {
-            navigateToAuthErrorScreen(failure);
+          if (isForbiddenOutsideIoApi(failure)) {
+            break;
           }
-          return;
+          navigateToAuthErrorScreen(failure);
+          break;
         case "webViewNative":
           navigateToAuthErrorScreen(failure);
-          return;
+          break;
         default:
           handleLoginFailure(failure);
       }

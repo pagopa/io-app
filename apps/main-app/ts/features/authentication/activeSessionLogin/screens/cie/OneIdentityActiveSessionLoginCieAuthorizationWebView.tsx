@@ -118,7 +118,7 @@ export const OneIdentityActiveSessionLoginCieAuthorizationWebView = ({
           } else if (statusCode !== 403) {
             handleLoginFailure(failure);
           }
-          return;
+          break;
         }
         default:
           handleLoginFailure(failure);

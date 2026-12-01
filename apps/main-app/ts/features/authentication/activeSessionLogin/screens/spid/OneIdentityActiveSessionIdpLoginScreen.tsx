@@ -128,11 +128,11 @@ const OneIdentityActiveSessionIdpLoginScreenContent = ({
           } else if (statusCode !== 403) {
             navigateToAuthErrorScreen(failure);
           }
-          return;
+          break;
         }
         case "webViewNative":
           navigateToAuthErrorScreen(failure);
-          return;
+          break;
         default:
           handleLoginFailure(failure);
       }

@@ -120,15 +120,16 @@ const OneIdentityCieIdLoginScreenContent = () => {
         case "idpAppNotOpened":
         case "loginErrorPage":
           handleLoginFailure(failure);
-          return;
+          break;
         case "cieIdUrlNotAllowed":
           navigateToCieIdAuthUrlError(failure.details.url);
-          return;
+          break;
         case "webViewHttp":
-          if (!isForbiddenOutsideIoApi(failure)) {
-            navigateToCieIdAuthenticationError(failure);
+          if (isForbiddenOutsideIoApi(failure)) {
+            break;
           }
-          return;
+          navigateToCieIdAuthenticationError(failure);
+          break;
         default:
           navigateToCieIdAuthenticationError(failure);
       }

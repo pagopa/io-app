@@ -100,10 +100,10 @@ export const OneIdentityActiveSessionCieIdLoginScreen = ({
         case "idpAppNotOpened":
         case "loginErrorPage":
           handleLoginFailure(failure);
-          return;
+          break;
         case "cieIdUrlNotAllowed":
           navigateToCieIdAuthUrlError(failure.details.url);
-          return;
+          break;
         case "webViewHttp": {
           const { statusCode, url } = failure.details;
           if (isValidCallbackUrl(url)) {
@@ -112,7 +112,7 @@ export const OneIdentityActiveSessionCieIdLoginScreen = ({
           } else if (statusCode !== 403) {
             navigateToCieIdAuthenticationError(failure);
           }
-          return;
+          break;
         }
         default:
           navigateToCieIdAuthenticationError(failure);
