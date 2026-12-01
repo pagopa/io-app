@@ -110,7 +110,7 @@ describe("CgnDiscountCodeScreen", () => {
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 
-  it("should disable the generate button while a new code is loading", () => {
+  it("should show the generate button as loading while a new code is loading", () => {
     const expiredState: GlobalState = {
       ...defaultState,
       bonus: {
@@ -137,13 +137,13 @@ describe("CgnDiscountCodeScreen", () => {
     );
     expect(
       component.getByTestId("generate-button").props.accessibilityState
-    ).not.toMatchObject({ disabled: true });
+    ).not.toMatchObject({ busy: true });
 
     fireEvent.press(component.getByTestId("generate-button"));
 
     expect(
       component.getByTestId("generate-button").props.accessibilityState
-    ).toMatchObject({ disabled: true });
+    ).toMatchObject({ busy: true, disabled: false });
   });
 
   it("should reset a newly generated code if it is already expired", () => {
