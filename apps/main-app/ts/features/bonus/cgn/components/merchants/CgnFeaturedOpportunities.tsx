@@ -5,19 +5,19 @@ import {
   IOSkeleton,
   IOText,
   ListItemHeader,
-  useIOColors,
   VSpacer
 } from "@io-app/design-system";
 import I18n from "i18next";
 import {
   FlatList,
   Image,
-  Pressable,
   StyleSheet,
   useWindowDimensions,
   View
 } from "react-native";
 
+import { CardPressableBase } from "../../../../services/common/components/CardPressableBase";
+import { useServiceCardStyle } from "../../../../services/home/hooks/useServiceCardStyle";
 import {
   CGN_FEATURED_OPPORTUNITIES_MAX_ITEMS,
   ResolvedCgnFeaturedOpportunity
@@ -60,32 +60,30 @@ const FeaturedOpportunityCard = ({
   onSelect: (opportunity: ResolvedCgnFeaturedOpportunity) => void;
   opportunity: ResolvedCgnFeaturedOpportunity;
 }) => {
-  const colors = useIOColors();
+  const { default: defaultThemeStyle } = useServiceCardStyle();
   const { merchant, discount } = opportunity;
   const description = discount.description ?? discount.name;
   return (
-    <Pressable
+    <CardPressableBase
       accessibilityLabel={`${merchant.name}. ${description}`}
-      accessibilityRole="button"
       onPress={() => onSelect(opportunity)}
     >
       <View
         style={[
           styles.card,
+          defaultThemeStyle.card,
           {
-            width: cardWidth,
-            backgroundColor: colors.surface.secondary,
-            borderColor: colors.stroke.default
+            width: cardWidth
           }
         ]}
       >
         <View style={styles.cardTextContainer}>
-          <H6 color={colors.text.heading.default} numberOfLines={2}>
+          <H6 color={defaultThemeStyle.foreground.primary} numberOfLines={2}>
             {merchant.name}
           </H6>
           <VSpacer size={4} />
           <IOText
-            color={colors.text.content.default}
+            color={defaultThemeStyle.foreground.secondary}
             numberOfLines={1}
             size={12}
           >
@@ -101,7 +99,7 @@ const FeaturedOpportunityCard = ({
           />
         )}
       </View>
-    </Pressable>
+    </CardPressableBase>
   );
 };
 
