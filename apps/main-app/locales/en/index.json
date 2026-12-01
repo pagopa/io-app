@@ -677,6 +677,9 @@
           }
         },
         "discountOf": "{{discount}}% discount",
+        "featuredOpportunities": {
+          "title": "Highlighted"
+        },
         "filter": {
           "categories": "Categories"
         },
@@ -1100,8 +1103,8 @@
                 "title": "Easy, secure, official"
               },
               "2": {
-                "content": "You'll be able to add new official documents to the IO app.",
-                "title": "New documents coming soon"
+                "content": "Your digital driver's license is now also valid as a form of identification, and you have new documents and features available.",
+                "title": "New documents and features"
               },
               "3": {
                 "content": "Show the QR code for your digital Driver's License: the person checking it won't need to hold your device.",
@@ -1123,7 +1126,7 @@
               "title": "Do you want to opt out of IT-Wallet benefits?"
             },
             "features": {
-              "1": "New official digital documents, available only on the IO app",
+              "1": "New documents for you: proof of residence, educational credentials, and more",
               "2": "Your driving licence on IO is valid as proof of identity",
               "3": "All you need is your phone to prove your identity",
               "4": "You’ll soon be able to access public and private digital services in just a few taps",
@@ -1147,9 +1150,9 @@
       },
       "engagementBanner": {
         "activation": {
-          "action": "Get started",
-          "description": "Fully valid, digital, and always at your fingertips!",
-          "title": "Get your documents onto IO"
+          "action": "Activate IT-Wallet",
+          "description": "Activate IT-Wallet now to add your driver's license, health insurance card, proof of residence, and other documents coming soon.",
+          "title": "Add the new digital documents"
         },
         "l2_banner": {
           "cta": "Add document",
@@ -1162,14 +1165,14 @@
           "title": "Reactivate your digital documents on IO"
         },
         "upgrade": {
-          "action": "Get started",
-          "description": "Your public digital wallet: simple, secure, and all yours. Check out the new documents now available!",
-          "title": "IO welcomes IT-Wallet"
+          "action": "Switch to IT-Wallet",
+          "description": "Simple, secure, and all yours. Discover the advanced features and new digital documents you can add!",
+          "title": "New: Switch to the new IT-Wallet"
         },
         "upgrade_empty": {
-          "action": "Get started",
-          "description": "Activate it now and discover the advanced features of your digital documents on IO.",
-          "title": "Your Wallet is now part of IT-Wallet"
+          "action": "Activate IT-Wallet",
+          "description": "Activate IT-Wallet now to add your driver's license, health insurance card, proof of residence, and other documents coming soon.",
+          "title": "Discover the new digital documents"
         },
         "upgrade_from_expired": {
           "action": "Start",
@@ -1177,8 +1180,8 @@
           "title": "Activate IT-Wallet so you don't lose access to your documents"
         },
         "upgrade_with_mdl": {
-          "action": "Get started",
-          "description": "Use your digital driver's license as an ID, it's easy and secure!",
+          "action": "Activate IT-Wallet",
+          "description": "Activate the new IT-Wallet now to use your digital driver's license as a form of identification.",
           "title": "Show who you are with your device"
         }
       },
@@ -1422,7 +1425,7 @@
           "description": {
             "l2-issuance": "This is a necessary step to ensure the security of your data.",
             "l2-reissuance": "This is a necessary step to continue using Documenti su IO without restrictions.",
-            "l3-issuance": "This is a necessary security step to link digital documents to your identity.",
+            "l3-issuance": "This is a necessary security step to link your digital documents to your identity. Please have your CIE handy.",
             "l3-reissuance": "This is a necessary step to continue using IT-Wallet without restrictions."
           },
           "frequency": {
@@ -1609,11 +1612,11 @@
               "title": "Your IT-Wallet is ready!",
               "withDocuments": {
                 "primaryAction": "Add document",
-                "subtitle": "Discover the new documents and add them to your Wallet."
+                "subtitle": "Now you can add the new documents that are available!"
               },
               "withoutDocuments": {
                 "primaryAction": "Explore IT-Wallet",
-                "subtitle": "You now have access to the benefits of the new digital wallet."
+                "subtitle": "Now you can add your first digital document to IO!"
               }
             },
             "primaryAction": "Add first document",
@@ -1629,9 +1632,9 @@
         },
         "emptyWallet": {
           "readyBanner": {
-            "action": "Add document",
-            "content": "It only takes a few seconds to have your personal documents always at your fingertips!",
-            "title": "Add your first document"
+            "action": "Complete your wallet",
+            "content": "Add the new documents to your wallet so you always have them at your fingertips!",
+            "title": "Get the most out of your IT-Wallet"
           },
           "readyBannerL2": {
             "content": "You can now add your first document to the IO Wallet.",
@@ -1686,6 +1689,11 @@
           "title": "Document coming soon"
         },
         "upgrade": {
+          "banner": {
+            "action": "Got it",
+            "content": "Thank you for activating IT-Wallet! Tap on a document to update it with the new features.",
+            "title": "You can now update your documents"
+          },
           "failure": {
             "primaryAction": "Explore IT-Wallet",
             "subtitle": "Your IT-Wallet is ready, but a technical error in the systems of the institution that issues the digital versions of the documents has prevented it from being updated. Please try adding the documents again.",
@@ -1712,7 +1720,7 @@
       },
       "loginEngagement": {
         "action": "Activate IT-Wallet",
-        "description": "The IO app is now part of the national digital wallet system, IT-Wallet: more documents, with advanced features, always at your fingertips.",
+        "description": "New documents on IO (proof of residence, educational credentials, and others), advanced features, and your digital driver's license is also valid as a form of identification.",
         "secondaryAction": "Do not activate",
         "title": "The new IT-Wallet is now available to you"
       },
@@ -2002,8 +2010,8 @@
           "mdl": {
             "walletUpgradeBanner": {
               "action": "Activate IT-Wallet",
-              "content": "Activate IT-Wallet to use your driver's license as an ID card too!",
-              "title": "IT-Wallet News"
+              "content": "Activate the new IT-Wallet to use it as a form of identification as well.",
+              "title": "Get the most out of your digital driver's license on IO"
             }
           },
           "newCredentialValidityAlert": {
@@ -2055,6 +2063,12 @@
               "message": "You will delete the documents you added to the Wallet.\nIf you change your mind, you can attivate again IT-Wallet in the future.",
               "title": "Are you sure you want to disable IT-Wallet?"
             }
+          },
+          "expirationDateInfo": {
+            "accessibilityLabel": "Information About the Expiration Date",
+            "content": "This is the expiration date of your IT-Wallet, and it depends on the activation method you chose. As this date approaches, you'll receive instructions in the app on how to verify your identity and keep your wallet active.",
+            "primaryAction": "Got it",
+            "title": "What does this mean?"
           },
           "listItemHeader": "My IT-Wallet ID information",
           "listItemHeaderHideValues": "Hide your IT-Wallet ID information",
@@ -2391,7 +2405,7 @@
           "requiredClaims": "Required information",
           "subtitle": "They will be shared with **{{relyingParty}}** only for as long as necessary to access the requested services.",
           "title": "Allow verification of this data to continue.",
-          "tos": "Your information will be processed securely. By continuing, you acknowledge that you have read and understood the [Privacy Policy and Terms and Conditions of Use]({{privacyUrl}})."
+          "tos": "Your information will be processed securely. By continuing, you acknowledge that you have read and understood the **[Privacy Policy and Terms and Conditions of Use]({{privacyUrl}})**."
         },
         "statusAssertionUnknown": {
           "content": "Try again. If the problem persists, you'll need to update the digital document.",
@@ -3225,6 +3239,10 @@
       "otpInput": {
         "valueText": "You entered {{valueLength}} of {{length}} digits."
       },
+      "pinInput": {
+        "deletedBullet": "Bullet point removed",
+        "valueText": "{{valueLength}} by {{length}} values entered"
+      },
       "progressTracker": "{{index}} of {{total}}",
       "reload": "Recharge",
       "scrollToBottom": "Scroll to the bottom",
@@ -3778,6 +3796,7 @@
         "title": "To continue, we need to verify this information"
       },
       "beforeContinue": {
+        "adviseText": "By clicking \"{{ctaText}},\" you acknowledge that you have read, understood, and accepted the [Privacy Policy]({{privacyUrl}}) and the [Terms and Conditions of Use]({{tosUrl}}).",
         "requestBonus": "Claim the bonus"
       },
       "boolPrerequisites": {
