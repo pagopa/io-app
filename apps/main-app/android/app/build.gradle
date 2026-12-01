@@ -129,8 +129,8 @@ android {
         applicationId "it.pagopa.io.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 100155343
-        versionName "3.45.0.0"
+        versionCode 100155344
+        versionName "3.45.0.1"
         multiDexEnabled true
         // Keep prebuilt native libs of dependencies aligned with the ABIs we compile,
         // so the bundle never ships ABIs missing our own native code

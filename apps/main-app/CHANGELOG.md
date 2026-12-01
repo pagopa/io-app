@@ -1,3 +1,18 @@
+## 3.45.0-rc.1 (2026-11-30)
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-000](https://pagopa.atlassian.net/browse/SIW-000)] Bump `io-react-native-integrity` to 1.1.0 to fix invalid StrongBox attestation chain ([#8945](https://github.com/pagopa/io-app/pull/8945))
+
+### Chores
+
+- **IT-Wallet:** [[SIW-0000](https://pagopa.atlassian.net/browse/SIW-0000)] start CieID WebView in incognito mode ([#8947](https://github.com/pagopa/io-app/pull/8947))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- Gianluca Spada
+
 ## 3.45.0-rc.0 (2026-11-30)
 
 This was a version bump only for @io-app/main-app to align it with other projects, there were no code changes.
