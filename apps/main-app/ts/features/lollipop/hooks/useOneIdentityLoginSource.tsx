@@ -309,7 +309,7 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
       dispatch
     );
 
-    if ("error" in keyResult) {
+    if (keyResult.isErr()) {
       handleFailure({
         kind: "keyGeneration",
         details: { reason: keyResult.error }
@@ -317,7 +317,7 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
       return;
     }
 
-    const { publicKey } = keyResult;
+    const publicKey = keyResult.value;
 
     const reserveUrl = `${apiUrlPrefix}${reserveEndpointPath}`;
     const reserveRequestBody = buildReserveRequestBody(

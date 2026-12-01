@@ -1,5 +1,6 @@
 import { PublicKey } from "@io-app/expo-crypto";
 import * as global from "@io-app/expo-crypto";
+import { err, ok } from "neverthrow";
 import URLParse from "url-parse";
 
 import {
@@ -73,7 +74,7 @@ describe("regenerateEphemeralKey", () => {
       dispatch
     );
 
-    expect(result).toEqual({ publicKey: { kty: "EC" } });
+    expect(result).toEqual(ok({ kty: "EC" }));
     expect(dispatch).toHaveBeenCalledWith(
       expect.objectContaining({ type: "LOLLIPOP_SET_EPHEMERAL_PUBLIC_KEY" })
     );
@@ -94,7 +95,7 @@ describe("regenerateEphemeralKey", () => {
       dispatch
     );
 
-    expect(result).toEqual({ error: "Delete key error" });
+    expect(result).toEqual(err("Delete key error"));
     expect(dispatch).toHaveBeenCalledWith(
       expect.objectContaining({ type: "LOLLIPOP_REMOVE_EPHEMERAL_PUBLIC_KEY" })
     );

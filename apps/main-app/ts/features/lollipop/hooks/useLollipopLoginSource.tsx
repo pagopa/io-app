@@ -95,7 +95,7 @@ export const useLollipopLoginSource = (
       mixpanelEnabled,
       dispatch
     );
-    if ("error" in keyResult) {
+    if (keyResult.isErr()) {
       setWebviewSource({
         uri: loginUri
       });
@@ -104,7 +104,7 @@ export const useLollipopLoginSource = (
     setWebviewSource({
       uri: loginUri,
       headers: getLoginHeaders(
-        keyResult.publicKey,
+        keyResult.value,
         DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER,
         isActiveSessionLogin ? isActiveSessionFastLogin : isFastLogin,
         cieFlowForDevServerEnabled ? idp?.id : undefined,

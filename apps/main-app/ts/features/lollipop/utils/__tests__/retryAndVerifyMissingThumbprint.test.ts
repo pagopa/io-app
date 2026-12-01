@@ -14,7 +14,9 @@ jest.mock("../..", () => {
     ...actualModule,
     regenerateEphemeralKey: jest
       .fn()
-      .mockResolvedValue({ error: "Key generation failed" })
+      .mockResolvedValue(
+        jest.requireActual("neverthrow").err("Key generation failed")
+      )
   };
 });
 jest.mock("@io-app/login-utils", () => ({

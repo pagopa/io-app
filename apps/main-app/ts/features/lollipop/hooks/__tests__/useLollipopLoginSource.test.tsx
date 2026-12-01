@@ -1,5 +1,6 @@
 import { PublicKey } from "@io-app/expo-crypto";
 import { act, renderHook, waitFor } from "@testing-library/react-native";
+import { err, ok } from "neverthrow";
 
 import { regenerateEphemeralKey } from "../..";
 import { useIODispatch } from "../../../../store/hooks";
@@ -109,7 +110,7 @@ describe("useLollipopLoginSource - regenerateLoginSource", () => {
   });
 
   it("should set webviewSource with uri and headers when a key is regenerated", async () => {
-    mockRegenerateEphemeralKey.mockResolvedValue({ publicKey });
+    mockRegenerateEphemeralKey.mockResolvedValue(ok(publicKey));
 
     const { result } = renderUseLollipopLoginSource();
 
@@ -133,9 +134,7 @@ describe("useLollipopLoginSource - regenerateLoginSource", () => {
   });
 
   it("should set webviewSource with only uri when no key is regenerated", async () => {
-    mockRegenerateEphemeralKey.mockResolvedValue({
-      error: "Key generation failed"
-    });
+    mockRegenerateEphemeralKey.mockResolvedValue(err("Key generation failed"));
 
     const { result } = renderUseLollipopLoginSource();
 
@@ -146,7 +145,7 @@ describe("useLollipopLoginSource - regenerateLoginSource", () => {
   });
 
   it("should reset status and webviewSource, then regenerate it on retryLollipopLogin", async () => {
-    mockRegenerateEphemeralKey.mockResolvedValue({ publicKey });
+    mockRegenerateEphemeralKey.mockResolvedValue(ok(publicKey));
     const { result } = renderUseLollipopLoginSource();
 
     await waitFor(() => {
@@ -154,9 +153,7 @@ describe("useLollipopLoginSource - regenerateLoginSource", () => {
     });
 
     mockRegenerateEphemeralKey.mockClear();
-    mockRegenerateEphemeralKey.mockResolvedValue({
-      error: "Key generation failed"
-    });
+    mockRegenerateEphemeralKey.mockResolvedValue(err("Key generation failed"));
 
     act(() => {
       result.current.retryLollipopLogin();

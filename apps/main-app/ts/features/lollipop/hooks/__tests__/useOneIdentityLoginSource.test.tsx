@@ -160,7 +160,7 @@ describe("useOneIdentityLoginSource", () => {
     jest.resetAllMocks();
 
     jest.mocked(isFastLoginEnabledSelector).mockReturnValue(false);
-    mockRegenerateEphemeralKey.mockResolvedValue({ publicKey: mockPublicKey });
+    mockRegenerateEphemeralKey.mockResolvedValue(ok(mockPublicKey));
     mockIsLocalEnv = false;
   });
 
@@ -430,9 +430,9 @@ describe("useOneIdentityLoginSource", () => {
   });
 
   it("should fail if ephemeral key generation fails", async () => {
-    mockRegenerateEphemeralKey.mockResolvedValueOnce({
-      error: "Key generation failed"
-    });
+    mockRegenerateEphemeralKey.mockResolvedValueOnce(
+      err("Key generation failed")
+    );
 
     const { result, onFailure } = setupTest();
     const failure = {

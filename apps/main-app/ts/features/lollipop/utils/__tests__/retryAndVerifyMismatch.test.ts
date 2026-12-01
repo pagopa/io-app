@@ -22,7 +22,9 @@ jest.mock("../..", () => {
     ...actualModule,
     regenerateEphemeralKey: jest
       .fn()
-      .mockResolvedValue({ publicKey: wrongJwkPublicKey as PublicKey })
+      .mockResolvedValue(
+        jest.requireActual("neverthrow").ok(wrongJwkPublicKey as PublicKey)
+      )
   };
 });
 jest.mock("@io-app/login-utils", () => ({

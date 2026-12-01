@@ -121,14 +121,14 @@ export const regenerateKeyGetRedirectsAndVerifySaml = async (
     dispatch
   );
 
-  if ("error" in keyResult) {
+  if (keyResult.isErr()) {
     return err({
       kind: "keyGeneration",
       details: { reason: keyResult.error }
     });
   }
 
-  const { publicKey } = keyResult;
+  const publicKey = keyResult.value;
   const headers = getLoginHeaders(
     publicKey,
     DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER,
