@@ -9,7 +9,6 @@ import {
   getLoginFailureReason,
   getWebViewFailure,
   LoginFailure,
-  NATIVE_REDIRECTS_FAILURE_REASONS,
   toRedirectsFailureReason,
   withBackendCodeAndMessage
 } from "../loginFailure";
@@ -229,11 +228,11 @@ describe("toRedirectsFailureReason", () => {
       failure: {
         kind: "nativeRedirects",
         details: {
-          reason: NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_SAML_REQUEST,
+          reason: "Missing SAMLRequest parameter in URL",
           url: URL_WITH_QUERY
         }
       },
-      expected: NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_SAML_REQUEST
+      expected: "Missing SAMLRequest parameter in URL"
     }
   ])("should return $name", ({ expected, failure }) => {
     expect(toRedirectsFailureReason(failure)).toBe(expected);

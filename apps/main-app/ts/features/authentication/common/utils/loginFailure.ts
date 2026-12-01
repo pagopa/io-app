@@ -21,11 +21,6 @@ export type LoginFailureOf<K extends LoginFailureKind> = Extract<
   { kind: K }
 >;
 
-export const NATIVE_REDIRECTS_FAILURE_REASONS = {
-  MISSING_REDIRECTS: "Missing Redirects",
-  MISSING_SAML_REQUEST: "Missing SAMLRequest parameter in URL"
-} as const;
-
 export const getWebViewFailure = ({
   nativeEvent
 }: WebViewErrorEvent | WebViewHttpErrorEvent): LoginFailure =>

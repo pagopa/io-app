@@ -26,10 +26,7 @@ import {
   FetchResponse
 } from "../../../authentication/common/utils/fetch";
 import { LoginType } from "../../../authentication/common/utils/index";
-import {
-  LoginFailureOf,
-  NATIVE_REDIRECTS_FAILURE_REASONS
-} from "../../../authentication/common/utils/loginFailure";
+import { LoginFailureOf } from "../../../authentication/common/utils/loginFailure";
 import { isFastLoginEnabledSelector } from "../../../authentication/fastLogin/store/selectors";
 import { lollipopSetEphemeralPublicKey } from "../../store/actions/lollipop";
 import { toBase64EncodedThumbprint } from "../../utils/crypto";
@@ -715,7 +712,7 @@ describe("useOneIdentityLoginSource", () => {
           .spyOn(authenticationAnalytics, "trackLoginOIConfigurationError")
           .mockImplementation();
         const failure = nativeRedirectsFailure(
-          NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_SAML_REQUEST,
+          "Missing SAMLRequest parameter in URL",
           errorUrl
         );
         jest
@@ -787,7 +784,7 @@ describe("useOneIdentityLoginSource", () => {
         .spyOn(authenticationAnalytics, "trackLoginOIConfigurationError")
         .mockImplementation();
       const failure = nativeRedirectsFailure(
-        NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_SAML_REQUEST,
+        "Missing SAMLRequest parameter in URL",
         ssoUrl
       );
       jest
@@ -891,10 +888,7 @@ describe("useOneIdentityLoginSource", () => {
       },
       {
         name: "missing redirects",
-        failure: nativeRedirectsFailure(
-          NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_REDIRECTS,
-          authorizeUrl
-        )
+        failure: nativeRedirectsFailure("Missing Redirects", authorizeUrl)
       }
     ])(
       "should fail with the reported failure on $name",
@@ -1000,7 +994,7 @@ describe("useOneIdentityLoginSource", () => {
         resolveStaleRedirects(
           err(
             nativeRedirectsFailure(
-              NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_SAML_REQUEST,
+              "Missing SAMLRequest parameter in URL",
               errorUrl
             )
           )
@@ -1018,15 +1012,12 @@ describe("useOneIdentityLoginSource", () => {
     it.each([
       {
         name: "missing redirects",
-        failure: nativeRedirectsFailure(
-          NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_REDIRECTS,
-          authorizeUrl
-        )
+        failure: nativeRedirectsFailure("Missing Redirects", authorizeUrl)
       },
       {
         name: "a configuration error",
         failure: nativeRedirectsFailure(
-          NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_SAML_REQUEST,
+          "Missing SAMLRequest parameter in URL",
           errorUrl
         )
       }

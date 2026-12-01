@@ -12,8 +12,7 @@ import { unknownToString } from "../../../utils/errors";
 import { getLoginHeaders } from "../../authentication/common/utils";
 import {
   LoginFailure,
-  LoginFailureOf,
-  NATIVE_REDIRECTS_FAILURE_REASONS
+  LoginFailureOf
 } from "../../authentication/common/utils/loginFailure";
 import { toBase64EncodedThumbprint } from "./crypto";
 
@@ -171,7 +170,7 @@ const getLastRedirect = async (
     : err({
         kind: "nativeRedirects",
         details: {
-          reason: NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_REDIRECTS,
+          reason: "Missing Redirects",
           url
         }
       });
@@ -207,7 +206,7 @@ export const followNativeRedirectsAndVerifySaml = async (
     return err({
       kind: "nativeRedirects",
       details: {
-        reason: NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_SAML_REQUEST,
+        reason: "Missing SAMLRequest parameter in URL",
         url: lastRedirectUrl
       }
     });

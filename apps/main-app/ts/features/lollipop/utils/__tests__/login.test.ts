@@ -2,7 +2,6 @@ import { PublicKey } from "@io-app/expo-crypto";
 import { getRedirects } from "@io-app/login-utils";
 import { err } from "neverthrow";
 
-import { NATIVE_REDIRECTS_FAILURE_REASONS } from "../../../authentication/common/utils/loginFailure";
 import { followNativeRedirectsAndVerifySaml } from "../login";
 
 jest.mock("@io-app/login-utils", () => ({
@@ -31,7 +30,7 @@ describe("followNativeRedirectsAndVerifySaml", () => {
         "https://oneid.example.com/login/error?error_code=GENERIC_HTML_ERROR"
       ],
       expected: {
-        reason: NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_SAML_REQUEST,
+        reason: "Missing SAMLRequest parameter in URL",
         url: "https://oneid.example.com/login/error?error_code=GENERIC_HTML_ERROR"
       }
     },
@@ -39,7 +38,7 @@ describe("followNativeRedirectsAndVerifySaml", () => {
       name: "SAMLRequest is missing on an ordinary URL",
       redirects: [authorizeUrl, "https://oneid.example.com/other"],
       expected: {
-        reason: NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_SAML_REQUEST,
+        reason: "Missing SAMLRequest parameter in URL",
         url: "https://oneid.example.com/other"
       }
     },
@@ -47,7 +46,7 @@ describe("followNativeRedirectsAndVerifySaml", () => {
       name: "no redirects are returned",
       redirects: [],
       expected: {
-        reason: NATIVE_REDIRECTS_FAILURE_REASONS.MISSING_REDIRECTS,
+        reason: "Missing Redirects",
         url: authorizeUrl
       }
     }
