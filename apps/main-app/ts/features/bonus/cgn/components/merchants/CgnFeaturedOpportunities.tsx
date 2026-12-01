@@ -4,6 +4,7 @@ import {
   IoDimensionScale,
   IoSkeleton,
   IoText,
+  ListItemHeader,
   useIOColors,
   VSpacer
 } from "@io-app/design-system";
@@ -27,6 +28,7 @@ const CARD_PADDING: IoDimensionScale = 12;
 const CARD_BORDER_RADIUS = 8;
 const CARD_HEIGHT = 92;
 const LOGO_SIZE = 44;
+const SECTION_BOTTOM_SPACING: IoDimensionScale = 24;
 
 const styles = StyleSheet.create({
   card: {
@@ -82,7 +84,11 @@ const FeaturedOpportunityCard = ({
             {merchant.name}
           </H6>
           <VSpacer size={4} />
-          <IoText color={colors.text.content.default} numberOfLines={1}>
+          <IoText
+            color={colors.text.content.default}
+            numberOfLines={1}
+            size={12}
+          >
             {description}
           </IoText>
         </View>
@@ -134,7 +140,7 @@ export const CgnFeaturedOpportunities = ({
     return isLoading && hasConfiguredOpportunities ? (
       <>
         <CgnFeaturedOpportunitiesSkeleton />
-        <VSpacer size={16} />
+        <VSpacer size={SECTION_BOTTOM_SPACING} />
       </>
     ) : null;
   }
@@ -142,13 +148,12 @@ export const CgnFeaturedOpportunities = ({
   return (
     <View testID="CgnFeaturedOpportunitiesSection">
       <View testID="CgnFeaturedOpportunities">
-        <View
-          style={{ paddingHorizontal: IoDimensions.padding.screen.default }}
-        >
-          <H6 accessibilityRole="header">
-            {I18n.t("bonus.cgn.merchantsList.featuredOpportunities.title")}
-          </H6>
-        </View>
+        <ListItemHeader
+          accessibilityLabel={I18n.t(
+            "bonus.cgn.merchantsList.featuredOpportunities.title"
+          )}
+          label={I18n.t("bonus.cgn.merchantsList.featuredOpportunities.title")}
+        />
         <VSpacer size={CARD_SPACING} />
         <FlatList
           contentContainerStyle={{
@@ -171,7 +176,7 @@ export const CgnFeaturedOpportunities = ({
           snapToInterval={cardWidth + CARD_SPACING}
         />
       </View>
-      <VSpacer size={16} />
+      <VSpacer size={SECTION_BOTTOM_SPACING} />
     </View>
   );
 };
