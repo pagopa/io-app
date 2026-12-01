@@ -34,7 +34,11 @@ import {
   onLoginUriChanged,
   originSchemasWhiteList
 } from "../utils";
-import { getWebViewFailure, LoginFailure } from "../utils/loginFailure";
+import {
+  getWebViewFailure,
+  LoginFailure,
+  LoginFailureOf
+} from "../utils/loginFailure";
 
 // To ensure the server recognizes the client as a valid mobile device, we use a custom user agent.
 const defaultUserAgent =
@@ -44,17 +48,16 @@ const defaultUserAgent =
  * The text appended to the assistance (Zendesk) log when a SPID login ends on a
  * Session Manager page without a token. Do not change it.
  */
-const getSpidBackendFailureAssistanceLog = (failure: LoginFailure): string => {
-  const { errorCode, errorMessage } =
-    failure.kind === "backend" ? failure.details : {};
-  return errorCode
+const getSpidBackendFailureAssistanceLog = ({
+  details: { errorCode, errorMessage }
+}: LoginFailureOf<"backend">): string =>
+  errorCode
     ? `login failed with code (${errorCode}) : ${getSpidErrorCodeDescription(
         errorCode
       )}`
     : errorMessage
       ? `login failed with message ${errorMessage}`
       : "login failed with no error code or message available";
-};
 
 export type IdpWebViewLoginProps = {
   /** The login flow this WebView is part of; defaults to a first-time login. */
@@ -107,7 +110,7 @@ export const IdpWebViewLogin = memo(
     );
 
     const handleError = useCallback(
-      (failure: LoginFailure) => {
+      (failure: LoginFailureOf<"backend">) => {
         handleSendAssistanceLog(
           choosenTool,
           getSpidBackendFailureAssistanceLog(failure)

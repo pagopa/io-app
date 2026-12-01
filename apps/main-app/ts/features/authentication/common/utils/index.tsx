@@ -13,7 +13,7 @@ import {
   trackSessionTokenSource
 } from "../analytics";
 import { trackLoginSpidError } from "../analytics/spidAnalytics";
-import { LoginFailure } from "./loginFailure";
+import { LoginFailure, LoginFailureOf } from "./loginFailure";
 
 export const LOGIN_TYPES = {
   AUTH: "auth",
@@ -150,7 +150,7 @@ export const getIdpLoginUri = (
  */
 export const onLoginUriChanged =
   (
-    onFailure: (failure: LoginFailure) => void,
+    onFailure: (failure: LoginFailureOf<"backend">) => void,
     onSuccess: (_: string) => void,
     idp?: keyof IdpData,
     flow: LoginType = "auth"

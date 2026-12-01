@@ -361,12 +361,7 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
       if (redirectResult.isErr()) {
         const failure = redirectResult.error;
 
-        // Only a last redirect without `SAMLRequest` can be the OneIdentity
-        // error page: the other URLs are `/authorize` or an IdP page
-        if (
-          failure.kind === "nativeRedirects" &&
-          isOneIdentityErrorUrl(failure.details.url)
-        ) {
+        if (isOneIdentityErrorUrl(failure.details.url)) {
           trackLoginOIConfigurationError(failure.details.url, flow);
         }
 

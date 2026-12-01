@@ -201,28 +201,16 @@ describe("getAuthErrorKey", () => {
 });
 
 describe("withBackendCodeAndMessage", () => {
-  test.each<{
-    expected: [string | undefined, string | undefined];
-    failure: LoginFailure;
-    name: string;
-  }>([
-    {
-      name: "the code and message of a backend failure",
-      failure: getBackendFailure("1001", "minor"),
-      expected: ["1001", "minor"]
-    },
-    {
-      name: "no code or message for any other kind",
-      failure: { kind: "keyGeneration", details: {} },
-      expected: [undefined, undefined]
-    }
-  ])("should pass $name to the handler", ({ expected, failure }) => {
+  it("should pass the code and message of a backend failure to the handler", () => {
     const handler = jest.fn();
 
-    withBackendCodeAndMessage(handler)(failure);
+    withBackendCodeAndMessage(handler)({
+      kind: "backend",
+      details: { errorCode: "1001", errorMessage: "minor" }
+    });
 
     expect(handler).toHaveBeenCalledTimes(1);
-    expect(handler).toHaveBeenCalledWith(...expected);
+    expect(handler).toHaveBeenCalledWith("1001", "minor");
   });
 });
 

@@ -12,6 +12,7 @@ import { unknownToString } from "../../../utils/errors";
 import { getLoginHeaders } from "../../authentication/common/utils";
 import {
   LoginFailure,
+  LoginFailureOf,
   LOLLIPOP_FAILURE_REASONS,
   LollipopFailureReason,
   NATIVE_REDIRECTS_FAILURE_REASONS
@@ -149,7 +150,7 @@ export const regenerateKeyGetRedirectsAndVerifySaml = async (
 const getLastRedirect = async (
   url: string,
   headers: Record<string, string | undefined>
-): Promise<Result<string, LoginFailure>> => {
+): Promise<Result<string, LoginFailureOf<"nativeRedirects">>> => {
   const redirectsResult = await ResultAsync.fromPromise(
     getRedirects(url, headers, "SAMLRequest"),
     unknownToString
@@ -188,7 +189,7 @@ export const followNativeRedirectsAndVerifySaml = async (
   url: string,
   headers: Record<string, string | undefined>,
   publicKey: PublicKey
-): Promise<Result<string, LoginFailure>> => {
+): Promise<Result<string, LoginFailureOf<"lollipop" | "nativeRedirects">>> => {
   const lastRedirectResult = await getLastRedirect(url, headers);
 
   if (lastRedirectResult.isErr()) {

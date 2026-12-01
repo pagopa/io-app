@@ -15,6 +15,12 @@ export type LoginFailure = {
   [K in LoginFailureKind]: { details: LoginFailureDetailsMap[K]; kind: K };
 }[LoginFailureKind];
 
+/** The failures of the given kinds, for a source that produces only those. */
+export type LoginFailureOf<K extends LoginFailureKind> = Extract<
+  LoginFailure,
+  { kind: K }
+>;
+
 export const LOLLIPOP_FAILURE_REASONS = {
   CONVERSION_FAILED: "Unable to convert saml request from xml to json",
   DECODING_FAILED: "Unable to decode saml request",
@@ -202,11 +208,8 @@ export const getBackendFailure = (
 /** Adapts a handler of an error code and message to a `LoginFailure`. */
 export const withBackendCodeAndMessage =
   (handler: (errorCode?: string, errorMessage?: string) => void) =>
-  (failure: LoginFailure) => {
-    const { errorCode, errorMessage } =
-      failure.kind === "backend" ? failure.details : {};
-    handler(errorCode, errorMessage);
-  };
+  ({ details }: LoginFailureOf<"backend">) =>
+    handler(details.errorCode, details.errorMessage);
 
 // TODO: remove together with the IO login flow
 /**

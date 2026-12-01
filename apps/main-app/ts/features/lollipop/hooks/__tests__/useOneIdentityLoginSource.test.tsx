@@ -27,7 +27,7 @@ import {
 } from "../../../authentication/common/utils/fetch";
 import { LoginType } from "../../../authentication/common/utils/index";
 import {
-  LoginFailure,
+  LoginFailureOf,
   LOLLIPOP_FAILURE_REASONS,
   NATIVE_REDIRECTS_FAILURE_REASONS
 } from "../../../authentication/common/utils/loginFailure";
@@ -686,7 +686,10 @@ describe("useOneIdentityLoginSource", () => {
     const nativeRedirectsFailure = (
       reason: string,
       url: string
-    ): LoginFailure => ({ kind: "nativeRedirects", details: { reason, url } });
+    ): LoginFailureOf<"nativeRedirects"> => ({
+      kind: "nativeRedirects",
+      details: { reason, url }
+    });
 
     beforeEach(() => {
       mockRetriableFetch.mockResolvedValue(
@@ -858,7 +861,10 @@ describe("useOneIdentityLoginSource", () => {
       });
     });
 
-    it.each<{ failure: LoginFailure; name: string }>([
+    it.each<{
+      failure: LoginFailureOf<"lollipop" | "nativeRedirects">;
+      name: string;
+    }>([
       {
         name: "a native error",
         failure: nativeRedirectsFailure(
