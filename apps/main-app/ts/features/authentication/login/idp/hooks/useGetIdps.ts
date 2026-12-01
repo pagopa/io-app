@@ -7,14 +7,14 @@ import {
 } from "../../../common/store/selectors/remoteConfig";
 import { createRetriableFetch } from "../../../common/utils/fetch";
 import { jsonFetchToSchema } from "../../../common/utils/jsonFetchToSchema";
-import { LoginFailure } from "../../../common/utils/loginFailure";
+import { LoginFailureOf } from "../../../common/utils/loginFailure";
 import { IdpFriendlyNamesSchema, Idps, IdpsSchema } from "../types/idps";
 
 const fetch = createRetriableFetch();
 
 export type IdpsState =
   | { data: Idps; status: "success" }
-  | { failure: LoginFailure; status: "failure" }
+  | { failure: LoginFailureOf<"idpList">; status: "failure" }
   | { status: "loading" };
 
 export type UseGetIdps = () => {
