@@ -3,18 +3,22 @@ import { FlatList, FlatListProps, StyleSheet } from "react-native";
 
 import { TestID, WithTestID } from "../../../../types/WithTestID";
 import {
-  CARD_WIDTH,
   FeaturedServiceCard,
   FeaturedServiceCardProps,
-  FeaturedServiceCardSkeleton
+  FeaturedServiceCardSkeleton,
+  FeaturedServiceCardVariant,
+  useFeaturedServiceCardWidth
 } from "./FeaturedServiceCard";
 
-export type FeaturedServicesCarouselProps = WithTestID<{
-  services: Array<FeaturedServiceCardProps>;
-}>;
+export type FeaturedServicesCarouselProps = WithTestID<
+  VariantProps & {
+    services: ReadonlyArray<Omit<FeaturedServiceCardProps, "variant">>;
+  }
+>;
+
+type VariantProps = { variant?: FeaturedServiceCardVariant };
 
 const CARD_SPACING: IODimensionScale = 8;
-const CARD_TOTAL_WIDTH = CARD_WIDTH + CARD_SPACING;
 
 const style = StyleSheet.create({
   list: {
@@ -25,45 +29,57 @@ const style = StyleSheet.create({
 
 const FeaturedServicesCarouselBaseComponent = <T,>({
   data,
+  variant,
   ...props
-}: WithTestID<FlatListProps<T>>) => (
-  <FlatList
-    {...props}
-    data={data}
-    decelerationRate="fast"
-    getItemLayout={(_, index) => ({
-      offset: CARD_TOTAL_WIDTH * index,
-      length: CARD_TOTAL_WIDTH,
-      index
-    })}
-    horizontal={true}
-    ItemSeparatorComponent={() => <HSpacer size={CARD_SPACING} />}
-    keyExtractor={(_, index) => `featured_service_card_${index.toString()}`}
-    ListFooterComponent={() => <HSpacer size={48} />}
-    showsHorizontalScrollIndicator={false}
-    snapToAlignment="start"
-    snapToInterval={CARD_TOTAL_WIDTH}
-    style={style.list}
-  />
-);
+}: VariantProps & WithTestID<FlatListProps<T>>) => {
+  const cardTotalWidth = useFeaturedServiceCardWidth(variant) + CARD_SPACING;
+  return (
+    <FlatList
+      {...props}
+      data={data}
+      decelerationRate="fast"
+      getItemLayout={(_, index) => ({
+        offset: cardTotalWidth * index,
+        length: cardTotalWidth,
+        index
+      })}
+      horizontal={true}
+      ItemSeparatorComponent={() => <HSpacer size={CARD_SPACING} />}
+      keyExtractor={(_, index) => `featured_service_card_${index.toString()}`}
+      ListFooterComponent={() => <HSpacer size={48} />}
+      showsHorizontalScrollIndicator={false}
+      snapToAlignment="start"
+      snapToInterval={cardTotalWidth}
+      style={style.list}
+    />
+  );
+};
 
 const FeaturedServicesCarousel = ({
   services,
-  testID
+  testID,
+  variant
 }: FeaturedServicesCarouselProps) => (
   <FeaturedServicesCarouselBaseComponent
     data={services}
-    renderItem={({ item }) => <FeaturedServiceCard {...item} />}
+    renderItem={({ item }) => (
+      <FeaturedServiceCard {...item} variant={variant} />
+    )}
     testID={testID}
+    variant={variant}
   />
 );
 
-const FeaturedServicesCarouselSkeleton = ({ testID }: TestID) => (
+const FeaturedServicesCarouselSkeleton = ({
+  testID,
+  variant
+}: TestID & VariantProps) => (
   <FeaturedServicesCarouselBaseComponent
-    data={Array.from({ length: 5 })}
-    renderItem={() => <FeaturedServiceCardSkeleton />}
+    data={Array.from({ length: variant === "wide" ? 2 : 5 })}
+    renderItem={() => <FeaturedServiceCardSkeleton variant={variant} />}
     scrollEnabled
     testID={testID}
+    variant={variant}
   />
 );
 
