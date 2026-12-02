@@ -85,6 +85,9 @@ const styles = StyleSheet.create({
   wideCardContent: {
     flex: 1,
     marginRight: IoDimensions.gap.trailing
+  },
+  wideSkeletonSubtitle: {
+    marginTop: 10
   }
 });
 
@@ -217,7 +220,7 @@ const FeaturedServiceCardSkeleton = ({
           defaultThemeStyle.card,
           { width: cardWidth }
         ]}
-        testID={`${testID}-skeleton`}
+        testID={testID && `${testID}-skeleton`}
       >
         <View style={styles.wideCardContent}>
           <IoSkeleton
@@ -227,7 +230,8 @@ const FeaturedServiceCardSkeleton = ({
             shape="rectangle"
             width={"70%"}
           />
-          <View style={{ marginTop: 10 }}>
+<<<<<<< HEAD
+          <View style={styles.wideSkeletonSubtitle}>
             <IoSkeleton
               color={skeletonColor}
               height={8}
@@ -250,7 +254,7 @@ const FeaturedServiceCardSkeleton = ({
   return (
     <View
       style={[styles.cardContainer, defaultThemeStyle.card]}
-      testID={`${testID}-skeleton`}
+      testID={testID && `${testID}-skeleton`}
     >
       <View style={styles.cardHeader}>
         <IoSkeleton
