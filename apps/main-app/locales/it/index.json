@@ -1662,6 +1662,10 @@
           "subtitle": "Questa richiesta non è più valida ma puoi aggiungere di nuovo la tua **Patente su IO.**",
           "title": "Richiesta scaduta"
         },
+        "mrtdAuthTimeout": {
+          "subtitle": "Il tempo a disposizione per l’autenticazione è terminato per motivi di sicurezza",
+          "title": "È passato troppo tempo"
+        },
         "mrtdChallengeInitError": {
           "subtitle": "Si è verificato un errore che impedisce di procedere con la lettura della CIE. Riprova. Se il problema persiste, contatta l'assistenza.",
           "title": "Un problema non permette di continuare"

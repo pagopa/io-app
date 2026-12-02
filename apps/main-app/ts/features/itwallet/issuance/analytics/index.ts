@@ -7,7 +7,10 @@ import {
   MixPanelCredential
 } from "../../analytics/utils/types";
 import { isWebViewError } from "../../common/utils/itwFailureUtils";
-import { IssuanceFailure } from "../../machine/eid/failure";
+import {
+  IssuanceFailure,
+  IssuanceFailureType
+} from "../../machine/eid/failure";
 import {
   ITW_ISSUANCE_ACTIONS_EVENTS,
   ITW_ISSUANCE_ERRORS_EVENTS,
@@ -114,6 +117,18 @@ export const trackItwIdRequestFailure = (properties: IdRequestFailure) => {
       })
     );
   }
+};
+
+export const trackItwIdRequestAuthTimeout = (
+  reason: Extract<
+    IssuanceFailure,
+    { type: IssuanceFailureType.MRTD_AUTH_TIMEOUT }
+  >["reason"]
+) => {
+  void mixpanelTrack(
+    ITW_ISSUANCE_ERRORS_EVENTS.ITW_ID_REQUEST_AUTH_TIMEOUT,
+    buildEventProperties("KO", "error", { reason })
+  );
 };
 
 export const trackItwUnsupportedDevice = (properties: IssuanceFailure) => {
