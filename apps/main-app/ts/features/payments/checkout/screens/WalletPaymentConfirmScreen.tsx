@@ -208,7 +208,10 @@ const WalletPaymentConfirmScreen = () => {
     O.getOrElse(() => "")
   );
 
-  const onLinkPress = (url: string) => openAuthSessionAsync(url, "https://");
+  const onLinkPress = (url: string) =>
+    openAuthSessionAsync(url, "https://", {
+      preferEphemeralSession: true
+    });
 
   return (
     <IOScrollView
