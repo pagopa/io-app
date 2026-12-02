@@ -1,3 +1,24 @@
+## 3.45.0-rc.3 (2026-12-02)
+
+### Features
+
+- **IT-Wallet:** [[SIW-5601](https://pagopa.atlassian.net/browse/SIW-5601)] Add expiration date info tooltip and tracking for PID credentials ([#8959](https://github.com/pagopa/io-app/pull/8959))
+
+### Bug Fixes
+
+- [[IOPLT-2329](https://pagopa.atlassian.net/browse/IOPLT-2329)] Publish the Design System after the version bump ([#8958](https://github.com/pagopa/io-app/pull/8958))
+- [[IOPLT-2328](https://pagopa.atlassian.net/browse/IOPLT-2328)] Pass `GITHUB_TOKEN` to` bump-ds-version` workflow ([#8957](https://github.com/pagopa/io-app/pull/8957))
+
+### Chores
+
+- [[IOPLT-2327](https://pagopa.atlassian.net/browse/IOPLT-2327)] Restores Ephemeral session behaviour on expo-web-browser usage ([#8955](https://github.com/pagopa/io-app/pull/8955))
+
+### ❤️ Thank You
+
+- Cristiano Tofani
+- Damiano Plebani
+- DavideOnano @DavideOnano
+
 ## 3.45.0-rc.2 (2026-12-01)
 
 ### Features
