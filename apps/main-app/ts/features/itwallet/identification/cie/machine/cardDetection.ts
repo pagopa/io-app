@@ -2,12 +2,16 @@ import { setup } from "xstate";
 
 export type CieSearchHint = "notDetected" | "reposition" | "wait";
 
-/** Deadlines are measured from the start of each search attempt. */
-export const SEARCH_HINT_DELAY_MS: Record<"reposition" | "wait", number> = {
-  wait: 5000,
-  reposition: 8000
-};
-export const CARD_DETECTION_TIMEOUT_MS = 17000;
+/**
+ * How long each search phase lasts before moving to the next one: 5 s to the
+ * wait hint, 8 s more to the reposition hint, 17 s more to the timeout (30 s
+ * total).
+ */
+export const SEARCH_PHASE_DURATION_MS = {
+  initial: 5000,
+  wait: 8000,
+  reposition: 17000
+} as const;
 
 export type CardDetectionEvent = { type: "start" } | { type: "stop" };
 
@@ -30,22 +34,19 @@ export const cardDetectionMachine = setup({
     Idle: {},
     Searching: {
       initial: "Initial",
-      after: {
-        [CARD_DETECTION_TIMEOUT_MS]: "#cieCardDetection.TimedOut"
-      },
       states: {
         Initial: {
-          after: { [SEARCH_HINT_DELAY_MS.wait]: "Wait" }
+          after: { [SEARCH_PHASE_DURATION_MS.initial]: "Wait" }
         },
         Wait: {
           entry: { type: "onHint", params: { hint: "wait" } },
-          after: {
-            [SEARCH_HINT_DELAY_MS.reposition - SEARCH_HINT_DELAY_MS.wait]:
-              "Reposition"
-          }
+          after: { [SEARCH_PHASE_DURATION_MS.wait]: "Reposition" }
         },
         Reposition: {
-          entry: { type: "onHint", params: { hint: "reposition" } }
+          entry: { type: "onHint", params: { hint: "reposition" } },
+          after: {
+            [SEARCH_PHASE_DURATION_MS.reposition]: "#cieCardDetection.TimedOut"
+          }
         }
       }
     },

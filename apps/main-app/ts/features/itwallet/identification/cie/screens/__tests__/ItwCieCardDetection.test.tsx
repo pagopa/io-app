@@ -86,7 +86,7 @@ describe("CIE card detection", () => {
     jest.useRealTimers();
   });
 
-  it("asks the user to wait at 5 seconds and to reposition at 8 seconds", async () => {
+  it("asks the user to wait after 5 seconds and to reposition after 8 more seconds", async () => {
     const { getByText } = renderReader();
     await act(() => Promise.resolve());
     expect(
@@ -97,7 +97,7 @@ describe("CIE card detection", () => {
 
     advance(1);
     expect(getByText("Sto cercando la carta...")).toBeTruthy();
-    advance(2999);
+    advance(7999);
     expect(getByText("Sto cercando la carta...")).toBeTruthy();
 
     advance(1);
@@ -108,10 +108,10 @@ describe("CIE card detection", () => {
     expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenCalledTimes(1);
   });
 
-  it("stops an undetected scan at 17 seconds and starts a fresh scan on Retry", async () => {
+  it("stops an undetected scan after 30 seconds and starts a fresh scan on Retry", async () => {
     const { getByText, getByRole, queryByText } = renderReader();
     await act(() => Promise.resolve());
-    advance(16999);
+    advance(29999);
     expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
     expect(CieManager.stopReading).not.toHaveBeenCalled();
 
@@ -130,7 +130,9 @@ describe("CIE card detection", () => {
     expect(getByText("Avvio della lettura...")).toBeTruthy();
     advance(1);
     expect(getByText("Sto cercando la carta...")).toBeTruthy();
-    advance(12000);
+    advance(24999);
+    expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
+    advance(1);
     expect(getByText("Non riesco a rilevare la carta")).toBeTruthy();
   });
 
@@ -152,11 +154,11 @@ describe("CIE card detection", () => {
     expect(CieManager.setCurrentAlertMessage).toHaveBeenLastCalledWith(
       "Lettura 0% completata\nSto cercando la carta. Attendi ancora qualche secondo."
     );
-    advance(3000);
+    advance(8000);
     expect(CieManager.setCurrentAlertMessage).toHaveBeenLastCalledWith(
       "Lettura 0% completata\nSposta lentamente il telefono finché non senti un suono o una vibrazione."
     );
-    advance(9000);
+    advance(17000);
     expect(CieManager.setCurrentAlertMessage).toHaveBeenLastCalledWith(
       "Carta non rilevata"
     );
@@ -173,7 +175,7 @@ describe("CIE card detection", () => {
   it("briefly confirms the position and keeps reading when the card is found just before timeout", async () => {
     const { getByText } = renderReader();
     await act(() => Promise.resolve());
-    advance(16999);
+    advance(29999);
     act(() =>
       DeviceEventEmitter.emit("onEvent", {
         name: "ON_TAG_DISCOVERED",
@@ -192,9 +194,9 @@ describe("CIE card detection", () => {
   it("keeps the native error when the SDK rejects the card before timeout", async () => {
     const { getByText } = renderReader();
     await act(() => Promise.resolve());
-    advance(16999);
+    advance(29999);
     act(() => DeviceEventEmitter.emit("onError", { name: "NOT_A_CIE" }));
-    advance(17000);
+    advance(30000);
     expect(
       getByText("Non siamo riusciti a recuperare i dati dalla carta")
     ).toBeTruthy();
@@ -205,7 +207,7 @@ describe("CIE card detection", () => {
     const { unmount } = renderReader();
     advance(4999);
     unmount();
-    advance(17000);
+    advance(30000);
     expect(CieManager.setCurrentAlertMessage).not.toHaveBeenCalled();
   });
 });
