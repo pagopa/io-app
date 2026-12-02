@@ -106,7 +106,7 @@ export const ItwConsentManagementScreen = ({ navigation, route }: Props) => {
       I18n.t(
         "features.itWallet.presentation.proximity.consentManagement.revokeAll.alert.message"
       ),
-      [confirmButton, cancelButton]
+      [cancelButton, confirmButton]
     );
   };
 
