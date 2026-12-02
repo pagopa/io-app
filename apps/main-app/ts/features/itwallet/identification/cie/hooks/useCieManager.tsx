@@ -23,10 +23,7 @@ import {
   useCieCardDetectionTimeout
 } from "./useCieCardDetectionTimeout";
 
-export type CieManagerFailure =
-  | CieError
-  | NfcError
-  | { name: "CARD_NOT_DETECTED" };
+export type CieManagerFailure = CieError | NfcError;
 
 export type CieManagerState =
   | {
@@ -81,7 +78,6 @@ export const useCieManager: UseCieManager = ({
 
   const handleCardNotDetected = useCallback(() => {
     activeAttempt.current = null;
-    setState({ state: "failure", failure: { name: "CARD_NOT_DETECTED" } });
   }, []);
 
   const cardDetection = useCieCardDetectionTimeout(handleCardNotDetected);

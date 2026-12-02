@@ -1,9 +1,9 @@
 import { setup } from "xstate";
 
-export type CieSearchHint = "reposition" | "wait";
+export type CieSearchHint = "notDetected" | "reposition" | "wait";
 
 /** Deadlines are measured from the start of each search attempt. */
-export const SEARCH_HINT_DELAY_MS: Record<CieSearchHint, number> = {
+export const SEARCH_HINT_DELAY_MS: Record<"reposition" | "wait", number> = {
   wait: 5000,
   reposition: 8000
 };
@@ -16,7 +16,7 @@ export const cardDetectionMachine = setup({
     events: {} as CardDetectionEvent
   },
   actions: {
-    onHint: (_, _params: { hint: CieSearchHint }) => undefined,
+    onHint: (_, _params: { hint: "reposition" | "wait" }) => undefined,
     onTimeout: () => undefined
   }
 }).createMachine({

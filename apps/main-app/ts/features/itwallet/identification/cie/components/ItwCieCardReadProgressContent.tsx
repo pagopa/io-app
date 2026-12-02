@@ -135,7 +135,7 @@ const CardReadAnimation = ({ phase, position }: CardReadAnimationProps) => (
 );
 
 const getSearchContent = (
-  hint: "confirmed" | Extract<CieManagerState, { state: "idle" }>["hint"],
+  hint: "confirmed" | "reposition" | "wait" | undefined,
   position: NfcAntennaPosition | undefined
 ) => {
   if (Platform.OS === "ios") {
@@ -183,7 +183,10 @@ const getSearchContent = (
 type ItwCieCardReadProgressContentProps = Exclude<
   CieManagerState,
   { state: "failure" }
->;
+> & {
+  /** Restarts the reading when the card was not detected in time. */
+  onRetry: () => void;
+};
 
 /**
  * Renders the CIE read progress content based on the current progress and
@@ -256,6 +259,29 @@ export const ItwCieCardReadProgressContent = (
       issuanceActor.send({ type: "close" });
     }
   };
+
+  if (hint === "notDetected") {
+    return (
+      <CieCardReadContent
+        hiddenProgressBar
+        pictogram="empty"
+        primaryAction={{
+          label: I18n.t("global.buttons.retry"),
+          onPress: props.onRetry
+        }}
+        secondaryAction={{
+          label: I18n.t("global.buttons.close"),
+          onPress: () => issuanceActor.send({ type: "close" })
+        }}
+        subtitle={I18n.t(
+          "features.itWallet.identification.cie.failure.notDetected.subtitle"
+        )}
+        title={I18n.t(
+          "features.itWallet.identification.cie.failure.notDetected.title"
+        )}
+      />
+    );
+  }
 
   const confirmingPosition = props.state === "reading" && showPositionGuide;
   if (props.state === "idle" || confirmingPosition) {
