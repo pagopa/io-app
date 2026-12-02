@@ -115,7 +115,7 @@ export const ItwCieCardReadFailureContent = ({
         hiddenProgressBar
         pictogram={Platform.select({
           ios: "empty",
-          default: "nfcScanGreyAndroid"
+          default: "nfcScanErrorAndroid"
         })}
         primaryAction={retryAction}
         secondaryAction={closeAction}
