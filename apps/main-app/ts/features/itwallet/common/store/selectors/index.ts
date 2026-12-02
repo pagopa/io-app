@@ -4,6 +4,7 @@ import { offlineAccessReasonSelector } from "../../../../ingress/store/selectors
 import {
   itwCredentialsEidIssuedAtSelector,
   itwCredentialsEidStatusSelector,
+  itwHasWalletAtLeastTwoCredentialsSelector,
   itwIsWalletEmptySelector
 } from "../../../credentials/store/selectors";
 import {
@@ -93,7 +94,9 @@ export const isDocSuIOPersistedDiscoveryBannerRenderableSelector = (
  * - The Wallet has valid Wallet Instance with a known status, and a valid eID
  * - The Wallet Instance is not in a failure status
  * - The eID is not expired or expiring
- * - The Wallet is empty
+ * - The new IT-Wallet has fewer than two documents and its banner was not
+ *   dismissed
+ * - The legacy wallet is empty
  *
  * @param state The application global state
  * @returns True if the banner should be visible, false otherwise
@@ -104,7 +107,24 @@ export const itwShouldRenderWalletReadyBannerSelector = (state: GlobalState) =>
   !itwIsWalletInstanceStatusFailureSelector(state) &&
   itwCredentialsEidStatusSelector(state) !== "jwtExpired" &&
   itwCredentialsEidStatusSelector(state) !== "jwtExpiring" &&
-  itwIsWalletEmptySelector(state);
+  (itwShouldRenderNewItWalletSelector(state)
+    ? !itwHasWalletAtLeastTwoCredentialsSelector(state) &&
+      walletReadyBannerVisibilitySelectors[
+        itwWalletReadyBannerIdSelector(state)
+      ](state)
+    : itwIsWalletEmptySelector(state));
+
+/**
+ * Returns the wallet completion banner identifier for the current document
+ * count.
+ */
+export const itwWalletReadyBannerIdSelector = (state: GlobalState) =>
+  itwIsWalletEmptySelector(state) ? "itwAddCredential" : "itwCompleteWallet";
+
+const walletReadyBannerVisibilitySelectors = {
+  itwAddCredential: itwIsBannerVisibleSelector("itwAddCredential"),
+  itwCompleteWallet: itwIsBannerVisibleSelector("itwCompleteWallet")
+};
 
 /**
  * Selectors that returns if the wallet is available for offline access. It
