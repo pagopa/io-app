@@ -149,7 +149,7 @@ export const ItwIssuanceCredentialLandingScreen = ({
   }
 
   if (isEidExpiredOrExpiring) {
-    const navigateToReissuing = () =>
+    const navigateToEidReissuing = () =>
       navigation.navigate(ITW_ROUTES.MAIN, {
         screen: ITW_ROUTES.IDENTIFICATION.MODE_SELECTION,
         params: {
@@ -175,7 +175,7 @@ export const ItwIssuanceCredentialLandingScreen = ({
             // A Documenti su IO user moving to IT-Wallet must go through the upgrade
             isWhitelisted && !isItwL3
               ? navigateToItWalletDiscovery
-              : navigateToReissuing
+              : navigateToEidReissuing
         }}
         pictogram="identity"
         secondaryAction={{
