@@ -172,7 +172,6 @@ const CgnDiscountCodeScreen = () => {
             type: "SingleButton",
             primary: {
               label: I18n.t(`bonus.cgn.merchantDetail.discount.copyButton`),
-              disabled: isDiscountCodeExpired,
               onPress: handleOnPressCopy
             }
           }}

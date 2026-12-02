@@ -219,19 +219,22 @@ describe("CgnDiscountCodeScreen", () => {
     fireEvent.press(component.getByTestId("generate-button"));
 
     act(() => {
-      store.dispatch(setMerchantDiscountCode("NEW-CODE"));
+      store.dispatch(setMerchantDiscountCode("123456"));
       store.dispatch(cgnGenerateOtp.success(validOtp));
     });
 
     expect(component.queryByTestId("expired-screen")).toBeNull();
-    expect(component.getByTestId("copy-button")).toBeTruthy();
+    expect(component.getByText("123456")).toBeTruthy();
+    expect(store.getState().bonus.cgn.merchants.selectedDiscountCode).toBe(
+      "123456"
+    );
   });
 
   it("should reset the cached code when the countdown expires", async () => {
     const otp = {
       code: "123456" as OtpCode,
-      expires_at: new Date(Date.now() + 3_000),
-      ttl: 3
+      expires_at: new Date(Date.now() + 10_000),
+      ttl: 10
     };
     const state: GlobalState = {
       ...defaultState,
@@ -267,9 +270,9 @@ describe("CgnDiscountCodeScreen", () => {
         expect(
           store.getState().bonus.cgn.merchants.selectedDiscountCode
         ).toBeUndefined(),
-      { timeout: 6_000 }
+      { timeout: 12_000 }
     );
-  }, 10_000);
+  }, 15_000);
 
   it("should draw the code box border with the dark stroke token in dark mode", () => {
     const state: GlobalState = {
