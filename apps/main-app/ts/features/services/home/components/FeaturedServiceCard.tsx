@@ -123,16 +123,17 @@ const FeaturedServiceCard = ({
 
   if (variant === "wide") {
     // A real image is shown bare, the avatar frame is used only for placeholders
-    const wideLogo = logoUri ? (
-      <Image
-        accessibilityIgnoresInvertColors
-        resizeMode="cover"
-        source={logoUri}
-        style={styles.wideImage}
-      />
-    ) : (
-      avatar
-    );
+    const wideLogo =
+      logoUri !== undefined && logoUri !== null ? (
+        <Image
+          accessibilityIgnoresInvertColors
+          resizeMode="cover"
+          source={logoUri}
+          style={styles.wideImage}
+        />
+      ) : (
+        avatar
+      );
     return (
       <CardPressableBase
         accessibilityLabel={accessibilityLabel}
