@@ -19,13 +19,24 @@ import {
 import { cieUatEndpoint } from "../utils/endpoints";
 import { getCieProgressAlertMessage } from "../utils/strings";
 
-export type CieManagerFailure = CieError | NfcError;
+export type CieManagerFailure =
+  | CieError
+  | NfcError
+  | { name: "CARD_NOT_DETECTED" };
 
 type SearchHint = "reposition" | "wait";
 
 const SEARCH_HINT_DELAY_MS: Record<SearchHint, number> = {
   wait: 5000,
   reposition: 8000
+};
+const CARD_DETECTION_TIMEOUT_MS = 17000;
+
+/** Core NFC owns the sheet and session lifetime on iOS. */
+const stopAndroidReading = () => {
+  if (Platform.OS === "android") {
+    void CieManager.stopReading().catch(() => undefined);
+  }
 };
 
 export type CieManagerState =
@@ -168,9 +179,7 @@ export const useCieManager: UseCieManager = ({
         error.name === "TAG_LOST" ? "notificationWarning" : "notificationError"
       );
 
-      CieManager.stopReading().catch(() => {
-        // Ignore errors on stop reading
-      });
+      stopAndroidReading();
     },
     [finishAttempt]
   );
@@ -234,9 +243,7 @@ export const useCieManager: UseCieManager = ({
   useEffect(
     () => () => {
       finishAttempt();
-      if (Platform.OS === "android") {
-        void CieManager.stopReading().catch(() => undefined);
-      }
+      stopAndroidReading();
     },
     [finishAttempt]
   );
@@ -264,7 +271,20 @@ export const useCieManager: UseCieManager = ({
 
     const timers = [
       setTimeout(() => showHint("wait"), SEARCH_HINT_DELAY_MS.wait),
-      setTimeout(() => showHint("reposition"), SEARCH_HINT_DELAY_MS.reposition)
+      setTimeout(() => showHint("reposition"), SEARCH_HINT_DELAY_MS.reposition),
+      setTimeout(() => {
+        finishAttempt();
+        if (Platform.OS === "ios") {
+          CieManager.setCurrentAlertMessage(
+            I18n.t(
+              "features.itWallet.identification.cie.failure.notDetected.status"
+            )
+          );
+        } else {
+          stopAndroidReading();
+        }
+        setState({ state: "failure", failure: { name: "CARD_NOT_DETECTED" } });
+      }, CARD_DETECTION_TIMEOUT_MS)
     ];
     const attempt = { cancelSearch: () => timers.forEach(clearTimeout) };
     activeAttempt.current = attempt;

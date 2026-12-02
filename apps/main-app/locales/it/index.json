@@ -1302,6 +1302,11 @@
               "subtitle": "Il PIN della tua CIE è stato bloccato. Per sbloccarlo e impostarne un nuovo, dovrai inserire il codice PUK nell’app CieID.",
               "title": "Hai inserito un PIN errato per troppe volte"
             },
+            "notDetected": {
+              "status": "Carta non rilevata",
+              "subtitle": "Assicurati che la carta si trovi su una superficie stabile. Rimuovi eventuali cover dal telefono.",
+              "title": "Non riesco a rilevare la carta"
+            },
             "tagLost": {
               "subtitle": "Riprova e tieni fermo il telefono per la lettura.",
               "title": "Hai rimosso il telefono troppo presto!"

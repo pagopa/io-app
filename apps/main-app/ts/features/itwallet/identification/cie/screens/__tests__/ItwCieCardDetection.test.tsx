@@ -1,7 +1,7 @@
 import { getNfcAntennaPosition } from "@io-app/expo-nfc-antenna-info";
 import { CieManager } from "@pagopa/io-react-native-cie";
-import { act } from "@testing-library/react-native";
-import { Platform } from "react-native";
+import { act, fireEvent } from "@testing-library/react-native";
+import { DeviceEventEmitter, Platform } from "react-native";
 import configureMockStore from "redux-mock-store";
 
 import { applicationChangeState } from "../../../../../../store/actions/application";
@@ -9,13 +9,21 @@ import { appReducer } from "../../../../../../store/reducers";
 import { GlobalState } from "../../../../../../store/reducers/types";
 import { renderScreenWithNavigationStoreContext } from "../../../../../../utils/testWrapper";
 import { ITW_ROUTES } from "../../../../navigation/routes";
+import { ItwCieAuthenticationScreen } from "../ItwCieAuthenticationScreen";
 import { ItwCieInternalAuthAndMrtdScreen } from "../ItwCieInternalAuthAndMrtdScreen";
+
+jest.mock("react-native-webview", () => {
+  const { View } = jest.requireActual("react-native");
+  return (props: object) => <View {...props} testID="idp-webview" />;
+});
 
 jest.mock("@pagopa/io-react-native-cie", () => ({
   CieManager: {
     addListener: jest.fn(() => jest.fn()),
     setAlertMessage: jest.fn(),
     setCurrentAlertMessage: jest.fn(),
+    setCustomIdpUrl: jest.fn(),
+    startReading: jest.fn().mockResolvedValue(undefined),
     startInternalAuthAndMRTDReading: jest.fn().mockResolvedValue(undefined),
     stopReading: jest.fn().mockResolvedValue(undefined)
   }
@@ -24,19 +32,28 @@ jest.mock("@pagopa/io-react-native-cie", () => ({
 jest.mock("../../../../machine/eid/provider", () => ({
   ItwEidIssuanceMachineContext: {
     useActorRef: () => mockActor,
-    useSelector: jest.fn()
+    useSelector: (select: (snapshot: typeof mockSnapshot) => unknown) =>
+      select(mockSnapshot)
   }
 }));
 
 const mockActor = { send: jest.fn() };
+const mockSnapshot = {
+  context: {
+    identification: { mode: "ciePin", pin: "12345678" },
+    authenticationContext: { authUrl: "https://idp.example.org" }
+  }
+};
+const makeStore = () =>
+  configureMockStore<GlobalState>()(
+    appReducer(undefined, applicationChangeState("active"))
+  );
 const renderReader = () =>
   renderScreenWithNavigationStoreContext(
     ItwCieInternalAuthAndMrtdScreen,
     ITW_ROUTES.IDENTIFICATION.CIE.INTERNAL_AUTH_MRTD_SCREEN,
     { can: "123456", challenge: "challenge" },
-    configureMockStore<GlobalState>()(
-      appReducer(undefined, applicationChangeState("active"))
-    )
+    makeStore()
   );
 
 const advance = (ms: number) => act(() => jest.advanceTimersByTime(ms));
@@ -57,6 +74,10 @@ describe("CIE card detection", () => {
       position: "center",
       confidence: "high",
       source: "api"
+    });
+    jest.mocked(CieManager.addListener).mockImplementation((name, handler) => {
+      const subscription = DeviceEventEmitter.addListener(name, handler);
+      return () => subscription.remove();
     });
   });
 
@@ -85,5 +106,106 @@ describe("CIE card detection", () => {
     ).toBeTruthy();
     expect(getByText(/Usa l’area centrale del telefono/)).toBeTruthy();
     expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenCalledTimes(1);
+  });
+
+  it("stops an undetected scan at 17 seconds and starts a fresh scan on Retry", async () => {
+    const { getByText, getByRole, queryByText } = renderReader();
+    await act(() => Promise.resolve());
+    advance(16999);
+    expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
+    expect(CieManager.stopReading).not.toHaveBeenCalled();
+
+    advance(1);
+    expect(getByText("Non riesco a rilevare la carta")).toBeTruthy();
+    expect(CieManager.stopReading).toHaveBeenCalledTimes(1);
+    fireEvent.press(getByRole("button", { name: "Riprova" }));
+    expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenCalledTimes(2);
+    expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenLastCalledWith(
+      "123456",
+      "challenge",
+      "base64"
+    );
+    expect(getByText("Avvio della lettura...")).toBeTruthy();
+    advance(4999);
+    expect(getByText("Avvio della lettura...")).toBeTruthy();
+    advance(1);
+    expect(getByText("Sto cercando la carta...")).toBeTruthy();
+    advance(12000);
+    expect(getByText("Non riesco a rilevare la carta")).toBeTruthy();
+  });
+
+  it("updates the iOS NFC sheet and keeps the PIN retry available after dismissal", () => {
+    jest.replaceProperty(Platform, "OS", "ios");
+    const { getByTestId, getByText, getByRole } =
+      renderScreenWithNavigationStoreContext(
+        ItwCieAuthenticationScreen,
+        ITW_ROUTES.IDENTIFICATION.CIE.AUTH_SCREEN,
+        {},
+        makeStore()
+      );
+    const url = "https://idp.example.org/read";
+    fireEvent(getByTestId("idp-webview"), "message", {
+      nativeEvent: { data: url }
+    });
+
+    advance(5000);
+    expect(CieManager.setCurrentAlertMessage).toHaveBeenLastCalledWith(
+      "Lettura 0% completata\nSto cercando la carta. Attendi ancora qualche secondo."
+    );
+    advance(3000);
+    expect(CieManager.setCurrentAlertMessage).toHaveBeenLastCalledWith(
+      "Lettura 0% completata\nSposta lentamente il telefono finché non senti un suono o una vibrazione."
+    );
+    advance(9000);
+    expect(CieManager.setCurrentAlertMessage).toHaveBeenLastCalledWith(
+      "Carta non rilevata"
+    );
+    expect(CieManager.stopReading).not.toHaveBeenCalled();
+    act(() =>
+      DeviceEventEmitter.emit("onError", { name: "CANCELLED_BY_USER" })
+    );
+    expect(getByText("Non riesco a rilevare la carta")).toBeTruthy();
+    fireEvent.press(getByRole("button", { name: "Riprova" }));
+    expect(CieManager.startReading).toHaveBeenCalledTimes(2);
+    expect(CieManager.startReading).toHaveBeenLastCalledWith("12345678", url);
+  });
+
+  it("briefly confirms the position and keeps reading when the card is found just before timeout", async () => {
+    const { getByText } = renderReader();
+    await act(() => Promise.resolve());
+    advance(16999);
+    act(() =>
+      DeviceEventEmitter.emit("onEvent", {
+        name: "ON_TAG_DISCOVERED",
+        progress: 0
+      })
+    );
+    advance(1);
+    expect(
+      getByText("Sposta il telefono finché senti un suono o una vibrazione")
+    ).toBeTruthy();
+    advance(999);
+    expect(getByText("Lettura in corso")).toBeTruthy();
+    expect(CieManager.stopReading).not.toHaveBeenCalled();
+  });
+
+  it("keeps the native error when the SDK rejects the card before timeout", async () => {
+    const { getByText } = renderReader();
+    await act(() => Promise.resolve());
+    advance(16999);
+    act(() => DeviceEventEmitter.emit("onError", { name: "NOT_A_CIE" }));
+    advance(17000);
+    expect(
+      getByText("Non siamo riusciti a recuperare i dati dalla carta")
+    ).toBeTruthy();
+  });
+
+  it("stops updating the NFC sheet when the user leaves", () => {
+    jest.replaceProperty(Platform, "OS", "ios");
+    const { unmount } = renderReader();
+    advance(4999);
+    unmount();
+    advance(17000);
+    expect(CieManager.setCurrentAlertMessage).not.toHaveBeenCalled();
   });
 });
