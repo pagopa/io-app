@@ -7,7 +7,8 @@ import {
   NfcEvent
 } from "@pagopa/io-react-native-cie";
 import I18n from "i18next";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Platform } from "react-native";
 
 import { useIOSelector } from "../../../../../store/hooks";
 import { isScreenReaderEnabledSelector } from "../../../../../store/reducers/preferences";
@@ -20,6 +21,13 @@ import { getCieProgressAlertMessage } from "../utils/strings";
 
 export type CieManagerFailure = CieError | NfcError;
 
+type SearchHint = "reposition" | "wait";
+
+const SEARCH_HINT_DELAY_MS: Record<SearchHint, number> = {
+  wait: 5000,
+  reposition: 8000
+};
+
 export type CieManagerState =
   | {
       failure: CieManagerFailure;
@@ -27,8 +35,8 @@ export type CieManagerState =
       progress?: number;
       state: "failure";
     }
+  | { hint?: SearchHint; state: "idle" }
   | { progress: number; state: "reading" }
-  | { state: "idle" }
   | { state: "success" };
 
 type UseCieManager = (params: {
@@ -69,6 +77,12 @@ export const useCieManager: UseCieManager = ({
 }) => {
   const isScreenReaderEnabled = useIOSelector(isScreenReaderEnabledSelector);
   const [state, setState] = useState<CieManagerState>({ state: "idle" });
+  const activeAttempt = useRef<null | { cancelSearch: () => void }>(null);
+
+  const finishAttempt = useCallback(() => {
+    activeAttempt.current?.cancelSearch();
+    activeAttempt.current = null;
+  }, []);
 
   /**
    * Handles the completion of the CIE reading process. It sets the progress to
@@ -77,6 +91,10 @@ export const useCieManager: UseCieManager = ({
    */
   const completionHandler = useCallback(
     (handler: () => void) => {
+      if (!activeAttempt.current) {
+        return;
+      }
+      finishAttempt();
       // On Android we do not receive a final event with progress = 1
       // This mocks allows to have a consistent behavior across platforms
       setState({ state: "success" });
@@ -92,7 +110,7 @@ export const useCieManager: UseCieManager = ({
           : WAIT_TIMEOUT_NAVIGATION
       );
     },
-    [isScreenReaderEnabled]
+    [finishAttempt, isScreenReaderEnabled]
   );
 
   /**
@@ -102,6 +120,10 @@ export const useCieManager: UseCieManager = ({
    */
   const onEventListener = useCallback(
     (event: NfcEvent) => {
+      if (!activeAttempt.current) {
+        return;
+      }
+      activeAttempt.current.cancelSearch();
       setState({ state: "reading", progress: event.progress });
 
       // Trigger a light haptic feedback on the start of the reading
@@ -123,28 +145,35 @@ export const useCieManager: UseCieManager = ({
    *
    * @param error The NFC error occurred during the reading process
    */
-  const onErrorListener = (error: NfcError) => {
-    setState(prev => {
-      // For the failure state we want to preserve the current progress
-      const currentProgress = prev.state === "reading" ? prev.progress : 0;
-      return {
-        state: "failure",
-        failure: error,
-        progress: currentProgress,
-        origin: "ITW_CIE_MANAGER"
-      };
-    });
+  const onErrorListener = useCallback(
+    (error: NfcError) => {
+      if (!activeAttempt.current) {
+        return;
+      }
+      finishAttempt();
+      setState(prev => {
+        // For the failure state we want to preserve the current progress
+        const currentProgress = prev.state === "reading" ? prev.progress : 0;
+        return {
+          state: "failure",
+          failure: error,
+          progress: currentProgress,
+          origin: "ITW_CIE_MANAGER"
+        };
+      });
 
-    // Trigger a warning haptic feedback on TAG_LOST error
-    // or an error haptic feedback for all the other errors
-    triggerHaptic(
-      error.name === "TAG_LOST" ? "notificationWarning" : "notificationError"
-    );
+      // Trigger a warning haptic feedback on TAG_LOST error
+      // or an error haptic feedback for all the other errors
+      triggerHaptic(
+        error.name === "TAG_LOST" ? "notificationWarning" : "notificationError"
+      );
 
-    CieManager.stopReading().catch(() => {
-      // Ignore errors on stop reading
-    });
-  };
+      CieManager.stopReading().catch(() => {
+        // Ignore errors on stop reading
+      });
+    },
+    [finishAttempt]
+  );
 
   /**
    * Sets up the CIE Manager alerts and event listeners for NFC events, errors,
@@ -192,18 +221,66 @@ export const useCieManager: UseCieManager = ({
     return () => {
       // Remove the event listener on exit
       cleanup.forEach(remove => remove());
-      // Ensure the reading is stopped when state is exited
-      void CieManager.stopReading().catch(() => {
-        // Ignore errors on stop reading
-      });
     };
   }, [
     completionHandler,
     isScreenReaderEnabled,
+    onErrorListener,
     onEventListener,
     onInternalAuthAndMRTDWithPaceSuccess,
     onSuccess
   ]);
+
+  useEffect(
+    () => () => {
+      finishAttempt();
+      if (Platform.OS === "android") {
+        void CieManager.stopReading().catch(() => undefined);
+      }
+    },
+    [finishAttempt]
+  );
+
+  const startAttempt = async (read: () => Promise<void>, origin?: string) => {
+    if (activeAttempt.current) {
+      return;
+    }
+    setState({ state: "idle" });
+
+    const showHint = (hint: SearchHint) => {
+      setState({ state: "idle", hint });
+      if (Platform.OS === "ios") {
+        const progress = I18n.t("global.accessibility.cieReadingProgress", {
+          percentage: 0
+        });
+        const message = I18n.t(
+          hint === "wait"
+            ? "features.itWallet.identification.cie.readingCard.ios.searching.wait"
+            : "features.itWallet.identification.cie.readingCard.ios.searching.reposition"
+        );
+        CieManager.setCurrentAlertMessage(`${progress}\n${message}`);
+      }
+    };
+
+    const timers = [
+      setTimeout(() => showHint("wait"), SEARCH_HINT_DELAY_MS.wait),
+      setTimeout(() => showHint("reposition"), SEARCH_HINT_DELAY_MS.reposition)
+    ];
+    const attempt = { cancelSearch: () => timers.forEach(clearTimeout) };
+    activeAttempt.current = attempt;
+    try {
+      await read();
+    } catch (error) {
+      if (activeAttempt.current === attempt) {
+        finishAttempt();
+        setState({
+          state: "failure",
+          failure: error as CieManagerFailure,
+          origin
+        });
+      }
+    }
+  };
 
   /**
    * Starts the CIE reading process with the provided PIN and service provider
@@ -213,24 +290,11 @@ export const useCieManager: UseCieManager = ({
    * @param serviceProviderUrl The service provider URL for the CIE
    *   authentication flow.
    */
-  const startReading = async (pin: string, serviceProviderUrl: string) => {
-    setState({ state: "idle" });
-
-    // If we are in PRE environment we need to use the UAT IDP url
-    // Otherwise, using undefined will reset to the default (PROD)
-    CieManager.setCustomIdpUrl(useUat ? cieUatEndpoint : undefined);
-
-    try {
-      // Start the CieManager with the provided pin and authentication URL
-      await CieManager.startReading(pin, serviceProviderUrl);
-    } catch (error) {
-      setState({
-        state: "failure",
-        failure: error as CieManagerFailure,
-        origin: "ITW_CIE_START_READING"
-      });
-    }
-  };
+  const startReading = (pin: string, serviceProviderUrl: string) =>
+    startAttempt(() => {
+      CieManager.setCustomIdpUrl(useUat ? cieUatEndpoint : undefined);
+      return CieManager.startReading(pin, serviceProviderUrl);
+    }, "ITW_CIE_START_READING");
 
   /**
    * Starts the internal authentication and MRTD with PACE reading process with
@@ -239,23 +303,10 @@ export const useCieManager: UseCieManager = ({
    * @param can The CIE card CAN code.
    * @param challenge The challenge to be signed with PACE.
    */
-  const startInternalAuthAndMRTDReading = async (
-    can: string,
-    challenge: string
-  ) => {
-    setState({ state: "idle" });
-
-    try {
-      // Start the CieManager with the provided pin and authentication URL
-      await CieManager.startInternalAuthAndMRTDReading(
-        can,
-        challenge,
-        "base64"
-      );
-    } catch (error) {
-      setState({ state: "failure", failure: error as CieManagerFailure });
-    }
-  };
+  const startInternalAuthAndMRTDReading = (can: string, challenge: string) =>
+    startAttempt(() =>
+      CieManager.startInternalAuthAndMRTDReading(can, challenge, "base64")
+    );
 
   return {
     state,
