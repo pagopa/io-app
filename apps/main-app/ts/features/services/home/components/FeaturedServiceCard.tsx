@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginRight: IODimensions.gap.trailing
   },
-  wideSkeletonSubtitle: {
+  skeletonSubtitle: {
     marginTop: 10
   },
   wideImage: {
@@ -111,14 +111,6 @@ const FeaturedServiceCard = ({
   const { default: defaultThemeStyle, new: newThemeStyle } =
     useServiceCardStyle();
   const cardWidth = useFeaturedServiceCardWidth(variant);
-  const avatar = (
-    <Avatar
-      logoUri={
-        logoUri === undefined ? logoForService(id, "") : (logoUri ?? undefined)
-      }
-      size="medium"
-    />
-  );
 
   if (variant === "wide") {
     // Like before the refactor: no image means no logo at all
@@ -185,7 +177,14 @@ const FeaturedServiceCard = ({
         testID={testID}
       >
         <View style={styles.cardHeader}>
-          {avatar}
+          <Avatar
+            logoUri={
+              logoUri === undefined
+                ? logoForService(id, "")
+                : (logoUri ?? undefined)
+            }
+            size="medium"
+          />
           {isNew && <Badge text={I18n.t("services.new")} variant="cgn" />}
         </View>
         <View style={styles.cardTitle}>
@@ -246,7 +245,7 @@ const FeaturedServiceCardSkeleton = ({
             shape="rectangle"
             width={"70%"}
           />
-          <View style={styles.wideSkeletonSubtitle}>
+          <View style={styles.skeletonSubtitle}>
             <IOSkeleton
               color={skeletonColor}
               height={8}
@@ -287,7 +286,7 @@ const FeaturedServiceCardSkeleton = ({
           shape="rectangle"
           width={"100%"}
         />
-        <View style={{ marginTop: 10 }}>
+        <View style={styles.skeletonSubtitle}>
           <IOSkeleton
             color={skeletonColor}
             height={16}
@@ -296,7 +295,7 @@ const FeaturedServiceCardSkeleton = ({
             width={"70%"}
           />
         </View>
-        <View style={{ marginTop: 10 }}>
+        <View style={styles.skeletonSubtitle}>
           <IOSkeleton
             color={skeletonColor}
             height={8}
