@@ -65,6 +65,7 @@ export type MessageDetailsScreenRouteParams = {
 };
 
 type MessageDetailsContentProps = {
+  firstTimeOpening: boolean;
   messageId: string;
   serviceId: ServiceId;
 };
@@ -75,6 +76,7 @@ type MessageDetailsScreenProps = IOStackNavigationRouteProps<
 >;
 
 const MessageDetailsContent = ({
+  firstTimeOpening,
   messageId,
   serviceId
 }: MessageDetailsContentProps) => {
@@ -222,7 +224,10 @@ const MessageDetailsContent = ({
               serviceId={serviceId}
             />
             {hasRemoteContent && <RemoteContentBanner />}
-            <StandardMessageSurveyBanner message={message} />
+            <StandardMessageSurveyBanner
+              firstTimeOpening={firstTimeOpening}
+              message={message}
+            />
           </ContentWrapper>
         </View>
       }
@@ -240,11 +245,15 @@ export const MessageDetailsScreen = ({ route }: MessageDetailsScreenProps) => {
 
   return (
     <MessageLoader fromNotification={fromNotification} messageId={messageId}>
-      {({ isLegacyGreenPass, serviceId }) =>
+      {({ firstTimeOpening, isLegacyGreenPass, serviceId }) =>
         isLegacyGreenPass ? (
           <MessageGreenPassContent />
         ) : (
-          <MessageDetailsContent messageId={messageId} serviceId={serviceId} />
+          <MessageDetailsContent
+            firstTimeOpening={firstTimeOpening}
+            messageId={messageId}
+            serviceId={serviceId}
+          />
         )
       }
     </MessageLoader>

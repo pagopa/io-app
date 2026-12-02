@@ -263,6 +263,7 @@ const MessageDetailsContent = (props: MessageDetailsContentProps) => {
   return (
     <>
       <MessageDetails
+        firstTimeOpening={firstTimeOpening}
         message={sendMessageOrUndefined}
         messageId={messageId}
         payments={payments}

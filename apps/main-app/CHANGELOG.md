@@ -1,3 +1,13 @@
+## 3.45.0-rc.2 (2026-12-01)
+
+### Features
+
+- [[IOCOM-3396](https://pagopa.atlassian.net/browse/IOCOM-3396)] Messages' CSAT survey evolution ([#8914](https://github.com/pagopa/io-app/pull/8914))
+
+### ❤️ Thank You
+
+- Simone Bartolini @s-bartolini
+
 ## 3.45.0-rc.1 (2026-11-30)
 
 ### Bug Fixes
