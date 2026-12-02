@@ -228,6 +228,68 @@ describe("CIE card detection", () => {
     ).toBeTruthy();
   });
 
+  describe("when the card is lost during the reading", () => {
+    const emitTagDiscovered = () =>
+      act(() =>
+        DeviceEventEmitter.emit("onEvent", {
+          name: "ON_TAG_DISCOVERED",
+          progress: 0.2
+        })
+      );
+    const loseCard = async () => {
+      act(() => DeviceEventEmitter.emit("onError", { name: "TAG_LOST" }));
+      await act(() => Promise.resolve());
+    };
+
+    it("silently restarts the reading and confirms the card for 1 second once found", async () => {
+      const { getByText } = renderReader();
+      await act(() => Promise.resolve());
+      emitTagDiscovered();
+      await loseCard();
+
+      expect(getByText("Non rilevo più la carta")).toBeTruthy();
+      expect(
+        getByText(/Spostalo in corrispondenza dell’area centrale/)
+      ).toBeTruthy();
+      expect(CieManager.stopReading).toHaveBeenCalledTimes(1);
+      expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenCalledTimes(
+        2
+      );
+
+      emitTagDiscovered();
+      advance(999);
+      expect(getByText("Non rilevo più la carta")).toBeTruthy();
+      advance(1);
+      expect(getByText("Lettura in corso")).toBeTruthy();
+    });
+
+    it("shows the card not detected failure after 10 seconds", async () => {
+      const { getByText, queryByText } = renderReader();
+      await act(() => Promise.resolve());
+      emitTagDiscovered();
+      await loseCard();
+
+      advance(9999);
+      expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
+      advance(1);
+      expect(getByText("Non riesco a rilevare la carta")).toBeTruthy();
+    });
+
+    it("shows the failure when the card is lost again", async () => {
+      const { getByText } = renderReader();
+      await act(() => Promise.resolve());
+      emitTagDiscovered();
+      await loseCard();
+      emitTagDiscovered();
+      await loseCard();
+
+      expect(getByText("Hai rimosso il telefono troppo presto!")).toBeTruthy();
+      expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenCalledTimes(
+        2
+      );
+    });
+  });
+
   it("stops updating the NFC sheet when the user leaves", () => {
     jest.replaceProperty(Platform, "OS", "ios");
     const { unmount } = renderReader();

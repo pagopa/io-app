@@ -24,6 +24,17 @@ import {
   useCieCardDetectionTimeout
 } from "./useCieCardDetectionTimeout";
 
+/**
+ * Errors caused by the card moving away, which can be recovered by reading
+ * again. On some Android devices a lost tag surfaces as a generic transceive
+ * failure, hence GENERIC_ERROR.
+ */
+const RESUMABLE_ERRORS: ReadonlyArray<NfcError["name"]> = [
+  "TAG_LOST",
+  "APDU_ERROR",
+  "GENERIC_ERROR"
+];
+
 export type CieManagerFailure =
   | CieError
   | NfcError
@@ -39,6 +50,8 @@ export type CieManagerState =
   | { hint?: CieSearchHint; state: "idle" }
   | { progress: number; state: "reading" }
   | { state: "success" };
+
+type ReadAttempt = { origin?: string; read: () => Promise<void> };
 
 type UseCieManager = (params: {
   /**
@@ -78,7 +91,8 @@ export const useCieManager: UseCieManager = ({
 }) => {
   const isScreenReaderEnabled = useIOSelector(isScreenReaderEnabledSelector);
   const [state, setState] = useState<CieManagerState>({ state: "idle" });
-  const activeAttempt = useRef<null | object>(null);
+  const activeAttempt = useRef<null | ReadAttempt>(null);
+  const hasResumed = useRef(false);
   // iOS keeps the NFC sheet open after the timeout, so a card can still be read
   // until the session closes.
   const isCardNotDetected = useRef(false);
@@ -93,13 +107,62 @@ export const useCieManager: UseCieManager = ({
   }, []);
 
   const cardDetection = useCieCardDetectionTimeout(handleCardNotDetected);
-  const { stop: stopCardDetection } = cardDetection;
+  const { resume: resumeCardDetection, stop: stopCardDetection } =
+    cardDetection;
 
   const finishAttempt = useCallback(() => {
     stopCardDetection();
     activeAttempt.current = null;
     isCardNotDetected.current = false;
   }, [stopCardDetection]);
+
+  const runAttempt = useCallback(
+    async (attempt: ReadAttempt) => {
+      try {
+        await attempt.read();
+      } catch (error) {
+        if (activeAttempt.current === attempt) {
+          const failure: CieManagerFailure = isCardNotDetected.current
+            ? { name: "CARD_NOT_DETECTED" }
+            : (error as CieManagerFailure);
+          finishAttempt();
+          setState({
+            state: "failure",
+            failure,
+            origin: attempt.origin
+          });
+        }
+      }
+    },
+    [finishAttempt]
+  );
+
+  /**
+   * Silently restarts the reading after the card was lost, giving the user a
+   * limited time to bring the card back before showing the failure.
+   */
+  const resumeAttempt = useCallback(
+    async (attempt: ReadAttempt) => {
+      hasResumed.current = true;
+      setState({ state: "idle" });
+      triggerHaptic("notificationWarning");
+      if (Platform.OS === "ios") {
+        CieManager.setAlertMessage(
+          "readingInstructions",
+          I18n.t(
+            "features.itWallet.identification.cie.readingCard.ios.searching.lost"
+          )
+        );
+      } else {
+        await CieManager.stopReading().catch(() => undefined);
+      }
+      if (activeAttempt.current === attempt) {
+        resumeCardDetection();
+        await runAttempt(attempt);
+      }
+    },
+    [resumeCardDetection, runAttempt]
+  );
 
   /**
    * Handles the completion of the CIE reading process. It sets the progress to
@@ -165,12 +228,17 @@ export const useCieManager: UseCieManager = ({
    */
   const onErrorListener = useCallback(
     (error: NfcError) => {
-      if (!activeAttempt.current) {
+      const attempt = activeAttempt.current;
+      if (!attempt) {
         return;
       }
       if (isCardNotDetected.current) {
         finishAttempt();
         setState({ state: "failure", failure: { name: "CARD_NOT_DETECTED" } });
+        return;
+      }
+      if (!hasResumed.current && RESUMABLE_ERRORS.includes(error.name)) {
+        void resumeAttempt(attempt);
         return;
       }
       finishAttempt();
@@ -193,7 +261,7 @@ export const useCieManager: UseCieManager = ({
 
       stopAndroidReading();
     },
-    [finishAttempt]
+    [finishAttempt, resumeAttempt]
   );
 
   /**
@@ -265,20 +333,15 @@ export const useCieManager: UseCieManager = ({
       return;
     }
     setState({ state: "idle" });
-    const attempt = {};
+    CieManager.setAlertMessage(
+      "readingInstructions",
+      getCieProgressAlertMessage(0, isScreenReaderEnabled)
+    );
+    const attempt = { read, origin };
     activeAttempt.current = attempt;
+    hasResumed.current = false;
     cardDetection.start();
-    try {
-      await read();
-    } catch (error) {
-      if (activeAttempt.current === attempt) {
-        const failure: CieManagerFailure = isCardNotDetected.current
-          ? { name: "CARD_NOT_DETECTED" }
-          : (error as CieManagerFailure);
-        finishAttempt();
-        setState({ state: "failure", failure, origin });
-      }
-    }
+    await runAttempt(attempt);
   };
 
   /**
