@@ -45,6 +45,8 @@ export type FeaturedServiceCardVariant = "default" | "wide";
 
 export const CARD_WIDTH = 210;
 const WIDE_CARD_MIN_HEIGHT = 92;
+const WIDE_LOGO_SIZE = IODimensions.size.avatar.small;
+const WIDE_LOGO_RADIUS = IODimensions.radius.avatar.medium;
 
 export const useFeaturedServiceCardWidth = (
   variant: FeaturedServiceCardVariant = "default"
@@ -91,9 +93,9 @@ const styles = StyleSheet.create({
     marginTop: 10
   },
   wideImage: {
-    width: 44,
-    height: 44,
-    borderRadius: 12
+    width: WIDE_LOGO_SIZE,
+    height: WIDE_LOGO_SIZE,
+    borderRadius: WIDE_LOGO_RADIUS
   }
 });
 
@@ -257,9 +259,9 @@ const FeaturedServiceCardSkeleton = ({
         </View>
         <IOSkeleton
           color={skeletonColor}
-          radius={IODimensions.radius.avatar.medium}
+          radius={WIDE_LOGO_RADIUS}
           shape="square"
-          size={IODimensions.size.avatar.medium}
+          size={WIDE_LOGO_SIZE}
         />
       </View>
     );
