@@ -126,14 +126,14 @@ export const retryDataAfterFastLoginSessionExpirationSelector = (
     ? state.entities.messages.messageGetStatus.data
     : undefined;
 
-export type MessageRouterScreenErrorVariant =
+export type MessageLoadingErrorVariant =
   | "genericError"
   | "messageNotFound"
   | "thirdPartyError";
-export const messageRouterScreenErrorVariantSelector = (
+export const messageLoadingErrorVariantSelector = (
   state: GlobalState,
   messageId: string
-): MessageRouterScreenErrorVariant => {
+): MessageLoadingErrorVariant => {
   const messageGetErrorPhase = messageGetStatusErrorPhaseSelector(state);
   const messagePot = getPaginatedMessageById(state, messageId);
   const paginatedErrorKind = pot.isError(messagePot)

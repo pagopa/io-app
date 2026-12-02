@@ -16,61 +16,59 @@ import { SendQRScanFlowScreen } from "../aar/screen/SendQRScanFlowScreen";
 import { SendActivationErrorScreen } from "../loginEngagement/screens/SendActivationErrorScreen";
 import { SendEngagementOnFirstAppOpenScreen } from "../loginEngagement/screens/SendEngagementOnFirstAppOpenScreen";
 import { PNActivationBannerFlowScreen } from "../reminderBanner/screens/PnReminderBannerFlow";
-import { MessageAttachmentScreen } from "../screens/MessageAttachmentScreen";
 import { MessageDetailsScreen } from "../screens/MessageDetailsScreen";
-import { PaidPaymentScreen } from "../screens/PaidPaymentScreen";
 import { PnParamsList } from "./params";
 import PN_ROUTES from "./routes";
 
 const Stack = createStackNavigator<PnParamsList>();
-
 const hiddenHeader = {
   headerShown: false
 };
 
 /**
- * The SEND flows and the messages opened from an AAR. Every flow screen
- * replaces the previous one, so it is the first of the stack and it can only be
- * closed as the navigator, which does not allow it with a swipe
+ * The SEND flows and the messages opened from an AAR, none of which can be
+ * closed with a swipe. The sections of a message (attachments, paid payments)
+ * open in a Messages navigator above this one, which can be swiped away.
  */
 export const PnStackNavigator = () => (
-  <Stack.Navigator>
-    <Stack.Screen
-      component={MessageDetailsScreen}
-      name={PN_ROUTES.MESSAGE_DETAILS}
-    />
-    <Stack.Screen
-      component={MessageAttachmentScreen}
-      name={PN_ROUTES.MESSAGE_ATTACHMENT}
-    />
-    <Stack.Screen
-      component={PaidPaymentScreen}
-      name={PN_ROUTES.CANCELLED_MESSAGE_PAID_PAYMENT}
-    />
-    <Stack.Screen
-      component={PNActivationBannerFlowScreen}
-      name={PN_ROUTES.ACTIVATION_BANNER_FLOW}
-      options={hiddenHeader}
-    />
-    <Stack.Screen
-      component={SendEngagementScreen}
-      name={PN_ROUTES.ENGAGEMENT_SCREEN}
-    />
-    <Stack.Screen
-      component={SendEngagementOnFirstAppOpenScreen}
-      name={PN_ROUTES.SEND_ENGAGEMENT_ON_FIRST_APP_OPENING}
-      options={hiddenHeader}
-    />
-    <Stack.Screen
-      component={SendActivationErrorScreen}
-      name={PN_ROUTES.SEND_ENGAGEMENT_ACTIVATION_ERROR}
-      options={hiddenHeader}
-    />
+  <Stack.Navigator
+    initialRouteName={PN_ROUTES.MESSAGE_DETAILS}
+    screenOptions={{
+      gestureEnabled: false
+    }}
+  >
+    <Stack.Group>
+      <Stack.Screen
+        component={MessageDetailsScreen}
+        name={PN_ROUTES.MESSAGE_DETAILS}
+      />
+      <Stack.Screen
+        component={PNActivationBannerFlowScreen}
+        name={PN_ROUTES.ACTIVATION_BANNER_FLOW}
+        options={hiddenHeader}
+      />
+      <Stack.Screen
+        component={SendEngagementScreen}
+        name={PN_ROUTES.ENGAGEMENT_SCREEN}
+      />
+      <Stack.Screen
+        component={SendEngagementOnFirstAppOpenScreen}
+        name={PN_ROUTES.SEND_ENGAGEMENT_ON_FIRST_APP_OPENING}
+        options={hiddenHeader}
+      />
+      <Stack.Screen
+        component={SendActivationErrorScreen}
+        name={PN_ROUTES.SEND_ENGAGEMENT_ACTIVATION_ERROR}
+        options={hiddenHeader}
+      />
+    </Stack.Group>
     <Stack.Group
       screenOptions={({ route }) => {
         const animationType: StackNavigationOptions["animationTypeForReplace"] =
           _.get(route, ["params", "animationTypeForReplace"], undefined);
-        return { animationTypeForReplace: animationType };
+        return {
+          animationTypeForReplace: animationType
+        };
       }}
     >
       <Stack.Screen

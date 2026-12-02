@@ -22,6 +22,7 @@ import {
 import { useIODispatch, useIOSelector, useIOStore } from "../../../store/hooks";
 import { useOnFirstRender } from "../../../utils/hooks/useOnFirstRender";
 import { MessageLoader } from "../../messages/components/MessageDetail/MessageLoader";
+import { MessagesParamsList } from "../../messages/navigation/params";
 import {
   cancelPreviousAttachmentDownload,
   cancelQueuedPaymentUpdates,
@@ -42,6 +43,7 @@ import { sendAarFlowStates } from "../aar/utils/stateUtils";
 import { trackPNUxSuccess } from "../analytics";
 import { MessageDetails } from "../components/MessageDetails";
 import { PnParamsList } from "../navigation/params";
+import PN_ROUTES from "../navigation/routes";
 import {
   cancelPNPaymentStatusTracking,
   startPNPaymentStatusTracking
@@ -57,12 +59,9 @@ import {
   paymentsFromSendMessage
 } from "../utils";
 
-// The messages opened from the inbox are loaded by this screen
-export type MessageDetailsScreenRouteParams =
-  | AarMessageDetailsParams
-  | InboxMessageDetailsParams;
-
-type AarMessageDetailsParams = {
+// This screen handles the display of message details for both AAR and inbox SEND messages,
+// thus making double route params and props necessary
+export type AarMessageDetailsParams = {
   firstTimeOpening: boolean | undefined;
   messageId: string;
   sendOpeningSource: Extract<SendOpeningSource, "aar">;
@@ -70,7 +69,7 @@ type AarMessageDetailsParams = {
   serviceId: ServiceId;
 };
 
-type InboxMessageDetailsParams = {
+export type InboxMessageDetailsParams = {
   messageId: string;
   sendOpeningSource: Extract<SendOpeningSource, "message">;
   sendUserType: Extract<SendUserType, "not_set">;
@@ -81,10 +80,12 @@ type MessageDetailsContentProps =
   | (InboxMessageDetailsParams &
       Pick<AarMessageDetailsParams, "firstTimeOpening" | "serviceId">);
 
-type MessageDetailsRouteProps = IOStackNavigationRouteProps<
-  PnParamsList,
-  "PN_ROUTES_MESSAGE_DETAILS"
->;
+type MessageDetailsRouteProps =
+  | IOStackNavigationRouteProps<
+      MessagesParamsList,
+      typeof PN_ROUTES.MESSAGE_DETAILS
+    >
+  | IOStackNavigationRouteProps<PnParamsList, typeof PN_ROUTES.MESSAGE_DETAILS>;
 
 const useCorrectHeader = (
   isAAr: boolean,

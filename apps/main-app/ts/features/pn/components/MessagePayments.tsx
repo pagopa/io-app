@@ -8,16 +8,17 @@ import {
   useIOColors,
   VSpacer
 } from "@io-app/design-system";
-import { CommonActions, useNavigation } from "@react-navigation/native";
-import { pipe } from "fp-ts/lib/function";
-import * as O from "fp-ts/lib/Option";
+import { NavigatorScreenParams } from "@react-navigation/native";
 import * as RA from "fp-ts/lib/ReadonlyArray";
 import I18n from "i18next";
 import { RefObject } from "react";
 import { StyleSheet, View } from "react-native";
 
+import { useIONavigation } from "../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../store/hooks";
 import { MessagePaymentItem } from "../../messages/components/MessageDetail/MessagePaymentItem";
+import { MessagesParamsList } from "../../messages/navigation/params";
+import { MESSAGES_ROUTES } from "../../messages/navigation/routes";
 import { getBadgeTextByPaymentNoticeStatus } from "../../messages/utils/strings";
 import {
   SendOpeningSource,
@@ -67,29 +68,18 @@ const paymentSectionShouldRenderNothing = (
   (!isCancelled && readonlyArrayHasNoData(payments)) ||
   (isCancelled && readonlyArrayHasNoData(completedPaymentNoticeCodes));
 
-const generateNavigationToPaidPaymentScreenAction = (
+const generatePaidPaymentScreenParams = (
   noticeCode: string,
   maybePayments: ReadonlyArray<NotificationPaymentInfo> | undefined
-) =>
-  pipe(
-    maybePayments,
-    O.fromNullable,
-    O.chain(payments =>
-      pipe(
-        payments,
-        RA.findFirst(payment => noticeCode === payment.noticeCode)
-      )
-    ),
-    O.fold(
-      () => undefined,
-      payment => payment.creditorTaxId
-    ),
-    maybeCreditorTaxId =>
-      CommonActions.navigate(PN_ROUTES.CANCELLED_MESSAGE_PAID_PAYMENT, {
-        noticeCode,
-        creditorTaxId: maybeCreditorTaxId
-      })
-  );
+): NavigatorScreenParams<MessagesParamsList> => ({
+  screen: PN_ROUTES.CANCELLED_MESSAGE_PAID_PAYMENT,
+  params: {
+    noticeCode,
+    creditorTaxId: maybePayments?.find(
+      payment => payment.noticeCode === noticeCode
+    )?.creditorTaxId
+  }
+});
 
 export const MessagePayments = ({
   messageId,
@@ -102,7 +92,7 @@ export const MessagePayments = ({
   sendOpeningSource,
   sendUserType
 }: MessagePaymentsProps) => {
-  const navigation = useNavigation();
+  const navigation = useIONavigation();
   const colors = useIOColors();
 
   const pagoPAIconColor = colors.icon.pagopa;
@@ -140,8 +130,9 @@ export const MessagePayments = ({
                 <ModulePaymentNotice
                   badgeText={getBadgeTextByPaymentNoticeStatus("paid")}
                   onPress={() =>
-                    navigation.dispatch(
-                      generateNavigationToPaidPaymentScreenAction(
+                    navigation.navigate(
+                      MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
+                      generatePaidPaymentScreenParams(
                         completedPaymentNoticeCode,
                         payments
                       )

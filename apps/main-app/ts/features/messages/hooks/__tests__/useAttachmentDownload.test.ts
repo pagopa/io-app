@@ -1,6 +1,5 @@
 import { ThirdPartyAttachment } from "@io-app/api-types/generated/definitions/communication/ThirdPartyAttachment";
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import { CommonActions } from "@react-navigation/native";
 import { act, renderHook, waitFor } from "@testing-library/react-native";
 import { File as MockFile } from "expo-file-system";
 import I18n from "i18next";
@@ -36,7 +35,7 @@ import { useAttachmentDownload } from "../useAttachmentDownload";
 // ---- Mocks ----
 
 jest.mock("../../../../navigation/NavigationService");
-const mockNavigate = jest.mocked(NavigationService.dispatchNavigationAction);
+const mockNavigate = jest.mocked(NavigationService.navigate);
 
 const mockDispatch = jest.fn();
 const mockGetState = jest.fn(() => ({}));
@@ -184,11 +183,15 @@ describe("useAttachmentDownload", () => {
         clearRequestedAttachmentDownload()
       );
       expect(mockNavigate).toHaveBeenCalledWith(
-        CommonActions.navigate(MESSAGES_ROUTES.MESSAGE_DETAIL_ATTACHMENT, {
-          messageId,
-          serviceId,
-          attachmentId
-        })
+        MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
+        {
+          screen: MESSAGES_ROUTES.MESSAGE_DETAIL_ATTACHMENT,
+          params: {
+            messageId,
+            serviceId,
+            attachmentId
+          }
+        }
       );
     });
 
@@ -270,10 +273,14 @@ describe("useAttachmentDownload", () => {
         "DOCUMENT"
       );
       expect(mockNavigate).toHaveBeenCalledWith(
-        CommonActions.navigate(PN_ROUTES.MESSAGE_ATTACHMENT, {
-          attachmentId,
-          messageId
-        })
+        MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
+        {
+          screen: PN_ROUTES.MESSAGE_ATTACHMENT,
+          params: {
+            attachmentId,
+            messageId
+          }
+        }
       );
     });
 

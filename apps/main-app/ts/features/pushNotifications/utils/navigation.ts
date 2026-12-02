@@ -4,11 +4,10 @@ import { MESSAGES_ROUTES } from "../../messages/navigation/routes";
 import { MessageDetailsScreenRouteParams } from "../../messages/screens/MessageDetailsScreen";
 
 /**
- * Open a new Messages navigator containing only the message screen. This
- * replaces any existing navigation state within the Messages navigator, thus
- * avoiding edge cases where the previous message's state would interfere with
- * the new one. SEND messages can't be opened from push notifications, so the
- * message is shown as a standard one.
+ * Show only the message screen in the Messages navigator, replacing its state
+ * so that a previous message can't interfere with the new one. SEND messages
+ * can't be opened from push notifications, so the message is shown as a
+ * standard one.
  */
 export const navigateToMessageDetailsAction = (
   params: MessageDetailsScreenRouteParams

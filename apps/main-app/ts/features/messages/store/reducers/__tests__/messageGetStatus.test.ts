@@ -20,7 +20,7 @@ import {
   MessageGetStatusFailurePhaseType,
   messageGetStatusReducer,
   messageGetStatusSelector,
-  messageRouterScreenErrorVariantSelector
+  messageLoadingErrorVariantSelector
 } from "../messageGetStatus";
 
 describe("messageGetStatusReducer", () => {
@@ -277,7 +277,7 @@ describe("isLoadingMessageDataSelector", () => {
   });
 });
 
-describe("messageRouterScreenErrorVariantSelector", () => {
+describe("messageLoadingErrorVariantSelector", () => {
   const TEST_MESSAGE_ID = "test-message-id";
 
   type Scenario = {
@@ -345,7 +345,7 @@ describe("messageRouterScreenErrorVariantSelector", () => {
             )
           : stateAfterFailure;
       expect(
-        messageRouterScreenErrorVariantSelector(globalState, TEST_MESSAGE_ID)
+        messageLoadingErrorVariantSelector(globalState, TEST_MESSAGE_ID)
       ).toBe(expectedVariant);
     }
   );

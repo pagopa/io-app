@@ -229,7 +229,7 @@ describe("MessageDetailsScreen", () => {
     expect(component.toJSON()).toMatchSnapshot();
   });
 
-  it("should show a legacy green pass loaded from a push notification", () => {
+  it("should show the content of a legacy green pass", () => {
     mockLoadedMessage.mockReturnValue(
       successGetMessageDataFor(message_1.id, { isLegacyGreenPass: true })
     );

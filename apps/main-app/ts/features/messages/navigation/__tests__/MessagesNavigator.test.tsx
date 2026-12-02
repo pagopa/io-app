@@ -35,6 +35,7 @@ import ROUTES from "../../../../navigation/routes";
 import { applicationChangeState } from "../../../../store/actions/application";
 import { appReducer } from "../../../../store/reducers";
 import { GlobalState } from "../../../../store/reducers/types";
+import { isGestureEnabled } from "../../../../utils/navigation";
 import { PnStackNavigator } from "../../../pn/navigation/navigator";
 import PN_ROUTES from "../../../pn/navigation/routes";
 import { navigateToMessageDetailsAction } from "../../../pushNotifications/utils/navigation";
@@ -57,7 +58,11 @@ const aarParams = {
 
 const MockMainScreen = () => <View />;
 
+// The options of the root routes, which are not focused leaves
+const rootOptions = new Map<string, StackNavigationOptions>();
+
 const renderMessageNavigators = () => {
+  rootOptions.clear();
   jest
     .spyOn(linkingSubscription, "linkingSubscription")
     .mockImplementation(jest.fn());
@@ -67,15 +72,23 @@ const renderMessageNavigators = () => {
     appReducer(undefined, applicationChangeState("active")) as any
   );
   const Stack = createStackNavigator<AppParamsList>();
+  // As in `AuthenticatedStackNavigator`
   const renderResult = render(
     <Provider store={store}>
       <IOThemeContextProvider theme={"light"}>
         <TestInnerNavigationContainer>
-          <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Navigator
+            screenLayout={({ children, options, route }) => {
+              rootOptions.set(route.key, options);
+              return children;
+            }}
+            screenOptions={{ gestureEnabled: false, headerShown: false }}
+          >
             <Stack.Screen component={MockMainScreen} name={ROUTES.MAIN} />
             <Stack.Screen
               component={MessagesStackNavigator}
               name={MESSAGES_ROUTES.MESSAGES_NAVIGATOR}
+              options={{ gestureEnabled: isGestureEnabled }}
             />
             <Stack.Screen component={PnStackNavigator} name={PN_ROUTES.MAIN} />
           </Stack.Navigator>
@@ -208,68 +221,108 @@ const sections = {
   }
 };
 
+type SectionKey = keyof typeof sections;
+
 type SectionScenario = {
-  message: string;
+  expectedRootRouteNames: ReadonlyArray<string>;
+  expectedSectionNavigatorRouteNames: ReadonlyArray<string>;
+  // The route closed by a swipe: the section itself when it is pushed above
+  // the message, its navigator when it is the first of a new one
+  expectedSwipedRouteName: string;
+  messageNavigator: string;
   messageRouteName: string;
-  navigator: string;
+  name: string;
   openMessage: ReadonlyArray<NavigationAction>;
-  section: string;
-  sectionKey: keyof typeof sections;
+  sectionKey: SectionKey;
 };
 
+const inboxSectionScenario = (
+  name: string,
+  messageRouteName: string,
+  openMessage: ReadonlyArray<NavigationAction>,
+  sectionKey: SectionKey
+): SectionScenario => ({
+  expectedRootRouteNames: [ROUTES.MAIN, MESSAGES_ROUTES.MESSAGES_NAVIGATOR],
+  expectedSectionNavigatorRouteNames: [
+    messageRouteName,
+    sections[sectionKey].route
+  ],
+  expectedSwipedRouteName: sections[sectionKey].route,
+  messageNavigator: MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
+  messageRouteName,
+  name,
+  openMessage,
+  sectionKey
+});
+
+const aarSectionScenario = (
+  name: string,
+  sectionKey: SectionKey
+): SectionScenario => ({
+  expectedRootRouteNames: [
+    ROUTES.MAIN,
+    PN_ROUTES.MAIN,
+    MESSAGES_ROUTES.MESSAGES_NAVIGATOR
+  ],
+  expectedSectionNavigatorRouteNames: [sections[sectionKey].route],
+  expectedSwipedRouteName: MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
+  messageNavigator: PN_ROUTES.MAIN,
+  messageRouteName: PN_ROUTES.MESSAGE_DETAILS,
+  name,
+  openMessage: openAarMessage,
+  sectionKey
+});
+
 const sectionScenarios: ReadonlyArray<SectionScenario> = [
-  {
-    message: "standard message",
-    messageRouteName: MESSAGES_ROUTES.MESSAGE_DETAIL,
-    navigator: MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
-    openMessage: [
+  inboxSectionScenario(
+    "attachment of a standard message",
+    MESSAGES_ROUTES.MESSAGE_DETAIL,
+    [
       CommonActions.navigate(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
         screen: MESSAGES_ROUTES.MESSAGE_DETAIL,
         params: inboxParams
       })
     ],
-    section: "attachment",
-    sectionKey: "attachment"
+    "attachment"
+  ),
+  inboxSectionScenario(
+    "attachment of a standard message opened from a push notification",
+    MESSAGES_ROUTES.MESSAGE_DETAIL,
+    [pushNotificationAction],
+    "attachment"
+  ),
+  inboxSectionScenario(
+    "attachment or F24 of a SEND message",
+    PN_ROUTES.MESSAGE_DETAILS,
+    [openSendMessageFromInbox],
+    "sendAttachment"
+  ),
+  inboxSectionScenario(
+    "paid payment of a SEND message",
+    PN_ROUTES.MESSAGE_DETAILS,
+    [openSendMessageFromInbox],
+    "paidPayment"
+  ),
+  aarSectionScenario("attachment or F24 of an AAR message", "sendAttachment"),
+  aarSectionScenario("paid payment of an AAR message", "paidPayment")
+];
+
+const aarFlowScenarios = [
+  {
+    name: "QR scan flow above an AAR error",
+    firstScreen: { screen: PN_ROUTES.SEND_AAR_ERROR },
+    nextScreen: {
+      screen: PN_ROUTES.QR_SCAN_FLOW,
+      params: { aarUrl: "https://example.com/aar" }
+    }
   },
   {
-    message: "standard message opened from a push notification",
-    messageRouteName: MESSAGES_ROUTES.MESSAGE_DETAIL,
-    navigator: MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
-    openMessage: [pushNotificationAction],
-    section: "attachment",
-    sectionKey: "attachment"
-  },
-  {
-    message: "SEND message",
-    messageRouteName: PN_ROUTES.MESSAGE_DETAILS,
-    navigator: MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
-    openMessage: [openSendMessageFromInbox],
-    section: "attachment or F24",
-    sectionKey: "sendAttachment"
-  },
-  {
-    message: "SEND message",
-    messageRouteName: PN_ROUTES.MESSAGE_DETAILS,
-    navigator: MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
-    openMessage: [openSendMessageFromInbox],
-    section: "paid payment",
-    sectionKey: "paidPayment"
-  },
-  {
-    message: "AAR message",
-    messageRouteName: PN_ROUTES.MESSAGE_DETAILS,
-    navigator: PN_ROUTES.MAIN,
-    openMessage: openAarMessage,
-    section: "attachment or F24",
-    sectionKey: "sendAttachment"
-  },
-  {
-    message: "AAR message",
-    messageRouteName: PN_ROUTES.MESSAGE_DETAILS,
-    navigator: PN_ROUTES.MAIN,
-    openMessage: openAarMessage,
-    section: "paid payment",
-    sectionKey: "paidPayment"
+    name: "AAR error above a QR scan flow",
+    firstScreen: {
+      screen: PN_ROUTES.QR_SCAN_FLOW,
+      params: { aarUrl: "https://example.com/aar" }
+    },
+    nextScreen: { screen: PN_ROUTES.SEND_AAR_ERROR }
   }
 ];
 
@@ -296,10 +349,10 @@ describe("message navigators", () => {
           getMessageDataAction.failure({ phase: "messageDetails" })
         );
       });
-      expect(getByTestId("messageRouterError-retry-button")).toBeTruthy();
+      expect(getByTestId("messageLoadingError-retry-button")).toBeTruthy();
       expectSingleMessageHeader(renderResult, expectedRouteName);
 
-      fireEvent.press(getByTestId("messageRouterError-retry-button"));
+      fireEvent.press(getByTestId("messageLoadingError-retry-button"));
       expect(getByTestId("message-details-skeleton")).toBeTruthy();
       expectSingleMessageHeader(renderResult, expectedRouteName);
 
@@ -343,51 +396,114 @@ describe("message navigators", () => {
   });
 
   it.each(sectionScenarios)(
-    "should go back to the $message with a swipe from the $section",
-    ({ messageRouteName, navigator, openMessage, sectionKey }) => {
+    "should open the $name in a swipeable card that goes back to the message",
+    ({
+      expectedRootRouteNames,
+      expectedSectionNavigatorRouteNames,
+      expectedSwipedRouteName,
+      messageNavigator,
+      messageRouteName,
+      openMessage,
+      sectionKey
+    }) => {
       const section = sections[sectionKey];
       renderMessageNavigators();
-
-      jest.useFakeTimers();
-      // Lets each transition end before the next one
-      const navigate = (action: NavigationAction) => {
-        act(() => {
-          NavigationService.dispatchNavigationAction(action);
-        });
-        act(() => {
-          jest.runAllTimers();
-        });
-      };
+      const navigate = startNavigationWithFakeTimers();
 
       openMessage.forEach(navigate);
-      navigate(CommonActions.navigate(section.route, section.params));
+      navigate(
+        CommonActions.navigate(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
+          screen: section.route,
+          params: section.params
+        })
+      );
 
-      expect(navigatorRouteNames(navigator)).toEqual([
-        messageRouteName,
-        section.route
-      ]);
-      expect(isSwipeBackEnabled()).toBe(true);
+      expect(rootRouteNames()).toEqual(expectedRootRouteNames);
+      expect(navigatorRouteNames(MESSAGES_ROUTES.MESSAGES_NAVIGATOR)).toEqual(
+        expectedSectionNavigatorRouteNames
+      );
+      expect(NavigationService.getCurrentRouteName()).toBe(section.route);
+      expect(swipedRouteName()).toBe(expectedSwipedRouteName);
 
       navigate(CommonActions.goBack());
 
-      expect(navigatorRouteNames(navigator)).toEqual([messageRouteName]);
+      expect(NavigationService.getCurrentRouteName()).toBe(messageRouteName);
+      expect(navigatorRouteNames(messageNavigator)).toEqual([messageRouteName]);
+    }
+  );
+
+  it.each(aarFlowScenarios)(
+    "should not allow a swipe on the $name",
+    ({ firstScreen, nextScreen }) => {
+      renderMessageNavigators();
+      const navigate = startNavigationWithFakeTimers();
+
+      navigate(CommonActions.navigate(PN_ROUTES.MAIN, firstScreen));
+      navigate(CommonActions.navigate(PN_ROUTES.MAIN, nextScreen));
+
+      expect(rootRouteNames()).toEqual([ROUTES.MAIN, PN_ROUTES.MAIN]);
+      expect(navigatorRouteNames(PN_ROUTES.MAIN)).toEqual([
+        firstScreen.screen,
+        nextScreen.screen
+      ]);
+      expect(swipedRouteName()).toBeUndefined();
     }
   );
 });
 
-// The stack navigator enables the swipe on iOS when not set
-const isSwipeBackEnabled = () =>
-  (
-    navigationRef.current?.getCurrentOptions() as
-      | StackNavigationOptions
-      | undefined
-  )?.gestureEnabled !== false;
+// Lets each transition end before the next one
+const startNavigationWithFakeTimers = () => {
+  jest.useFakeTimers();
+  return (action: NavigationAction) => {
+    act(() => {
+      NavigationService.dispatchNavigationAction(action);
+    });
+    act(() => {
+      jest.runAllTimers();
+    });
+  };
+};
 
+const rootRouteNames = () =>
+  navigationRef.current?.getRootState().routes.map(({ name }) => name);
+
+// The topmost one, as a navigator opened from another one can be above it
 const navigatorRouteNames = (navigator: string) =>
   (
     navigationRef.current
       ?.getRootState()
-      .routes.find(({ name }) => name === navigator)?.state as
-      | NavigationState
-      | undefined
+      .routes.filter(({ name }) => name === navigator)
+      .pop()?.state as NavigationState | undefined
   )?.routes.map(({ name }) => name);
+
+const isSwipeEnabled = (options: StackNavigationOptions | undefined) =>
+  // The stack navigator enables it on iOS when not set
+  options?.gestureEnabled !== false;
+
+/**
+ * The route closed by a swipe, if any: the focused card of the innermost stack
+ * which allows it, as the first card of a stack never does
+ */
+const swipedRouteName = () => {
+  const rootState = navigationRef.current?.getRootState();
+  if (rootState === undefined) {
+    return undefined;
+  }
+  const rootRoute = rootState.routes[rootState.index];
+  const nestedState = rootRoute.state as NavigationState | undefined;
+  if (
+    nestedState !== undefined &&
+    nestedState.index > 0 &&
+    isSwipeEnabled(
+      navigationRef.current?.getCurrentOptions() as
+        | StackNavigationOptions
+        | undefined
+    )
+  ) {
+    return nestedState.routes[nestedState.index].name;
+  }
+  if (rootState.index > 0 && isSwipeEnabled(rootOptions.get(rootRoute.key))) {
+    return rootRoute.name;
+  }
+  return undefined;
+};

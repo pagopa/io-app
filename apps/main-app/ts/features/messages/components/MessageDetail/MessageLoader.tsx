@@ -7,8 +7,8 @@ import { trackOpenMessageFromSuccessData } from "../../analytics";
 import { useLoadMessageData } from "../../hooks/useLoadMessageData";
 import { MESSAGES_ROUTES } from "../../navigation/routes";
 import { SuccessGetMessageDataActionType } from "../../store/actions";
-import { MessageRouterScreenErrorComponent } from "../MessageRouter/MessageRouterScreenErrorComponent";
 import { MessageDetailsSkeleton } from "./MessageDetailsSkeleton";
+import { MessageLoadingErrorComponent } from "./MessageLoadingErrorComponent";
 
 type MessageLoaderProps = {
   children: (message: SuccessGetMessageDataActionType) => ReactElement;
@@ -57,7 +57,7 @@ export const MessageLoader = ({
   return (
     <MessagePlaceholder>
       {status.status === "error" ? (
-        <MessageRouterScreenErrorComponent
+        <MessageLoadingErrorComponent
           messageId={messageId}
           onCancel={navigation.goBack}
           onRetry={retry}

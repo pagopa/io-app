@@ -3,23 +3,16 @@ import { StackNavigationOptions } from "@react-navigation/stack";
 import { SendAarCieCardReadingScreenRouteParams } from "../aar/screen/SendAarCieCardReadingScreen";
 import { SendEngagementScreenNavigationParams } from "../aar/screen/SendEngagementScreen";
 import { SendQRScanFlowScreenProps } from "../aar/screen/SendQRScanFlowScreen";
-import { MessageAttachmentScreenRouteParams } from "../screens/MessageAttachmentScreen";
-import { MessageDetailsScreenRouteParams } from "../screens/MessageDetailsScreen";
-import { PaidPaymentScreenRouteParams } from "../screens/PaidPaymentScreen";
+import { AarMessageDetailsParams } from "../screens/MessageDetailsScreen";
 import PN_ROUTES from "./routes";
 
-/** The screens of a SEND message, opened from the inbox or from an AAR */
-export type PnMessageParamsList = {
-  [PN_ROUTES.CANCELLED_MESSAGE_PAID_PAYMENT]: PaidPaymentScreenRouteParams;
-  [PN_ROUTES.MESSAGE_ATTACHMENT]: MessageAttachmentScreenRouteParams;
-  [PN_ROUTES.MESSAGE_DETAILS]: MessageDetailsScreenRouteParams;
-};
-
-export type PnParamsList = PnMessageParamsList & {
+export type PnParamsList = {
   // ENGAGEMENT BANNER
   [PN_ROUTES.ACTIVATION_BANNER_FLOW]: undefined;
   // SEND ENGAGEMENT
   [PN_ROUTES.ENGAGEMENT_SCREEN]: SendEngagementScreenNavigationParams;
+  // SEND AAR MESSAGE
+  [PN_ROUTES.MESSAGE_DETAILS]: AarMessageDetailsParams;
   // SEND AAR FLOW
   [PN_ROUTES.QR_SCAN_FLOW]: SendQRScanFlowScreenProps;
   [PN_ROUTES.SEND_AAR_CIE_CAN_EDUCATIONAL]: AnimationParamType;

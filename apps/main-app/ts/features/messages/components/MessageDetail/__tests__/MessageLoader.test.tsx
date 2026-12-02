@@ -30,7 +30,7 @@ jest.mock("../../../../../navigation/params/AppParamsList", () => ({
     navigate: mockNavigate
   })
 }));
-jest.mock("../../MessageRouter/MessageRouterScreenErrorComponent");
+jest.mock("../MessageLoadingErrorComponent");
 
 const MESSAGE_ID = "01HGRNT85KP8TC5APFQWAA3HJK";
 const OTHER_MESSAGE_ID = "01HGRNT85KP8TC5APFQWAA3HJZ";
@@ -95,7 +95,7 @@ describe("MessageLoader", () => {
       }
 
       expect(getByTestId("message-details-skeleton")).toBeTruthy();
-      expect(queryByTestId("mock-msgRouterErrorComponent")).toBeNull();
+      expect(queryByTestId("mock-messageLoadingError")).toBeNull();
       expect(spiedUseHeaderSecondLevel).toHaveBeenLastCalledWith({
         title: "",
         supportRequest: true
@@ -196,7 +196,7 @@ describe("MessageLoader", () => {
     act(() => {
       store.dispatch(getMessageDataAction.failure({ phase: "messageDetails" }));
     });
-    fireEvent.press(getByTestId("messageRouterError-retry-button"));
+    fireEvent.press(getByTestId("messageLoadingError-retry-button"));
     expect(spiedTrackOpenMessage).toHaveBeenCalledTimes(0);
     const successData = successGetMessageDataFor(MESSAGE_ID);
 
@@ -219,7 +219,7 @@ describe("MessageLoader", () => {
       store.dispatch(getMessageDataAction.failure({ phase: "messageDetails" }));
     });
 
-    expect(getByTestId("mock-msgRouterErrorComponent")).toBeTruthy();
+    expect(getByTestId("mock-messageLoadingError")).toBeTruthy();
     expect(queryByTestId("message-details-skeleton")).toBeNull();
     expect(spiedUseHeaderSecondLevel).toHaveBeenLastCalledWith({
       title: "",
@@ -234,7 +234,7 @@ describe("MessageLoader", () => {
     });
     dispatchSpy.mockClear();
 
-    fireEvent.press(getByTestId("messageRouterError-cancel-button"));
+    fireEvent.press(getByTestId("messageLoadingError-cancel-button"));
 
     expect(mockGoBack).toHaveBeenCalledTimes(1);
     expect(dispatchSpy).not.toHaveBeenCalledWith(cancelGetMessageDataAction());
@@ -248,7 +248,7 @@ describe("MessageLoader", () => {
     });
     dispatchSpy.mockClear();
 
-    fireEvent.press(getByTestId("messageRouterError-retry-button"));
+    fireEvent.press(getByTestId("messageLoadingError-retry-button"));
 
     expect(dispatchSpy).toHaveBeenCalledWith(
       getMessageDataAction.request({
@@ -258,7 +258,7 @@ describe("MessageLoader", () => {
     );
     expect(mockGoBack).not.toHaveBeenCalled();
     expect(getByTestId("message-details-skeleton")).toBeTruthy();
-    expect(queryByTestId("mock-msgRouterErrorComponent")).toBeNull();
+    expect(queryByTestId("mock-messageLoadingError")).toBeNull();
   });
 
   it("should navigate to the messages home when the message is blocked from a push notification", () => {

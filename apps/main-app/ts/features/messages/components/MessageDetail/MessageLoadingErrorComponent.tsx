@@ -10,11 +10,11 @@ import { GlobalState } from "../../../../store/reducers/types";
 import { isTestEnv } from "../../../../utils/environment";
 import { trackMessageNotFoundScreen } from "../../analytics";
 import {
-  MessageRouterScreenErrorVariant,
-  messageRouterScreenErrorVariantSelector
+  MessageLoadingErrorVariant,
+  messageLoadingErrorVariantSelector
 } from "../../store/reducers/messageGetStatus";
 
-export const MessageRouterScreenErrorComponent = ({
+export const MessageLoadingErrorComponent = ({
   onRetry,
   onCancel,
   messageId
@@ -24,10 +24,10 @@ export const MessageRouterScreenErrorComponent = ({
   onRetry: () => void;
 }) => {
   const errorVariant = useIOSelector((state: GlobalState) =>
-    messageRouterScreenErrorVariantSelector(state, messageId)
+    messageLoadingErrorVariantSelector(state, messageId)
   );
   const errorMap = useMemo(
-    () => getMessageRouterErrorMap(onRetry, onCancel),
+    () => getMessageLoadingErrorMap(onRetry, onCancel),
     [onRetry, onCancel]
   );
   const componentProps = errorMap[errorVariant];
@@ -42,11 +42,11 @@ export const MessageRouterScreenErrorComponent = ({
 
 // -------------- Selector and utils for error handling --------------
 
-const getMessageRouterErrorMap = (
+const getMessageLoadingErrorMap = (
   onRetry: () => void,
   onCancel: () => void
 ): {
-  [key in MessageRouterScreenErrorVariant]: OperationResultScreenContentProps;
+  [key in MessageLoadingErrorVariant]: OperationResultScreenContentProps;
 } => ({
   messageNotFound: {
     pictogram: "empty",
@@ -55,7 +55,7 @@ const getMessageRouterErrorMap = (
     action: {
       label: I18n.t("global.buttons.close"),
       onPress: onCancel,
-      testID: "messageRouterError-close-button"
+      testID: "messageLoadingError-close-button"
     }
   },
   thirdPartyError: {
@@ -65,12 +65,12 @@ const getMessageRouterErrorMap = (
     action: {
       label: I18n.t("global.buttons.retry"),
       onPress: onRetry,
-      testID: "messageRouterError-retry-button"
+      testID: "messageLoadingError-retry-button"
     },
     secondaryAction: {
       label: I18n.t("global.buttons.cancel"),
       onPress: onCancel,
-      testID: "messageRouterError-cancel-button"
+      testID: "messageLoadingError-cancel-button"
     }
   },
   genericError: {
@@ -79,17 +79,17 @@ const getMessageRouterErrorMap = (
     action: {
       label: I18n.t("global.buttons.retry"),
       onPress: onRetry,
-      testID: "messageRouterError-retry-button"
+      testID: "messageLoadingError-retry-button"
     },
     secondaryAction: {
       label: I18n.t("global.buttons.cancel"),
       onPress: onCancel,
-      testID: "messageRouterError-cancel-button"
+      testID: "messageLoadingError-cancel-button"
     }
   }
 });
 export const testable = isTestEnv
   ? {
-      getMessageRouterErrorMap
+      getMessageLoadingErrorMap
     }
   : undefined;
