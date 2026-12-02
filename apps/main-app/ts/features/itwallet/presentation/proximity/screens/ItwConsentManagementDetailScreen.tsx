@@ -148,7 +148,7 @@ export const ItwConsentManagementDetailScreen = ({ route }: Props) => {
         "features.itWallet.presentation.proximity.consentManagement.alert.message",
         { relyingParty }
       ),
-      [confirmButton, cancelButton]
+      [cancelButton, confirmButton]
     );
   }, [consent, relyingParty, revokeConsent]);
 
