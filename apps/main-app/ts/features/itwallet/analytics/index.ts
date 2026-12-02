@@ -220,6 +220,15 @@ export const trackWalletCredentialShowIssuer = (
   );
 };
 
+export const trackItwCredentialExpiringDateInfo = (
+  credential_screen_type: ItwCredentialInfoDetails["credential_screen_type"]
+) => {
+  void mixpanelTrack(
+    ITW_ACTIONS_EVENTS.ITW_CREDENTIAL_EXPIRING_DATE_INFO,
+    buildEventProperties("UX", "action", { credential_screen_type })
+  );
+};
+
 export const trackWalletCredentialShowAuthSource = (
   properties: ItwCredentialInfoDetails
 ) => {
