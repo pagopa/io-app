@@ -15,9 +15,6 @@ const SECTION_BOTTOM_SPACING = 24;
 
 const SectionHeader = () => (
   <ListItemHeader
-    accessibilityLabel={I18n.t(
-      "bonus.cgn.merchantsList.featuredOpportunities.title"
-    )}
     label={I18n.t("bonus.cgn.merchantsList.featuredOpportunities.title")}
   />
 );
