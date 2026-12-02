@@ -152,7 +152,7 @@ const CieManagerComponent = ({
       {state.state === "failure" ? (
         <ItwCieCardReadFailureContent {...state} onRetry={handleRetry} />
       ) : (
-        <ItwCieCardReadProgressContent {...state} onRetry={handleRetry} />
+        <ItwCieCardReadProgressContent {...state} />
       )}
     </SafeAreaView>
   );

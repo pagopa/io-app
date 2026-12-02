@@ -6,7 +6,7 @@ import { Platform } from "react-native";
 
 import { cardDetectionMachine, CieSearchHint } from "../machine/cardDetection";
 
-const showIosHint = (hint: "reposition" | "wait") => {
+const showIosHint = (hint: CieSearchHint) => {
   const progress = I18n.t("global.accessibility.cieReadingProgress", {
     percentage: 0
   });
@@ -66,9 +66,6 @@ export const useCieCardDetectionTimeout = (onTimeout: () => void) => {
     }
     if (snapshot.matches({ Searching: "Reposition" })) {
       return "reposition";
-    }
-    if (snapshot.matches("TimedOut")) {
-      return "notDetected";
     }
     return undefined;
   });

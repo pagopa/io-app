@@ -1,6 +1,6 @@
 import { setup } from "xstate";
 
-export type CieSearchHint = "notDetected" | "reposition" | "wait";
+export type CieSearchHint = "reposition" | "wait";
 
 /**
  * How long each search phase lasts before moving to the next one: 5 s to the

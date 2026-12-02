@@ -1,7 +1,7 @@
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
 import { useCallback } from "react";
-import { Linking } from "react-native";
+import { Linking, Platform } from "react-native";
 
 import { useDebugInfo } from "../../../../../hooks/useDebugInfo";
 import { ItwFlow } from "../../../analytics/utils/types.ts";
@@ -108,6 +108,26 @@ export const ItwCieCardReadFailureContent = ({
       "https://www.cartaidentita.interno.gov.it/info-utili/recupero-puk/"
     ).catch(() => null);
   }, [isL3]);
+
+  if (failure.name === "CARD_NOT_DETECTED") {
+    return (
+      <CieCardReadContent
+        hiddenProgressBar
+        pictogram={Platform.select({
+          ios: "empty",
+          default: "nfcScanGreyAndroid"
+        })}
+        primaryAction={retryAction}
+        secondaryAction={closeAction}
+        subtitle={I18n.t(
+          "features.itWallet.identification.cie.failure.notDetected.subtitle"
+        )}
+        title={I18n.t(
+          "features.itWallet.identification.cie.failure.notDetected.title"
+        )}
+      />
+    );
+  }
 
   if (isNfcError(failure)) {
     switch (failure.name) {
@@ -260,6 +280,10 @@ const trackError = ({
   identification,
   origin
 }: TrackErrorParams) => {
+  // An undetected card is a search timeout, not an SDK reading error.
+  if (failure.name === "CARD_NOT_DETECTED") {
+    return;
+  }
   const itw_flow: ItwFlow = isL3 ? "L3" : "L2";
   // readProgress is a number between 0 and 1, mixpanel needs a number between 0 and 100
   const progress = Number(((readProgress ?? 0) * 100).toFixed(0));
