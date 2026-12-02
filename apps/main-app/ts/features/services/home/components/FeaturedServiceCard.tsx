@@ -39,8 +39,7 @@ export type FeaturedServiceCardProps = WithTestID<{
 
 /**
  * - `default`: fixed-width card with the avatar on top
- * - `wide`: full-width card with the logo on the trailing side (image shown bare,
- *   avatar for placeholders)
+ * - `wide`: full-width card with the image on the trailing side, if any
  */
 export type FeaturedServiceCardVariant = "default" | "wide";
 
@@ -122,7 +121,7 @@ const FeaturedServiceCard = ({
   );
 
   if (variant === "wide") {
-    // A real image is shown bare, the avatar frame is used only for placeholders
+    // Like before the refactor: no image means no logo at all
     const wideLogo =
       logoUri !== undefined && logoUri !== null ? (
         <Image
@@ -131,9 +130,7 @@ const FeaturedServiceCard = ({
           source={logoUri}
           style={styles.wideImage}
         />
-      ) : (
-        avatar
-      );
+      ) : null;
     return (
       <CardPressableBase
         accessibilityLabel={accessibilityLabel}
