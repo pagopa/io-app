@@ -16,7 +16,7 @@ import {
   VStack
 } from "@io-app/design-system";
 import I18n from "i18next";
-import { ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { AccessibilityInfo, View } from "react-native";
 import Animated, {
   useAnimatedStyle,
@@ -30,15 +30,8 @@ import { isDevEnv } from "../../../../utils/environment";
 import { platformSelect } from "../../utils";
 
 export type CieCardReadContentProps = {
-  /** @platform iOS, or Android with `illustration` */
+  /** @platform iOS */
   hiddenProgressBar?: boolean;
-  /**
-   * Replaces the circular progress and pictogram with a linear progress bar and
-   * the given illustration
-   *
-   * @platform Android
-   */
-  illustration?: ReactNode;
   pictogram: IOPictograms;
   primaryAction?: Omit<IOButtonBlockSpecificProps, "variant">;
   progress?: number;
@@ -132,7 +125,7 @@ const Actions = (
   });
 
 /**
- * Custom progress bar for read progress visualization
+ * Custom progress bar for read progress visualization on iOS
  *
  * TODO: use ProgressLoader from the DS
  *
@@ -241,32 +234,6 @@ const ContentAndroid = (props: CieCardReadContentProps) => {
     });
     AccessibilityInfo.announceForAccessibility(announcement);
   }, [stepped]);
-
-  if (props.illustration !== undefined) {
-    return (
-      <IOScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <VSpacer size={40} />
-        <VStack space={24}>
-          <VStack space={8}>
-            <Title centered title={props.title} />
-            <Subtitle centered subtitle={props.subtitle} />
-          </VStack>
-          {!props.hiddenProgressBar && (
-            <LinearProgressBar progress={props.progress} />
-          )}
-        </VStack>
-        <View
-          style={{ flex: 1, alignItems: "center", justifyContent: "center" }}
-        >
-          {props.illustration}
-        </View>
-        <Actions
-          primaryAction={props.primaryAction}
-          secondaryAction={props.secondaryAction}
-        />
-      </IOScrollView>
-    );
-  }
 
   return (
     <IOScrollView centerContent>
