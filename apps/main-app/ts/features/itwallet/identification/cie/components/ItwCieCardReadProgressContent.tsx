@@ -264,7 +264,10 @@ export const ItwCieCardReadProgressContent = (
     return (
       <CieCardReadContent
         hiddenProgressBar
-        pictogram="empty"
+        pictogram={Platform.select({
+          ios: "empty",
+          default: "nfcScanGreyAndroid"
+        })}
         primaryAction={{
           label: I18n.t("global.buttons.retry"),
           onPress: props.onRetry
