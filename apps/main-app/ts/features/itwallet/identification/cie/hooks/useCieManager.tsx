@@ -8,36 +8,25 @@ import {
 } from "@pagopa/io-react-native-cie";
 import I18n from "i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Platform } from "react-native";
 
 import { useIOSelector } from "../../../../../store/hooks";
 import { isScreenReaderEnabledSelector } from "../../../../../store/reducers/preferences";
+import { CieSearchHint } from "../machine/cardDetection";
 import {
   WAIT_TIMEOUT_NAVIGATION,
   WAIT_TIMEOUT_NAVIGATION_ACCESSIBILITY
 } from "../utils/constants";
 import { cieUatEndpoint } from "../utils/endpoints";
 import { getCieProgressAlertMessage } from "../utils/strings";
+import {
+  stopAndroidReading,
+  useCieCardDetectionTimeout
+} from "./useCieCardDetectionTimeout";
 
 export type CieManagerFailure =
   | CieError
   | NfcError
   | { name: "CARD_NOT_DETECTED" };
-
-type SearchHint = "reposition" | "wait";
-
-const SEARCH_HINT_DELAY_MS: Record<SearchHint, number> = {
-  wait: 5000,
-  reposition: 8000
-};
-const CARD_DETECTION_TIMEOUT_MS = 17000;
-
-/** Core NFC owns the sheet and session lifetime on iOS. */
-const stopAndroidReading = () => {
-  if (Platform.OS === "android") {
-    void CieManager.stopReading().catch(() => undefined);
-  }
-};
 
 export type CieManagerState =
   | {
@@ -46,7 +35,7 @@ export type CieManagerState =
       progress?: number;
       state: "failure";
     }
-  | { hint?: SearchHint; state: "idle" }
+  | { hint?: CieSearchHint; state: "idle" }
   | { progress: number; state: "reading" }
   | { state: "success" };
 
@@ -88,12 +77,20 @@ export const useCieManager: UseCieManager = ({
 }) => {
   const isScreenReaderEnabled = useIOSelector(isScreenReaderEnabledSelector);
   const [state, setState] = useState<CieManagerState>({ state: "idle" });
-  const activeAttempt = useRef<null | { cancelSearch: () => void }>(null);
+  const activeAttempt = useRef<null | object>(null);
+
+  const handleCardNotDetected = useCallback(() => {
+    activeAttempt.current = null;
+    setState({ state: "failure", failure: { name: "CARD_NOT_DETECTED" } });
+  }, []);
+
+  const cardDetection = useCieCardDetectionTimeout(handleCardNotDetected);
+  const { stop: stopCardDetection } = cardDetection;
 
   const finishAttempt = useCallback(() => {
-    activeAttempt.current?.cancelSearch();
+    stopCardDetection();
     activeAttempt.current = null;
-  }, []);
+  }, [stopCardDetection]);
 
   /**
    * Handles the completion of the CIE reading process. It sets the progress to
@@ -134,7 +131,7 @@ export const useCieManager: UseCieManager = ({
       if (!activeAttempt.current) {
         return;
       }
-      activeAttempt.current.cancelSearch();
+      stopCardDetection();
       setState({ state: "reading", progress: event.progress });
 
       // Trigger a light haptic feedback on the start of the reading
@@ -148,7 +145,7 @@ export const useCieManager: UseCieManager = ({
         getCieProgressAlertMessage(event.progress, isScreenReaderEnabled)
       );
     },
-    [isScreenReaderEnabled]
+    [isScreenReaderEnabled, stopCardDetection]
   );
 
   /**
@@ -253,41 +250,9 @@ export const useCieManager: UseCieManager = ({
       return;
     }
     setState({ state: "idle" });
-
-    const showHint = (hint: SearchHint) => {
-      setState({ state: "idle", hint });
-      if (Platform.OS === "ios") {
-        const progress = I18n.t("global.accessibility.cieReadingProgress", {
-          percentage: 0
-        });
-        const message = I18n.t(
-          hint === "wait"
-            ? "features.itWallet.identification.cie.readingCard.ios.searching.wait"
-            : "features.itWallet.identification.cie.readingCard.ios.searching.reposition"
-        );
-        CieManager.setCurrentAlertMessage(`${progress}\n${message}`);
-      }
-    };
-
-    const timers = [
-      setTimeout(() => showHint("wait"), SEARCH_HINT_DELAY_MS.wait),
-      setTimeout(() => showHint("reposition"), SEARCH_HINT_DELAY_MS.reposition),
-      setTimeout(() => {
-        finishAttempt();
-        if (Platform.OS === "ios") {
-          CieManager.setCurrentAlertMessage(
-            I18n.t(
-              "features.itWallet.identification.cie.failure.notDetected.status"
-            )
-          );
-        } else {
-          stopAndroidReading();
-        }
-        setState({ state: "failure", failure: { name: "CARD_NOT_DETECTED" } });
-      }, CARD_DETECTION_TIMEOUT_MS)
-    ];
-    const attempt = { cancelSearch: () => timers.forEach(clearTimeout) };
+    const attempt = {};
     activeAttempt.current = attempt;
+    cardDetection.start();
     try {
       await read();
     } catch (error) {
@@ -329,7 +294,8 @@ export const useCieManager: UseCieManager = ({
     );
 
   return {
-    state,
+    state:
+      state.state === "idle" ? { ...state, hint: cardDetection.hint } : state,
     startReading,
     startInternalAuthAndMRTDReading
   };
