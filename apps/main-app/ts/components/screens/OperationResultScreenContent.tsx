@@ -25,8 +25,6 @@ import {
   IOAnimatedPictogramsAssets
 } from "../ui/AnimatedPictogram";
 
-type ActionButtonProps = BaseButtonProps & Pick<IOButtonProps, "loading">;
-
 type BaseButtonProps = Pick<
   IOButtonProps,
   | "accessibilityLabel"
@@ -39,7 +37,7 @@ type BaseButtonProps = Pick<
 >;
 
 type OperationResultScreenContentProps = WithTestID<{
-  action?: ActionButtonProps;
+  action?: BaseButtonProps & Pick<IOButtonProps, "loading">;
   disableAnimatedPictogram?: boolean;
   isHeaderVisible?: boolean;
   onSubtitleLinkPress?: (url: string) => void;
