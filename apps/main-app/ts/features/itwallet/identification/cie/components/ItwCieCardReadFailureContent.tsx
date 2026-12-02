@@ -111,7 +111,7 @@ export const ItwCieCardReadFailureContent = ({
 
   if (failure.name === "CARD_NOT_DETECTED") {
     return (
-      <CieCardReadContent
+      <ItwCieCardReadContent
         hiddenProgressBar
         pictogram={Platform.select({
           ios: "empty",
