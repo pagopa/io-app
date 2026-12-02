@@ -13,6 +13,7 @@ import {
 } from "@io-app/design-system";
 import I18n from "i18next";
 import {
+  Image,
   ImageSourcePropType,
   StyleSheet,
   useWindowDimensions,
@@ -38,7 +39,8 @@ export type FeaturedServiceCardProps = WithTestID<{
 
 /**
  * - `default`: fixed-width card with the avatar on top
- * - `wide`: full-width card with the avatar on the trailing side
+ * - `wide`: full-width card with the logo on the trailing side (image shown bare,
+ *   avatar for placeholders)
  */
 export type FeaturedServiceCardVariant = "default" | "wide";
 
@@ -88,6 +90,11 @@ const styles = StyleSheet.create({
   },
   wideSkeletonSubtitle: {
     marginTop: 10
+  },
+  wideImage: {
+    width: 44,
+    height: 44,
+    borderRadius: 12
   }
 });
 
@@ -115,6 +122,17 @@ const FeaturedServiceCard = ({
   );
 
   if (variant === "wide") {
+    // A real image is shown bare, the avatar frame is used only for placeholders
+    const wideLogo = logoUri ? (
+      <Image
+        accessibilityIgnoresInvertColors
+        resizeMode="cover"
+        source={logoUri}
+        style={styles.wideImage}
+      />
+    ) : (
+      avatar
+    );
     return (
       <CardPressableBase
         accessibilityLabel={accessibilityLabel}
@@ -147,7 +165,7 @@ const FeaturedServiceCard = ({
               </>
             )}
           </View>
-          {avatar}
+          {wideLogo}
         </View>
       </CardPressableBase>
     );
