@@ -280,10 +280,6 @@ const trackError = ({
   identification,
   origin
 }: TrackErrorParams) => {
-  // An undetected card is a search timeout, not an SDK reading error.
-  if (failure.name === "CARD_NOT_DETECTED") {
-    return;
-  }
   const itw_flow: ItwFlow = isL3 ? "L3" : "L2";
   // readProgress is a number between 0 and 1, mixpanel needs a number between 0 and 100
   const progress = Number(((readProgress ?? 0) * 100).toFixed(0));
