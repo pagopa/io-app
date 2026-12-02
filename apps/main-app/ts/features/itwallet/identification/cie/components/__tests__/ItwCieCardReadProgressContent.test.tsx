@@ -6,7 +6,6 @@ import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { GifImage } from "../../../../../../components/GifImage";
-import * as CieContent from "../../../../../common/components/cie/CieCardReadContent";
 import { CieManagerState } from "../../hooks/useCieManager";
 import { ItwCieCardReadProgressContent } from "../ItwCieCardReadProgressContent";
 
@@ -90,16 +89,6 @@ describe.each([
           ("default" in specifics ? specifics.default : undefined)
       );
     jest.mocked(useIsFocused).mockReturnValue(true);
-    jest.spyOn(CieContent, "CieCardReadContent").mockImplementation(props => {
-      if (!CieContent.testable) {
-        throw new Error("testable is not available in test environment");
-      }
-      const Content =
-        platform === "ios"
-          ? CieContent.testable.ContentIos
-          : CieContent.testable.ContentAndroid;
-      return <Content {...props} />;
-    });
     jest.mocked(getNfcAntennaPosition).mockClear();
   });
 

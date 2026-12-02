@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { ImageSourcePropType, Platform, View } from "react-native";
 
 import { GifImage } from "../../../../../components/GifImage";
-import { CieCardReadContent } from "../../../../common/components/cie/CieCardReadContent";
 import { ItwEidIssuanceMachineContext } from "../../../machine/eid/provider";
 import {
   isL3FeaturesEnabledSelector,
@@ -19,6 +18,7 @@ import {
   KnownNfcAntennaPosition,
   useNfcAntennaPosition
 } from "../hooks/useNfcAntennaPosition";
+import { ItwCieCardReadContent } from "./ItwCieCardReadContent";
 
 const ANIMATION_SIZE = 260;
 
@@ -154,7 +154,7 @@ export const ItwCieCardReadProgressContent = (
   switch (props.state) {
     case "idle": {
       return (
-        <CieCardReadContent
+        <ItwCieCardReadContent
           hiddenProgressBar
           illustration={
             <CardReadAnimation phase="searching" position={antennaPosition} />
@@ -172,7 +172,7 @@ export const ItwCieCardReadProgressContent = (
     }
     case "reading": {
       return (
-        <CieCardReadContent
+        <ItwCieCardReadContent
           illustration={
             <CardReadAnimation phase="reading" position={antennaPosition} />
           }
@@ -196,7 +196,7 @@ export const ItwCieCardReadProgressContent = (
     }
     case "success":
       return (
-        <CieCardReadContent
+        <ItwCieCardReadContent
           pictogram="success"
           progress={1}
           title={I18n.t(
