@@ -7,6 +7,22 @@ There are various various React contexts used by the library:
 - `IONewTypefaceContext`: switch the typeface used in the components from the standard to the comfortable and back again.
 - `IOSwitchAccessContext`: share Switch Access status across components.
 
+`IODesignSystemProvider` composes these contexts together with `ToastProvider`
+for applications that need the full design-system setup. Its optional
+`theme`, `isExperimentalEnabled`, and `isNewTypefaceEnabled` props configure
+the corresponding contexts. The individual providers remain available for
+isolated use cases.
+
+```jsx
+import { IODesignSystemProvider } from "@io-app/design-system";
+
+const App = () => (
+  <IODesignSystemProvider theme="light">
+    {/* …App code… */}
+  </IODesignSystemProvider>
+);
+```
+
 ### `IOSwitchAccessContext`
 
 Wrap the application once in `IOSwitchAccessContextProvider`. It checks the
