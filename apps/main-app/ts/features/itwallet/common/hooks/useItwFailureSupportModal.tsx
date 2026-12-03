@@ -42,7 +42,7 @@ const contactMethodsByCredentialType: Record<
   mDL: {
     mobile: "06.4577.5927",
     landline: "800.232323",
-    email: "uco.dgmot@mit.gov.it"
+    email: "dg.mot-div4@pec.mit.gov.it"
   },
   EuropeanDisabilityCard: {
     website: "https://www.inps.it"
