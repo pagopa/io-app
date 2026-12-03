@@ -4,7 +4,12 @@ import {
   isCieIdAvailable,
   openCieIdApp
 } from "@pagopa/io-react-native-cieid";
-import { fireEvent, renderHook, waitFor } from "@testing-library/react-native";
+import {
+  act,
+  fireEvent,
+  renderHook,
+  waitFor
+} from "@testing-library/react-native";
 import _ from "lodash";
 import { Linking } from "react-native";
 import { createStore } from "redux";
@@ -22,6 +27,7 @@ import { itwEidIssuanceMachine } from "../../../../machine/eid/machine";
 import { ItwEidIssuanceMachineContext } from "../../../../machine/eid/provider";
 import { testEidIssuanceDeps } from "../../../../machine/utils/testDeps";
 import { ITW_ROUTES } from "../../../../navigation/routes";
+import { CIEID_NOT_ALLOWED_URL_ERROR } from "../../../cie/utils/constants";
 import ItwCieIdLoginScreen from "../../../cieId/screens/ItwCieIdLoginScreen";
 
 jest.mock("@pagopa/io-react-native-cieid", () => ({
@@ -43,6 +49,16 @@ jest.mock("react-native-webview", () => {
 
 let mockIsIOS = false;
 let mockIsAndroid = true;
+const mockAllowedCieOrigins = ["https://idserver.servizicie.interno.gov.it"];
+jest.mock(
+  "../../../../../authentication/common/store/selectors/remoteConfig",
+  () => ({
+    ...jest.requireActual(
+      "../../../../../authentication/common/store/selectors/remoteConfig"
+    ),
+    oneIdentityAllowedCieOriginsSelector: () => mockAllowedCieOrigins
+  })
+);
 jest.mock("../../../../../../utils/platform", () => ({
   get isIos() {
     return mockIsIOS;
@@ -200,6 +216,87 @@ describe("ItwCieIdLoginScreen", () => {
     });
     expect(openCieIdApp).not.toHaveBeenCalled();
     expect(Linking.openURL).toHaveBeenCalledTimes(1);
+  });
+
+  describe("when CieID returns the authentication URL", () => {
+    const ALLOWED_URL =
+      "https://idserver.servizicie.interno.gov.it/idp/login/livello2/continue";
+    const NOT_ALLOWED_URL = "https://example.com/path";
+
+    const simulateCieIdUrl = async (
+      platform: "android" | "ios",
+      url: string
+    ) => {
+      jest.mocked(isCieIdAvailable).mockReturnValue(true);
+      mockIsAndroid = platform === "android";
+      mockIsIOS = platform === "ios";
+
+      let urlListeners: ReadonlyArray<(event: { url: string }) => void> = [];
+      jest
+        .spyOn(Linking, "addEventListener")
+        .mockImplementation((_type, listener) => {
+          urlListeners = [...urlListeners, listener];
+          return { remove: jest.fn() } as any;
+        });
+      jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
+      jest.mocked(openCieIdApp).mockImplementation((_url, callback) => {
+        callback({ id: "URL", url });
+      });
+
+      const rendered = renderComponent();
+      fireEvent(
+        rendered.getByTestId("cieid-webview"),
+        "onShouldStartLoadWithRequest",
+        { url: "https://idserver.servizicie.interno.gov.it/idp/login/livello2" }
+      );
+
+      if (platform === "ios") {
+        await waitFor(() => expect(Linking.openURL).toHaveBeenCalled());
+        act(() =>
+          urlListeners.forEach(listener =>
+            listener({ url: `iologincie:${url}` })
+          )
+        );
+      }
+
+      return rendered;
+    };
+
+    const platforms = [{ name: "android" as const }, { name: "ios" as const }];
+
+    it.each(platforms)(
+      "should load an allowed URL in the webview ($name)",
+      async ({ name }) => {
+        const { getByTestId, getFailure } = await simulateCieIdUrl(
+          name,
+          ALLOWED_URL
+        );
+
+        expect(getFailure()).toBeUndefined();
+        expect(getByTestId("cieid-webview").props.source).toEqual({
+          uri: ALLOWED_URL
+        });
+      }
+    );
+
+    it.each(platforms)(
+      "should not load a URL outside the allowed origins ($name)",
+      async ({ name }) => {
+        const { getFailure, queryByTestId } = await simulateCieIdUrl(
+          name,
+          NOT_ALLOWED_URL
+        );
+
+        expect(getFailure()?.type).toBe(IssuanceFailureType.UNEXPECTED);
+        expect(getFailure()?.reason).toHaveProperty(
+          "message",
+          CIEID_NOT_ALLOWED_URL_ERROR
+        );
+        expect(queryByTestId("cieid-webview")?.props.source).not.toEqual({
+          uri: NOT_ALLOWED_URL
+        });
+      }
+    );
   });
 
   // Regression tests: the raw WebView native event used to be forwarded to the state
