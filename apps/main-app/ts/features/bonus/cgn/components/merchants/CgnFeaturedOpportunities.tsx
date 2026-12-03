@@ -1,17 +1,19 @@
 import { IODimensions, ListItemHeader, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
-import { View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
 
-import {
-  FeaturedServicesCarousel,
-  FeaturedServicesCarouselSkeleton
-} from "../../../../services/home/components/FeaturedServicesCarousel";
+import { FeaturedCardsCarousel } from "../../../../../components/FeaturedCardsCarousel";
 import {
   CGN_FEATURED_OPPORTUNITIES_MAX_ITEMS,
   ResolvedCgnFeaturedOpportunity
 } from "../../store/actions/merchants";
+import {
+  CgnFeaturedOpportunityCard,
+  CgnFeaturedOpportunityCardSkeleton
+} from "./CgnFeaturedOpportunityCard";
 
 const SECTION_BOTTOM_SPACING = 24;
+const skeletonItems = [0, 1];
 
 const SectionHeader = () => (
   <ListItemHeader
@@ -30,19 +32,12 @@ export const CgnFeaturedOpportunities = ({
   onSelect: (opportunity: ResolvedCgnFeaturedOpportunity) => void;
   opportunities: ReadonlyArray<ResolvedCgnFeaturedOpportunity>;
 }) => {
+  const { width } = useWindowDimensions();
+  const cardWidth = width - 2 * IODimensions.padding.screen.default;
   const items = opportunities.slice(0, CGN_FEATURED_OPPORTUNITIES_MAX_ITEMS);
-
-  if (items.length === 0) {
-    return isLoading && hasConfiguredOpportunities ? (
-      <View style={{ paddingHorizontal: IODimensions.padding.screen.default }}>
-        <SectionHeader />
-        <FeaturedServicesCarouselSkeleton
-          testID="CgnFeaturedOpportunitiesSkeleton"
-          variant="wide"
-        />
-        <VSpacer size={SECTION_BOTTOM_SPACING} />
-      </View>
-    ) : null;
+  const showSkeleton = items.length === 0;
+  if (showSkeleton && !(isLoading && hasConfiguredOpportunities)) {
+    return null;
   }
 
   return (
@@ -51,22 +46,32 @@ export const CgnFeaturedOpportunities = ({
       testID="CgnFeaturedOpportunitiesSection"
     >
       <SectionHeader />
-      <FeaturedServicesCarousel
-        services={items.map(opportunity => {
-          const { merchant, discount } = opportunity;
-          const description = discount.description ?? discount.name;
-          return {
-            accessibilityLabel: `${merchant.name}. ${description}`,
-            id: `${merchant.id}-${discount.id}`,
-            logoUri: merchant.imageUrl ? { uri: merchant.imageUrl } : null,
-            name: merchant.name,
-            onPress: () => onSelect(opportunity),
-            organizationName: description
-          };
-        })}
-        testID="CgnFeaturedOpportunities"
-        variant="wide"
-      />
+      {showSkeleton ? (
+        <FeaturedCardsCarousel
+          cardWidth={cardWidth}
+          data={skeletonItems}
+          renderItem={() => (
+            <CgnFeaturedOpportunityCardSkeleton width={cardWidth} />
+          )}
+          testID="CgnFeaturedOpportunitiesSkeleton"
+        />
+      ) : (
+        <FeaturedCardsCarousel
+          cardWidth={cardWidth}
+          data={items}
+          keyExtractor={({ merchant, discount }) =>
+            `${merchant.id}-${discount.id}`
+          }
+          renderItem={({ item }) => (
+            <CgnFeaturedOpportunityCard
+              onSelect={onSelect}
+              opportunity={item}
+              width={cardWidth}
+            />
+          )}
+          testID="CgnFeaturedOpportunities"
+        />
+      )}
       <VSpacer size={SECTION_BOTTOM_SPACING} />
     </View>
   );
