@@ -1,3 +1,4 @@
+// TEMP: trigger affected tests in CI for shard test. Remove before merging.
 jest.mock("@io-app/expo-crypto", () => ({
   ...jest.requireActual("../../libs/expo-crypto/Crypto.types"),
   generate: jest.fn(),
