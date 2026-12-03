@@ -9,6 +9,7 @@ import { addCacheTimestampToUri } from "../../utils/image";
 import avatarSearchPlaceholder from "./placeholder/avatar-placeholder.png";
 
 type Avatar = {
+  imageResizeMode?: "contain" | "cover";
   logoUri?: ImageSourcePropType;
   size: "medium" | "small";
 };
@@ -27,6 +28,9 @@ const styles = StyleSheet.create({
     resizeMode: "contain",
     height: "100%",
     width: "100%"
+  },
+  avatarImageCover: {
+    resizeMode: "cover"
   }
 });
 
@@ -37,13 +41,19 @@ const styles = StyleSheet.create({
  * - `logoUri`: the uri of the image to display. If not provided, a placeholder
  *   icon will be displayed. It can be a single uri or an array of uris, in
  *   which case the first one that is available will be used.
+ * - `imageResizeMode`: controls how the logo fills its frame. Defaults to
+ *   "contain"; "cover" fills the frame and may crop the image.
  * - `shape`: the shape of the avatar, can be "circle" or "square"
  * - `size`: the size of the avatar, can be "small" or "medium"
  *
  * @param AvatarProps
  * @returns
  */
-export const Avatar = ({ logoUri, size }: Avatar) => {
+export const Avatar = ({
+  imageResizeMode = "contain",
+  logoUri,
+  size
+}: Avatar) => {
   const avatarColors = useIOColors().component.avatar;
   const [imageIndex, setImageIndex] = useState(0);
 
@@ -113,7 +123,11 @@ export const Avatar = ({ logoUri, size }: Avatar) => {
             accessibilityIgnoresInvertColors
             onError={onError}
             source={imageSource}
-            style={styles.avatarImage}
+            style={
+              imageResizeMode === "cover"
+                ? [styles.avatarImage, styles.avatarImageCover]
+                : styles.avatarImage
+            }
             testID="avatar_image"
           />
         </View>
