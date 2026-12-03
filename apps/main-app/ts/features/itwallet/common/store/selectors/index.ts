@@ -87,6 +87,29 @@ export const isDocSuIOPersistedDiscoveryBannerRenderableSelector = (
   isDocSuIODiscoveryBannerRenderableSelector(state);
 
 /**
+ * Returns the wallet completion banner identifier for the current document
+ * count.
+ */
+export const itwWalletReadyBannerIdSelector = (state: GlobalState) =>
+  itwIsWalletEmptySelector(state) ? "itwAddCredential" : "itwCompleteWallet";
+
+const walletReadyBannerVisibilitySelectors = {
+  itwAddCredential: itwIsBannerVisibleSelector("itwAddCredential"),
+  itwCompleteWallet: itwIsBannerVisibleSelector("itwCompleteWallet")
+};
+
+/**
+ * Returns if the new IT-Wallet banner can be shown: the wallet has fewer than
+ * two documents and the banner for the current document count was not
+ * dismissed.
+ */
+const itwIsNewWalletBannerEligibleSelector = (state: GlobalState) =>
+  !itwHasWalletAtLeastTwoCredentialsSelector(state) &&
+  walletReadyBannerVisibilitySelectors[itwWalletReadyBannerIdSelector(state)](
+    state
+  );
+
+/**
  * Returns if the wallet ready banner should be visible. The banner is visible
  * if:
  *
@@ -108,23 +131,8 @@ export const itwShouldRenderWalletReadyBannerSelector = (state: GlobalState) =>
   itwCredentialsEidStatusSelector(state) !== "jwtExpired" &&
   itwCredentialsEidStatusSelector(state) !== "jwtExpiring" &&
   (itwShouldRenderNewItWalletSelector(state)
-    ? !itwHasWalletAtLeastTwoCredentialsSelector(state) &&
-      walletReadyBannerVisibilitySelectors[
-        itwWalletReadyBannerIdSelector(state)
-      ](state)
+    ? itwIsNewWalletBannerEligibleSelector(state)
     : itwIsWalletEmptySelector(state));
-
-/**
- * Returns the wallet completion banner identifier for the current document
- * count.
- */
-export const itwWalletReadyBannerIdSelector = (state: GlobalState) =>
-  itwIsWalletEmptySelector(state) ? "itwAddCredential" : "itwCompleteWallet";
-
-const walletReadyBannerVisibilitySelectors = {
-  itwAddCredential: itwIsBannerVisibleSelector("itwAddCredential"),
-  itwCompleteWallet: itwIsBannerVisibleSelector("itwCompleteWallet")
-};
 
 /**
  * Selectors that returns if the wallet is available for offline access. It
