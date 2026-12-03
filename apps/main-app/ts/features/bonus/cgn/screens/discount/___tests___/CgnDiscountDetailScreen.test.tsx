@@ -5,6 +5,7 @@ import { SupportTypeEnum } from "@io-app/api-types/generated/definitions/cgn/mer
 import { NonEmptyString } from "@pagopa/ts-commons/lib/strings";
 import { act, fireEvent, userEvent } from "@testing-library/react-native";
 import { createStore } from "redux";
+import { isActionOf } from "typesafe-actions";
 
 import { remoteReady } from "../../../../../../common/model/RemoteValue";
 import { applicationChangeState } from "../../../../../../store/actions/application";
@@ -13,10 +14,12 @@ import { GlobalState } from "../../../../../../store/reducers/types";
 import { renderScreenWithNavigationStoreContext } from "../../../../../../utils/testWrapper";
 import CGN_ROUTES from "../../../navigation/routes";
 import { setMerchantDiscountCode } from "../../../store/actions/merchants";
+import { cgnGenerateOtp } from "../../../store/actions/otp";
 import CgnDiscountDetailScreen from "../CgnDiscountDetailScreen";
 
 const renderComponent = (state: GlobalState) => {
   const store = createStore(appReducer, state as any);
+  const dispatch = jest.spyOn(store, "dispatch");
 
   return {
     component: renderScreenWithNavigationStoreContext(
@@ -25,11 +28,13 @@ const renderComponent = (state: GlobalState) => {
       {},
       store
     ),
+    dispatch,
     store
   };
 };
 
 const mockNavigate = jest.fn();
+const mockIsFocused = jest.fn();
 
 jest.mock("@react-navigation/native", () => ({
   ...jest.requireActual<typeof import("@react-navigation/native")>(
@@ -37,6 +42,7 @@ jest.mock("@react-navigation/native", () => ({
   ),
   useNavigation: () => ({
     addListener: jest.fn(),
+    isFocused: mockIsFocused,
     navigate: mockNavigate,
     setOptions: jest.fn()
   })
@@ -71,6 +77,7 @@ const globalState = appReducer(undefined, applicationChangeState("active"));
 describe("CgnDiscountDetailScreen", () => {
   beforeEach(() => {
     mockNavigate.mockClear();
+    mockIsFocused.mockReturnValue(true);
   });
 
   it("should render correctly", () => {
@@ -111,32 +118,50 @@ describe("CgnDiscountDetailScreen", () => {
     );
   });
 
-  it("should open the discount code modal while the OTP request is pending", () => {
-    const initialState = {
-      ...globalState,
-      bonus: {
-        ...globalState.bonus,
-        cgn: {
-          ...globalState.bonus.cgn,
-          merchants: {
-            ...globalState.bonus.cgn.merchants,
-            selectedDiscount: remoteReady(discountDetailsMock),
-            selectedMerchant: remoteReady(mockSelectedMerchant)
+  it.each([
+    { name: "success", callback: "onSuccess", focused: true },
+    { name: "failure", callback: "onError", focused: true },
+    { name: "leaving the detail screen", callback: "onSuccess", focused: false }
+  ] as const)(
+    "should wait for the OTP result: $name",
+    ({ callback, focused }) => {
+      const initialState = {
+        ...globalState,
+        bonus: {
+          ...globalState.bonus,
+          cgn: {
+            ...globalState.bonus.cgn,
+            merchants: {
+              ...globalState.bonus.cgn.merchants,
+              selectedDiscount: remoteReady(discountDetailsMock),
+              selectedMerchant: remoteReady(mockSelectedMerchant)
+            }
           }
         }
+      };
+
+      const { component, dispatch } = renderComponent(initialState);
+
+      fireEvent.press(component.getByTestId("discount-code-button"));
+
+      expect(component.getByTestId("discount-code-button")).toBeDisabled();
+      expect(mockNavigate).not.toHaveBeenCalled();
+
+      const request = dispatch.mock.calls
+        .map(([action]) => action)
+        .find(isActionOf(cgnGenerateOtp.request));
+      expect(request).toBeDefined();
+      mockIsFocused.mockReturnValue(focused);
+      request?.payload[callback]();
+      if (focused) {
+        expect(mockNavigate).toHaveBeenCalledWith(
+          CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE
+        );
+      } else {
+        expect(mockNavigate).not.toHaveBeenCalled();
       }
-    };
-
-    const { component, store } = renderComponent(initialState);
-
-    fireEvent.press(component.getByTestId("discount-code-button"));
-
-    expect(store.getState().bonus.cgn.otp.data.kind).toBe("loading");
-    expect(mockNavigate).toHaveBeenCalledTimes(1);
-    expect(mockNavigate).toHaveBeenLastCalledWith(
-      CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE
-    );
-  });
+    }
+  );
 
   it("should show footer actions if applicable", () => {
     const initialState = {

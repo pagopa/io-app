@@ -551,10 +551,7 @@ exports[`CgnDiscountCodeScreen should render correctly 1`] = `
                                   }
                                 }
                               />
-                              <View
-                                onLayout={[Function]}
-                                testID="generate-button-container"
-                              >
+                              <View>
                                 <View
                                   accessibilityLabel="Usa un nuovo codice"
                                   accessibilityRole="button"

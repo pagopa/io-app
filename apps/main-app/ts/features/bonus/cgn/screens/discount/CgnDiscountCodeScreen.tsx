@@ -58,9 +58,6 @@ const CgnDiscountCodeScreen = () => {
   const colors = useIOColors();
 
   const generateNewDiscountCode = () => {
-    if (isReady(discountOtp)) {
-      setExpiredOtp(discountOtp.value);
-    }
     dispatch(
       cgnGenerateOtp.request({
         onSuccess: () => null,
@@ -79,12 +76,15 @@ const CgnDiscountCodeScreen = () => {
     clipboardSetStringWithFeedback(discountCode);
   };
 
-  const isDiscountCodeExpired = isReady(discountOtp)
-    ? getOtpExpirationTotal(discountOtp.value) <= 0 ||
-      expiredOtp === discountOtp.value
-    : expiredOtp !== undefined;
+  const isDiscountCodeExpired =
+    isReady(discountOtp) &&
+    (getOtpExpirationTotal(discountOtp.value) <= 0 ||
+      expiredOtp === discountOtp.value);
   const shouldShowHeader =
-    Boolean(discountCode) && !isDiscountCodeExpired && !isError(discountOtp);
+    Boolean(discountCode) &&
+    !isDiscountCodeExpired &&
+    !isError(discountOtp) &&
+    !isLoading(discountOtp);
 
   useLayoutEffect(() => {
     navigation.setOptions({ headerShown: shouldShowHeader });
@@ -101,14 +101,21 @@ const CgnDiscountCodeScreen = () => {
     return <CGNDiscountExpiredScreen />;
   }
 
+  if (isLoading(discountOtp)) {
+    return (
+      <LoadingScreenContent
+        testID="discount-code-loading"
+        title={I18n.t("global.genericWaiting")}
+      />
+    );
+  }
+
   if (isDiscountCodeExpired) {
     return (
       <OperationResultScreenContent
         action={{
           label: I18n.t("bonus.cgn.merchantDetail.discount.cta.createNew"),
           onPress: generateNewDiscountCode,
-          loading: isLoading(discountOtp),
-          disabled: isLoading(discountOtp),
           testID: "generate-button"
         }}
         isHeaderVisible
@@ -120,15 +127,6 @@ const CgnDiscountCodeScreen = () => {
         }}
         testID="expired-screen"
         title={I18n.t("bonus.cgn.merchantDetail.discount.expired")}
-      />
-    );
-  }
-
-  if (isLoading(discountOtp) && !discountCode) {
-    return (
-      <LoadingScreenContent
-        testID="discount-code-loading"
-        title={I18n.t("global.genericWaiting")}
       />
     );
   }
