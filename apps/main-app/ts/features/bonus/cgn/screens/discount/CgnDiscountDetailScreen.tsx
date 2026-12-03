@@ -24,7 +24,7 @@ import { profileSelector } from "../../../../settings/common/store/selectors";
 import { cgnColors } from "../../colors";
 import { CgnDiscountContent } from "../../components/merchants/discount/CgnDiscountContent";
 import { CgnDiscountHeader } from "../../components/merchants/discount/CgnDiscountHeader";
-import { CgnDetailsParamsList } from "../../navigation/params";
+import { CgnDiscountParamsList } from "../../navigation/params";
 import CGN_ROUTES from "../../navigation/routes";
 import { cgnCodeFromBucket } from "../../store/actions/bucket";
 import {
@@ -60,7 +60,10 @@ const CgnDiscountDetailScreen = () => {
   const dispatch = useIODispatch();
   const navigation =
     useNavigation<
-      IOStackNavigationProp<CgnDetailsParamsList, "CGN_MERCHANTS_DISCOUNT_CODE">
+      IOStackNavigationProp<
+        CgnDiscountParamsList,
+        "CGN_MERCHANTS_DISCOUNT_SCREEN"
+      >
     >();
   const discountDetailsRemoteValue = useIOSelector(cgnSelectedDiscountSelector);
   const merchantDetailsRemoteValue = useIOSelector(cgnSelectedMerchantSelector);
