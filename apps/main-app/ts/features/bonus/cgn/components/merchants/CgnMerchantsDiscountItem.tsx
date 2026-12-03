@@ -25,16 +25,13 @@ export const CgnMerchantDiscountItem: FunctionComponent<Props> = ({
 }: Props) => {
   const navigation =
     useNavigation<
-      IOStackNavigationProp<
-        CgnDetailsParamsList,
-        "CGN_MERCHANTS_DISCOUNT_SCREEN"
-      >
+      IOStackNavigationProp<CgnDetailsParamsList, "CGN_MERCHANTS_DETAIL">
     >();
   const dispatch = useIODispatch();
 
   const onDiscountPress = () => {
     dispatch(selectMerchantDiscount(discount));
-    navigation.navigate(CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT);
+    navigation.navigate(CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_MAIN);
   };
 
   return (
