@@ -14,8 +14,7 @@ import {
   isValidElement,
   PropsWithChildren,
   ReactNode,
-  Ref,
-  useState
+  Ref
 } from "react";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -26,7 +25,7 @@ import {
   IOAnimatedPictogramsAssets
 } from "../ui/AnimatedPictogram";
 
-type BaseButtonProps = Pick<
+type ButtonProps = Pick<
   IOButtonProps,
   | "accessibilityLabel"
   | "color"
@@ -38,13 +37,13 @@ type BaseButtonProps = Pick<
 >;
 
 type OperationResultScreenContentProps = WithTestID<{
-  action?: BaseButtonProps & Pick<IOButtonProps, "disabled" | "loading">;
+  action?: ButtonProps;
   disableAnimatedPictogram?: boolean;
   isHeaderVisible?: boolean;
   onSubtitleLinkPress?: (url: string) => void;
   pictogram: IOAnimatedPictograms | IOPictograms;
   ref?: Ref<View>;
-  secondaryAction?: BaseButtonProps;
+  secondaryAction?: ButtonProps;
   subtitle?: string;
   title: string;
   topElement?: ReactNode;
@@ -69,10 +68,8 @@ const OperationResultScreenContent = ({
   isHeaderVisible = false,
   topElement = undefined
 }: PropsWithChildren<OperationResultScreenContentProps>) => {
-  const [actionButtonWidth, setActionButtonWidth] = useState<number>();
   const isAnimatedPictogram =
     !disableAnimatedPictogram && hasAnimatedVersion(pictogram);
-  const actionCanLoad = action?.loading !== undefined;
 
   return (
     <SafeAreaView
@@ -123,23 +120,7 @@ const OperationResultScreenContent = ({
         {action && (
           <View style={{ alignItems: "center" }}>
             <VSpacer size={24} />
-            <View
-              onLayout={
-                actionCanLoad && actionButtonWidth === undefined
-                  ? ({ nativeEvent: { layout } }) => {
-                      if (layout.width > 0) {
-                        setActionButtonWidth(layout.width);
-                      }
-                    }
-                  : undefined
-              }
-              style={
-                actionCanLoad && actionButtonWidth !== undefined
-                  ? { width: actionButtonWidth }
-                  : undefined
-              }
-              testID={action.testID ? `${action.testID}-container` : undefined}
-            >
+            <View>
               <IOButton variant="solid" {...action} />
             </View>
           </View>
