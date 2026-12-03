@@ -243,11 +243,29 @@ describe("CgnDiscountCodeScreen", () => {
       component.getByTestId("generate-button").props.accessibilityState
     ).not.toMatchObject({ busy: true });
 
-    fireEvent.press(component.getByTestId("generate-button"));
+    const generateButton = component.getByTestId("generate-button");
+    const actionButtonContainer = generateButton.parent?.parent;
+    expect(actionButtonContainer?.props.onLayout).toBeDefined();
+    fireEvent(actionButtonContainer!, "layout", {
+      nativeEvent: {
+        layout: {
+          height: 48,
+          width: 200,
+          x: 0,
+          y: 0
+        }
+      }
+    });
+    fireEvent.press(generateButton);
 
-    expect(
-      component.getByTestId("generate-button").props.accessibilityState
-    ).toMatchObject({ busy: true, disabled: true });
+    const loadingButton = component.getByTestId("generate-button");
+    expect(loadingButton.props.accessibilityState).toMatchObject({
+      busy: true,
+      disabled: true
+    });
+    expect(loadingButton.parent?.parent?.props.style).toMatchObject({
+      width: 200
+    });
   });
 
   it("should reset a newly generated code if it is already expired", () => {
