@@ -13,7 +13,11 @@ import { useEffect, useState } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import Barcode from "react-native-barcode-builder";
 
-import { isLoading, isReady } from "../../../../../common/model/RemoteValue";
+import {
+  isError,
+  isLoading,
+  isReady
+} from "../../../../../common/model/RemoteValue";
 import { LoadingScreenContent } from "../../../../../components/screens/LoadingScreenContent";
 import { OperationResultScreenContent } from "../../../../../components/screens/OperationResultScreenContent";
 import { IOScrollView } from "../../../../../components/ui/IOScrollView";
@@ -21,11 +25,11 @@ import { useIONavigation } from "../../../../../navigation/params/AppParamsList"
 import { useIODispatch, useIOSelector } from "../../../../../store/hooks";
 import { clipboardSetStringWithFeedback } from "../../../../../utils/clipboard";
 import { CgnDiscountExpireProgressBar } from "../../components/merchants/discount/CgnDiscountExpireProgressBar";
-import CGN_ROUTES from "../../navigation/routes";
 import { resetMerchantDiscountCode } from "../../store/actions/merchants";
 import { cgnGenerateOtp } from "../../store/actions/otp";
 import { cgnSelectedDiscountCodeSelector } from "../../store/reducers/merchants";
 import { cgnOtpDataSelector } from "../../store/reducers/otp";
+import CGNDiscountExpiredScreen from "./CGNDiscountExpiredScreen";
 
 const getOtpTTL = (otp: Otp): Second => {
   const now = new Date();
@@ -60,10 +64,7 @@ const CgnDiscountCodeScreen = () => {
     dispatch(
       cgnGenerateOtp.request({
         onSuccess: () => null,
-        onError: () =>
-          navigation.navigate(CGN_ROUTES.DETAILS.MAIN, {
-            screen: CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE_FAILURE
-          })
+        onError: () => undefined
       })
     );
   };
@@ -89,6 +90,10 @@ const CgnDiscountCodeScreen = () => {
       dispatch(resetMerchantDiscountCode());
     }
   }, [discountOtp, isDiscountCodeExpired, dispatch]);
+
+  if (isError(discountOtp)) {
+    return <CGNDiscountExpiredScreen />;
+  }
 
   if (isDiscountCodeExpired) {
     return (
