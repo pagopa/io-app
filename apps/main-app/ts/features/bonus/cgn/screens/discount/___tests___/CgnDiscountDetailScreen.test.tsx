@@ -69,6 +69,10 @@ const mockSelectedMerchant: Merchant = {
 const globalState = appReducer(undefined, applicationChangeState("active"));
 
 describe("CgnDiscountDetailScreen", () => {
+  beforeEach(() => {
+    mockNavigate.mockClear();
+  });
+
   it("should render correctly", () => {
     const { component } = renderComponent(globalState);
 
@@ -128,7 +132,8 @@ describe("CgnDiscountDetailScreen", () => {
     fireEvent.press(component.getByTestId("discount-code-button"));
 
     expect(store.getState().bonus.cgn.otp.data.kind).toBe("loading");
-    expect(mockNavigate).toHaveBeenCalledWith(
+    expect(mockNavigate).toHaveBeenCalledTimes(1);
+    expect(mockNavigate).toHaveBeenLastCalledWith(
       CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE
     );
   });
