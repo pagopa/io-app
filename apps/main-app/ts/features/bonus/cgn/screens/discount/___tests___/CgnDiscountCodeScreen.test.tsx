@@ -124,6 +124,56 @@ describe("CgnDiscountCodeScreen", () => {
     expect(component.getByTestId("discount-code-loading")).toBeTruthy();
   });
 
+  it("should hide the navigation header when the code has expired", () => {
+    const expiredState: GlobalState = {
+      ...defaultState,
+      bonus: {
+        ...defaultState.bonus,
+        cgn: {
+          ...defaultState.bonus.cgn,
+          merchants: {
+            ...defaultState.bonus.cgn.merchants,
+            selectedDiscountCode: "123456"
+          }
+        }
+      }
+    };
+
+    const component = renderComponent(expiredState);
+
+    expect(component.getByTestId("expired-screen")).toBeTruthy();
+    expect(mockSetOptions).toHaveBeenCalledWith({ headerShown: false });
+  });
+
+  it("should show the navigation header when a valid code is available", () => {
+    const validState: GlobalState = {
+      ...defaultState,
+      bonus: {
+        ...defaultState.bonus,
+        cgn: {
+          ...defaultState.bonus.cgn,
+          merchants: {
+            ...defaultState.bonus.cgn.merchants,
+            selectedDiscountCode: "123456"
+          },
+          otp: {
+            ...defaultState.bonus.cgn.otp,
+            data: remoteReady({
+              code: "123456" as OtpCode,
+              expires_at: new Date(Date.now() + 60_000),
+              ttl: 60
+            })
+          }
+        }
+      }
+    };
+
+    const component = renderComponent(validState);
+
+    expect(component.getByText("123456")).toBeTruthy();
+    expect(mockSetOptions).toHaveBeenCalledWith({ headerShown: true });
+  });
+
   it("should render correctly", () => {
     const component = renderComponent(defaultState);
     expect(component.toJSON()).toMatchSnapshot();
