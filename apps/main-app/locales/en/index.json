@@ -4268,6 +4268,9 @@
         "success": "Done!"
       }
     },
+    "preconditions": {
+      "continue": "Continue"
+    },
     "search": {
       "emptyState": {
         "a11y": {
