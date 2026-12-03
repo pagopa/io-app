@@ -55,7 +55,7 @@ const MyComponent = () => {
 import { IODSExperimentalContextProvider, useIODSExperimentalContext } from "@pagopa/io-app-design-system";
 
 const App = () => (
-  <IODSExperimentalContextProvider isExperimentaEnabled={true}>
+  <IODSExperimentalContextProvider isExperimentalEnabled={true}>
     { */ …App code… */ }
   </IODSExperimentalContextProvider>
 );

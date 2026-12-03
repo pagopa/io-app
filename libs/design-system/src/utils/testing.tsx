@@ -8,7 +8,7 @@ export const renderWithExperimentalEnabledContextProvider = (
   options?: RenderOptions
 ) =>
   render(
-    <IODSExperimentalContextProvider isExperimentaEnabled={true}>
+    <IODSExperimentalContextProvider isExperimentalEnabled={true}>
       {ui}
     </IODSExperimentalContextProvider>,
     options
