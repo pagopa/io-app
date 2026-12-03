@@ -3,6 +3,9 @@ import { useCallback } from "react";
 import { useOfflineToastGuard } from "../../../../hooks/useOfflineToastGuard";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
+import { trackItwWalletSelectItem } from "../../analytics";
+import { getMixPanelCredential } from "../../analytics/utils";
+import { ItwWalletListCredential } from "../../analytics/utils/types";
 import { useItwCredentialUpgradeBottomSheet } from "../../common/hooks/useItwCredentialUpgradeBottomSheet";
 import {
   itwCredentialTypesToUpgradeSelector,
@@ -25,6 +28,7 @@ import {
   selectIsLoading
 } from "../../machine/credential/selectors";
 import { ITW_ROUTES } from "../../navigation/routes";
+import { getPreviousRouteName } from "../utils";
 import { ItwOnboardingModuleCredential } from "./ItwOnboardingModuleCredential";
 
 type Props = {
@@ -142,6 +146,31 @@ export const ItwOnboardingModuleCredentialsList = ({
     [credentialTypesToUpgrade, presentUpgradeBottomSheet, navigation]
   );
 
+  const trackSelectItem = (type: string) => {
+    const credentialStatus: ItwWalletListCredential =
+      !itwCredentialsTypes.includes(type)
+        ? "not_available"
+        : credentialTypesToUpgrade.includes(type)
+          ? "not_valid"
+          : "valid";
+
+    trackItwWalletSelectItem({
+      wallet_item: getMixPanelCredential(type, isItWalletValid),
+      credential_status: credentialStatus,
+      add_entry_point: getPreviousRouteName(navigation) ?? "UNKNOWN"
+    });
+  };
+
+  const handleIssuancePress = (type: string) => {
+    trackSelectItem(type);
+    beginCredentialIssuance(type);
+  };
+
+  const handleObtainedPress = (type: string) => {
+    trackSelectItem(type);
+    openObtainedCredential(type);
+  };
+
   const hasCredentialsToUpgrade =
     withObtainedCredentialsActions &&
     credentialsToDisplay.some(({ type }) =>
@@ -166,9 +195,7 @@ export const ItwOnboardingModuleCredentialsList = ({
             isUpcoming={isUpcomingCredential(type)}
             key={`itw_credential_${type}`}
             needsUpgrade={hasActions && credentialTypesToUpgrade.includes(type)}
-            onPress={
-              hasActions ? openObtainedCredential : beginCredentialIssuance
-            }
+            onPress={hasActions ? handleObtainedPress : handleIssuancePress}
             showIcon={!isL3Enabled}
             type={type}
           />
