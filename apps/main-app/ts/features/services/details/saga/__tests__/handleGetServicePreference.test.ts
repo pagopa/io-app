@@ -16,19 +16,19 @@ import {
 const mockedServiceId = "A01" as ServiceId;
 
 const responseValue = {
+  can_access_message_read_status: true,
+  is_email_enabled: false,
   is_inbox_enabled: true,
-  is_webhook_enabled: false,
-  is_email_enabled: true,
-  settings_version: 1,
-  can_access_message_read_status: true
+  is_webhook_enabled: true,
+  settings_version: 0
 };
 
 const expectedValue = {
+  can_access_message_read_status: true,
+  email: false,
   inbox: true,
-  push: false,
-  email: true,
-  settings_version: 1,
-  can_access_message_read_status: true
+  push: true,
+  settings_version: 0
 };
 
 describe("fetchServicePreferencesForStartup", () => {
@@ -60,7 +60,7 @@ describe("handleGetServicePreference", () => {
         }),
         action
       )
-      .next({ right: { status: 401 } })
+      .next({ _tag: "Right", right: { status: 401 } })
       .isDone();
   });
 
@@ -75,6 +75,7 @@ describe("handleGetServicePreference", () => {
         action
       )
       .next({
+        _tag: "Right",
         right: {
           status: 200,
           value: responseValue
@@ -107,7 +108,7 @@ describe("handleGetServicePreference", () => {
           }),
           action
         )
-        .next({ right: { status } })
+        .next({ _tag: "Right", right: { status } })
         .put(
           loadServicePreference.success({
             id: mockedServiceId,
@@ -130,6 +131,7 @@ describe("handleGetServicePreference", () => {
         action
       )
       .next({
+        _tag: "Right",
         right: {
           status: 500,
           value: "generic error"
@@ -146,7 +148,7 @@ describe("handleGetServicePreference", () => {
   });
 
   it("returns a generic error when the response cannot be decoded", () => {
-    const response = { left: [] };
+    const response = { _tag: "Left", left: [] };
 
     testSaga(handleGetServicePreference, mockedGetServicePreferences, action)
       .next()
