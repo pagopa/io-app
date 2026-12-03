@@ -1129,3 +1129,54 @@ describe("itwShouldRenderNewItWalletSelector", () => {
     }
   );
 });
+
+describe("itwCredentialTypesToUpgradeSelector", () => {
+  const pidIssuedAt = "2026-06-01T00:00:00Z";
+  const mdl = CredentialType.DRIVING_LICENSE;
+  const ts = CredentialType.EUROPEAN_HEALTH_INSURANCE_CARD;
+  const credentials = {
+    [mdl]: { credentialType: mdl, jwt: { issuedAt: "2026-01-01T00:00:00Z" } },
+    [ts]: { credentialType: ts, jwt: { issuedAt: "2026-07-01T00:00:00Z" } }
+  } as unknown as Record<string, CredentialMetadata>;
+
+  test.each<{
+    expected: ReadonlyArray<string>;
+    failures: ReadonlyArray<string>;
+    isItwPid: boolean;
+    name: string;
+  }>([
+    {
+      name: "credential issued before the IT-Wallet PID",
+      isItwPid: true,
+      failures: [],
+      expected: [mdl]
+    },
+    {
+      name: "Documenti su IO PID",
+      isItwPid: false,
+      failures: [],
+      expected: []
+    },
+    {
+      name: "failed upgrade",
+      isItwPid: false,
+      failures: [ts],
+      expected: [ts]
+    },
+    {
+      name: "failed upgrade of a removed credential",
+      isItwPid: false,
+      failures: [CredentialType.EDUCATION_DEGREE],
+      expected: []
+    }
+  ])("$name", ({ isItwPid, failures, expected }) => {
+    expect(
+      commonSelectors.itwCredentialTypesToUpgradeSelector.resultFunc(
+        credentials,
+        isItwPid,
+        pidIssuedAt,
+        failures
+      )
+    ).toEqual(expected);
+  });
+});
