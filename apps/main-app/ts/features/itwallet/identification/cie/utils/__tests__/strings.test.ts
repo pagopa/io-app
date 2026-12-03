@@ -39,3 +39,8 @@ describe.each([
     );
   });
 });
+
+it("caps the progress percentage between 0% and 100%", () => {
+  expect(getCieProgressAlertMessage(1.3, true)).toBe("Lettura 100% completata");
+  expect(getCieProgressAlertMessage(-0.2, true)).toBe("Lettura 0% completata");
+});

@@ -32,7 +32,7 @@ export const getCieProgressAlertMessage = (
   isScreenReaderEnabled: boolean
 ) => {
   const label = I18n.t("global.accessibility.cieReadingProgress", {
-    percentage: Math.round(progress * 100)
+    percentage: Math.round(Math.max(0, Math.min(1, progress)) * 100)
   });
   return isScreenReaderEnabled
     ? label

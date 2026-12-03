@@ -187,11 +187,8 @@ const LinearProgressBar = ({ progress = 0 }: { progress?: number }) => {
 
 const ContentIos = (props: ItwCieCardReadContentProps) => (
   <ContentWrapper style={{ flex: 1 }}>
-    <VSpacer size={32} />
+    <VSpacer size={48} />
     <VStack space={16} style={{ flex: 1 }}>
-      {!props.hiddenProgressBar && (
-        <LinearProgressBar progress={props.progress} />
-      )}
       <HStack space={32}>
         <View style={{ flex: 1, paddingVertical: 8, gap: 4 }}>
           <Title title={props.title} />
