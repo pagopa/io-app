@@ -1,4 +1,3 @@
-import { IOTypography } from "@io-app/design-system";
 import { StyleSheet } from "react-native";
 import { createStore } from "redux";
 
@@ -48,19 +47,28 @@ describe("FeaturedServiceCard", () => {
     expect(component).toMatchSnapshot();
   });
 
-  it("reserves two title lines for wide cards", () => {
+  it("renders wide card partner names on one line", () => {
     const { getByText } = render({
       id: "1",
-      name: "### Service ###",
+      name: "### Long partner name ###",
       organizationName: "Organization",
       variant: "wide"
     });
 
-    const title = getByText("### Service ###");
-    expect(title.props.numberOfLines).toBe(2);
-    expect(StyleSheet.flatten(title.props.style)).toMatchObject({
-      minHeight: IOTypography.h6.lineHeight * 2
+    expect(getByText("### Long partner name ###").props.numberOfLines).toBe(1);
+  });
+
+  it("renders wide card logos inside the design system avatar frame", () => {
+    const { getByTestId } = render({
+      id: "1",
+      logoUri: { uri: "https://example.com/logo.png" },
+      name: "### Service ###",
+      variant: "wide"
     });
+
+    expect(
+      StyleSheet.flatten(getByTestId("avatar_image").props.style)
+    ).toMatchObject({ resizeMode: "contain" });
   });
 });
 
