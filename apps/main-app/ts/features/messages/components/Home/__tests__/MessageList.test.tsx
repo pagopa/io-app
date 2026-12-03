@@ -2,6 +2,7 @@ import { MessageCategory } from "@io-app/api-types/generated/definitions/communi
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { act, fireEvent, within } from "@testing-library/react-native";
+import I18n from "i18next";
 import { ReactElement } from "react";
 import { RefreshControlProps, View } from "react-native";
 import { createStore } from "redux";
@@ -11,6 +12,7 @@ import { applicationChangeState } from "../../../../../store/actions/application
 import { appReducer } from "../../../../../store/reducers";
 import { mockAccessibilityInfo } from "../../../../../utils/testAccessibility";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
+import * as upgradeSelectors from "../../../../itwallet/common/store/selectors/upgrade";
 import { MESSAGES_ROUTES } from "../../../navigation/routes";
 import {
   loadNextPageMessages,
@@ -41,6 +43,43 @@ describe("MessageList", () => {
     jest.restoreAllMocks();
     mockAccessibilityInfo(false);
   });
+  test.each([
+    {
+      name: "eligible inbox",
+      category: "INBOX",
+      eligible: true,
+      visible: true
+    },
+    {
+      name: "ineligible inbox",
+      category: "INBOX",
+      eligible: false,
+      visible: false
+    },
+    {
+      name: "eligible archive",
+      category: "ARCHIVE",
+      eligible: true,
+      visible: false
+    }
+  ] as const)(
+    "sets the upgrade banner visibility for the $name",
+    ({ category, eligible, visible }) => {
+      jest
+        .spyOn(
+          upgradeSelectors,
+          "itwShouldRenderUpgradeCredentialsBannerSelector"
+        )
+        .mockReturnValue(eligible);
+
+      const component = renderComponent(category);
+      const bannerAction = component.queryByRole("button", {
+        name: I18n.t("features.itWallet.issuance.upgrade.banner.action")
+      });
+
+      expect(!!bannerAction).toBe(visible);
+    }
+  );
   test.each<MessageListCategory>(["INBOX", "ARCHIVE"])(
     "renders section tabs inside the scrollable %s list header",
     category => {
