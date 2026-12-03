@@ -9,9 +9,9 @@ import {
 import I18n from "i18next";
 import { StyleSheet, View } from "react-native";
 
+import { CardPressableBase } from "../../../../../components/CardPressableBase";
 import { useFeatureColors } from "../../../../../hooks/useFeatureColors";
 import { WithTestID } from "../../../../../types/WithTestID";
-import { CardPressableBase } from "../../../../services/common/components/CardPressableBase";
 import { cgnColors } from "../../colors";
 
 type CgnMerchantCardProps = WithTestID<{
