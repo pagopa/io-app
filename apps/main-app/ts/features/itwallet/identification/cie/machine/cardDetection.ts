@@ -13,12 +13,6 @@ export const SEARCH_PHASE_DURATION_MS = {
   reposition: 17000
 } as const;
 
-/**
- * How long to wait for the card to be detected again after the reading was
- * interrupted
- */
-export const RESUME_TIMEOUT_MS = 10000;
-
 export type CardDetectionEvent =
   | { type: "resume" }
   | { type: "start" }
@@ -61,8 +55,7 @@ export const cardDetectionMachine = setup({
       }
     },
     Resuming: {
-      entry: { type: "onHint", params: { hint: "lost" } },
-      after: { [RESUME_TIMEOUT_MS]: "TimedOut" }
+      entry: { type: "onHint", params: { hint: "lost" } }
     },
     TimedOut: {
       entry: "onTimeout"

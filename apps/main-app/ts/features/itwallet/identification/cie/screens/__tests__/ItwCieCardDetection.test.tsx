@@ -263,16 +263,18 @@ describe("CIE card detection", () => {
       expect(getByText("Lettura in corso")).toBeTruthy();
     });
 
-    it("shows the card not detected failure after 10 seconds", async () => {
+    it("keeps waiting for the card after 10 seconds", async () => {
       const { getByText, queryByText } = renderReader();
       await act(() => Promise.resolve());
       emitTagDiscovered();
       await loseCard();
 
-      advance(9999);
+      advance(60000);
+      expect(getByText("Non rilevo più la carta")).toBeTruthy();
       expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
-      advance(1);
-      expect(getByText("Non riesco a rilevare la carta")).toBeTruthy();
+      expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenCalledTimes(
+        2
+      );
     });
 
     it("shows the failure when the card is lost again", async () => {
