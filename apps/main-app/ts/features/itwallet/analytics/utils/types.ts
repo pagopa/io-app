@@ -50,6 +50,11 @@ export type MixPanelCredential = (typeof mixPanelCredentials)[number];
 
 export type NewCredential = MixPanelCredential | OtherMixPanelCredential;
 
+export type WalletAddEntryPoint =
+  | "header_button"
+  | "main_cta"
+  | "secondary_cta";
+
 type OtherMixPanelCredential = "CGN" | "payment_method" | "welfare";
 
 /**
