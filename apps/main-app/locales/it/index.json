@@ -1612,10 +1612,10 @@
               "title": "Il tuo portafoglio IT-Wallet è pronto!",
               "withDocuments": {
                 "primaryAction": "Aggiungi documento",
-                "subtitle": "Ora puoi aggiungere i nuovi documenti disponibili!"
+                "subtitle": "Ora puoi aggiungere i nuovi documenti disponibili!",
+                "title": "Hai attivato IT-Wallet e aggiornato i tuoi documenti"
               },
               "withoutDocuments": {
-                "primaryAction": "Esplora IT-Wallet",
                 "subtitle": "Ora puoi aggiungere il tuo primo documento digitale su IO!"
               }
             },
@@ -4206,10 +4206,12 @@
       "message": {
         "archive": "archiviare",
         "description": "{{newMessage}} {{selected}}, ricevuto da {{organizationName}}, {{serviceName}}. {{subject}}. {{receivedAt}}. {{instructions}}",
+        "deselectAction": "Deseleziona messaggio",
         "deselectInstructions": "Tieni premuto per deselezionare",
         "read": "Messaggio",
         "received_at": "ricevuto alle ore",
         "received_on": "ricevuto il",
+        "selectAction": "Seleziona messaggio",
         "selectInstructions": "Tieni premuto per selezionare e in seguito",
         "selected": "selezionato",
         "unarchive": "disarchiviare",
@@ -4465,7 +4467,11 @@
       "list": {
         "email": "Indirizzo email",
         "fiscalCode": "Codice Fiscale",
-        "nameSurname": "Nome e cognome"
+        "nameSurname": "Nome e cognome",
+        "accessibility": {
+          "fiscalCode": "Mostra codice fiscale",
+          "email": "Modifica indirizzo email"
+        }
       },
       "subtitle": "Qui trovi i tuoi dati anagrafici e di contatto utilizzati dall'app IO",
       "title": "I tuoi dati"

@@ -5,6 +5,8 @@ import { Linking } from "react-native";
 import { useIOSelector } from "../../../../../store/hooks";
 import { convertUnknownToError } from "../../../../../utils/errors";
 import { isAndroid, isIos } from "../../../../../utils/platform";
+import { oneIdentityAllowedCieOriginsSelector } from "../../../../authentication/common/store/selectors/remoteConfig";
+import { isAllowedUrl } from "../../../../authentication/common/utils/cie";
 import {
   CIE_ID_ERROR,
   CIE_ID_ERROR_MESSAGE,
@@ -13,6 +15,7 @@ import {
 } from "../../../../authentication/login/cie/utils/cie";
 import { selectItwCieIdEnvironment } from "../../../common/store/selectors/environment";
 import { ItwEidIssuanceMachineContext } from "../../../machine/eid/provider";
+import { CIEID_NOT_ALLOWED_URL_ERROR } from "../../cie/utils/constants";
 
 type CieIdHookResult = {
   /**
@@ -41,6 +44,7 @@ const extractCieIdErrorFromUrl = (url: string) =>
 export const useCieIdApp = (): CieIdHookResult => {
   const machineRef = ItwEidIssuanceMachineContext.useActorRef();
   const cieIdEnvironment = useIOSelector(selectItwCieIdEnvironment);
+  const allowedCieOrigins = useIOSelector(oneIdentityAllowedCieOriginsSelector);
   const [authUrl, setAuthUrl] = useState<string | undefined>(undefined);
   const [isAppLaunched, setIsAppLaunched] = useState(false);
 
@@ -56,6 +60,18 @@ export const useCieIdApp = (): CieIdHookResult => {
     [sendErrorToMachine]
   );
 
+  // Only URLs pointing to a trusted CIE identity server are loaded, as in the
+  // login flow.
+  const handleCieIdAuthUrl = useCallback(
+    (url: string) => {
+      if (!isAllowedUrl(url, allowedCieOrigins)) {
+        return sendErrorToMachine(new Error(CIEID_NOT_ALLOWED_URL_ERROR));
+      }
+      setAuthUrl(url);
+    },
+    [allowedCieOrigins, sendErrorToMachine]
+  );
+
   const startCieIdAppAuthentication = useCallback(
     (url: string) => {
       // Use the new CieID app-to-app flow on Android
@@ -64,7 +80,7 @@ export const useCieIdApp = (): CieIdHookResult => {
           url,
           result => {
             if (result.id === "URL") {
-              setAuthUrl(result.url);
+              handleCieIdAuthUrl(result.url);
             } else if (result.code === "CIEID_OPERATION_CANCEL") {
               machineRef.send({ type: "back" });
             } else {
@@ -86,6 +102,7 @@ export const useCieIdApp = (): CieIdHookResult => {
     },
     [
       handleAuthenticationFailure,
+      handleCieIdAuthUrl,
       sendErrorToMachine,
       machineRef,
       cieIdEnvironment
@@ -109,13 +126,13 @@ export const useCieIdApp = (): CieIdHookResult => {
           return sendErrorToMachine(new Error(cieIdError));
         }
 
-        setAuthUrl(continueUrl);
         setIsAppLaunched(false);
+        handleCieIdAuthUrl(continueUrl);
       }
     );
 
     return () => urlListenerSubscription.remove();
-  }, [sendErrorToMachine]);
+  }, [handleCieIdAuthUrl, sendErrorToMachine]);
 
   return {
     authUrl,
