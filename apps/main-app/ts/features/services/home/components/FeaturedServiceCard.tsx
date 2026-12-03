@@ -111,7 +111,7 @@ const FeaturedServiceCard = ({
   if (variant === "wide") {
     const wideLogo =
       logoUri !== undefined && logoUri !== null ? (
-        <Avatar logoUri={logoUri} size="small" />
+        <Avatar imageResizeMode="cover" logoUri={logoUri} size="small" />
       ) : null;
     return (
       <CardPressableBase

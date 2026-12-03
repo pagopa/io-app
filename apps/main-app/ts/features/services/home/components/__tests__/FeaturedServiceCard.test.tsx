@@ -68,7 +68,7 @@ describe("FeaturedServiceCard", () => {
 
     expect(
       StyleSheet.flatten(getByTestId("avatar_image").props.style)
-    ).toMatchObject({ resizeMode: "contain" });
+    ).toMatchObject({ resizeMode: "cover" });
   });
 });
 
