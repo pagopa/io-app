@@ -146,7 +146,10 @@ describe("useWalletPaymentAuthorizationModal", () => {
     await waitFor(() => {
       expect(openAuthSessionAsync).toHaveBeenCalledWith(
         authorizationUrl,
-        "iowallet://"
+        "iowallet://",
+        {
+          preferEphemeralSession: true
+        }
       );
     });
     await waitFor(() => {
