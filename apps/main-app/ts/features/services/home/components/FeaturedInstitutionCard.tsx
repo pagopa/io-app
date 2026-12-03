@@ -8,8 +8,8 @@ import {
 } from "@io-app/design-system";
 import { Dimensions, StyleSheet, View } from "react-native";
 
+import { CardPressableBase } from "../../../../components/CardPressableBase";
 import { WithTestID } from "../../../../types/WithTestID";
-import { CardPressableBase } from "../../common/components/CardPressableBase";
 import { getLogoForInstitution } from "../../common/utils";
 import { useServiceCardStyle } from "../hooks/useServiceCardStyle";
 
