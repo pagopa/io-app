@@ -2450,6 +2450,11 @@
         "chat": "Chiedi aiuto in chat",
         "email": "Scrivi una mail",
         "errorCode": "Codice errore",
+        "faq": {
+          "action": "Vai alle domande frequenti",
+          "description": "Prendi nota del codice di errore, potrebbe servirti per richiedere assistenza.",
+          "detailsTitle": "Dettagli"
+        },
         "landline": "Da telefono fisso",
         "phone": "Chiama {{phoneNumber}}",
         "supportTitle": "Contatta l'assistenza",
