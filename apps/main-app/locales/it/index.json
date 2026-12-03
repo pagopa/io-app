@@ -1612,10 +1612,10 @@
               "title": "Il tuo portafoglio IT-Wallet è pronto!",
               "withDocuments": {
                 "primaryAction": "Aggiungi documento",
-                "subtitle": "Ora puoi aggiungere i nuovi documenti disponibili!"
+                "subtitle": "Ora puoi aggiungere i nuovi documenti disponibili!",
+                "title": "Hai attivato IT-Wallet e aggiornato i tuoi documenti"
               },
               "withoutDocuments": {
-                "primaryAction": "Esplora IT-Wallet",
                 "subtitle": "Ora puoi aggiungere il tuo primo documento digitale su IO!"
               }
             },
