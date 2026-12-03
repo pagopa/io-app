@@ -4274,6 +4274,9 @@
         "success": "Operazione riuscita!"
       }
     },
+    "preconditions": {
+      "continue": "Continua"
+    },
     "search": {
       "emptyState": {
         "a11y": {
