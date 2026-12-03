@@ -1,9 +1,12 @@
+import { createSelector } from "reselect";
+
 import { GlobalState } from "../../../../../store/reducers/types";
 import { OfflineAccessReasonEnum } from "../../../../ingress/store/reducer";
 import { offlineAccessReasonSelector } from "../../../../ingress/store/selectors";
 import {
   itwCredentialsEidIssuedAtSelector,
   itwCredentialsEidStatusSelector,
+  itwCredentialsSelector,
   itwIsWalletEmptySelector
 } from "../../../credentials/store/selectors";
 import {
@@ -129,6 +132,25 @@ export const itwShouldUpgradeCredentialSelector =
 
     return isIssuedBeforePid || hasUpgradeFailed;
   };
+
+/**
+ * Returns the types of the stored credentials (eID excluded) that should be
+ * upgraded in IT Wallet.
+ */
+export const itwCredentialTypesToUpgradeSelector = createSelector(
+  itwCredentialsSelector,
+  itwLifecycleIsITWalletValidSelector,
+  itwCredentialsEidIssuedAtSelector,
+  itwCredentialUpgradeFailedSelector,
+  (credentials, isItwPid, pidIssuedAt, upgradeFailures) =>
+    Object.values(credentials)
+      .filter(
+        ({ credentialType, jwt }) =>
+          upgradeFailures.includes(credentialType) ||
+          (isItwPid && isCredentialIssuedBeforePid(jwt.issuedAt, pidIssuedAt))
+      )
+      .map(({ credentialType }) => credentialType)
+);
 
 /**
  * Returns whether the new IT-Wallet variant should be rendered.
