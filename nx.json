@@ -73,7 +73,7 @@
       },
       "expo-crypto": {
         "projects": ["@io-app/expo-crypto"],
-        "projectsRelationship": "fixed",
+        "projectsRelationship": "independent",
         "version": {
           "specifierSource": "prompt",
           "conventionalCommits": false,
