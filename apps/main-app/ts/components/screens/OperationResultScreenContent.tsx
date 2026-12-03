@@ -25,7 +25,8 @@ import {
   IoAnimatedPictogramsAssets
 } from "../ui/AnimatedPictogram";
 
-type ActionButtonProps = BaseButtonProps & Pick<IoButtonProps, "loading">;
+type ActionButtonProps = BaseButtonProps &
+  Pick<IoButtonProps, "disabled" | "loading">;
 
 type BaseButtonProps = Pick<
   IoButtonProps,
