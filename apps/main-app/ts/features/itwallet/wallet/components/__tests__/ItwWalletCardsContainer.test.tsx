@@ -7,6 +7,7 @@ import { appReducer } from "../../../../../store/reducers";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
 import { TourProvider } from "../../../../tour/components/TourProvider";
 import { walletAddCards } from "../../../../wallet/store/actions/cards";
+import * as itwAnalytics from "../../../analytics";
 import * as commonSelectors from "../../../common/store/selectors";
 import { CredentialType } from "../../../common/utils/itwMocksUtils";
 import { ITW_ROUTES } from "../../../navigation/routes";
@@ -86,10 +87,15 @@ describe("ItwWalletCardsContainer", () => {
     jest
       .spyOn(commonSelectors, "itwShouldRenderNewItWalletSelector")
       .mockReturnValue(true);
+    const trackWalletAddSpy = jest
+      .spyOn(itwAnalytics, "trackWalletAdd")
+      .mockImplementation(jest.fn());
 
     const { getByTestId } = renderContainer();
     fireEvent.press(getByTestId("walletCardsCategoryItwAddButtonTestID"));
 
+    expect(trackWalletAddSpy).toHaveBeenCalledTimes(1);
+    expect(trackWalletAddSpy).toHaveBeenCalledWith("secondary_cta");
     expect(mockNavigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
       screen: ITW_ROUTES.L3_ONBOARDING
     });
