@@ -14,7 +14,8 @@ import {
   isValidElement,
   PropsWithChildren,
   ReactNode,
-  Ref
+  Ref,
+  useState
 } from "react";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -68,8 +69,10 @@ const OperationResultScreenContent = ({
   isHeaderVisible = false,
   topElement = undefined
 }: PropsWithChildren<OperationResultScreenContentProps>) => {
+  const [actionButtonWidth, setActionButtonWidth] = useState<number>();
   const isAnimatedPictogram =
     !disableAnimatedPictogram && hasAnimatedVersion(pictogram);
+  const actionCanLoad = action?.loading !== undefined;
 
   return (
     <SafeAreaView
@@ -120,7 +123,22 @@ const OperationResultScreenContent = ({
         {action && (
           <View style={{ alignItems: "center" }}>
             <VSpacer size={24} />
-            <View>
+            <View
+              onLayout={
+                actionCanLoad && actionButtonWidth === undefined
+                  ? ({ nativeEvent: { layout } }) => {
+                      if (layout.width > 0) {
+                        setActionButtonWidth(layout.width);
+                      }
+                    }
+                  : undefined
+              }
+              style={
+                actionCanLoad && actionButtonWidth !== undefined
+                  ? { width: actionButtonWidth }
+                  : undefined
+              }
+            >
               <IOButton variant="solid" {...action} />
             </View>
           </View>
