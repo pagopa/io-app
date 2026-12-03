@@ -9,7 +9,7 @@ import {
 } from "@io-app/design-system";
 import { Second } from "@pagopa/ts-commons/lib/units";
 import I18n from "i18next";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import Barcode from "react-native-barcode-builder";
 
@@ -83,6 +83,12 @@ const CgnDiscountCodeScreen = () => {
     ? getOtpExpirationTotal(discountOtp.value) <= 0 ||
       expiredOtp === discountOtp.value
     : expiredOtp !== undefined;
+  const shouldShowHeader =
+    Boolean(discountCode) && !isDiscountCodeExpired && !isError(discountOtp);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({ headerShown: shouldShowHeader });
+  }, [navigation, shouldShowHeader]);
 
   useEffect(() => {
     // reset discount code if expired to avoid showing it again when server is down
