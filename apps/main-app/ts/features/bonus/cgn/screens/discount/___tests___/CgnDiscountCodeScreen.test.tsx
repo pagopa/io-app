@@ -247,7 +247,7 @@ describe("CgnDiscountCodeScreen", () => {
 
     expect(
       component.getByTestId("generate-button").props.accessibilityState
-    ).toMatchObject({ busy: true, disabled: false });
+    ).toMatchObject({ busy: true, disabled: true });
   });
 
   it("should reset a newly generated code if it is already expired", () => {

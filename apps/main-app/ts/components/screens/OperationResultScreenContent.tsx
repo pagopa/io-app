@@ -37,7 +37,7 @@ type BaseButtonProps = Pick<
 >;
 
 type OperationResultScreenContentProps = WithTestID<{
-  action?: BaseButtonProps & Pick<IOButtonProps, "loading">;
+  action?: BaseButtonProps & Pick<IOButtonProps, "disabled" | "loading">;
   disableAnimatedPictogram?: boolean;
   isHeaderVisible?: boolean;
   onSubtitleLinkPress?: (url: string) => void;
