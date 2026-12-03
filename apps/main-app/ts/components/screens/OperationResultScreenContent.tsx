@@ -138,6 +138,7 @@ const OperationResultScreenContent = ({
                   ? { width: actionButtonWidth }
                   : undefined
               }
+              testID={action.testID ? `${action.testID}-container` : undefined}
             >
               <IOButton variant="solid" {...action} />
             </View>
