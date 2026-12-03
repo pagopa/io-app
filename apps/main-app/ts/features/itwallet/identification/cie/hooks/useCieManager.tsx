@@ -8,6 +8,7 @@ import {
 } from "@pagopa/io-react-native-cie";
 import I18n from "i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Platform } from "react-native";
 
 import { useIOSelector } from "../../../../../store/hooks";
 import { isScreenReaderEnabledSelector } from "../../../../../store/reducers/preferences";
@@ -78,8 +79,15 @@ export const useCieManager: UseCieManager = ({
   const isScreenReaderEnabled = useIOSelector(isScreenReaderEnabledSelector);
   const [state, setState] = useState<CieManagerState>({ state: "idle" });
   const activeAttempt = useRef<null | object>(null);
+  // iOS keeps the NFC sheet open after the timeout, so a card can still be read
+  // until the session closes.
+  const isCardNotDetected = useRef(false);
 
   const handleCardNotDetected = useCallback(() => {
+    if (Platform.OS === "ios") {
+      isCardNotDetected.current = true;
+      return;
+    }
     activeAttempt.current = null;
     setState({ state: "failure", failure: { name: "CARD_NOT_DETECTED" } });
   }, []);
@@ -90,6 +98,7 @@ export const useCieManager: UseCieManager = ({
   const finishAttempt = useCallback(() => {
     stopCardDetection();
     activeAttempt.current = null;
+    isCardNotDetected.current = false;
   }, [stopCardDetection]);
 
   /**
@@ -132,6 +141,7 @@ export const useCieManager: UseCieManager = ({
         return;
       }
       stopCardDetection();
+      isCardNotDetected.current = false;
       setState({ state: "reading", progress: event.progress });
 
       // Trigger a light haptic feedback on the start of the reading
@@ -156,6 +166,11 @@ export const useCieManager: UseCieManager = ({
   const onErrorListener = useCallback(
     (error: NfcError) => {
       if (!activeAttempt.current) {
+        return;
+      }
+      if (isCardNotDetected.current) {
+        finishAttempt();
+        setState({ state: "failure", failure: { name: "CARD_NOT_DETECTED" } });
         return;
       }
       finishAttempt();
@@ -257,12 +272,11 @@ export const useCieManager: UseCieManager = ({
       await read();
     } catch (error) {
       if (activeAttempt.current === attempt) {
+        const failure: CieManagerFailure = isCardNotDetected.current
+          ? { name: "CARD_NOT_DETECTED" }
+          : (error as CieManagerFailure);
         finishAttempt();
-        setState({
-          state: "failure",
-          failure: error as CieManagerFailure,
-          origin
-        });
+        setState({ state: "failure", failure, origin });
       }
     }
   };

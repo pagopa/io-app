@@ -141,19 +141,23 @@ describe("CIE card detection", () => {
     expect(getByText("Non riesco a rilevare la carta")).toBeTruthy();
   });
 
-  it("updates the iOS NFC sheet and keeps the PIN retry available after dismissal", () => {
+  const renderIosReader = () => {
     jest.replaceProperty(Platform, "OS", "ios");
-    const { getByTestId, getByText, getByRole } =
-      renderScreenWithNavigationStoreContext(
-        ItwCieAuthenticationScreen,
-        ITW_ROUTES.IDENTIFICATION.CIE.AUTH_SCREEN,
-        {},
-        makeStore()
-      );
-    const url = "https://idp.example.org/read";
-    fireEvent(getByTestId("idp-webview"), "message", {
-      nativeEvent: { data: url }
+    const screen = renderScreenWithNavigationStoreContext(
+      ItwCieAuthenticationScreen,
+      ITW_ROUTES.IDENTIFICATION.CIE.AUTH_SCREEN,
+      {},
+      makeStore()
+    );
+    fireEvent(screen.getByTestId("idp-webview"), "message", {
+      nativeEvent: { data: "https://idp.example.org/read" }
     });
+    return screen;
+  };
+
+  it("updates the iOS NFC sheet and keeps the PIN retry available after dismissal", () => {
+    const { getByText, getByRole, queryByText } = renderIosReader();
+    const url = "https://idp.example.org/read";
 
     advance(5000);
     expect(CieManager.setCurrentAlertMessage).toHaveBeenLastCalledWith(
@@ -168,6 +172,7 @@ describe("CIE card detection", () => {
       "Carta non rilevata"
     );
     expect(CieManager.stopReading).not.toHaveBeenCalled();
+    expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
     act(() =>
       DeviceEventEmitter.emit("onError", { name: "CANCELLED_BY_USER" })
     );
@@ -175,6 +180,22 @@ describe("CIE card detection", () => {
     fireEvent.press(getByRole("button", { name: "Riprova" }));
     expect(CieManager.startReading).toHaveBeenCalledTimes(2);
     expect(CieManager.startReading).toHaveBeenLastCalledWith("12345678", url);
+  });
+
+  it("keeps reading on iOS when the card is found after the timeout, while the NFC sheet is open", () => {
+    const { getByText, queryByText } = renderIosReader();
+    advance(30000);
+    act(() =>
+      DeviceEventEmitter.emit("onEvent", {
+        name: "ON_TAG_DISCOVERED",
+        progress: 0.2
+      })
+    );
+    expect(
+      getByText("La lettura è in corso. Non muovere il telefono o la carta.")
+    ).toBeTruthy();
+    act(() => DeviceEventEmitter.emit("onError", { name: "TAG_LOST" }));
+    expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
   });
 
   it("briefly confirms the position and keeps reading when the card is found just before timeout", async () => {
