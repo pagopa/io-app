@@ -8,6 +8,7 @@ import {
   IODimensionScale,
   IOSkeleton,
   IOText,
+  IOTypography,
   TestID,
   VSpacer
 } from "@io-app/design-system";
@@ -45,6 +46,7 @@ export type FeaturedServiceCardVariant = "default" | "wide";
 
 export const CARD_WIDTH = 210;
 const WIDE_CARD_MIN_HEIGHT = 92;
+const WIDE_CARD_TITLE_MIN_HEIGHT = IOTypography.h6.lineHeight * 2;
 const WIDE_LOGO_SIZE = IODimensions.size.avatar.small;
 const WIDE_LOGO_RADIUS = IODimensions.radius.avatar.medium;
 
@@ -88,6 +90,9 @@ const styles = StyleSheet.create({
   wideCardContent: {
     flex: 1,
     marginRight: IODimensions.gap.trailing
+  },
+  wideCardTitle: {
+    minHeight: WIDE_CARD_TITLE_MIN_HEIGHT
   },
   skeletonSubtitle: {
     marginTop: 10
@@ -141,7 +146,11 @@ const FeaturedServiceCard = ({
           testID={testID}
         >
           <View style={styles.wideCardContent}>
-            <H6 color={defaultThemeStyle.foreground.primary} numberOfLines={2}>
+            <H6
+              color={defaultThemeStyle.foreground.primary}
+              numberOfLines={2}
+              style={styles.wideCardTitle}
+            >
               {name}
             </H6>
             {organizationName && (
