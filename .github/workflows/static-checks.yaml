@@ -17,6 +17,7 @@ jobs:
       deployment: false
     permissions:
       contents: read
+      packages: read
     steps:
       - id: checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -86,6 +87,7 @@ jobs:
       deployment: false
     permissions:
       contents: read
+      packages: read
     strategy:
       fail-fast: true
       matrix:
@@ -122,6 +124,7 @@ jobs:
     environment: dev
     permissions:
       contents: read
+      packages: read
     steps:
       - id: checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2

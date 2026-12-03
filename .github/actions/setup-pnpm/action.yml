@@ -10,6 +10,10 @@ runs:
       with:
         node-version-file: ".node-version"
         cache: "pnpm"
+    # GitHub Packages hosts @pagopa/oxlint-config
+    - uses: pagopa/dx/actions/setup-npm-registry@0115d2e6b77c6bc438c267944a73ad8b81d9cab1
+      with:
+        token: ${{ github.token }}
     - name: Install dependencies
       run: pnpm install --frozen-lockfile
       shell: bash
