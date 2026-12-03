@@ -73,7 +73,7 @@
       },
       "design-system": {
         "projects": ["io-app-design-system"],
-        "projectsRelationship": "fixed",
+        "projectsRelationship": "independent",
         "version": {
           "specifierSource": "prompt",
           "conventionalCommits": false,
@@ -128,7 +128,7 @@
         "refactor": {
           "semverBump": "none",
           "changelog": {
-            "hidden": true
+            "title": "Refactors"
           }
         },
         "perf": {
