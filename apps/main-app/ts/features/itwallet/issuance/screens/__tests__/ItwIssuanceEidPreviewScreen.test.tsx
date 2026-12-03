@@ -1,10 +1,13 @@
+import { fireEvent } from "@testing-library/react-native";
 import I18n from "i18next";
 import { createStore } from "redux";
 import { createActor, type StateFrom } from "xstate";
 
+import * as Mixpanel from "../../../../../mixpanel";
 import { applicationChangeState } from "../../../../../store/actions/application";
 import { appReducer } from "../../../../../store/reducers";
 import { GlobalState } from "../../../../../store/reducers/types";
+import * as bottomSheet from "../../../../../utils/hooks/bottomSheet";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
 import { ItwStoredCredentialsMocks } from "../../../common/utils/itwMocksUtils";
 import {
@@ -25,6 +28,10 @@ import { ItwIssuanceEidPreviewScreen } from "../ItwIssuanceEidPreviewScreen";
 
 const mockSend = jest.fn();
 const mockUseSelector = jest.fn();
+const expirationDateInfoLabel = () =>
+  I18n.t(
+    "features.itWallet.presentation.itWalletId.expirationDateInfo.accessibilityLabel"
+  );
 
 jest.mock("../../analytics", () => ({
   ...jest.requireActual("../../analytics"),
@@ -53,6 +60,10 @@ describe("ItwIssuanceEidPreviewScreen", () => {
     jest.clearAllMocks();
   });
 
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
   it("renders the loading content while the issued eID identity is still being checked", () => {
     const { getByText, queryByText } = renderComponent({
       value: { Issuance: "CheckingIdentityMatch" },
@@ -76,6 +87,53 @@ describe("ItwIssuanceEidPreviewScreen", () => {
     });
 
     expect(trackItwRequestSuccess).toHaveBeenCalledWith("cieid_L2", "L3", "L3");
+  });
+
+  it("opens and tracks expiry date info from the PID preview", () => {
+    const track = jest.spyOn(Mixpanel, "mixpanelTrack").mockImplementation();
+    const present = jest.fn();
+    const originalBottomSheetModal = bottomSheet.useIOBottomSheetModal;
+    jest
+      .spyOn(bottomSheet, "useIOBottomSheetModal")
+      .mockImplementation(options => {
+        const sheet = originalBottomSheetModal(options);
+        return options.title ===
+          I18n.t(
+            "features.itWallet.presentation.itWalletId.expirationDateInfo.title"
+          )
+          ? { ...sheet, present }
+          : sheet;
+      });
+
+    const { getByLabelText } = renderComponent({
+      value: { Issuance: "DisplayingPreview" },
+      tags: new Set(),
+      level: "l3"
+    });
+
+    fireEvent.press(getByLabelText(expirationDateInfoLabel()));
+
+    expect(present).toHaveBeenCalledTimes(1);
+    expect(
+      track.mock.calls.filter(
+        ([event]) => event === "ITW_CREDENTIAL_EXPIRING_DATE_INFO"
+      )
+    ).toEqual([
+      [
+        "ITW_CREDENTIAL_EXPIRING_DATE_INFO",
+        expect.objectContaining({ credential_screen_type: "preview" })
+      ]
+    ]);
+  });
+
+  it("keeps the expiry date info hidden in the L2 eID preview", () => {
+    const { queryByLabelText } = renderComponent({
+      value: { Issuance: "DisplayingPreview" },
+      tags: new Set(),
+      level: "l2"
+    });
+
+    expect(queryByLabelText(expirationDateInfoLabel())).toBeNull();
   });
 
   it.each([
@@ -134,6 +192,10 @@ const renderComponent = ({
         credential: "",
         metadata: {
           ...ItwStoredCredentialsMocks.eid,
+          parsedCredential: {
+            ...ItwStoredCredentialsMocks.eid.parsedCredential,
+            date_of_expiry: { name: "Data di scadenza", value: "2099-12-31" }
+          },
           spec_version: level === "l3" ? "1.3.3" : "1.0.0",
           verification:
             level === "l3"
