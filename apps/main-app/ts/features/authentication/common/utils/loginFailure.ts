@@ -31,37 +31,30 @@ export type LoginFailureOf<K extends LoginFailureKind> = Extract<
 export const getWebViewFailure = ({
   nativeEvent
 }: WebViewErrorEvent | WebViewHttpErrorEvent): LoginFailure => {
+  // The host of the page tells the IdP from the IO backend; the full URL may
+  // have a query string, so it never reaches the reason
+  const onHost = safeUrlParse(nativeEvent.url).match(
+    parsedUrl => (parsedUrl.host ? ` on ${parsedUrl.host}` : ""),
+    () => ""
+  );
   if ("statusCode" in nativeEvent) {
     const { description, statusCode, url } = nativeEvent;
     return {
       kind: "webViewHttp",
       details: { description, statusCode, url },
-      reason: withHost(
-        description
-          ? `WebView HTTP error ${statusCode} (${description})`
-          : `WebView HTTP error ${statusCode}`,
-        url
-      )
+      reason: description
+        ? `WebView HTTP error ${statusCode} (${description})${onHost}`
+        : `WebView HTTP error ${statusCode}${onHost}`
     };
   }
   const { code, description, domain, url } = nativeEvent;
   return {
     kind: "webViewNative",
     details: { code, description, domain, url },
-    reason: withHost(
-      domain ? `WebView error ${code} (${domain})` : `WebView error ${code}`,
-      url
-    )
+    reason: domain
+      ? `WebView error ${code} (${domain})${onHost}`
+      : `WebView error ${code}${onHost}`
   };
-};
-
-/** Appends the host of the page, which tells the IdP from the IO backend. */
-const withHost = (reason: string, url: string): string => {
-  const host = safeUrlParse(url).match(
-    parsedUrl => parsedUrl.host,
-    () => ""
-  );
-  return host ? `${reason} on ${host}` : reason;
 };
 
 /**
