@@ -16,7 +16,7 @@ import {
   WAIT_TIMEOUT_NAVIGATION_ACCESSIBILITY
 } from "../utils/constants";
 import { cieUatEndpoint } from "../utils/endpoints";
-import { getCieProgressEmojis } from "../utils/strings";
+import { getCieProgressAlertMessage } from "../utils/strings";
 
 export type CieManagerFailure = CieError | NfcError;
 
@@ -111,27 +111,9 @@ export const useCieManager: UseCieManager = ({
       }
 
       // Updates the status alert for the iOS NFC system dialog with the current reading progress.
-      // When the screen reader is active, use a descriptive text label instead of emoji
-      // to avoid VoiceOver reading individual emoji names.
-      if (isScreenReaderEnabled) {
-        const percentage = Math.round(event.progress * 100);
-        const progressLabel = I18n.t(
-          "global.accessibility.cieReadingProgress",
-          {
-            percentage
-          }
-        );
-        const statusLabel = I18n.t(
-          "features.itWallet.identification.cie.readingCard.ios.reading.status"
-        );
-        CieManager.setCurrentAlertMessage(`${progressLabel}\n${statusLabel}`);
-      } else {
-        const progressEmojis = getCieProgressEmojis(event.progress);
-        const label = I18n.t(
-          "features.itWallet.identification.cie.readingCard.ios.reading.status"
-        );
-        CieManager.setCurrentAlertMessage(`${progressEmojis}\n${label}`);
-      }
+      CieManager.setCurrentAlertMessage(
+        getCieProgressAlertMessage(event.progress, isScreenReaderEnabled)
+      );
     },
     [isScreenReaderEnabled]
   );
@@ -171,12 +153,12 @@ export const useCieManager: UseCieManager = ({
   useEffect(() => {
     CieManager.setAlertMessage(
       "readingInstructions",
-      I18n.t("features.itWallet.identification.cie.readingCard.ios.idle.status")
+      getCieProgressAlertMessage(0, isScreenReaderEnabled)
     );
     CieManager.setAlertMessage(
       "readingSuccess",
       I18n.t(
-        "features.itWallet.identification.cie.readingCard.ios.completed.status"
+        "features.itWallet.identification.cie.readingCard.ios.completed.alert"
       )
     );
 
@@ -217,6 +199,7 @@ export const useCieManager: UseCieManager = ({
     };
   }, [
     completionHandler,
+    isScreenReaderEnabled,
     onEventListener,
     onInternalAuthAndMRTDWithPaceSuccess,
     onSuccess

@@ -4,10 +4,6 @@ import { useCallback } from "react";
 import { Linking } from "react-native";
 
 import { useDebugInfo } from "../../../../../hooks/useDebugInfo";
-import {
-  CieCardReadContent,
-  CieCardReadContentProps
-} from "../../../../common/components/cie/CieCardReadContent.tsx";
 import { ItwFlow } from "../../../analytics/utils/types.ts";
 import { useItwDismissalDialog } from "../../../common/hooks/useItwDismissalDialog";
 import { type IdentificationContext } from "../../../machine/eid/context.ts";
@@ -32,6 +28,10 @@ import {
 import { CieCardReadingFailureReason } from "../../analytics/types";
 import { CieManagerFailure, CieManagerState } from "../hooks/useCieManager";
 import { isNfcError } from "../utils/error";
+import {
+  ItwCieCardReadContent,
+  ItwCieCardReadContentProps
+} from "./ItwCieCardReadContent";
 
 type ItwCieCardReadFailureContentProps = Extract<
   CieManagerState,
@@ -80,17 +80,17 @@ export const ItwCieCardReadFailureContent = ({
     handleDismiss: () => issuanceActor.send({ type: "close" })
   });
 
-  const retryAction: CieCardReadContentProps["primaryAction"] = {
+  const retryAction: ItwCieCardReadContentProps["primaryAction"] = {
     label: I18n.t("global.buttons.retry"),
     onPress: onRetry
   };
 
-  const closeDialogAction: CieCardReadContentProps["secondaryAction"] = {
+  const closeDialogAction: ItwCieCardReadContentProps["secondaryAction"] = {
     label: I18n.t("global.buttons.close"),
     onPress: dismissalDialog.show
   };
 
-  const closeAction: CieCardReadContentProps["secondaryAction"] = {
+  const closeAction: ItwCieCardReadContentProps["secondaryAction"] = {
     label: I18n.t("global.buttons.close"),
     onPress: () => issuanceActor.send({ type: "close" })
   };
@@ -114,7 +114,7 @@ export const ItwCieCardReadFailureContent = ({
       case "CERTIFICATE_EXPIRED":
       case "CERTIFICATE_REVOKED":
         return (
-          <CieCardReadContent
+          <ItwCieCardReadContent
             pictogram="attention"
             primaryAction={closeAction}
             subtitle={I18n.t(
@@ -127,7 +127,7 @@ export const ItwCieCardReadFailureContent = ({
         );
       case "NOT_A_CIE":
         return (
-          <CieCardReadContent
+          <ItwCieCardReadContent
             pictogram="cardQuestion"
             primaryAction={retryAction}
             secondaryAction={closeAction}
@@ -141,7 +141,7 @@ export const ItwCieCardReadFailureContent = ({
         );
       case "TAG_LOST":
         return (
-          <CieCardReadContent
+          <ItwCieCardReadContent
             pictogram="empty"
             primaryAction={retryAction}
             secondaryAction={closeDialogAction}
@@ -155,7 +155,7 @@ export const ItwCieCardReadFailureContent = ({
         );
       case "WRONG_CAN":
         return (
-          <CieCardReadContent
+          <ItwCieCardReadContent
             pictogram="attention"
             primaryAction={retryAction}
             secondaryAction={closeAction}
@@ -170,7 +170,7 @@ export const ItwCieCardReadFailureContent = ({
       case "WRONG_PIN":
         if (failure.attemptsLeft > 1) {
           return (
-            <CieCardReadContent
+            <ItwCieCardReadContent
               pictogram="attention"
               primaryAction={closeAction}
               secondaryAction={{
@@ -189,7 +189,7 @@ export const ItwCieCardReadFailureContent = ({
           );
         } else {
           return (
-            <CieCardReadContent
+            <ItwCieCardReadContent
               pictogram="attention"
               primaryAction={closeDialogAction}
               secondaryAction={{
@@ -209,7 +209,7 @@ export const ItwCieCardReadFailureContent = ({
         }
       case "CARD_BLOCKED":
         return (
-          <CieCardReadContent
+          <ItwCieCardReadContent
             pictogram="fatalError"
             primaryAction={closeAction}
             secondaryAction={{
@@ -230,7 +230,7 @@ export const ItwCieCardReadFailureContent = ({
   }
 
   return (
-    <CieCardReadContent
+    <ItwCieCardReadContent
       pictogram="umbrella"
       primaryAction={retryAction}
       secondaryAction={closeAction}
