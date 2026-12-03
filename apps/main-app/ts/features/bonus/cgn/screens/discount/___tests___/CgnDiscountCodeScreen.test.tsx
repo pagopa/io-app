@@ -3,7 +3,10 @@ import { IOColors } from "@io-app/design-system";
 import { act, fireEvent, waitFor } from "@testing-library/react-native";
 import { createStore } from "redux";
 
-import { remoteReady } from "../../../../../../common/model/RemoteValue";
+import {
+  remoteLoading,
+  remoteReady
+} from "../../../../../../common/model/RemoteValue";
 import { applicationChangeState } from "../../../../../../store/actions/application";
 import { appReducer } from "../../../../../../store/reducers";
 import { GlobalState } from "../../../../../../store/reducers/types";
@@ -70,6 +73,26 @@ const defaultState: GlobalState = {
 };
 
 describe("CgnDiscountCodeScreen", () => {
+  it("should show a loading screen while the OTP request is pending", () => {
+    const loadingState: GlobalState = {
+      ...globalState,
+      bonus: {
+        ...globalState.bonus,
+        cgn: {
+          ...globalState.bonus.cgn,
+          otp: {
+            ...globalState.bonus.cgn.otp,
+            data: remoteLoading
+          }
+        }
+      }
+    };
+
+    const component = renderComponent(loadingState);
+
+    expect(component.getByTestId("discount-code-loading")).toBeTruthy();
+  });
+
   it("should render correctly", () => {
     const component = renderComponent(defaultState);
     expect(component.toJSON()).toMatchSnapshot();
