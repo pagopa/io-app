@@ -103,6 +103,13 @@ export const trackItwDiscoveryBanner = (
   );
 };
 
+export const trackItwDiscoveryNewUser = () => {
+  void mixpanelTrack(
+    ITW_SCREENVIEW_EVENTS.ITW_DISCOVERY_NEW_USER,
+    buildEventProperties("UX", "screen_view")
+  );
+};
+
 export const trackItwSurveyRequest = (properties: TrackQualtricsSurvey) => {
   void mixpanelTrack(
     ITW_SCREENVIEW_EVENTS.SURVEY_REQUEST,
@@ -210,6 +217,15 @@ export const trackWalletCredentialShowIssuer = (
   void mixpanelTrack(
     ITW_ACTIONS_EVENTS.ITW_CREDENTIAL_SHOW_ISSUER,
     buildEventProperties("UX", "action", properties)
+  );
+};
+
+export const trackItwCredentialExpiringDateInfo = (
+  credential_screen_type: ItwCredentialInfoDetails["credential_screen_type"]
+) => {
+  void mixpanelTrack(
+    ITW_ACTIONS_EVENTS.ITW_CREDENTIAL_EXPIRING_DATE_INFO,
+    buildEventProperties("UX", "action", { credential_screen_type })
   );
 };
 
