@@ -1388,7 +1388,7 @@
             },
             "ios": {
               "completed": {
-                "status": "🔵🔵🔵🔵🔵🔵🔵🔵\nFatto!",
+                "alert": "Fatto!",
                 "title": "Lettura completata!"
               },
               "inProgress": {

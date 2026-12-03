@@ -158,7 +158,7 @@ export const useCieManager: UseCieManager = ({
     CieManager.setAlertMessage(
       "readingSuccess",
       I18n.t(
-        "features.itWallet.identification.cie.readingCard.ios.completed.status"
+        "features.itWallet.identification.cie.readingCard.ios.completed.alert"
       )
     );
 

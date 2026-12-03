@@ -1367,7 +1367,7 @@
             },
             "ios": {
               "completed": {
-                "status": "🔵🔵🔵🔵🔵🔵🔵🔵\nDone!",
+                "alert": "Done!",
                 "title": "Reading completed!"
               }
             }
