@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   },
   skeletonSubtitle: {
     marginTop: 10
-  },
+  }
 });
 
 const FeaturedServiceCard = ({
