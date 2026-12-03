@@ -19,7 +19,9 @@ export const IODSProvider = ({
   isNewTypefaceEnabled,
   theme
 }: PropsWithChildren<Props>) => (
-  <IODSExperimentalContextProvider isExperimentaEnabled={isExperimentalEnabled}>
+  <IODSExperimentalContextProvider
+    isExperimentalEnabled={isExperimentalEnabled}
+  >
     <IOSwitchAccessContextProvider>
       <IONewTypefaceContextProvider isNewTypefaceEnabled={isNewTypefaceEnabled}>
         <IOThemeContextProvider theme={theme}>

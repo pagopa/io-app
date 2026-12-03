@@ -21,15 +21,15 @@ export const useIOExperimentalDesign = () =>
   useContext(IOExperimentalDesignContext);
 
 type IOExperimentalContextProviderProps = {
-  isExperimentaEnabled?: boolean;
+  isExperimentalEnabled?: boolean;
 };
 
 export const IODSExperimentalContextProvider = ({
   children,
-  isExperimentaEnabled
+  isExperimentalEnabled
 }: PropsWithChildren<IOExperimentalContextProviderProps>) => {
   const [isExperimental, setExperimental] = useState(
-    isExperimentaEnabled ?? false
+    isExperimentalEnabled ?? false
   );
 
   const value = useMemo(
