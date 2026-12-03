@@ -7,18 +7,27 @@ import {
   NfcEvent
 } from "@pagopa/io-react-native-cie";
 import I18n from "i18next";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Platform } from "react-native";
 
 import { useIOSelector } from "../../../../../store/hooks";
 import { isScreenReaderEnabledSelector } from "../../../../../store/reducers/preferences";
+import { CieSearchHint } from "../machine/cardDetection";
 import {
   WAIT_TIMEOUT_NAVIGATION,
   WAIT_TIMEOUT_NAVIGATION_ACCESSIBILITY
 } from "../utils/constants";
 import { cieUatEndpoint } from "../utils/endpoints";
 import { getCieProgressAlertMessage } from "../utils/strings";
+import {
+  stopAndroidReading,
+  useCieCardDetectionTimeout
+} from "./useCieCardDetectionTimeout";
 
-export type CieManagerFailure = CieError | NfcError;
+export type CieManagerFailure =
+  | CieError
+  | NfcError
+  | { name: "CARD_NOT_DETECTED" };
 
 export type CieManagerState =
   | {
@@ -27,8 +36,8 @@ export type CieManagerState =
       progress?: number;
       state: "failure";
     }
+  | { hint?: CieSearchHint; state: "idle" }
   | { progress: number; state: "reading" }
-  | { state: "idle" }
   | { state: "success" };
 
 type UseCieManager = (params: {
@@ -69,6 +78,28 @@ export const useCieManager: UseCieManager = ({
 }) => {
   const isScreenReaderEnabled = useIOSelector(isScreenReaderEnabledSelector);
   const [state, setState] = useState<CieManagerState>({ state: "idle" });
+  const activeAttempt = useRef<null | object>(null);
+  // iOS keeps the NFC sheet open after the timeout, so a card can still be read
+  // until the session closes.
+  const isCardNotDetected = useRef(false);
+
+  const handleCardNotDetected = useCallback(() => {
+    if (Platform.OS === "ios") {
+      isCardNotDetected.current = true;
+      return;
+    }
+    activeAttempt.current = null;
+    setState({ state: "failure", failure: { name: "CARD_NOT_DETECTED" } });
+  }, []);
+
+  const cardDetection = useCieCardDetectionTimeout(handleCardNotDetected);
+  const { stop: stopCardDetection } = cardDetection;
+
+  const finishAttempt = useCallback(() => {
+    stopCardDetection();
+    activeAttempt.current = null;
+    isCardNotDetected.current = false;
+  }, [stopCardDetection]);
 
   /**
    * Handles the completion of the CIE reading process. It sets the progress to
@@ -77,6 +108,10 @@ export const useCieManager: UseCieManager = ({
    */
   const completionHandler = useCallback(
     (handler: () => void) => {
+      if (!activeAttempt.current) {
+        return;
+      }
+      finishAttempt();
       // On Android we do not receive a final event with progress = 1
       // This mocks allows to have a consistent behavior across platforms
       setState({ state: "success" });
@@ -92,7 +127,7 @@ export const useCieManager: UseCieManager = ({
           : WAIT_TIMEOUT_NAVIGATION
       );
     },
-    [isScreenReaderEnabled]
+    [finishAttempt, isScreenReaderEnabled]
   );
 
   /**
@@ -102,6 +137,11 @@ export const useCieManager: UseCieManager = ({
    */
   const onEventListener = useCallback(
     (event: NfcEvent) => {
+      if (!activeAttempt.current) {
+        return;
+      }
+      stopCardDetection();
+      isCardNotDetected.current = false;
       setState({ state: "reading", progress: event.progress });
 
       // Trigger a light haptic feedback on the start of the reading
@@ -115,7 +155,7 @@ export const useCieManager: UseCieManager = ({
         getCieProgressAlertMessage(event.progress, isScreenReaderEnabled)
       );
     },
-    [isScreenReaderEnabled]
+    [isScreenReaderEnabled, stopCardDetection]
   );
 
   /**
@@ -123,28 +163,38 @@ export const useCieManager: UseCieManager = ({
    *
    * @param error The NFC error occurred during the reading process
    */
-  const onErrorListener = (error: NfcError) => {
-    setState(prev => {
-      // For the failure state we want to preserve the current progress
-      const currentProgress = prev.state === "reading" ? prev.progress : 0;
-      return {
-        state: "failure",
-        failure: error,
-        progress: currentProgress,
-        origin: "ITW_CIE_MANAGER"
-      };
-    });
+  const onErrorListener = useCallback(
+    (error: NfcError) => {
+      if (!activeAttempt.current) {
+        return;
+      }
+      if (isCardNotDetected.current) {
+        finishAttempt();
+        setState({ state: "failure", failure: { name: "CARD_NOT_DETECTED" } });
+        return;
+      }
+      finishAttempt();
+      setState(prev => {
+        // For the failure state we want to preserve the current progress
+        const currentProgress = prev.state === "reading" ? prev.progress : 0;
+        return {
+          state: "failure",
+          failure: error,
+          progress: currentProgress,
+          origin: "ITW_CIE_MANAGER"
+        };
+      });
 
-    // Trigger a warning haptic feedback on TAG_LOST error
-    // or an error haptic feedback for all the other errors
-    triggerHaptic(
-      error.name === "TAG_LOST" ? "notificationWarning" : "notificationError"
-    );
+      // Trigger a warning haptic feedback on TAG_LOST error
+      // or an error haptic feedback for all the other errors
+      triggerHaptic(
+        error.name === "TAG_LOST" ? "notificationWarning" : "notificationError"
+      );
 
-    CieManager.stopReading().catch(() => {
-      // Ignore errors on stop reading
-    });
-  };
+      stopAndroidReading();
+    },
+    [finishAttempt]
+  );
 
   /**
    * Sets up the CIE Manager alerts and event listeners for NFC events, errors,
@@ -192,18 +242,44 @@ export const useCieManager: UseCieManager = ({
     return () => {
       // Remove the event listener on exit
       cleanup.forEach(remove => remove());
-      // Ensure the reading is stopped when state is exited
-      void CieManager.stopReading().catch(() => {
-        // Ignore errors on stop reading
-      });
     };
   }, [
     completionHandler,
     isScreenReaderEnabled,
+    onErrorListener,
     onEventListener,
     onInternalAuthAndMRTDWithPaceSuccess,
     onSuccess
   ]);
+
+  useEffect(
+    () => () => {
+      finishAttempt();
+      stopAndroidReading();
+    },
+    [finishAttempt]
+  );
+
+  const startAttempt = async (read: () => Promise<void>, origin?: string) => {
+    if (activeAttempt.current) {
+      return;
+    }
+    setState({ state: "idle" });
+    const attempt = {};
+    activeAttempt.current = attempt;
+    cardDetection.start();
+    try {
+      await read();
+    } catch (error) {
+      if (activeAttempt.current === attempt) {
+        const failure: CieManagerFailure = isCardNotDetected.current
+          ? { name: "CARD_NOT_DETECTED" }
+          : (error as CieManagerFailure);
+        finishAttempt();
+        setState({ state: "failure", failure, origin });
+      }
+    }
+  };
 
   /**
    * Starts the CIE reading process with the provided PIN and service provider
@@ -213,24 +289,11 @@ export const useCieManager: UseCieManager = ({
    * @param serviceProviderUrl The service provider URL for the CIE
    *   authentication flow.
    */
-  const startReading = async (pin: string, serviceProviderUrl: string) => {
-    setState({ state: "idle" });
-
-    // If we are in PRE environment we need to use the UAT IDP url
-    // Otherwise, using undefined will reset to the default (PROD)
-    CieManager.setCustomIdpUrl(useUat ? cieUatEndpoint : undefined);
-
-    try {
-      // Start the CieManager with the provided pin and authentication URL
-      await CieManager.startReading(pin, serviceProviderUrl);
-    } catch (error) {
-      setState({
-        state: "failure",
-        failure: error as CieManagerFailure,
-        origin: "ITW_CIE_START_READING"
-      });
-    }
-  };
+  const startReading = (pin: string, serviceProviderUrl: string) =>
+    startAttempt(() => {
+      CieManager.setCustomIdpUrl(useUat ? cieUatEndpoint : undefined);
+      return CieManager.startReading(pin, serviceProviderUrl);
+    }, "ITW_CIE_START_READING");
 
   /**
    * Starts the internal authentication and MRTD with PACE reading process with
@@ -239,26 +302,14 @@ export const useCieManager: UseCieManager = ({
    * @param can The CIE card CAN code.
    * @param challenge The challenge to be signed with PACE.
    */
-  const startInternalAuthAndMRTDReading = async (
-    can: string,
-    challenge: string
-  ) => {
-    setState({ state: "idle" });
-
-    try {
-      // Start the CieManager with the provided pin and authentication URL
-      await CieManager.startInternalAuthAndMRTDReading(
-        can,
-        challenge,
-        "base64"
-      );
-    } catch (error) {
-      setState({ state: "failure", failure: error as CieManagerFailure });
-    }
-  };
+  const startInternalAuthAndMRTDReading = (can: string, challenge: string) =>
+    startAttempt(() =>
+      CieManager.startInternalAuthAndMRTDReading(can, challenge, "base64")
+    );
 
   return {
-    state,
+    state:
+      state.state === "idle" ? { ...state, hint: cardDetection.hint } : state,
     startReading,
     startInternalAuthAndMRTDReading
   };

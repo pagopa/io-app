@@ -1,7 +1,8 @@
 import { IOButtonProps } from "@io-app/design-system";
+import { type NfcAntennaPosition } from "@io-app/expo-nfc-antenna-info";
 import I18n from "i18next";
-import { useEffect } from "react";
-import { ImageSourcePropType, Platform, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Image, ImageSourcePropType, Platform, View } from "react-native";
 
 import { GifImage } from "../../../../../components/GifImage";
 import { ItwEidIssuanceMachineContext } from "../../../machine/eid/provider";
@@ -21,6 +22,7 @@ import {
 import { ItwCieCardReadContent } from "./ItwCieCardReadContent";
 
 const ANIMATION_SIZE = 260;
+const POSITION_CONFIRMATION_MS = 600;
 
 type AnimationPhase = "reading" | "searching";
 
@@ -61,6 +63,48 @@ const searchingSubtitles: Record<KnownNfcAntennaPosition, () => string> = {
     )
 };
 
+const positionGuides: Record<
+  NfcAntennaPosition,
+  {
+    confirmed: ImageSourcePropType;
+    image: ImageSourcePropType;
+    subtitle: () => string;
+  }
+> = {
+  top: {
+    confirmed: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_top_guide_confirmed.png"),
+    image: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_top_guide.png"),
+    subtitle: () =>
+      I18n.t(
+        "features.itWallet.identification.cie.readingCard.android.reposition.subtitle.top"
+      )
+  },
+  center: {
+    confirmed: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_center_guide_confirmed.png"),
+    image: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_center_guide.png"),
+    subtitle: () =>
+      I18n.t(
+        "features.itWallet.identification.cie.readingCard.android.reposition.subtitle.center"
+      )
+  },
+  bottom: {
+    confirmed: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_bottom_guide_confirmed.png"),
+    image: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_bottom_guide.png"),
+    subtitle: () =>
+      I18n.t(
+        "features.itWallet.identification.cie.readingCard.android.reposition.subtitle.bottom"
+      )
+  },
+  unknown: {
+    confirmed: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_unknown_guide_confirmed.png"),
+    image: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_unknown_guide.png"),
+    subtitle: () =>
+      I18n.t(
+        "features.itWallet.identification.cie.readingCard.android.reposition.subtitle.unknown"
+      )
+  }
+};
+
 type CardReadAnimationProps = {
   phase: AnimationPhase;
   position?: KnownNfcAntennaPosition;
@@ -90,6 +134,52 @@ const CardReadAnimation = ({ phase, position }: CardReadAnimationProps) => (
   </View>
 );
 
+const getSearchContent = (
+  hint: "confirmed" | Extract<CieManagerState, { state: "idle" }>["hint"],
+  position: NfcAntennaPosition | undefined
+) => {
+  if (Platform.OS === "ios") {
+    // On iOS the timed instructions are shown in the system NFC sheet.
+    return {
+      title: I18n.t(
+        "features.itWallet.identification.cie.readingCard.ios.searching.title"
+      )
+    };
+  }
+  if (hint === "reposition" || hint === "confirmed") {
+    const guide = positionGuides[position ?? "unknown"];
+    return {
+      title: I18n.t(
+        "features.itWallet.identification.cie.readingCard.android.reposition.title"
+      ),
+      subtitle: guide.subtitle(),
+      illustration: (
+        <Image
+          accessibilityIgnoresInvertColors
+          accessible={false}
+          resizeMode="contain"
+          source={hint === "confirmed" ? guide.confirmed : guide.image}
+        />
+      )
+    };
+  }
+  const antenna = position === "unknown" ? "top" : position;
+  return {
+    title: I18n.t(
+      hint === "wait"
+        ? "features.itWallet.identification.cie.readingCard.android.wait.title"
+        : "features.itWallet.identification.cie.readingCard.android.searching.title"
+    ),
+    subtitle:
+      hint === "wait"
+        ? I18n.t(
+            "features.itWallet.identification.cie.readingCard.android.wait.subtitle"
+          )
+        : antenna && searchingSubtitles[antenna](),
+    illustration: <CardReadAnimation phase="searching" position={antenna} />
+  };
+};
+
 type ItwCieCardReadProgressContentProps = Exclude<
   CieManagerState,
   { state: "failure" }
@@ -111,6 +201,22 @@ export const ItwCieCardReadProgressContent = (
 
   const position = useNfcAntennaPosition();
   const antennaPosition = position === "unknown" ? "top" : position;
+  const hint = props.state === "idle" ? props.hint : undefined;
+  const [showPositionGuide, setShowPositionGuide] = useState(false);
+
+  // Keep the guide visible briefly after detection without delaying the native read.
+  useEffect(() => {
+    if (hint === "reposition" && Platform.OS === "android") {
+      setShowPositionGuide(true);
+    } else if (showPositionGuide) {
+      const timer = setTimeout(
+        () => setShowPositionGuide(false),
+        POSITION_CONFIRMATION_MS
+      );
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [hint, showPositionGuide]);
 
   const itw_flow = isL3 ? "L3" : "L2";
 
@@ -151,24 +257,18 @@ export const ItwCieCardReadProgressContent = (
     }
   };
 
+  const confirmingPosition = props.state === "reading" && showPositionGuide;
+  if (props.state === "idle" || confirmingPosition) {
+    return (
+      <ItwCieCardReadContent
+        {...getSearchContent(confirmingPosition ? "confirmed" : hint, position)}
+        hiddenProgressBar
+        secondaryAction={cancelAction}
+      />
+    );
+  }
+
   switch (props.state) {
-    case "idle": {
-      return (
-        <ItwCieCardReadContent
-          hiddenProgressBar
-          illustration={
-            <CardReadAnimation phase="searching" position={antennaPosition} />
-          }
-          secondaryAction={cancelAction}
-          subtitle={antennaPosition && searchingSubtitles[antennaPosition]()}
-          title={I18n.t(
-            platform === "ios"
-              ? "features.itWallet.identification.cie.readingCard.ios.searching.title"
-              : "features.itWallet.identification.cie.readingCard.android.searching.title"
-          )}
-        />
-      );
-    }
     case "reading": {
       return (
         <ItwCieCardReadContent
