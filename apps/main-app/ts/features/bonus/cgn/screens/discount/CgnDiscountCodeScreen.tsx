@@ -14,6 +14,7 @@ import { Platform, StyleSheet, View } from "react-native";
 import Barcode from "react-native-barcode-builder";
 
 import { isLoading, isReady } from "../../../../../common/model/RemoteValue";
+import { LoadingScreenContent } from "../../../../../components/screens/LoadingScreenContent";
 import { OperationResultScreenContent } from "../../../../../components/screens/OperationResultScreenContent";
 import { IOScrollView } from "../../../../../components/ui/IOScrollView";
 import { useIONavigation } from "../../../../../navigation/params/AppParamsList";
@@ -107,6 +108,15 @@ const CgnDiscountCodeScreen = () => {
         }}
         testID="expired-screen"
         title={I18n.t("bonus.cgn.merchantDetail.discount.expired")}
+      />
+    );
+  }
+
+  if (isLoading(discountOtp) && !discountCode) {
+    return (
+      <LoadingScreenContent
+        testID="discount-code-loading"
+        title={I18n.t("global.genericWaiting")}
       />
     );
   }
