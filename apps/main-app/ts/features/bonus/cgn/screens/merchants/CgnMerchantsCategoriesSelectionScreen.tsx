@@ -206,7 +206,7 @@ const CgnMerchantsCategoriesSelectionScreen = () => {
             onSelect={opportunity => {
               dispatch(selectFeaturedOpportunity(opportunity));
               navigate(CGN_ROUTES.DETAILS.MAIN, {
-                screen: CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT
+                screen: CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_MAIN
               });
             }}
             opportunities={featuredOpportunities}
