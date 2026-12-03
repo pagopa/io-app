@@ -1,6 +1,6 @@
 import { getNfcAntennaPosition } from "@io-app/expo-nfc-antenna-info";
 import { CieManager } from "@pagopa/io-react-native-cie";
-import { act, fireEvent } from "@testing-library/react-native";
+import { act, cleanup, fireEvent } from "@testing-library/react-native";
 import { DeviceEventEmitter, Platform } from "react-native";
 import configureMockStore from "redux-mock-store";
 
@@ -82,6 +82,10 @@ describe("CIE card detection", () => {
   });
 
   afterEach(() => {
+    // Unmount while fake timers are active: RNTL's async auto-cleanup would run
+    // after real timers return, with animations still scheduled, and hang.
+    cleanup();
+    jest.clearAllTimers();
     jest.restoreAllMocks();
     jest.useRealTimers();
   });
