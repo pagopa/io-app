@@ -107,6 +107,32 @@ describe("CgnDiscountDetailScreen", () => {
     );
   });
 
+  it("should open the discount code modal while the OTP request is pending", () => {
+    const initialState = {
+      ...globalState,
+      bonus: {
+        ...globalState.bonus,
+        cgn: {
+          ...globalState.bonus.cgn,
+          merchants: {
+            ...globalState.bonus.cgn.merchants,
+            selectedDiscount: remoteReady(discountDetailsMock),
+            selectedMerchant: remoteReady(mockSelectedMerchant)
+          }
+        }
+      }
+    };
+
+    const { component, store } = renderComponent(initialState);
+
+    fireEvent.press(component.getByTestId("discount-code-button"));
+
+    expect(store.getState().bonus.cgn.otp.data.kind).toBe("loading");
+    expect(mockNavigate).toHaveBeenCalledWith(
+      CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE
+    );
+  });
+
   it("should show footer actions if applicable", () => {
     const initialState = {
       ...globalState,

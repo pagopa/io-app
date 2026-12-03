@@ -124,13 +124,14 @@ const CgnDiscountDetailScreen = () => {
         mixpanelCgnEvent("CGN_OTP_START_REQUEST");
         dispatch(
           cgnGenerateOtp.request({
-            onSuccess: navigateToDiscountCode,
+            onSuccess: () => undefined,
             onError: () =>
               navigation.navigate(CGN_ROUTES.DETAILS.MAIN, {
                 screen: CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE_FAILURE
               })
           })
         );
+        navigateToDiscountCode();
         break;
       case DiscountCodeTypeEnum.bucket:
         mixpanelCgnEvent("CGN_BUCKET_CODE_START_REQUEST");
