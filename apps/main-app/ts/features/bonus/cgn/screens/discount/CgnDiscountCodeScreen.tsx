@@ -108,6 +108,7 @@ const CgnDiscountCodeScreen = () => {
           label: I18n.t("bonus.cgn.merchantDetail.discount.cta.createNew"),
           onPress: generateNewDiscountCode,
           loading: isLoading(discountOtp),
+          disabled: isLoading(discountOtp),
           testID: "generate-button"
         }}
         isHeaderVisible
