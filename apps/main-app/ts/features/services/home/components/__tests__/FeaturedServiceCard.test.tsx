@@ -1,3 +1,5 @@
+import { IOTypography } from "@io-app/design-system";
+import { StyleSheet } from "react-native";
 import { createStore } from "redux";
 
 import { applicationChangeState } from "../../../../../store/actions/application";
@@ -44,6 +46,21 @@ describe("FeaturedServiceCard", () => {
       testID
     });
     expect(component).toMatchSnapshot();
+  });
+
+  it("reserves two title lines for wide cards", () => {
+    const { getByText } = render({
+      id: "1",
+      name: "### Service ###",
+      organizationName: "Organization",
+      variant: "wide"
+    });
+
+    const title = getByText("### Service ###");
+    expect(title.props.numberOfLines).toBe(2);
+    expect(StyleSheet.flatten(title.props.style)).toMatchObject({
+      minHeight: IOTypography.h6.lineHeight * 2
+    });
   });
 });
 
