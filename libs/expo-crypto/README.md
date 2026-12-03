@@ -29,11 +29,12 @@ modules in an existing React Native project before installing it. Its
 TypeScript sources are consumed directly by Metro; no JavaScript build step is
 required.
 
-## Releasing to npm
+## Releasing to npm and GitHub Packages
 
 Nx manages this package independently in the `expo-crypto` release group, using
-`expo-crypto-v{version}` Git tags and a project changelog. It does not bump the
-app or design system.
+`expo-crypto-v{version}` Git tags. Its changelog and GitHub release notes only
+include commits that touch this package. The release does not bump the app or
+design system.
 
 The new npm package starts at `1.0.0`; it does not publish new versions of
 `@pagopa/io-react-native-crypto`.
@@ -54,7 +55,7 @@ before the first automated publication:
 
 - Organization: `pagopa`
 - Repository: `io-app`
-- Workflow: `expo-crypto-release.yml`
+- Workflow: `publish-libraries-npm.yml`
 - Environment: `prod-libs`
 - Allowed action: direct publishing with `npm publish`
 
@@ -63,30 +64,31 @@ Trusted publishing automatically generates provenance. Complete an automated
 publication within two days of configuring the trusted publisher, before the
 unvalidated configuration expires.
 
-Preview the first GitHub release:
+After bootstrap and trusted-publisher setup, go to **Actions → Release
+libraries → Run workflow** on `master`. Select `@pagopa/expo-crypto` and choose
+`major`, `minor`, or `patch`. The first run bumps the version in `package.json`;
+later runs use the previous release tag. For either library, the workflow
+creates a GitHub release and dispatches separate publishing workflows for npm
+and GitHub Packages on the new tag. Update the Design System's npm trusted
+publisher to `publish-libraries-npm.yml` before its next release.
+
+The GitHub Packages job uses the workflow's `GITHUB_TOKEN` with `packages: write`.
+After the first publish, check the package's visibility in GitHub Packages;
+new packages default to private.
+
+To preview the first Expo Crypto release locally without creating a release:
 
 ```sh
-pnpm nx release 1.0.0 --group=expo-crypto --first-release --skip-publish --dry-run
+pnpm nx release patch --group=expo-crypto --first-release --skip-publish --dry-run
 ```
 
-After reviewing the preview, remove `--dry-run` to update the version and
-changelog, commit, tag, push and create the GitHub release. Authenticate locally
-with GitHub before running it, and follow the repository's commit and push
-guidelines. For subsequent releases, use a semver increment such as `patch` and
-omit `--first-release`:
+For subsequent previews, omit `--first-release`.
 
-```sh
-pnpm nx release patch --group=expo-crypto --skip-publish --dry-run
-```
-
-Publishing a GitHub release whose tag starts with `expo-crypto-v` triggers
-`.github/workflows/expo-crypto-release.yml`. It checks that the tag matches the
-package version, then runs `pnpm nx release publish --group=expo-crypto`.
-Stable versions use the npm `latest` tag; prereleases use `next`. Use a personal
-GitHub credential when creating the release: releases created with the default
-Actions `GITHUB_TOKEN` do not trigger another workflow.
-Nx skips publishing a version that is already on npm, including the bootstrapped
-`1.0.0`.
+The [npm publishing workflow](../../.github/workflows/publish-libraries-npm.yml)
+checks that the tag matches the package version, then runs
+`npm publish` for the selected package. Stable versions use the npm
+`latest` tag; prereleases use `next`. If publishing fails, rerun the failed
+publishing workflow on the existing tag rather than bumping again.
 
 Preview the npm package contents without publishing:
 
