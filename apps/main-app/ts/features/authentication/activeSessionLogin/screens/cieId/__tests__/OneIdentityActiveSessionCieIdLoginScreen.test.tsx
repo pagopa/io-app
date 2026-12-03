@@ -13,10 +13,7 @@ import { trackLoginFailure } from "../../../../common/analytics";
 import { AUTHENTICATION_ROUTES } from "../../../../common/navigation/routes";
 import { AUTH_LEVELS, AuthLevel } from "../../../../common/utils";
 import { AUTH_ERRORS } from "../../../../common/utils/authError";
-import {
-  getLoginFailureReason,
-  LoginFailure
-} from "../../../../common/utils/loginFailure";
+import { LoginFailure } from "../../../../common/utils/loginFailure";
 import {
   activeSessionLoginFailure,
   activeSessionLoginSuccess,
@@ -109,17 +106,26 @@ describe("OneIdentityActiveSessionCieIdLoginScreen", () => {
   it.each<{ failure: LoginFailure; name: string }>([
     {
       name: "a backend failure",
-      failure: { kind: "loginErrorPage", details: { errorCode: "err-code" } }
+      failure: {
+        kind: "loginErrorPage",
+        details: { errorCode: "err-code" },
+        reason: "a reason"
+      }
     },
     {
       name: "a CieID app failure",
-      failure: { kind: "cieIdApp", details: { errorCode: "GENERIC_ERROR" } }
+      failure: {
+        kind: "cieIdApp",
+        details: { errorCode: "GENERIC_ERROR" },
+        reason: "a reason"
+      }
     },
     {
       name: "a CieID app not opened",
       failure: {
         kind: "idpAppNotOpened",
-        details: { code: "EUNSPECIFIED", url: "CIEID://auth" }
+        details: { code: "EUNSPECIFIED", url: "CIEID://auth" },
+        reason: "a reason"
       }
     }
   ])(
@@ -131,7 +137,7 @@ describe("OneIdentityActiveSessionCieIdLoginScreen", () => {
 
       expect(mockDispatch).toHaveBeenCalledWith(activeSessionLoginFailure());
       expect(trackLoginFailure).toHaveBeenCalledWith({
-        reason: getLoginFailureReason(failure),
+        reason: failure.reason,
         idp: "cieid",
         flow: "reauth"
       });
@@ -146,7 +152,8 @@ describe("OneIdentityActiveSessionCieIdLoginScreen", () => {
     const { getByTestId } = renderComponent();
     const failure: LoginFailure = {
       kind: "loginErrorPage",
-      details: { errorCode: AUTH_ERRORS.ERROR_1004 }
+      details: { errorCode: AUTH_ERRORS.ERROR_1004 },
+      reason: "a reason"
     };
 
     fireEvent(getByTestId("cie-id-webview-login-mock"), "failure", failure);
@@ -167,7 +174,8 @@ describe("OneIdentityActiveSessionCieIdLoginScreen", () => {
         description: "",
         statusCode: 500,
         url: MOCK_VALID_CALLBACK_URL
-      }
+      },
+      reason: "a reason"
     });
 
     expect(mockForceLogoutAndNavigateToLanding).toHaveBeenCalled();
@@ -185,7 +193,8 @@ describe("OneIdentityActiveSessionCieIdLoginScreen", () => {
         description: "",
         statusCode: 500,
         url: "https://other.example.com"
-      }
+      },
+      reason: "a reason"
     };
 
     fireEvent(getByTestId("cie-id-webview-login-mock"), "failure", failure);
@@ -213,7 +222,8 @@ describe("OneIdentityActiveSessionCieIdLoginScreen", () => {
         description: "",
         statusCode: 403,
         url: "https://other.example.com"
-      }
+      },
+      reason: "a reason"
     });
 
     expect(mockForceLogoutAndNavigateToLanding).not.toHaveBeenCalled();
@@ -226,7 +236,8 @@ describe("OneIdentityActiveSessionCieIdLoginScreen", () => {
 
     fireEvent(getByTestId("cie-id-webview-login-mock"), "failure", {
       kind: "cieIdUrlNotAllowed",
-      details: { url: "https://not-whitelisted.example.com" }
+      details: { url: "https://not-whitelisted.example.com" },
+      reason: "a reason"
     });
 
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
@@ -237,12 +248,16 @@ describe("OneIdentityActiveSessionCieIdLoginScreen", () => {
   });
 
   it.each<{ failure: LoginFailure; name: string }>([
-    { name: "a cancelled login", failure: { kind: "cancelled", details: {} } },
+    {
+      name: "a cancelled login",
+      failure: { kind: "cancelled", details: {}, reason: "a reason" }
+    },
     {
       name: "a login source failure",
       failure: {
         kind: "reserve",
-        details: { reason: "some-reason", url: "https://example.com/reserve" }
+        details: { url: "https://example.com/reserve" },
+        reason: "some-reason"
       }
     },
     {
@@ -253,7 +268,8 @@ describe("OneIdentityActiveSessionCieIdLoginScreen", () => {
           code: -2,
           description: "net::ERR_INTERNET_DISCONNECTED",
           url: "https://example.com"
-        }
+        },
+        reason: "a reason"
       }
     }
   ])(

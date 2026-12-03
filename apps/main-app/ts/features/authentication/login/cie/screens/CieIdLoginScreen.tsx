@@ -171,10 +171,15 @@ const CieIdLoginScreen = ({ navigation }: CieIdLoginScreenProps) => {
                   continueUrl.split(CIE_ID_ERROR_MESSAGE);
                 handleLoginFailure({
                   kind: "cieIdApp",
-                  details: { errorMessage }
+                  details: { errorMessage },
+                  reason: `CieID app failure with message (${errorMessage || "n/a"})`
                 });
               } else {
-                handleLoginFailure({ kind: "cieIdApp", details: {} });
+                handleLoginFailure({
+                  kind: "cieIdApp",
+                  details: {},
+                  reason: "CieID app failure"
+                });
               }
             } else {
               checkIfUrlIsWhitelisted(continueUrl);
@@ -201,12 +206,14 @@ const CieIdLoginScreen = ({ navigation }: CieIdLoginScreenProps) => {
       if (Platform.OS === "ios") {
         // TODO: error tracking opening url https://pagopa.atlassian.net/browse/IOPID-2079
         const cieIdAppUrl = `CIEID://${url}&sourceApp=${IO_LOGIN_CIE_SOURCE_APP}`;
-        Linking.openURL(cieIdAppUrl).catch((error: unknown) =>
+        Linking.openURL(cieIdAppUrl).catch((error: unknown) => {
+          const code = getNativeRejectionCode(error);
           handleLoginFailure({
             kind: "idpAppNotOpened",
-            details: { code: getNativeRejectionCode(error), url: cieIdAppUrl }
-          })
-        );
+            details: { code, url: cieIdAppUrl },
+            reason: `idp app not opened with code (${code || "n/a"})`
+          });
+        });
       } else {
         openCieIdApp(
           url,
@@ -214,7 +221,8 @@ const CieIdLoginScreen = ({ navigation }: CieIdLoginScreenProps) => {
             if (result.id === "ERROR") {
               handleLoginFailure({
                 kind: "cieIdApp",
-                details: { errorCode: result.code }
+                details: { errorCode: result.code },
+                reason: `CieID app failure with code (${result.code})`
               });
             } else {
               checkIfUrlIsWhitelisted(result.url);

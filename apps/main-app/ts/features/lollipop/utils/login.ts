@@ -128,7 +128,8 @@ export const regenerateKeyGetRedirectsAndVerifySaml = async (
   if (keyResult.isErr()) {
     return err({
       kind: "keyGeneration",
-      details: { reason: keyResult.error }
+      details: { description: keyResult.error },
+      reason: "Unable to generate ephemeral public key"
     });
   }
 
@@ -164,7 +165,8 @@ const getLastRedirect = async (
   if (redirectsResult.isErr()) {
     return err({
       kind: "nativeRedirects",
-      details: { reason: redirectsResult.error, url }
+      details: { url },
+      reason: redirectsResult.error
     });
   }
 
@@ -173,10 +175,8 @@ const getLastRedirect = async (
     ? ok(lastRedirect)
     : err({
         kind: "nativeRedirects",
-        details: {
-          reason: "Missing Redirects",
-          url
-        }
+        details: { url },
+        reason: "Missing Redirects"
       });
 };
 
@@ -209,10 +209,8 @@ export const followNativeRedirectsAndVerifySaml = async (
   if (!SAMLRequest) {
     return err({
       kind: "nativeRedirects",
-      details: {
-        reason: "Missing SAMLRequest parameter in URL",
-        url: lastRedirectUrl
-      }
+      details: { url: lastRedirectUrl },
+      reason: "Missing SAMLRequest parameter in URL"
     });
   }
 
@@ -222,7 +220,8 @@ export const followNativeRedirectsAndVerifySaml = async (
     trackLollipopIdpLoginFailure(verificationFailure);
     return err({
       kind: "assertionRefVerification",
-      details: { reason: verificationFailure, url: lastRedirectUrl }
+      details: { url: lastRedirectUrl },
+      reason: verificationFailure
     });
   }
   return ok(lastRedirectUrl);

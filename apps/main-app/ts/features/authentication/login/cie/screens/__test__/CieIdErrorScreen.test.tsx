@@ -85,9 +85,11 @@ describe("CieIdErrorScreen debug info", () => {
   it.each([
     {
       name: "the received failure",
-      params: { failure: { kind: "cancelled", details: {} } as const },
+      params: {
+        failure: { kind: "cancelled", details: {}, reason: "a reason" } as const
+      },
       expected: {
-        failure: { kind: "cancelled", details: {} },
+        failure: { kind: "cancelled", details: {}, reason: "a reason" },
         flow: "auth",
         isCieSupported: true
       }

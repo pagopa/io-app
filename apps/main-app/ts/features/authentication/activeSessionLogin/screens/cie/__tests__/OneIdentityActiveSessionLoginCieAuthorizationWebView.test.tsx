@@ -107,7 +107,8 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
     renderComponent();
     const failure: LoginFailure = {
       kind: "loginErrorPage",
-      details: { errorCode: "19", errorMessage: "annullato" }
+      details: { errorCode: "19", errorMessage: "annullato" },
+      reason: "login failure with code (19) and message (annullato)"
     };
 
     getProps().onFailure(failure);
@@ -129,7 +130,8 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
     renderComponent();
     const failure: LoginFailure = {
       kind: "loginErrorPage",
-      details: { errorCode: AUTH_ERRORS.ERROR_1004 }
+      details: { errorCode: AUTH_ERRORS.ERROR_1004 },
+      reason: "a reason"
     };
 
     getProps().onFailure(failure);
@@ -146,7 +148,8 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
 
     getProps().onFailure({
       kind: "loginErrorPage",
-      details: { errorCode: AUTH_ERRORS.ERROR_22, errorMessage: "annullato" }
+      details: { errorCode: AUTH_ERRORS.ERROR_22, errorMessage: "annullato" },
+      reason: "a reason"
     });
 
     expect(cieAnalytics.trackLoginCieDataSharingError).toHaveBeenCalledWith(
@@ -162,7 +165,8 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
         code: -2,
         description: "net::ERR_INTERNET_DISCONNECTED",
         url: "https://idserver.example.com/broken"
-      }
+      },
+      reason: "WebView error -2 on idserver.example.com"
     };
 
     getProps().onFailure(failure);
@@ -189,7 +193,8 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
         description: "",
         statusCode: 500,
         url: "https://api.example.com/api/auth/v2/callback"
-      }
+      },
+      reason: "a reason"
     });
 
     expect(mockDispatch).toHaveBeenCalledWith(logoutBeforeSessionCorrupted());
@@ -208,7 +213,8 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
         description: "",
         statusCode: 403,
         url: "https://idserver.example.com/broken"
-      }
+      },
+      reason: "a reason"
     });
 
     expect(mockDispatch).not.toHaveBeenCalled();
@@ -223,7 +229,8 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
         description: "",
         statusCode: 500,
         url: "https://idserver.example.com/broken?token=secret"
-      }
+      },
+      reason: "WebView HTTP error 500 on idserver.example.com"
     };
 
     getProps().onFailure(failure);

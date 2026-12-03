@@ -21,10 +21,7 @@ import {
   LOGIN_TYPES
 } from "../../../common/utils";
 import { AUTH_ERRORS } from "../../../common/utils/authError";
-import {
-  getLoginFailureReason,
-  LoginFailure
-} from "../../../common/utils/loginFailure";
+import { LoginFailure } from "../../../common/utils/loginFailure";
 import {
   activeSessionLoginFailure,
   activeSessionLoginSuccess,
@@ -91,7 +88,7 @@ export const OneIdentityActiveSessionLoginCieAuthorizationWebView = ({
       }
 
       trackLoginFailure({
-        reason: getLoginFailureReason(failure),
+        reason: failure.reason,
         idp: "cie",
         flow: LOGIN_TYPES.REAUTH
       });

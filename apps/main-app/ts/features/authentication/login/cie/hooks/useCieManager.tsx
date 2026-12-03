@@ -174,7 +174,8 @@ export const useCieManager: UseCieManager = ({ onSuccess }) => {
       if (FAILURE_EVENTS.has(event.event)) {
         const failure: LoginFailureOf<"cieCard"> = {
           kind: "cieCard",
-          details: { attemptsLeft: event.attemptsLeft, event: event.event }
+          details: { attemptsLeft: event.attemptsLeft, event: event.event },
+          reason: `cie card failure (${event.event})`
         };
         commonErrorHandling(event.event, undefined, () =>
           setState({ failure, status: "failure" })

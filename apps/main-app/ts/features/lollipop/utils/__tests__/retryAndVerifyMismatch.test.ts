@@ -43,10 +43,8 @@ describe("Lollipop regenerate key, get redirects and verification", () => {
     expect(result).toEqual(
       err({
         kind: "assertionRefVerification",
-        details: {
-          reason: "Mismatch between local and remote ID parameter content",
-          url
-        }
+        details: { url },
+        reason: "Mismatch between local and remote ID parameter content"
       })
     );
   });

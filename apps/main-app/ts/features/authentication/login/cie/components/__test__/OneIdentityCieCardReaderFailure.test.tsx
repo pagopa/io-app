@@ -11,7 +11,8 @@ const cieCardFailure = (
   attemptsLeft: number
 ): LoginFailureOf<"cieCard"> => ({
   kind: "cieCard",
-  details: { attemptsLeft, event }
+  details: { attemptsLeft, event },
+  reason: "a reason"
 });
 
 const mockUseDebugInfo = jest.fn();

@@ -17,7 +17,6 @@ import {
 import { AUTH_ERRORS } from "../../../common/utils/authError";
 import {
   getErrorCodeOrMessage,
-  getLoginFailureReason,
   LoginFailure
 } from "../../../common/utils/loginFailure";
 import { cieEnvSelector } from "../../../login/cie/store/selectors";
@@ -72,7 +71,7 @@ export const OneIdentityActiveSessionCieIdLoginScreen = ({
       }
 
       trackLoginFailure({
-        reason: getLoginFailureReason(failure),
+        reason: failure.reason,
         idp: "cieid",
         flow: LOGIN_TYPES.REAUTH
       });

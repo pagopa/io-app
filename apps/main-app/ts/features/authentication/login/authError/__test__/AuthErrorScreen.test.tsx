@@ -47,7 +47,8 @@ const mockRouteParams = jest.fn<{ params: AuthErrorScreenParams }, []>();
 
 const backendFailure = (errorCode: string): LoginFailure => ({
   kind: "loginErrorPage",
-  details: { errorCode }
+  details: { errorCode },
+  reason: "a reason"
 });
 
 describe("AuthErrorScreen", () => {
@@ -91,7 +92,8 @@ describe("AuthErrorScreen", () => {
         code: -2,
         description: "net::ERR_INTERNET_DISCONNECTED",
         url: "https://example.com/authorize"
-      }
+      },
+      reason: "a reason"
     };
     mockRouteParams.mockReturnValue({
       params: { authMethod: "CIE", authLevel: AUTH_LEVELS.L3, failure }

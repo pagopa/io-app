@@ -21,10 +21,7 @@ import {
   LOGIN_TYPES
 } from "../../../common/utils";
 import { AUTH_ERRORS } from "../../../common/utils/authError";
-import {
-  getLoginFailureReason,
-  LoginFailure
-} from "../../../common/utils/loginFailure";
+import { LoginFailure } from "../../../common/utils/loginFailure";
 import {
   activeSessionLoginFailure,
   activeSessionLoginSuccess
@@ -101,7 +98,7 @@ const OneIdentityActiveSessionIdpLoginScreenContent = ({
         dispatch(activeSessionLoginFailure());
       }
       trackLoginFailure({
-        reason: getLoginFailureReason(failure),
+        reason: failure.reason,
         idp: idp.id as keyof IdpData,
         flow: LOGIN_TYPES.REAUTH
       });

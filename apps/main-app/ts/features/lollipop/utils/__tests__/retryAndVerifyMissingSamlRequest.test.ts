@@ -58,7 +58,8 @@ describe("Lollipop regenerate key, get redirects and verification", () => {
       expect(result).toEqual(
         err({
           kind: "nativeRedirects",
-          details: { reason: expectedReason, url: expectedUrl }
+          details: { url: expectedUrl },
+          reason: expectedReason
         })
       );
     }

@@ -289,10 +289,8 @@ describe("useOneIdentityLoginSource", () => {
     });
     expect(onFailure).toHaveBeenCalledWith({
       kind: "reserve",
-      details: {
-        reason: "Unexpected HTTP status 500",
-        url: `${apiUrlPrefix}/api/auth/v1/reserve`
-      }
+      details: { url: `${apiUrlPrefix}/api/auth/v1/reserve` },
+      reason: "Unexpected HTTP status 500"
     });
   });
 
@@ -437,7 +435,8 @@ describe("useOneIdentityLoginSource", () => {
     const { result, onFailure } = setupTest();
     const failure = {
       kind: "keyGeneration",
-      details: { reason: "Key generation failed" }
+      details: { description: "Key generation failed" },
+      reason: "Unable to generate ephemeral public key"
     };
 
     await waitFor(() => {
@@ -673,10 +672,8 @@ describe("useOneIdentityLoginSource", () => {
       await waitFor(() => {
         expect(onFailure).toHaveBeenCalledWith({
           kind: "assertionRefVerification",
-          details: {
-            reason: "Mismatch between local and remote ID parameter content",
-            url
-          }
+          details: { url },
+          reason: "Mismatch between local and remote ID parameter content"
         });
       });
     });
@@ -692,7 +689,8 @@ describe("useOneIdentityLoginSource", () => {
       url: string
     ): LoginFailureOf<"nativeRedirects"> => ({
       kind: "nativeRedirects",
-      details: { reason, url }
+      details: { url },
+      reason
     });
 
     beforeEach(() => {
@@ -880,10 +878,8 @@ describe("useOneIdentityLoginSource", () => {
         name: "a SAML verification error",
         failure: {
           kind: "assertionRefVerification",
-          details: {
-            reason: "Mismatch between local and remote ID parameter content",
-            url: ssoUrl
-          }
+          details: { url: ssoUrl },
+          reason: "Mismatch between local and remote ID parameter content"
         }
       },
       {

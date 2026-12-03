@@ -259,9 +259,7 @@ const CieWebView = (props: Props) => {
         const { error } = redirectResult;
         handleOnError(
           new Error(
-            error.kind === "keyGeneration"
-              ? "Missing publicKey"
-              : error.details.reason
+            error.kind === "keyGeneration" ? "Missing publicKey" : error.reason
           )
         );
         return;

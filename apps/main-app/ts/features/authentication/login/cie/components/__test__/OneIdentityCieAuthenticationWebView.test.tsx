@@ -195,7 +195,8 @@ describe("OneIdentityCieAuthenticationWebView", () => {
           status: "failure",
           failure: {
             kind: "keyGeneration",
-            details: { reason: "Key generation failed" }
+            details: { description: "Key generation failed" },
+            reason: "Unable to generate ephemeral public key"
           }
         }
       });
@@ -367,7 +368,8 @@ describe("OneIdentityCieAuthenticationWebView", () => {
           status: "failure",
           failure: {
             kind: "keyGeneration",
-            details: { reason: "Key generation failed" }
+            details: { description: "Key generation failed" },
+            reason: "Unable to generate ephemeral public key"
           }
         }
       });
@@ -390,7 +392,8 @@ describe("OneIdentityCieAuthenticationWebView", () => {
           status: "failure",
           failure: {
             kind: "keyGeneration",
-            details: { reason: "Key generation failed" }
+            details: { description: "Key generation failed" },
+            reason: "Unable to generate ephemeral public key"
           }
         }
       });
@@ -454,10 +457,8 @@ describe("OneIdentityCieAuthenticationWebView", () => {
       ).mock.calls[0][0];
       const failure: LoginFailure = {
         kind: "reserve",
-        details: {
-          reason: "Unexpected HTTP status 500",
-          url: "https://example.com/api/auth/v1/reserve"
-        }
+        details: { url: "https://example.com/api/auth/v1/reserve" },
+        reason: "Unexpected HTTP status 500"
       };
 
       act(() => onFailure(failure));
@@ -510,7 +511,10 @@ describe("OneIdentityCieAuthenticationWebView", () => {
 
         fireEvent(getByTestId("cie-authentication-webview"), event, eventData);
 
-        expect(mockUseDebugInfo).toHaveBeenLastCalledWith(expectedFailure);
+        expect(mockUseDebugInfo).toHaveBeenLastCalledWith({
+          ...expectedFailure,
+          reason: expectedReason
+        });
         expect(utilsAnalytics.trackLoginError).toHaveBeenCalledTimes(1);
         expect(utilsAnalytics.trackLoginError).toHaveBeenCalledWith(
           "cie",
@@ -573,7 +577,10 @@ describe("OneIdentityCieAuthenticationWebView", () => {
           nativeEvent
         });
 
-        expect(mockUseDebugInfo).toHaveBeenLastCalledWith(expectedFailure);
+        expect(mockUseDebugInfo).toHaveBeenLastCalledWith({
+          ...expectedFailure,
+          reason: expectedReason
+        });
         expect(utilsAnalytics.trackLoginError).toHaveBeenCalledTimes(1);
         expect(utilsAnalytics.trackLoginError).toHaveBeenCalledWith(
           "cie",

@@ -132,7 +132,8 @@ describe("ActiveSessionCieIdLoginScreen", () => {
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
       authErrorReplaceAction({
         kind: "loginErrorPage",
-        details: { errorCode: "invalid_cf" }
+        details: { errorCode: "invalid_cf" },
+        reason: expect.any(String)
       })
     );
     expect(mockReplace).not.toHaveBeenCalledWith(
@@ -219,7 +220,8 @@ describe("ActiveSessionCieIdLoginScreen", () => {
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
       authErrorReplaceAction({
         kind: "cieIdApp",
-        details: { errorMessage: message }
+        details: { errorMessage: message },
+        reason: expect.any(String)
       })
     );
     expect(mockReplace).not.toHaveBeenCalledWith(

@@ -19,10 +19,7 @@ import { loginFailure, loginSuccess } from "../../../common/store/actions";
 import { AUTH_LEVELS, LOGIN_TYPES } from "../../../common/utils";
 import { AUTH_ERRORS } from "../../../common/utils/authError";
 import { LoginType } from "../../../common/utils/index";
-import {
-  getLoginFailureReason,
-  LoginFailure
-} from "../../../common/utils/loginFailure";
+import { LoginFailure } from "../../../common/utils/loginFailure";
 
 type OneIdentityCieAuthorizationWebViewProps = {
   authorizationUrl: string;
@@ -103,7 +100,7 @@ const OneIdentityCieAuthorizationWebViewContent = ({
 
       dispatch(
         loginFailure({
-          error: new Error(getLoginFailureReason(failure)),
+          error: new Error(failure.reason),
           idp: "cie" as keyof IdpData
         })
       );

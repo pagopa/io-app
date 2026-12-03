@@ -14,7 +14,12 @@ import { safeUrlParse } from "../../../../utils/url";
 export type CieSdkEvent = "Function not supported" | CieEvent["event"];
 
 export type LoginFailure = {
-  [K in LoginFailureKind]: { details: LoginFailureDetailsMap[K]; kind: K };
+  [K in LoginFailureKind]: {
+    details: LoginFailureDetailsMap[K];
+    kind: K;
+    /** The reason sent to Mixpanel, written by the source of the failure. */
+    reason: string;
+  };
 }[LoginFailureKind];
 
 /** The failures of the given kinds, for a source that produces only those. */
@@ -25,72 +30,29 @@ export type LoginFailureOf<K extends LoginFailureKind> = Extract<
 
 export const getWebViewFailure = ({
   nativeEvent
-}: WebViewErrorEvent | WebViewHttpErrorEvent): LoginFailure =>
-  "statusCode" in nativeEvent
-    ? {
-        kind: "webViewHttp",
-        details: {
-          description: nativeEvent.description,
-          statusCode: nativeEvent.statusCode,
-          url: nativeEvent.url
-        }
-      }
-    : {
-        kind: "webViewNative",
-        details: {
-          code: nativeEvent.code,
-          description: nativeEvent.description,
-          domain: nativeEvent.domain,
-          url: nativeEvent.url
-        }
-      };
-
-/**
- * The `reason` of a login failure, as sent to Mixpanel. It never holds a URL,
- * which may have a query string: at most the host of a WebView page.
- */
-export const getLoginFailureReason = (failure: LoginFailure): string => {
-  switch (failure.kind) {
-    case "assertionRefVerification":
-    case "idpList":
-    case "nativeRedirects":
-    case "reserve":
-      return failure.details.reason;
-    case "cancelled":
-      return "Login cancelled by the user";
-    case "cieCard":
-      return `cie card failure (${failure.details.event})`;
-    case "cieErrorPage":
-      return failure.details.title;
-    case "cieIdApp":
-      return describeCodeAndMessage("CieID app failure", failure.details);
-    case "cieIdUrlNotAllowed":
-      return "cieid url not allowed";
-    case "idpAppNotOpened":
-      return failure.details.code
-        ? `idp app not opened (${failure.details.code})`
-        : "idp app not opened";
-    case "keyGeneration":
-      return "Unable to generate ephemeral public key";
-    case "loginErrorPage":
-      return describeCodeAndMessage("login failure", failure.details);
-    case "webViewHttp": {
-      const { description, statusCode, url } = failure.details;
-      return withHost(
+}: WebViewErrorEvent | WebViewHttpErrorEvent): LoginFailure => {
+  if ("statusCode" in nativeEvent) {
+    const { description, statusCode, url } = nativeEvent;
+    return {
+      kind: "webViewHttp",
+      details: { description, statusCode, url },
+      reason: withHost(
         description
           ? `WebView HTTP error ${statusCode} (${description})`
           : `WebView HTTP error ${statusCode}`,
         url
-      );
-    }
-    case "webViewNative": {
-      const { code, domain, url } = failure.details;
-      return withHost(
-        domain ? `WebView error ${code} (${domain})` : `WebView error ${code}`,
-        url
-      );
-    }
+      )
+    };
   }
+  const { code, description, domain, url } = nativeEvent;
+  return {
+    kind: "webViewNative",
+    details: { code, description, domain, url },
+    reason: withHost(
+      domain ? `WebView error ${code} (${domain})` : `WebView error ${code}`,
+      url
+    )
+  };
 };
 
 /** Appends the host of the page, which tells the IdP from the IO backend. */
@@ -100,22 +62,6 @@ const withHost = (reason: string, url: string): string => {
     () => ""
   );
   return host ? `${reason} on ${host}` : reason;
-};
-
-const describeCodeAndMessage = (
-  prefix: string,
-  { errorCode, errorMessage }: { errorCode?: string; errorMessage?: string }
-): string => {
-  if (errorCode && errorMessage) {
-    return `${prefix} with code (${errorCode}) and message (${errorMessage})`;
-  }
-  if (errorCode) {
-    return `${prefix} with code (${errorCode})`;
-  }
-  if (errorMessage) {
-    return `${prefix} with message (${errorMessage})`;
-  }
-  return `${prefix} with no code or message`;
 };
 
 /**
@@ -135,7 +81,7 @@ export const getErrorCodeOrMessage = (
 
 type LoginFailureDetailsMap = {
   /** The Lollipop check of the `SAMLRequest` failed. */
-  assertionRefVerification: { reason: string; url: string };
+  assertionRefVerification: { url: string };
   /** The user cancelled the login while it was loading (CieID). */
   cancelled: Record<string, never>;
   /** The CIE SDK reported an event that halts the card reading (CIE + PIN). */
@@ -162,9 +108,15 @@ type LoginFailureDetailsMap = {
     url: string;
   };
   /** The IdP list could not be loaded. */
-  idpList: { reason: string; url: string };
+  idpList: { url: string };
   /** The ephemeral Lollipop key could not be generated. */
-  keyGeneration: { reason: string };
+  keyGeneration: {
+    /**
+     * The message of the crypto error, already tracked by
+     * `regenerateEphemeralKey`.
+     */
+    description: string;
+  };
   /**
    * The Session Manager ended the flow without a token: on its `error.html`
    * page, or on `profile.html` without a token (no code or message).
@@ -175,7 +127,6 @@ type LoginFailureDetailsMap = {
   };
   /** Following the `/authorize` redirects natively, outside the WebView, failed. */
   nativeRedirects: {
-    reason: string;
     /**
      * The `/authorize` URL the redirects started from, or the last redirect
      * when it has no `SAMLRequest`.
@@ -183,7 +134,7 @@ type LoginFailureDetailsMap = {
     url: string;
   };
   /** The `/reserve` request failed. */
-  reserve: { reason: string; url: string };
+  reserve: { url: string };
   /** A page of the flow answered with an HTTP error. */
   webViewHttp: {
     /** The HTTP reason phrase (e.g. "Forbidden"): empty on iOS. */

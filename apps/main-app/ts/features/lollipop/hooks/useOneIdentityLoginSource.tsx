@@ -276,7 +276,8 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
             trackLollipopIdpLoginFailure(reason);
             handleFailure({
               kind: "assertionRefVerification",
-              details: { reason, url }
+              details: { url },
+              reason
             });
           }
         );
@@ -312,7 +313,8 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
     if (keyResult.isErr()) {
       handleFailure({
         kind: "keyGeneration",
-        details: { reason: keyResult.error }
+        details: { description: keyResult.error },
+        reason: "Unable to generate ephemeral public key"
       });
       return;
     }
@@ -345,7 +347,8 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
       abortControllerRef.current = null;
       handleFailure({
         kind: "reserve",
-        details: { reason: result.error, url: reserveUrl }
+        details: { url: reserveUrl },
+        reason: result.error
       });
       return;
     }

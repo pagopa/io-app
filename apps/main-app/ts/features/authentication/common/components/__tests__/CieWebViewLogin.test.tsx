@@ -110,7 +110,8 @@ describe("CieWebViewLogin", () => {
         code: nativeEvent.code,
         description: nativeEvent.description,
         url: nativeEvent.url
-      }
+      },
+      reason: "WebView error -2 on example.com"
     });
   });
 
@@ -128,7 +129,8 @@ describe("CieWebViewLogin", () => {
 
     expect(onFailure).toHaveBeenCalledWith({
       kind: "webViewHttp",
-      details: { statusCode: nativeEvent.statusCode, url: nativeEvent.url }
+      details: { statusCode: nativeEvent.statusCode, url: nativeEvent.url },
+      reason: "WebView HTTP error 500 on example.com"
     });
   });
 
@@ -163,7 +165,8 @@ describe("CieWebViewLogin", () => {
 
     expect(onFailure).toHaveBeenCalledWith({
       kind: "loginErrorPage",
-      details: { errorCode: "19", errorMessage: "annullato" }
+      details: { errorCode: "19", errorMessage: "annullato" },
+      reason: "login failure with code (19) and message (annullato)"
     });
   });
 

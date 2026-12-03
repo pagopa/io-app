@@ -212,7 +212,8 @@ describe("CieIdWebViewLogin", () => {
           status: "failure",
           failure: {
             kind: "keyGeneration",
-            details: { reason: "Key generation failed" }
+            details: { description: "Key generation failed" },
+            reason: "Unable to generate ephemeral public key"
           }
         }
       });
@@ -283,10 +284,8 @@ describe("CieIdWebViewLogin", () => {
       ).mock.calls[0][0];
       const failure: LoginFailure = {
         kind: "reserve",
-        details: {
-          reason: "Unexpected HTTP status 500",
-          url: "https://example.com/api/auth/v1/reserve"
-        }
+        details: { url: "https://example.com/api/auth/v1/reserve" },
+        reason: "Unexpected HTTP status 500"
       };
 
       onLoginSourceFailure(failure);
@@ -317,7 +316,8 @@ describe("CieIdWebViewLogin", () => {
           code: nativeEvent.code,
           description: nativeEvent.description,
           url: nativeEvent.url
-        }
+        },
+        reason: "WebView error -2 on example.com"
       });
     });
 
@@ -339,7 +339,8 @@ describe("CieIdWebViewLogin", () => {
 
       expect(onFailure).toHaveBeenCalledWith({
         kind: "webViewHttp",
-        details: { statusCode: nativeEvent.statusCode, url: nativeEvent.url }
+        details: { statusCode: nativeEvent.statusCode, url: nativeEvent.url },
+        reason: "WebView HTTP error 500 on example.com"
       });
     });
   });
@@ -432,7 +433,8 @@ describe("CieIdWebViewLogin", () => {
 
       expect(onFailure).toHaveBeenCalledWith({
         kind: "loginErrorPage",
-        details: { errorCode: "19", errorMessage: "annullato" }
+        details: { errorCode: "19", errorMessage: "annullato" },
+        reason: "login failure with code (19) and message (annullato)"
       });
     });
   });
@@ -459,7 +461,8 @@ describe("CieIdWebViewLogin", () => {
 
       expect(onFailure).toHaveBeenCalledWith({
         kind: "cieIdUrlNotAllowed",
-        details: { url: "https://not-allowed.example.com/callback" }
+        details: { url: "https://not-allowed.example.com/callback" },
+        reason: "cieid url not allowed"
       });
     });
 
@@ -477,7 +480,8 @@ describe("CieIdWebViewLogin", () => {
       ).mock.calls[0][0];
       const failure: LoginFailure = {
         kind: "cieIdApp",
-        details: { errorCode: "GENERIC_ERROR" }
+        details: { errorCode: "GENERIC_ERROR" },
+        reason: "a reason"
       };
 
       onCieIdAppFailure(failure);
@@ -504,7 +508,8 @@ describe("CieIdWebViewLogin", () => {
 
       expect(onFailure).toHaveBeenCalledWith({
         kind: "cancelled",
-        details: {}
+        details: {},
+        reason: "Login cancelled by the user"
       });
     });
   });

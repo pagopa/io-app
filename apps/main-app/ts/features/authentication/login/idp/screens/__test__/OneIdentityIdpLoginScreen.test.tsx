@@ -146,7 +146,9 @@ describe("OneIdentityIdpLoginScreen", () => {
 
     expect(mockDispatch).toHaveBeenCalledWith(
       loginFailure({
-        error: new Error("login failure with code (err-code)"),
+        error: new Error(
+          "login failure with code (err-code) and message (n/a)"
+        ),
         idp: mockIdp.id as keyof IdpData
       })
     );
@@ -156,7 +158,11 @@ describe("OneIdentityIdpLoginScreen", () => {
       {
         authMethod: "SPID",
         authLevel: AUTH_LEVELS.L2,
-        failure: { kind: "loginErrorPage", details: { errorCode: "err-code" } },
+        failure: {
+          kind: "loginErrorPage",
+          details: { errorCode: "err-code" },
+          reason: "login failure with code (err-code) and message (n/a)"
+        },
         idp: mockIdp.id
       }
     );
@@ -180,7 +186,8 @@ describe("OneIdentityIdpLoginScreen", () => {
         authLevel: AUTH_LEVELS.L2,
         failure: {
           kind: "webViewHttp",
-          details: { statusCode: 403, url: `${apiUrlPrefix}/some-path` }
+          details: { statusCode: 403, url: `${apiUrlPrefix}/some-path` },
+          reason: "WebView HTTP error 403 on api-app.io.pagopa.it"
         },
         idp: mockIdp.id
       }
@@ -219,7 +226,8 @@ describe("OneIdentityIdpLoginScreen", () => {
         authLevel: AUTH_LEVELS.L2,
         failure: {
           kind: "webViewHttp",
-          details: { statusCode: 500, url: `${apiUrlPrefix}/some-path` }
+          details: { statusCode: 500, url: `${apiUrlPrefix}/some-path` },
+          reason: "WebView HTTP error 500 on api-app.io.pagopa.it"
         },
         idp: mockIdp.id
       }
@@ -233,10 +241,8 @@ describe("OneIdentityIdpLoginScreen", () => {
     ).mock.calls[0][0];
     const failure: LoginFailure = {
       kind: "reserve",
-      details: {
-        reason: "Unexpected HTTP status 500",
-        url: "https://example.com/api/auth/v1/reserve"
-      }
+      details: { url: "https://example.com/api/auth/v1/reserve" },
+      reason: "Unexpected HTTP status 500"
     };
 
     onFailure(failure);
@@ -281,7 +287,8 @@ describe("OneIdentityIdpLoginScreen", () => {
             code: -2,
             description: "net::ERR_INTERNET_DISCONNECTED",
             url: "https://example.com/authorize"
-          }
+          },
+          reason: "WebView error -2 on example.com"
         },
         idp: mockIdp.id
       }

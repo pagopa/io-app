@@ -80,10 +80,8 @@ describe("OneIdentityIdpSelectionScreen", () => {
         status: "failure",
         failure: {
           kind: "idpList",
-          details: {
-            reason: "network error",
-            url: "https://example.com/idps.json"
-          }
+          details: { url: "https://example.com/idps.json" },
+          reason: "network error"
         }
       }
     });
@@ -99,10 +97,8 @@ describe("OneIdentityIdpSelectionScreen", () => {
   it("should forward the failure to useDebugInfo when the fetch fails", () => {
     const failure: LoginFailure = {
       kind: "idpList",
-      details: {
-        reason: "IDP_LIST_FETCH_ERROR",
-        url: "https://example.com/idps.json"
-      }
+      details: { url: "https://example.com/idps.json" },
+      reason: "IDP_LIST_FETCH_ERROR"
     };
     mockUseGetIdps.mockReturnValue({ state: { status: "failure", failure } });
 

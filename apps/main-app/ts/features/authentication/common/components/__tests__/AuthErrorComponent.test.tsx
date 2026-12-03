@@ -12,7 +12,8 @@ import AuthErrorComponent, {
 
 const backendFailure = (errorCode: string): LoginFailure => ({
   kind: "loginErrorPage",
-  details: { errorCode }
+  details: { errorCode },
+  reason: "a reason"
 });
 
 describe("AuthErrorComponent", () => {
@@ -163,14 +164,16 @@ describe("AuthErrorComponent", () => {
       name: "the code of a CieID app failure",
       failure: {
         kind: "cieIdApp",
-        details: { errorCode: "CIEID_OPERATION_CANCEL" }
+        details: { errorCode: "CIEID_OPERATION_CANCEL" },
+        reason: "a reason"
       }
     },
     {
       name: "the message of a CieID app failure",
       failure: {
         kind: "cieIdApp",
-        details: { errorMessage: "Operazione_annullata_dall'utente" }
+        details: { errorMessage: "Operazione_annullata_dall'utente" },
+        reason: "a reason"
       }
     }
   ])("renders the cancelled login content for $name", ({ failure }) => {
@@ -191,7 +194,8 @@ describe("AuthErrorComponent", () => {
       authLevel: "L2",
       failure: {
         kind: "webViewHttp",
-        details: { description: "", statusCode: 500, url: "https://x" }
+        details: { description: "", statusCode: 500, url: "https://x" },
+        reason: "a reason"
       },
       onRetry: jest.fn(),
       onCancel: jest.fn()

@@ -127,7 +127,9 @@ describe("OneIdentityCieIdLoginScreen", () => {
 
     expect(mockDispatch).toHaveBeenCalledWith(
       loginFailure({
-        error: new Error("login failure with code (err-code)"),
+        error: new Error(
+          "login failure with code (err-code) and message (n/a)"
+        ),
         idp: "cieid"
       })
     );
@@ -140,7 +142,8 @@ describe("OneIdentityCieIdLoginScreen", () => {
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
       authErrorReplaceAction({
         kind: "loginErrorPage",
-        details: { errorCode: "err-code" }
+        details: { errorCode: "err-code" },
+        reason: "login failure with code (err-code) and message (n/a)"
       })
     );
     expect(mockReplace).not.toHaveBeenCalled();
@@ -180,7 +183,8 @@ describe("OneIdentityCieIdLoginScreen", () => {
             code: -2,
             description: "net::ERR_INTERNET_DISCONNECTED",
             url: "https://example.com/authorize"
-          }
+          },
+          reason: "WebView error -2 on example.com"
         }
       })
     );

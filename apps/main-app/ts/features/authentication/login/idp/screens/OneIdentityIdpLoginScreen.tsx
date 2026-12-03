@@ -21,10 +21,7 @@ import {
   loggedOutWithIdpAuthSelector
 } from "../../../common/store/selectors";
 import { AUTH_LEVELS, isForbiddenOutsideIoApi } from "../../../common/utils";
-import {
-  getLoginFailureReason,
-  LoginFailure
-} from "../../../common/utils/loginFailure";
+import { LoginFailure } from "../../../common/utils/loginFailure";
 
 export const OneIdentityIdpLoginScreen = () => {
   const loggedInAuth = useIOSelector(loggedInAuthSelector);
@@ -87,7 +84,7 @@ const OneIdentityIdpLoginScreenContent = ({
     (failure: LoginFailure) => {
       dispatch(
         loginFailure({
-          error: new Error(getLoginFailureReason(failure)),
+          error: new Error(failure.reason),
           idp: idp.id as keyof IdpData
         })
       );

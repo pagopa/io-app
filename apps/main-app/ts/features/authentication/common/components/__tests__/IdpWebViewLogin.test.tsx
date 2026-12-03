@@ -233,7 +233,8 @@ describe("IdpWebViewLogin", () => {
           status: "failure",
           failure: {
             kind: "keyGeneration",
-            details: { reason: "Key generation failed" }
+            details: { description: "Key generation failed" },
+            reason: "Unable to generate ephemeral public key"
           }
         }
       });
@@ -304,10 +305,8 @@ describe("IdpWebViewLogin", () => {
       ).mock.calls[0][0];
       const failure: LoginFailure = {
         kind: "reserve",
-        details: {
-          reason: "Unexpected HTTP status 500",
-          url: "https://example.com/api/auth/v1/reserve"
-        }
+        details: { url: "https://example.com/api/auth/v1/reserve" },
+        reason: "Unexpected HTTP status 500"
       };
 
       onLoginSourceFailure(failure);
@@ -338,7 +337,8 @@ describe("IdpWebViewLogin", () => {
           code: nativeEvent.code,
           description: nativeEvent.description,
           url: nativeEvent.url
-        }
+        },
+        reason: "WebView error -2 on example.com"
       });
       expect(analyticsUtils.trackLoginError).toHaveBeenCalledWith(mockIdp.id, {
         nativeEvent
@@ -366,7 +366,8 @@ describe("IdpWebViewLogin", () => {
         details: {
           statusCode: nativeEvent.statusCode,
           url: nativeEvent.url
-        }
+        },
+        reason: "WebView HTTP error 500 on example.com"
       });
       expect(analyticsUtils.trackLoginError).toHaveBeenCalledWith(mockIdp.id, {
         nativeEvent
@@ -463,7 +464,8 @@ describe("IdpWebViewLogin", () => {
 
       expect(onFailure).toHaveBeenCalledWith({
         kind: "loginErrorPage",
-        details: { errorCode: "19", errorMessage: "annullato" }
+        details: { errorCode: "19", errorMessage: "annullato" },
+        reason: "login failure with code (19) and message (annullato)"
       });
       expect(supportAssistance.handleSendAssistanceLog).toHaveBeenCalledWith(
         expect.anything(),

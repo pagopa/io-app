@@ -88,7 +88,8 @@ describe("OneIdentityCieCardReader", () => {
         status: "failure",
         failure: {
           kind: "cieCard",
-          details: { attemptsLeft: 0, event: "AUTHENTICATION_ERROR" }
+          details: { attemptsLeft: 0, event: "AUTHENTICATION_ERROR" },
+          reason: "a reason"
         }
       }
     });
@@ -105,7 +106,8 @@ describe("OneIdentityCieCardReader", () => {
     const failureElement = getByTestId("mock-failure");
     expect(failureElement.props.failure).toEqual({
       kind: "cieCard",
-      details: { attemptsLeft: 0, event: "AUTHENTICATION_ERROR" }
+      details: { attemptsLeft: 0, event: "AUTHENTICATION_ERROR" },
+      reason: "a reason"
     });
 
     expect(queryByTestId("mock-progress")).toBeNull();

@@ -136,7 +136,8 @@ describe("CieRequestAuthenticationOverlay", () => {
       name: "the legacy string for a key generation failure",
       failure: {
         kind: "keyGeneration",
-        details: { reason: "Key generation failed" }
+        details: { description: "Key generation failed" },
+        reason: "Unable to generate ephemeral public key"
       },
       expected: "Missing publicKey"
     },
@@ -144,7 +145,8 @@ describe("CieRequestAuthenticationOverlay", () => {
       name: "the reason of a native redirects failure",
       failure: {
         kind: "nativeRedirects",
-        details: { reason: "Missing Redirects", url: "https://mock-url.com" }
+        details: { url: "https://mock-url.com" },
+        reason: "Missing Redirects"
       },
       expected: "Missing Redirects"
     },
@@ -152,10 +154,8 @@ describe("CieRequestAuthenticationOverlay", () => {
       name: "the reason of an assertion ref verification failure",
       failure: {
         kind: "assertionRefVerification",
-        details: {
-          reason: "Mismatch between local and remote ID parameter content",
-          url: "https://mock-url.com"
-        }
+        details: { url: "https://mock-url.com" },
+        reason: "Mismatch between local and remote ID parameter content"
       },
       expected: "Mismatch between local and remote ID parameter content"
     }

@@ -226,7 +226,8 @@ describe("useCieManager", () => {
         status: "failure",
         failure: {
           kind: "cieCard",
-          details: { attemptsLeft: 0, event: failureEvent }
+          details: { attemptsLeft: 0, event: failureEvent },
+          reason: expect.any(String)
         }
       });
       expect(mockedTrackLoginCieCardReadingError).toHaveBeenCalled();

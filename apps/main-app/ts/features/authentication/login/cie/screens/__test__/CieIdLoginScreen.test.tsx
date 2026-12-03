@@ -215,7 +215,8 @@ describe(CieIdLoginScreen, () => {
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
       authErrorReplaceAction({
         kind: "loginErrorPage",
-        details: { errorCode: "generic" }
+        details: { errorCode: "generic" },
+        reason: expect.any(String)
       })
     );
     expect(mockReplace).not.toHaveBeenCalled();
@@ -267,7 +268,11 @@ describe(CieIdLoginScreen, () => {
       loginFailure({ idp: "cieid", error: expect.any(Error) })
     );
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
-      authErrorReplaceAction({ kind: "loginErrorPage", details: {} })
+      authErrorReplaceAction({
+        kind: "loginErrorPage",
+        details: {},
+        reason: expect.any(String)
+      })
     );
     expect(mockReplace).not.toHaveBeenCalled();
   });
@@ -300,7 +305,11 @@ describe(CieIdLoginScreen, () => {
 
     renderComponent();
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
-      authErrorReplaceAction({ kind: "cieIdApp", details: {} })
+      authErrorReplaceAction({
+        kind: "cieIdApp",
+        details: {},
+        reason: expect.any(String)
+      })
     );
     expect(mockReplace).not.toHaveBeenCalled();
   });

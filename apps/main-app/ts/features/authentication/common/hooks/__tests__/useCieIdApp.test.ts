@@ -96,7 +96,8 @@ describe("useCieIdApp", () => {
 
       expect(onFailure).toHaveBeenCalledWith({
         kind: "cieIdApp",
-        details: { errorMessage: "generic_error" }
+        details: { errorMessage: "generic_error" },
+        reason: "CieID app failure with message (generic_error)"
       });
       expect(onSuccess).not.toHaveBeenCalled();
     });
@@ -181,7 +182,8 @@ describe("useCieIdApp", () => {
 
       expect(onFailure).toHaveBeenCalledWith({
         kind: "cieIdApp",
-        details: { errorCode: "GENERIC_ERROR" }
+        details: { errorCode: "GENERIC_ERROR" },
+        reason: "CieID app failure with code (GENERIC_ERROR)"
       });
       expect(onSuccess).not.toHaveBeenCalled();
     });
@@ -227,16 +229,18 @@ describe("useCieIdApp", () => {
         rejection: Object.assign(new Error("Unable to open URL"), {
           code: "EUNSPECIFIED"
         }),
-        expectedCode: "EUNSPECIFIED"
+        expectedCode: "EUNSPECIFIED",
+        expectedReason: "idp app not opened with code (EUNSPECIFIED)"
       },
       {
         name: "without a code when the rejection has none",
         rejection: new Error("Unable to open URL"),
-        expectedCode: undefined
+        expectedCode: undefined,
+        expectedReason: "idp app not opened with code (n/a)"
       }
     ])(
       "should call onFailure $name when Linking.openURL rejects",
-      async ({ expectedCode, rejection }) => {
+      async ({ expectedCode, expectedReason, rejection }) => {
         jest.spyOn(Linking, "openURL").mockRejectedValue(rejection);
 
         const { result } = renderHook(() =>
@@ -251,7 +255,8 @@ describe("useCieIdApp", () => {
             details: {
               code: expectedCode,
               url: "CIEID://https://example.com/auth&sourceApp=iologincie"
-            }
+            },
+            reason: expectedReason
           });
         });
       }

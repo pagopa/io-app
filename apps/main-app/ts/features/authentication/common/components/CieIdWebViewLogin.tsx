@@ -61,7 +61,11 @@ export const CieIdWebViewLogin = memo(
           store.getState()
         );
         if (!isAllowedUrl(url, allowedCieOrigins)) {
-          onFailure({ kind: "cieIdUrlNotAllowed", details: { url } });
+          onFailure({
+            kind: "cieIdUrlNotAllowed",
+            details: { url },
+            reason: "cieid url not allowed"
+          });
           return;
         }
         setAuthenticatedUrl(url);
@@ -127,7 +131,11 @@ export const CieIdWebViewLogin = memo(
     );
 
     const handleCancel = useCallback(() => {
-      onFailure({ kind: "cancelled", details: {} });
+      onFailure({
+        kind: "cancelled",
+        details: {},
+        reason: "Login cancelled by the user"
+      });
     }, [onFailure]);
 
     if (loginSourceState.status === "failure") {

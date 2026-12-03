@@ -59,7 +59,13 @@ describe("followNativeRedirectsAndVerifySaml", () => {
       publicKey
     );
 
-    expect(result).toEqual(err({ kind: "nativeRedirects", details: expected }));
+    expect(result).toEqual(
+      err({
+        kind: "nativeRedirects",
+        details: { url: expected.url },
+        reason: expected.reason
+      })
+    );
   });
 
   it("returns the native failure reason with the starting URL", async () => {
@@ -76,10 +82,8 @@ describe("followNativeRedirectsAndVerifySaml", () => {
     expect(result).toEqual(
       err({
         kind: "nativeRedirects",
-        details: {
-          reason: expect.stringContaining("Native redirect failed"),
-          url: authorizeUrl
-        }
+        details: { url: authorizeUrl },
+        reason: expect.stringContaining("Native redirect failed")
       })
     );
   });

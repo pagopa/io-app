@@ -29,7 +29,8 @@ describe("useCieIdWebViewLoginNavigation", () => {
   const authLevel = AUTH_LEVELS.L2;
   const failure: LoginFailure = {
     kind: "loginErrorPage",
-    details: { errorCode: "err-code" }
+    details: { errorCode: "err-code" },
+    reason: "a reason"
   };
 
   beforeEach(() => {

@@ -169,7 +169,8 @@ export const onLoginUriChanged =
           const { errorCode, errorMessage } = loginResult;
           onFailure({
             kind: "loginErrorPage",
-            details: { errorCode, errorMessage }
+            details: { errorCode, errorMessage },
+            reason: `login failure with code (${errorCode || "n/a"}) and message (${errorMessage || "n/a"})`
           });
         }
       }

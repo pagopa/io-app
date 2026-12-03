@@ -22,7 +22,6 @@ import {
 } from "../../../common/utils";
 import {
   getErrorCodeOrMessage,
-  getLoginFailureReason,
   LoginFailure
 } from "../../../common/utils/loginFailure";
 import {
@@ -97,7 +96,7 @@ const OneIdentityCieIdLoginScreenContent = () => {
 
       dispatch(
         loginFailure({
-          error: new Error(getLoginFailureReason(failure)),
+          error: new Error(failure.reason),
           idp: "cieid"
         })
       );

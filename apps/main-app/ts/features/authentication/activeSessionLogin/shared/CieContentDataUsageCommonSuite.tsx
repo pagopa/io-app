@@ -71,7 +71,8 @@ export const runConsentScreenSuite = (cfg: ConsentSuiteConfig) => {
               description: "The Internet connection appears to be offline.",
               domain: "NSURLErrorDomain",
               url: "https://example.com/consent"
-            }
+            },
+            reason: expect.any(String)
           },
           authMethod: "CIE",
           authLevel: AUTH_LEVELS.L3

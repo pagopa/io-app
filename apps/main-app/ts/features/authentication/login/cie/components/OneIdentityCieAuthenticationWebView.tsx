@@ -30,7 +30,6 @@ import {
 import { defaultUserAgent } from "../../../common/utils/cie";
 import { LoginType } from "../../../common/utils/index";
 import {
-  getLoginFailureReason,
   getWebViewFailure,
   LoginFailure
 } from "../../../common/utils/loginFailure";
@@ -94,7 +93,7 @@ export const OneIdentityCieAuthenticationWebView = ({
   const handleFailure = useCallback((failure: LoginFailure) => {
     setWebViewState({ status: "failure", failure });
 
-    trackLoginError("cie", new Error(getLoginFailureReason(failure)));
+    trackLoginError("cie", new Error(failure.reason));
   }, []);
 
   const {
@@ -117,7 +116,11 @@ export const OneIdentityCieAuthenticationWebView = ({
     const { title, url } = event.nativeEvent;
 
     if (isErrorPage(title)) {
-      handleFailure({ kind: "cieErrorPage", details: { title, url } });
+      handleFailure({
+        kind: "cieErrorPage",
+        details: { title, url },
+        reason: title
+      });
       return;
     }
   };

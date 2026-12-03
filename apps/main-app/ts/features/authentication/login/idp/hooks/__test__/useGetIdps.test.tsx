@@ -165,7 +165,8 @@ describe("useGetIdps", () => {
       status: "failure",
       failure: {
         kind: "idpList",
-        details: { reason: "Unexpected HTTP status 500", url: MOCK_IDPS_URL }
+        details: { url: MOCK_IDPS_URL },
+        reason: "Unexpected HTTP status 500"
       }
     });
   });
@@ -186,7 +187,8 @@ describe("useGetIdps", () => {
       status: "failure",
       failure: {
         kind: "idpList",
-        details: { reason: "Network Error", url: MOCK_IDPS_URL }
+        details: { url: MOCK_IDPS_URL },
+        reason: "Network Error"
       }
     });
   });
@@ -208,10 +210,8 @@ describe("useGetIdps", () => {
       status: "failure",
       failure: {
         kind: "idpList",
-        details: {
-          reason: expect.stringContaining("Invalid input"),
-          url: MOCK_IDPS_URL
-        }
+        details: { url: MOCK_IDPS_URL },
+        reason: expect.stringContaining("Invalid input")
       }
     });
   });

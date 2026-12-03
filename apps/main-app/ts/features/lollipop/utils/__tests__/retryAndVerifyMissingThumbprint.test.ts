@@ -35,7 +35,8 @@ describe("Lollipop regenerate key, get redirects and verification", () => {
     expect(result).toEqual(
       err({
         kind: "keyGeneration",
-        details: { reason: "Key generation failed" }
+        details: { description: "Key generation failed" },
+        reason: "Unable to generate ephemeral public key"
       })
     );
   });
