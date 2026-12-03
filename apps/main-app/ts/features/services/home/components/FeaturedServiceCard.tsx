@@ -43,7 +43,7 @@ export type FeaturedServiceCardProps = WithTestID<{
 export type FeaturedServiceCardVariant = "default" | "wide";
 
 export const CARD_WIDTH = 210;
-const WIDE_CARD_MIN_HEIGHT = 92;
+const WIDE_CARD_VERTICAL_PADDING = 12;
 const WIDE_LOGO_SIZE = IODimensions.size.avatar.small;
 const WIDE_LOGO_RADIUS = IODimensions.radius.avatar.small;
 
@@ -81,8 +81,8 @@ const styles = StyleSheet.create({
   wideCardContainer: {
     flexDirection: "row",
     alignItems: "center",
-    minHeight: WIDE_CARD_MIN_HEIGHT,
-    padding: IODimensions.padding.card
+    paddingHorizontal: IODimensions.padding.card,
+    paddingVertical: WIDE_CARD_VERTICAL_PADDING
   },
   wideCardContent: {
     flex: 1,
