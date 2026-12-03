@@ -60,7 +60,8 @@ const advance = (ms: number) => act(() => jest.advanceTimersByTime(ms));
 
 describe("CIE card detection", () => {
   beforeEach(() => {
-    jest.useFakeTimers();
+    // React's async act and RNTL cleanup need real microtasks to settle.
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask", "setImmediate"] });
     jest.clearAllMocks();
     jest.replaceProperty(Platform, "OS", "android");
     jest
