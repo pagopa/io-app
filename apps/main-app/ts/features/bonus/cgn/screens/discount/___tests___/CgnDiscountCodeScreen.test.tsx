@@ -244,9 +244,11 @@ describe("CgnDiscountCodeScreen", () => {
     ).not.toMatchObject({ busy: true });
 
     const generateButton = component.getByTestId("generate-button");
-    const actionButtonContainer = generateButton.parent?.parent;
-    expect(actionButtonContainer?.props.onLayout).toBeDefined();
-    fireEvent(actionButtonContainer!, "layout", {
+    const actionButtonContainer = component.getByTestId(
+      "generate-button-container"
+    );
+    expect(actionButtonContainer.props.onLayout).toBeDefined();
+    fireEvent(actionButtonContainer, "layout", {
       nativeEvent: {
         layout: {
           height: 48,
@@ -263,7 +265,9 @@ describe("CgnDiscountCodeScreen", () => {
       busy: true,
       disabled: true
     });
-    expect(loadingButton.parent?.parent?.props.style).toMatchObject({
+    expect(
+      component.getByTestId("generate-button-container").props.style
+    ).toMatchObject({
       width: 200
     });
   });
