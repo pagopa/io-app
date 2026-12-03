@@ -1,3 +1,4 @@
+import { Pictogram } from "@io-app/design-system";
 import { getNfcAntennaPosition } from "@io-app/expo-nfc-antenna-info";
 import { useIsFocused } from "@react-navigation/native";
 import { render } from "@testing-library/react-native";
@@ -155,14 +156,17 @@ describe.each([
       } else {
         expect(getNfcAntennaPosition).not.toHaveBeenCalled();
         expect(UNSAFE_queryByType(GifImage)).toBeNull();
+        expect(UNSAFE_queryByType(Pictogram)).toBeNull();
       }
 
       setState({ state: "reading", progress: 0.5 });
       expect(getByText(reading)).toBeTruthy();
-      expect(getByRole("progressbar").props.accessibilityValue.now).toBe(50);
       if (platform === "ios") {
+        expect(queryByRole("progressbar")).toBeNull();
         expect(UNSAFE_queryByType(GifImage)).toBeNull();
+        expect(UNSAFE_queryByType(Pictogram)).toBeNull();
       } else {
+        expect(getByRole("progressbar").props.accessibilityValue.now).toBe(50);
         expect(
           getByText("Ci siamo quasi, non muovere il telefono o la carta.")
         ).toBeTruthy();

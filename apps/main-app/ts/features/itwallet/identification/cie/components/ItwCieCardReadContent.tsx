@@ -35,7 +35,7 @@ export type ItwCieCardReadContentProps = {
    * @platform Android
    */
   illustration?: ReactNode;
-  pictogram: IOPictograms;
+  pictogram?: IOPictograms;
   primaryAction?: Omit<IOButtonBlockSpecificProps, "variant">;
   progress?: number;
   secondaryAction?: Omit<IOButtonLinkSpecificProps, "variant">;
@@ -197,10 +197,12 @@ const ContentIos = (props: ItwCieCardReadContentProps) => (
           <Title title={props.title} />
           <Subtitle subtitle={props.subtitle} />
         </View>
-        <Pictogram
-          name={props.pictogram}
-          size={IODimensions.size.pictogram.screen}
-        />
+        {props.pictogram && (
+          <Pictogram
+            name={props.pictogram}
+            size={IODimensions.size.pictogram.screen}
+          />
+        )}
       </HStack>
     </VStack>
     <ActionsIos {...props} />
@@ -235,9 +237,11 @@ const ContentAndroid = (props: ItwCieCardReadContentProps) => {
     <IOScrollView centerContent>
       <ContentWrapper>
         <VStack space={24}>
-          <View style={{ alignItems: "center" }}>
-            <Pictogram name={props.pictogram} size={180} />
-          </View>
+          {props.pictogram && (
+            <View style={{ alignItems: "center" }}>
+              <Pictogram name={props.pictogram} size={180} />
+            </View>
+          )}
           <VStack space={8}>
             <Title centered title={props.title} />
             <Subtitle centered subtitle={props.subtitle} />

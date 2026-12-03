@@ -159,7 +159,6 @@ export const ItwCieCardReadProgressContent = (
           illustration={
             <CardReadAnimation phase="searching" position={antennaPosition} />
           }
-          pictogram="nfcScanGreyAndroid"
           secondaryAction={cancelAction}
           subtitle={antennaPosition && searchingSubtitles[antennaPosition]()}
           title={I18n.t(
@@ -173,10 +172,10 @@ export const ItwCieCardReadProgressContent = (
     case "reading": {
       return (
         <ItwCieCardReadContent
+          hiddenProgressBar={platform === "ios"}
           illustration={
             <CardReadAnimation phase="reading" position={antennaPosition} />
           }
-          pictogram="nfcScanAndroid"
           progress={props.progress}
           secondaryAction={cancelAction}
           subtitle={
