@@ -51,7 +51,10 @@ export type CieManagerState =
   | { progress: number; state: "reading" }
   | { state: "success" };
 
-type ReadAttempt = { origin?: string; read: () => Promise<void> };
+type ReadAttempt = {
+  kind: "can" | "pin";
+  read: () => Promise<void>;
+};
 
 type UseCieManager = (params: {
   /**
@@ -93,6 +96,8 @@ export const useCieManager: UseCieManager = ({
   const [state, setState] = useState<CieManagerState>({ state: "idle" });
   const activeAttempt = useRef<null | ReadAttempt>(null);
   const hasResumed = useRef(false);
+  const pinVerificationPending = useRef(false);
+  const pendingCanError = useRef<NfcError["name"] | undefined>(undefined);
   // iOS keeps the NFC sheet open after the timeout, so a card can still be read
   // until the session closes.
   const isCardNotDetected = useRef(false);
@@ -129,7 +134,7 @@ export const useCieManager: UseCieManager = ({
           setState({
             state: "failure",
             failure,
-            origin: attempt.origin
+            origin: attempt.kind === "pin" ? "ITW_CIE_START_READING" : undefined
           });
         }
       }
@@ -137,10 +142,7 @@ export const useCieManager: UseCieManager = ({
     [finishAttempt]
   );
 
-  /**
-   * Silently restarts the reading after the card was lost, giving the user a
-   * limited time to bring the card back before showing the failure.
-   */
+  /** Silently restarts the reading after the card was lost. */
   const resumeAttempt = useCallback(
     async (attempt: ReadAttempt) => {
       hasResumed.current = true;
@@ -200,8 +202,21 @@ export const useCieManager: UseCieManager = ({
    */
   const onEventListener = useCallback(
     (event: NfcEvent) => {
-      if (!activeAttempt.current) {
+      const attempt = activeAttempt.current;
+      if (!attempt) {
         return;
+      }
+      if (attempt.kind === "pin") {
+        // Both SDKs emit VERIFY_PIN before sending it, and read the certificate
+        // only after a successful PIN response.
+        if (event.name === "VERIFY_PIN") {
+          pinVerificationPending.current = true;
+        } else if (
+          event.name ===
+          (Platform.OS === "android" ? "READ_FILE_SM" : "READ_CERTIFICATE")
+        ) {
+          pinVerificationPending.current = false;
+        }
       }
       stopCardDetection();
       isCardNotDetected.current = false;
@@ -237,9 +252,26 @@ export const useCieManager: UseCieManager = ({
         setState({ state: "failure", failure: { name: "CARD_NOT_DETECTED" } });
         return;
       }
-      if (!hasResumed.current && RESUMABLE_ERRORS.includes(error.name)) {
-        void resumeAttempt(attempt);
-        return;
+      if (
+        !hasResumed.current &&
+        !pinVerificationPending.current &&
+        RESUMABLE_ERRORS.includes(error.name)
+      ) {
+        if (Platform.OS !== "android" || attempt.kind !== "can") {
+          void resumeAttempt(attempt);
+          return;
+        }
+
+        // The Android CAN bridge emits the NFC listener error and then the
+        // completion callback's copy. Wait for both before restarting.
+        if (pendingCanError.current === undefined) {
+          pendingCanError.current = error.name;
+          return;
+        }
+        if (pendingCanError.current === error.name) {
+          void resumeAttempt(attempt);
+          return;
+        }
       }
       finishAttempt();
       setState(prev => {
@@ -328,7 +360,7 @@ export const useCieManager: UseCieManager = ({
     [finishAttempt]
   );
 
-  const startAttempt = async (read: () => Promise<void>, origin?: string) => {
+  const startAttempt = async (attempt: ReadAttempt) => {
     if (activeAttempt.current) {
       return;
     }
@@ -337,9 +369,10 @@ export const useCieManager: UseCieManager = ({
       "readingInstructions",
       getCieProgressAlertMessage(0, isScreenReaderEnabled)
     );
-    const attempt = { read, origin };
     activeAttempt.current = attempt;
     hasResumed.current = false;
+    pinVerificationPending.current = false;
+    pendingCanError.current = undefined;
     cardDetection.start();
     await runAttempt(attempt);
   };
@@ -353,10 +386,13 @@ export const useCieManager: UseCieManager = ({
    *   authentication flow.
    */
   const startReading = (pin: string, serviceProviderUrl: string) =>
-    startAttempt(() => {
-      CieManager.setCustomIdpUrl(useUat ? cieUatEndpoint : undefined);
-      return CieManager.startReading(pin, serviceProviderUrl);
-    }, "ITW_CIE_START_READING");
+    startAttempt({
+      kind: "pin",
+      read: () => {
+        CieManager.setCustomIdpUrl(useUat ? cieUatEndpoint : undefined);
+        return CieManager.startReading(pin, serviceProviderUrl);
+      }
+    });
 
   /**
    * Starts the internal authentication and MRTD with PACE reading process with
@@ -366,9 +402,11 @@ export const useCieManager: UseCieManager = ({
    * @param challenge The challenge to be signed with PACE.
    */
   const startInternalAuthAndMRTDReading = (can: string, challenge: string) =>
-    startAttempt(() =>
-      CieManager.startInternalAuthAndMRTDReading(can, challenge, "base64")
-    );
+    startAttempt({
+      kind: "can",
+      read: () =>
+        CieManager.startInternalAuthAndMRTDReading(can, challenge, "base64")
+    });
 
   return {
     state:
