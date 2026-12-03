@@ -113,6 +113,36 @@ describe("CgnFeaturedOpportunities", () => {
     expect(queryByText("Partner 5")).toBeNull();
   });
 
+  it("stretches cards with and without a logo to fill the carousel row", () => {
+    const first = makeOpportunity(1);
+    const second = makeOpportunity(2);
+    const withLogo = {
+      ...second,
+      merchant: {
+        ...second.merchant,
+        imageUrl: "https://example.com/logo.png" as NonEmptyString
+      }
+    };
+    const { getByTestId, getByText } = render(
+      <CgnFeaturedOpportunities
+        hasConfiguredOpportunities
+        isLoading={false}
+        onSelect={jest.fn()}
+        opportunities={[first, withLogo]}
+      />
+    );
+
+    for (const { merchant, discount } of [first, withLogo]) {
+      expect(
+        getByTestId(`cgn-opportunity-${merchant.id}-${discount.id}`)
+      ).toHaveStyle({
+        flexGrow: 1
+      });
+      expect(getByText(merchant.name).props.numberOfLines).toBe(1);
+    }
+    expect(getByTestId("avatar_image")).toHaveStyle({ resizeMode: "cover" });
+  });
+
   it.each([
     {
       name: "uses the opportunity description when available",

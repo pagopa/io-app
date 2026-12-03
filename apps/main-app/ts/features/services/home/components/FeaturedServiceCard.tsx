@@ -3,24 +3,17 @@ import {
   Badge,
   BodySmall,
   H4,
-  H6,
   IoDimensions,
   IoDimensionScale,
   IoSkeleton,
-  IoText,
   TestID,
   VSpacer
 } from "@io-app/design-system";
 import I18n from "i18next";
-import {
-  ImageSourcePropType,
-  StyleSheet,
-  useWindowDimensions,
-  View
-} from "react-native";
+import { StyleSheet, View } from "react-native";
 
+import { CardPressableBase } from "../../../../components/CardPressableBase";
 import { WithTestID } from "../../../../types/WithTestID";
-import { CardPressableBase } from "../../common/components/CardPressableBase";
 import { useServiceCardStyle } from "../hooks/useServiceCardStyle";
 import { logoForService } from "../utils";
 
@@ -28,33 +21,12 @@ export type FeaturedServiceCardProps = WithTestID<{
   accessibilityLabel?: string;
   id: string;
   isNew?: boolean;
-  /** Overrides the default service logo. `null` renders the avatar placeholder */
-  logoUri?: ImageSourcePropType | null;
   name: string;
   onPress?: () => void;
   organizationName?: string;
-  variant?: FeaturedServiceCardVariant;
 }>;
 
-/**
- * - `default`: fixed-width card with the avatar on top
- * - `wide`: full-width card with the image on the trailing side, if any
- */
-export type FeaturedServiceCardVariant = "default" | "wide";
-
 export const CARD_WIDTH = 210;
-const WIDE_CARD_VERTICAL_PADDING = 12;
-const WIDE_LOGO_SIZE = IoDimensions.size.avatar.small;
-const WIDE_LOGO_RADIUS = IoDimensions.radius.avatar.small;
-
-export const useFeaturedServiceCardWidth = (
-  variant: FeaturedServiceCardVariant = "default"
-) => {
-  const { width } = useWindowDimensions();
-  return variant === "wide"
-    ? width - IoDimensions.padding.screen.default * 2
-    : CARD_WIDTH;
-};
 
 /* Space between the `Avatar` and the content below */
 const cardSafeInnerSpace: IoDimensionScale = 16;
@@ -78,16 +50,6 @@ const styles = StyleSheet.create({
     width: "100%",
     marginTop: cardSafeInnerSpace
   },
-  wideCardContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: IoDimensions.padding.card,
-    paddingVertical: WIDE_CARD_VERTICAL_PADDING
-  },
-  wideCardContent: {
-    flex: 1,
-    marginRight: IoDimensions.gap.trailing
-  },
   skeletonSubtitle: {
     marginTop: 10
   }
@@ -99,58 +61,11 @@ const FeaturedServiceCard = ({
   accessibilityLabel,
   isNew,
   id,
-  logoUri,
   name,
-  organizationName,
-  variant = "default"
+  organizationName
 }: FeaturedServiceCardProps) => {
   const { default: defaultThemeStyle, new: newThemeStyle } =
     useServiceCardStyle();
-  const cardWidth = useFeaturedServiceCardWidth(variant);
-
-  if (variant === "wide") {
-    const wideLogo =
-      logoUri !== undefined && logoUri !== null ? (
-        <Avatar imageResizeMode="cover" logoUri={logoUri} size="small" />
-      ) : null;
-    return (
-      <CardPressableBase
-        accessibilityLabel={accessibilityLabel}
-        hapticType="impactMedium"
-        onPress={onPress}
-        testID={`${testID}-pressable`}
-      >
-        <View
-          style={[
-            styles.wideCardContainer,
-            defaultThemeStyle.card,
-            { width: cardWidth }
-          ]}
-          testID={testID}
-        >
-          <View style={styles.wideCardContent}>
-            <H6 color={defaultThemeStyle.foreground.primary} numberOfLines={1}>
-              {name}
-            </H6>
-            {organizationName && (
-              <>
-                <VSpacer size={4} />
-                <IoText
-                  color={defaultThemeStyle.foreground.secondary}
-                  numberOfLines={1}
-                  size={12}
-                >
-                  {organizationName}
-                </IoText>
-              </>
-            )}
-          </View>
-          {wideLogo}
-        </View>
-      </CardPressableBase>
-    );
-  }
-
   return (
     <CardPressableBase
       accessibilityLabel={accessibilityLabel}
@@ -167,14 +82,7 @@ const FeaturedServiceCard = ({
         testID={testID}
       >
         <View style={styles.cardHeader}>
-          <Avatar
-            logoUri={
-              logoUri === undefined
-                ? logoForService(id, "")
-                : (logoUri ?? undefined)
-            }
-            size="medium"
-          />
+          <Avatar logoUri={logoForService(id, "")} size="medium" />
           {isNew && <Badge text={I18n.t("services.new")} variant="cgn" />}
         </View>
         <View style={styles.cardTitle}>
@@ -210,51 +118,8 @@ const FeaturedServiceCard = ({
   );
 };
 
-const FeaturedServiceCardSkeleton = ({
-  testID,
-  variant = "default"
-}: TestID & { variant?: FeaturedServiceCardVariant }) => {
+const FeaturedServiceCardSkeleton = ({ testID }: TestID) => {
   const { default: defaultThemeStyle, skeletonColor } = useServiceCardStyle();
-  const cardWidth = useFeaturedServiceCardWidth(variant);
-
-  if (variant === "wide") {
-    return (
-      <View
-        style={[
-          styles.wideCardContainer,
-          defaultThemeStyle.card,
-          { width: cardWidth }
-        ]}
-        testID={testID && `${testID}-skeleton`}
-      >
-        <View style={styles.wideCardContent}>
-          <IoSkeleton
-            color={skeletonColor}
-            height={16}
-            radius={8}
-            shape="rectangle"
-            width={"70%"}
-          />
-          <View style={styles.skeletonSubtitle}>
-            <IoSkeleton
-              color={skeletonColor}
-              height={8}
-              radius={8}
-              shape="rectangle"
-              width={"100%"}
-            />
-          </View>
-        </View>
-        <IoSkeleton
-          color={skeletonColor}
-          radius={WIDE_LOGO_RADIUS}
-          shape="square"
-          size={WIDE_LOGO_SIZE}
-        />
-      </View>
-    );
-  }
-
   return (
     <View
       style={[styles.cardContainer, defaultThemeStyle.card]}

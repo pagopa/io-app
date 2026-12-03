@@ -1,4 +1,3 @@
-import { StyleSheet } from "react-native";
 import { createStore } from "redux";
 
 import { applicationChangeState } from "../../../../../store/actions/application";
@@ -45,30 +44,6 @@ describe("FeaturedServiceCard", () => {
       testID
     });
     expect(component).toMatchSnapshot();
-  });
-
-  it("renders wide card partner names on one line", () => {
-    const { getByText } = render({
-      id: "1",
-      name: "### Long partner name ###",
-      organizationName: "Organization",
-      variant: "wide"
-    });
-
-    expect(getByText("### Long partner name ###").props.numberOfLines).toBe(1);
-  });
-
-  it("renders wide card logos inside the design system avatar frame", () => {
-    const { getByTestId } = render({
-      id: "1",
-      logoUri: { uri: "https://example.com/logo.png" },
-      name: "### Service ###",
-      variant: "wide"
-    });
-
-    expect(
-      StyleSheet.flatten(getByTestId("avatar_image").props.style)
-    ).toMatchObject({ resizeMode: "cover" });
   });
 });
 
