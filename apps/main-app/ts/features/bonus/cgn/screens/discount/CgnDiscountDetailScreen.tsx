@@ -125,10 +125,7 @@ const CgnDiscountDetailScreen = () => {
         dispatch(
           cgnGenerateOtp.request({
             onSuccess: () => undefined,
-            onError: () =>
-              navigation.navigate(CGN_ROUTES.DETAILS.MAIN, {
-                screen: CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE_FAILURE
-              })
+            onError: () => undefined
           })
         );
         navigateToDiscountCode();

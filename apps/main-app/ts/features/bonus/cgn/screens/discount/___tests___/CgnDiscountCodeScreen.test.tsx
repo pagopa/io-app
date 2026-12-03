@@ -4,6 +4,7 @@ import { act, fireEvent, waitFor } from "@testing-library/react-native";
 import { createStore } from "redux";
 
 import {
+  remoteError,
   remoteLoading,
   remoteReady
 } from "../../../../../../common/model/RemoteValue";
@@ -73,6 +74,36 @@ const defaultState: GlobalState = {
 };
 
 describe("CgnDiscountCodeScreen", () => {
+  beforeEach(() => {
+    mockNavigate.mockClear();
+    mockPop.mockClear();
+    mockSetOptions.mockClear();
+  });
+
+  it("should show an error screen when the OTP request fails", () => {
+    const errorState: GlobalState = {
+      ...globalState,
+      bonus: {
+        ...globalState.bonus,
+        cgn: {
+          ...globalState.bonus.cgn,
+          otp: {
+            ...globalState.bonus.cgn.otp,
+            data: remoteError({
+              kind: "generic",
+              value: new Error("OTP request failed")
+            })
+          }
+        }
+      }
+    };
+
+    const component = renderComponent(errorState);
+    fireEvent.press(component.getByTestId("close-button"));
+
+    expect(mockPop).toHaveBeenCalledTimes(1);
+  });
+
   it("should show a loading screen while the OTP request is pending", () => {
     const loadingState: GlobalState = {
       ...globalState,
