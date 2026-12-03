@@ -56,7 +56,24 @@ const renderReader = () =>
     makeStore()
   );
 
+const openPinReader = () => {
+  const screen = renderScreenWithNavigationStoreContext(
+    ItwCieAuthenticationScreen,
+    ITW_ROUTES.IDENTIFICATION.CIE.AUTH_SCREEN,
+    {},
+    makeStore()
+  );
+  fireEvent(screen.getByTestId("idp-webview"), "message", {
+    nativeEvent: { data: "https://idp.example.org/read" }
+  });
+  return screen;
+};
+
 const advance = (ms: number) => act(() => jest.advanceTimersByTime(ms));
+const emitReadingEvent = (name: string) =>
+  act(() => DeviceEventEmitter.emit("onEvent", { name, progress: 0.2 }));
+const emitCardLost = () =>
+  act(() => DeviceEventEmitter.emit("onError", { name: "TAG_LOST" }));
 
 describe("CIE card detection", () => {
   beforeEach(() => {
@@ -226,6 +243,105 @@ describe("CIE card detection", () => {
     expect(
       getByText("Non siamo riusciti a recuperare i dati dalla carta")
     ).toBeTruthy();
+  });
+
+  it.each<{ error: string; platform: Platform["OS"] }>([
+    { platform: "android", error: "GENERIC_ERROR" },
+    { platform: "ios", error: "TAG_LOST" }
+  ])(
+    "does not automatically retry an interrupted PIN verification on $platform",
+    async ({ platform, error }) => {
+      jest.replaceProperty(Platform, "OS", platform);
+      const { getByRole } = openPinReader();
+      emitReadingEvent("VERIFY_PIN");
+      act(() => DeviceEventEmitter.emit("onError", { name: error }));
+      await act(() => Promise.resolve());
+
+      expect(CieManager.startReading).toHaveBeenCalledTimes(1);
+      expect(getByRole("button", { name: "Riprova" })).toBeTruthy();
+    }
+  );
+
+  it.each<{ certificateEvent: string; platform: Platform["OS"] }>([
+    { platform: "android", certificateEvent: "READ_FILE_SM" },
+    { platform: "ios", certificateEvent: "READ_CERTIFICATE" }
+  ])(
+    "still retries card loss after successful PIN verification on $platform",
+    async ({ platform, certificateEvent }) => {
+      jest.replaceProperty(Platform, "OS", platform);
+      openPinReader();
+      emitReadingEvent("VERIFY_PIN");
+      emitReadingEvent(certificateEvent);
+      emitCardLost();
+      await act(() => Promise.resolve());
+
+      expect(CieManager.startReading).toHaveBeenCalledTimes(2);
+    }
+  );
+
+  describe("when the card is lost during the reading", () => {
+    const emitTagDiscovered = () => emitReadingEvent("ON_TAG_DISCOVERED");
+    const loseCard = async () => {
+      emitCardLost();
+      emitCardLost();
+      await act(() => Promise.resolve());
+    };
+
+    it("silently restarts the reading and confirms the card for 1 second once found", async () => {
+      const { getByText } = renderReader();
+      await act(() => Promise.resolve());
+      emitTagDiscovered();
+      emitCardLost();
+      await act(() => Promise.resolve());
+      expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenCalledTimes(
+        1
+      );
+      emitCardLost();
+      await act(() => Promise.resolve());
+
+      expect(getByText("Non rilevo più la carta")).toBeTruthy();
+      expect(
+        getByText(/Spostalo in corrispondenza dell’area centrale/)
+      ).toBeTruthy();
+      expect(CieManager.stopReading).toHaveBeenCalledTimes(1);
+      expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenCalledTimes(
+        2
+      );
+
+      emitTagDiscovered();
+      advance(999);
+      expect(getByText("Non rilevo più la carta")).toBeTruthy();
+      advance(1);
+      expect(getByText("Lettura in corso")).toBeTruthy();
+    });
+
+    it("keeps waiting for the card after 10 seconds", async () => {
+      const { getByText, queryByText } = renderReader();
+      await act(() => Promise.resolve());
+      emitTagDiscovered();
+      await loseCard();
+
+      advance(60000);
+      expect(getByText("Non rilevo più la carta")).toBeTruthy();
+      expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
+      expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenCalledTimes(
+        2
+      );
+    });
+
+    it("shows the failure when the card is lost again", async () => {
+      const { getByText } = renderReader();
+      await act(() => Promise.resolve());
+      emitTagDiscovered();
+      await loseCard();
+      emitTagDiscovered();
+      await loseCard();
+
+      expect(getByText("Hai rimosso il telefono troppo presto!")).toBeTruthy();
+      expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenCalledTimes(
+        2
+      );
+    });
   });
 
   it("stops updating the NFC sheet when the user leaves", () => {

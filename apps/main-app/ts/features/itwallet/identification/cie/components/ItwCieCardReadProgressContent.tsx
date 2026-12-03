@@ -19,10 +19,11 @@ import {
   KnownNfcAntennaPosition,
   useNfcAntennaPosition
 } from "../hooks/useNfcAntennaPosition";
+import { CieSearchHint } from "../machine/cardDetection";
 import { ItwCieCardReadContent } from "./ItwCieCardReadContent";
 
 const ANIMATION_SIZE = 260;
-const POSITION_CONFIRMATION_MS = 600;
+const POSITION_CONFIRMATION_MS = 1000;
 
 type AnimationPhase = "reading" | "searching";
 
@@ -63,44 +64,54 @@ const searchingSubtitles: Record<KnownNfcAntennaPosition, () => string> = {
     )
 };
 
+type GuideHint = Exclude<CieSearchHint, "wait">;
+
 const positionGuides: Record<
   NfcAntennaPosition,
   {
     confirmed: ImageSourcePropType;
     image: ImageSourcePropType;
-    subtitle: () => string;
+    subtitle: (hint: GuideHint) => string;
   }
 > = {
   top: {
     confirmed: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_top_guide_confirmed.png"),
     image: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_top_guide.png"),
-    subtitle: () =>
+    subtitle: hint =>
       I18n.t(
-        "features.itWallet.identification.cie.readingCard.android.reposition.subtitle.top"
+        hint === "lost"
+          ? "features.itWallet.identification.cie.readingCard.android.lost.subtitle.top"
+          : "features.itWallet.identification.cie.readingCard.android.reposition.subtitle.top"
       )
   },
   center: {
     confirmed: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_center_guide_confirmed.png"),
     image: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_center_guide.png"),
-    subtitle: () =>
+    subtitle: hint =>
       I18n.t(
-        "features.itWallet.identification.cie.readingCard.android.reposition.subtitle.center"
+        hint === "lost"
+          ? "features.itWallet.identification.cie.readingCard.android.lost.subtitle.center"
+          : "features.itWallet.identification.cie.readingCard.android.reposition.subtitle.center"
       )
   },
   bottom: {
     confirmed: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_bottom_guide_confirmed.png"),
     image: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_bottom_guide.png"),
-    subtitle: () =>
+    subtitle: hint =>
       I18n.t(
-        "features.itWallet.identification.cie.readingCard.android.reposition.subtitle.bottom"
+        hint === "lost"
+          ? "features.itWallet.identification.cie.readingCard.android.lost.subtitle.bottom"
+          : "features.itWallet.identification.cie.readingCard.android.reposition.subtitle.bottom"
       )
   },
   unknown: {
     confirmed: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_unknown_guide_confirmed.png"),
     image: require("../../../../../../img/features/itWallet/identification/itw_cie_nfc_unknown_guide.png"),
-    subtitle: () =>
+    subtitle: hint =>
       I18n.t(
-        "features.itWallet.identification.cie.readingCard.android.reposition.subtitle.unknown"
+        hint === "lost"
+          ? "features.itWallet.identification.cie.readingCard.android.lost.subtitle.unknown"
+          : "features.itWallet.identification.cie.readingCard.android.reposition.subtitle.unknown"
       )
   }
 };
@@ -135,8 +146,9 @@ const CardReadAnimation = ({ phase, position }: CardReadAnimationProps) => (
 );
 
 const getSearchContent = (
-  hint: "confirmed" | Extract<CieManagerState, { state: "idle" }>["hint"],
-  position: NfcAntennaPosition | undefined
+  hint: CieSearchHint | undefined,
+  position: NfcAntennaPosition | undefined,
+  confirmed: boolean
 ) => {
   if (Platform.OS === "ios") {
     // On iOS the timed instructions are shown in the system NFC sheet.
@@ -146,19 +158,21 @@ const getSearchContent = (
       )
     };
   }
-  if (hint === "reposition" || hint === "confirmed") {
+  if (hint === "reposition" || hint === "lost") {
     const guide = positionGuides[position ?? "unknown"];
     return {
       title: I18n.t(
-        "features.itWallet.identification.cie.readingCard.android.reposition.title"
+        hint === "lost"
+          ? "features.itWallet.identification.cie.readingCard.android.lost.title"
+          : "features.itWallet.identification.cie.readingCard.android.reposition.title"
       ),
-      subtitle: guide.subtitle(),
+      subtitle: guide.subtitle(hint),
       illustration: (
         <Image
           accessibilityIgnoresInvertColors
           accessible={false}
           resizeMode="contain"
-          source={hint === "confirmed" ? guide.confirmed : guide.image}
+          source={confirmed ? guide.confirmed : guide.image}
         />
       )
     };
@@ -202,21 +216,24 @@ export const ItwCieCardReadProgressContent = (
   const position = useNfcAntennaPosition();
   const antennaPosition = position === "unknown" ? "top" : position;
   const hint = props.state === "idle" ? props.hint : undefined;
-  const [showPositionGuide, setShowPositionGuide] = useState(false);
+  const [positionGuide, setPositionGuide] = useState<GuideHint>();
 
   // Keep the guide visible briefly after detection without delaying the native read.
   useEffect(() => {
-    if (hint === "reposition" && Platform.OS === "android") {
-      setShowPositionGuide(true);
-    } else if (showPositionGuide) {
+    if (
+      (hint === "reposition" || hint === "lost") &&
+      Platform.OS === "android"
+    ) {
+      setPositionGuide(hint);
+    } else if (positionGuide) {
       const timer = setTimeout(
-        () => setShowPositionGuide(false),
+        () => setPositionGuide(undefined),
         POSITION_CONFIRMATION_MS
       );
       return () => clearTimeout(timer);
     }
     return undefined;
-  }, [hint, showPositionGuide]);
+  }, [hint, positionGuide]);
 
   const itw_flow = isL3 ? "L3" : "L2";
 
@@ -257,11 +274,15 @@ export const ItwCieCardReadProgressContent = (
     }
   };
 
-  const confirmingPosition = props.state === "reading" && showPositionGuide;
+  const confirmingPosition = props.state === "reading" && positionGuide;
   if (props.state === "idle" || confirmingPosition) {
     return (
       <ItwCieCardReadContent
-        {...getSearchContent(confirmingPosition ? "confirmed" : hint, position)}
+        {...getSearchContent(
+          confirmingPosition ? positionGuide : hint,
+          position,
+          !!confirmingPosition
+        )}
         hiddenProgressBar
         secondaryAction={cancelAction}
       />
