@@ -78,7 +78,7 @@ jobs:
           if-no-files-found: ignore
 
   test-main-app:
-    name: Test main-app (shard ${{ matrix.shard }}/4)
+    name: Test main-app (shard ${{ matrix.shard }}/8)
     if: github.event_name != 'pull_request' || !startsWith(github.head_ref, 'lok_')
     runs-on: ubuntu-latest
     environment:
@@ -89,7 +89,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - id: checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -104,10 +104,10 @@ jobs:
         # affected graph down to main-app so this job only ever runs the one
         # sharded jest invocation it's meant for.
         if: github.event_name == 'pull_request'
-        run: pnpm nx affected --targets=test --configuration=ci --exclude='*,!main-app' -- --shard=${{ matrix.shard }}/4
+        run: pnpm nx affected --targets=test --configuration=ci --exclude='*,!main-app' -- --shard=${{ matrix.shard }}/8
       - id: run-all-tests
         if: github.event_name != 'pull_request'
-        run: pnpm nx run main-app:test --configuration=ci -- --shard=${{ matrix.shard }}/4
+        run: pnpm nx run main-app:test --configuration=ci -- --shard=${{ matrix.shard }}/8
 
       - id: codecov-script
         uses: codecov/codecov-action@57e3a136b779b570ffcdbf80b3bdc90e7fab3de2 # v6.0.0
