@@ -13,6 +13,7 @@ import { GuidedTour } from "../../../tour/components/GuidedTour.tsx";
 import { WalletCardsCategoryContainer } from "../../../wallet/components/WalletCardsCategoryContainer";
 import { selectWalletCardsByCategory } from "../../../wallet/store/selectors";
 import { withWalletCategoryFilter } from "../../../wallet/utils";
+import { trackWalletAdd } from "../../analytics";
 import { DocSuIOEngagementBanner } from "../../common/components/DocSuIOEngagementBanner.tsx";
 import {
   ItwEidInfoBottomSheetContent,
@@ -128,10 +129,12 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
                 label: I18n.t(
                   "features.itWallet.wallet.addCredentialButton.label"
                 ),
-                onPress: () =>
+                onPress: () => {
+                  trackWalletAdd("secondary_cta");
                   navigation.navigate(ITW_ROUTES.MAIN, {
                     screen: ITW_ROUTES.L3_ONBOARDING
-                  }),
+                  });
+                },
                 testID: "walletCardsCategoryItwAddButtonTestID"
               }
             }}

@@ -27,7 +27,8 @@ import {
   TrackItwDeactivation,
   TrackQualtricsSurvey,
   TrackSaveCredentialSuccess,
-  TrackStartCredentialUpgradeProperties
+  TrackStartCredentialUpgradeProperties,
+  WalletAddEntryPoint
 } from "./utils/types";
 
 // Screen view events
@@ -197,10 +198,10 @@ export const trackItWalletIDMethodSelected = (
   );
 };
 
-export const trackWalletAdd = () => {
+export const trackWalletAdd = (add_entry_point: WalletAddEntryPoint) => {
   void mixpanelTrack(
     ITW_ACTIONS_EVENTS.WALLET_ADD,
-    buildEventProperties("UX", "action")
+    buildEventProperties("UX", "action", { add_entry_point })
   );
 };
 

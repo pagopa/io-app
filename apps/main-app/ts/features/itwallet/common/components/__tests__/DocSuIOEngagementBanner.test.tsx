@@ -7,6 +7,7 @@ import { appReducer } from "../../../../../store/reducers";
 import { GlobalState } from "../../../../../store/reducers/types";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
 import * as connectivitySelectors from "../../../../connectivity/store/selectors";
+import * as itwAnalytics from "../../../analytics";
 import * as credentialsSelectors from "../../../credentials/store/selectors";
 import * as lifecycleSelectors from "../../../lifecycle/store/selectors";
 import { ITW_ROUTES } from "../../../navigation/routes";
@@ -26,6 +27,7 @@ jest.mock("@react-navigation/native", () => ({
 describe("DocSuIOEngagementBanner", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    jest.spyOn(itwAnalytics, "trackWalletAdd").mockImplementation(jest.fn());
     jest
       .spyOn(connectivitySelectors, "isConnectedSelector")
       .mockReturnValue(true);
@@ -74,6 +76,7 @@ describe("DocSuIOEngagementBanner", () => {
       expect(mockNavigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
         screen: expected
       });
+      expect(itwAnalytics.trackWalletAdd).toHaveBeenCalledWith("main_cta");
     }
   );
 

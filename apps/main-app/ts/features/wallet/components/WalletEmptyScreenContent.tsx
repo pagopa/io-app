@@ -28,7 +28,7 @@ const WalletEmptyScreenContent = () => {
   );
 
   const handleAddToWalletButtonPress = () => {
-    trackWalletAdd();
+    trackWalletAdd("main_cta");
     if (isItWalletEnabled) {
       navigation.navigate(ITW_ROUTES.MAIN, {
         screen: ITW_ROUTES.DISCOVERY.INFO,
