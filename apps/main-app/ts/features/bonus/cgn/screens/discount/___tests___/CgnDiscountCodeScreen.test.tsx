@@ -214,64 +214,6 @@ describe("CgnDiscountCodeScreen", () => {
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 
-  it("should show the generate button as loading while a new code is loading", () => {
-    const expiredState: GlobalState = {
-      ...defaultState,
-      bonus: {
-        ...defaultState.bonus,
-        cgn: {
-          ...defaultState.bonus.cgn,
-          otp: {
-            ...defaultState.bonus.cgn.otp,
-            data: remoteReady({
-              code: "123456" as OtpCode,
-              expires_at: new Date(),
-              ttl: 0
-            })
-          }
-        }
-      }
-    };
-    const store = createStore(appReducer, expiredState as any);
-    const component = renderScreenWithNavigationStoreContext(
-      CgnDiscountCodeScreen,
-      CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE,
-      {},
-      store
-    );
-    expect(
-      component.getByTestId("generate-button").props.accessibilityState
-    ).not.toMatchObject({ busy: true });
-
-    const generateButton = component.getByTestId("generate-button");
-    const actionButtonContainer = component.getByTestId(
-      "generate-button-container"
-    );
-    expect(actionButtonContainer.props.onLayout).toBeDefined();
-    fireEvent(actionButtonContainer, "layout", {
-      nativeEvent: {
-        layout: {
-          height: 48,
-          width: 200,
-          x: 0,
-          y: 0
-        }
-      }
-    });
-    fireEvent.press(generateButton);
-
-    const loadingButton = component.getByTestId("generate-button");
-    expect(loadingButton.props.accessibilityState).toMatchObject({
-      busy: true,
-      disabled: true
-    });
-    expect(
-      component.getByTestId("generate-button-container").props.style
-    ).toMatchObject({
-      width: 200
-    });
-  });
-
   it("should reset a newly generated code if it is already expired", () => {
     const expiredOtp = {
       code: "123456" as OtpCode,
@@ -343,6 +285,8 @@ describe("CgnDiscountCodeScreen", () => {
 
     expect(component.getByTestId("expired-screen")).toBeTruthy();
     fireEvent.press(component.getByTestId("generate-button"));
+    expect(component.queryByTestId("expired-screen")).toBeNull();
+    expect(component.getByTestId("discount-code-loading")).toBeTruthy();
 
     act(() => {
       store.dispatch(setMerchantDiscountCode("123456"));

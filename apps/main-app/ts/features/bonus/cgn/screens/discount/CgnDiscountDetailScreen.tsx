@@ -107,6 +107,12 @@ const CgnDiscountDetailScreen = () => {
     navigation.navigate(CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE);
   };
 
+  const showOtpResult = () => {
+    if (navigation.isFocused()) {
+      navigateToDiscountCode();
+    }
+  };
+
   const showErrorToast = () => {
     IOToast.error(I18n.t("global.genericError"));
   };
@@ -124,11 +130,10 @@ const CgnDiscountDetailScreen = () => {
         mixpanelCgnEvent("CGN_OTP_START_REQUEST");
         dispatch(
           cgnGenerateOtp.request({
-            onSuccess: () => undefined,
-            onError: () => undefined
+            onSuccess: showOtpResult,
+            onError: showOtpResult
           })
         );
-        navigateToDiscountCode();
         break;
       case DiscountCodeTypeEnum.bucket:
         mixpanelCgnEvent("CGN_BUCKET_CODE_START_REQUEST");
