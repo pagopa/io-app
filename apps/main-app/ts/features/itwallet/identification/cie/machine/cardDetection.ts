@@ -1,6 +1,6 @@
 import { setup } from "xstate";
 
-export type CieSearchHint = "reposition" | "wait";
+export type CieSearchHint = "lost" | "reposition" | "wait";
 
 /**
  * How long each search phase lasts before moving to the next one: 5 s to the
@@ -13,14 +13,17 @@ export const SEARCH_PHASE_DURATION_MS = {
   reposition: 17000
 } as const;
 
-export type CardDetectionEvent = { type: "start" } | { type: "stop" };
+export type CardDetectionEvent =
+  | { type: "resume" }
+  | { type: "start" }
+  | { type: "stop" };
 
 export const cardDetectionMachine = setup({
   types: {
     events: {} as CardDetectionEvent
   },
   actions: {
-    onHint: (_, _params: { hint: "reposition" | "wait" }) => undefined,
+    onHint: (_, _params: { hint: CieSearchHint }) => undefined,
     onTimeout: () => undefined
   }
 }).createMachine({
@@ -28,6 +31,7 @@ export const cardDetectionMachine = setup({
   initial: "Idle",
   on: {
     start: { target: ".Searching", reenter: true },
+    resume: { target: ".Resuming", reenter: true },
     stop: ".Idle"
   },
   states: {
@@ -49,6 +53,9 @@ export const cardDetectionMachine = setup({
           }
         }
       }
+    },
+    Resuming: {
+      entry: { type: "onHint", params: { hint: "lost" } }
     },
     TimedOut: {
       entry: "onTimeout"

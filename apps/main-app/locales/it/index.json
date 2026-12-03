@@ -1382,6 +1382,15 @@
                 "subtitle": "Ci siamo quasi, non muovere il telefono o la carta.",
                 "title": "Lettura in corso"
               },
+              "lost": {
+                "subtitle": {
+                  "bottom": "Riavvicina il telefono alla carta. Spostalo in corrispondenza dell’area inferiore finché non senti un suono o una vibrazione.",
+                  "center": "Riavvicina il telefono alla carta. Spostalo in corrispondenza dell’area centrale finché non senti un suono o una vibrazione.",
+                  "top": "Riavvicina il telefono alla carta. Spostalo in corrispondenza dell’area superiore finché non senti un suono o una vibrazione.",
+                  "unknown": "Riavvicina il telefono alla carta. Spostalo lentamente finché non senti un suono o una vibrazione."
+                },
+                "title": "Non rilevo più la carta"
+              },
               "reposition": {
                 "subtitle": {
                   "bottom": "Usa l’area inferiore del telefono. Il suono o la vibrazione indicano che la carta è stata rilevata.",
@@ -1413,6 +1422,7 @@
                 "title": "La lettura è in corso. Non muovere il telefono o la carta."
               },
               "searching": {
+                "lost": "La lettura si è interrotta.\nProva a spostare il telefono finché non senti un suono o una vibrazione.",
                 "reposition": "Sposta lentamente il telefono finché non senti un suono o una vibrazione.",
                 "title": "Mantieni il contatto con la carta nell’area superiore del telefono",
                 "wait": "Sto cercando la carta. Attendi ancora qualche secondo."
