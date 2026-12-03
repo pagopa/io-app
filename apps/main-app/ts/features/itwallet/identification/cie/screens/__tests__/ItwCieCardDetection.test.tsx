@@ -152,11 +152,11 @@ describe("CIE card detection", () => {
 
     advance(5000);
     expect(CieManager.setCurrentAlertMessage).toHaveBeenLastCalledWith(
-      "Lettura 0% completata\nSto cercando la carta. Attendi ancora qualche secondo."
+      "Sto cercando la carta. Attendi ancora qualche secondo."
     );
     advance(8000);
     expect(CieManager.setCurrentAlertMessage).toHaveBeenLastCalledWith(
-      "Lettura 0% completata\nSposta lentamente il telefono finché non senti un suono o una vibrazione."
+      "Sposta lentamente il telefono finché non senti un suono o una vibrazione."
     );
     advance(17000);
     expect(CieManager.setCurrentAlertMessage).toHaveBeenLastCalledWith(

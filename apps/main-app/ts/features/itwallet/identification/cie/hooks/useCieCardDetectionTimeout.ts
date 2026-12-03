@@ -6,17 +6,15 @@ import { Platform } from "react-native";
 
 import { cardDetectionMachine, CieSearchHint } from "../machine/cardDetection";
 
-const showIosHint = (hint: CieSearchHint) => {
-  const progress = I18n.t("global.accessibility.cieReadingProgress", {
-    percentage: 0
-  });
-  const message = I18n.t(
-    hint === "wait"
-      ? "features.itWallet.identification.cie.readingCard.ios.searching.wait"
-      : "features.itWallet.identification.cie.readingCard.ios.searching.reposition"
+// The iOS NFC sheet shows only two lines, so the hint replaces the 0% progress.
+const showIosHint = (hint: CieSearchHint) =>
+  CieManager.setCurrentAlertMessage(
+    I18n.t(
+      hint === "wait"
+        ? "features.itWallet.identification.cie.readingCard.ios.searching.wait"
+        : "features.itWallet.identification.cie.readingCard.ios.searching.reposition"
+    )
   );
-  CieManager.setCurrentAlertMessage(`${progress}\n${message}`);
-};
 
 /** Core NFC owns the sheet and session lifetime on iOS. */
 export const stopAndroidReading = () => {
