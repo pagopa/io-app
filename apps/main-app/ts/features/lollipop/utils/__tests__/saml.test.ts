@@ -1,7 +1,8 @@
 import { PublicKey } from "@io-app/expo-crypto";
+import { err, ok } from "neverthrow";
 import pako from "pako";
 
-import { toBase64EncodedThumbprint } from "../crypto";
+import * as cryptoUtils from "../crypto";
 import {
   DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER,
   verifySamlRequest
@@ -30,7 +31,7 @@ const buildAuthnRequestXml = (prefix: string, id?: string) => {
   return `<${tag} ${xmlns} ${idAttr} Version="2.0" IssueInstant="2024-01-01T00:00:00Z"></${tag}>`;
 };
 
-const validThumbprintWithAlgorithm = `${DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER}-${toBase64EncodedThumbprint(
+const validThumbprintWithAlgorithm = `${DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER}-${cryptoUtils.toBase64EncodedThumbprint(
   publicKey
 )}`;
 
@@ -49,7 +50,7 @@ describe("verifySamlRequest", () => {
 
       await expect(
         verifySamlRequest(urlEncodedSamlRequest, publicKey)
-      ).resolves.toBeUndefined();
+      ).resolves.toEqual(ok(undefined));
     }
   );
 
@@ -60,6 +61,24 @@ describe("verifySamlRequest", () => {
         buildAuthnRequestXml("samlp", validThumbprintWithAlgorithm)
       )}}b`,
       expected: "Unable to decode saml request"
+    },
+    {
+      name: "the payload is truncated",
+      urlEncodedSamlRequest: encodeURIComponent(
+        Buffer.from(
+          pako
+            .deflateRaw(
+              buildAuthnRequestXml("samlp", validThumbprintWithAlgorithm)
+            )
+            .subarray(0, 5)
+        ).toString("base64")
+      ),
+      expected: "Unable to decode saml request"
+    },
+    {
+      name: "the XML is blank",
+      urlEncodedSamlRequest: buildUrlEncodedSamlRequest("  "),
+      expected: "Missing ID parameter in AuthnRequest"
     },
     {
       name: "the XML cannot be parsed",
@@ -85,7 +104,22 @@ describe("verifySamlRequest", () => {
     async ({ expected, urlEncodedSamlRequest }) => {
       await expect(
         verifySamlRequest(urlEncodedSamlRequest, publicKey)
-      ).resolves.toBe(expected);
+      ).resolves.toEqual(err(expected));
     }
   );
+
+  it("should return the failure reason when the local thumbprint cannot be computed", async () => {
+    const urlEncodedSamlRequest = buildUrlEncodedSamlRequest(
+      buildAuthnRequestXml("saml2p", validThumbprintWithAlgorithm)
+    );
+    jest
+      .spyOn(cryptoUtils, "toBase64EncodedThumbprint")
+      .mockImplementation(() => {
+        throw new Error("Unsupported key");
+      });
+
+    await expect(
+      verifySamlRequest(urlEncodedSamlRequest, publicKey)
+    ).resolves.toEqual(err("Unable to compute local thumbprint"));
+  });
 });

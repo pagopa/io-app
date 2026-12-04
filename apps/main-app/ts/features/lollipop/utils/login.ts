@@ -18,23 +18,24 @@ export const DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER = "sha256";
 
 /**
  * Decodes the `SAMLRequest`, URL encoded and then base64 encoded and
- * compressed, into the original XML of the server. `undefined` if it cannot be
- * decoded.
+ * compressed, into the original XML of the server.
  */
 const decodeSamlRequest = (
   urlEncodedSamlRequest: string
-): string | undefined => {
-  try {
-    return pako.inflateRaw(
-      new Uint8Array(
-        Buffer.from(decodeURIComponent(urlEncodedSamlRequest), "base64")
+): Result<string, string> =>
+  Result.fromThrowable(
+    // `inflateRaw` returns `undefined` instead of throwing on invalid data
+    (): string | undefined =>
+      pako.inflateRaw(
+        new Uint8Array(
+          Buffer.from(decodeURIComponent(urlEncodedSamlRequest), "base64")
+        ),
+        { to: "string" }
       ),
-      { to: "string" }
-    );
-  } catch {
-    return undefined;
-  }
-};
+    () => "Unable to decode saml request"
+  )().andThen(xml =>
+    xml === undefined ? err("Unable to decode saml request") : ok(xml)
+  );
 
 /**
  * Verifies that the `SAMLRequest` is bound to the given Lollipop public key,
@@ -42,42 +43,54 @@ const decodeSamlRequest = (
  *
  * @param urlEncodedSamlRequest The `SAMLRequest` query parameter, URL encoded.
  * @param publicKey The Lollipop public key the request must be bound to.
- * @returns Why the request is not bound to the key, or `undefined` if it is.
+ * @returns Why the request is not bound to the key, if it is not.
  */
 export const verifySamlRequest = async (
   urlEncodedSamlRequest: string,
   publicKey: PublicKey
-): Promise<string | undefined> => {
-  const xmlSamlRequest = decodeSamlRequest(urlEncodedSamlRequest);
-  if (xmlSamlRequest === undefined) {
-    return "Unable to decode saml request";
+): Promise<Result<void, string>> => {
+  const xmlResult = decodeSamlRequest(urlEncodedSamlRequest);
+  if (xmlResult.isErr()) {
+    return err(xmlResult.error);
   }
 
-  try {
-    // Parse the XML into a JS object. We strip XML namespace prefixes (e.g.,
-    // 'samlp:' or 'saml2p:') from tag names to reliably access the
-    // 'AuthnRequest', regardless of the namespace alias.
-    const jsonSamlRequest = await parseStringPromise(xmlSamlRequest, {
+  // Parse the XML into a JS object. We strip XML namespace prefixes (e.g.,
+  // 'samlp:' or 'saml2p:') from tag names to reliably access the
+  // 'AuthnRequest', regardless of the namespace alias.
+  const jsonResult = await ResultAsync.fromPromise(
+    parseStringPromise(xmlResult.value, {
       tagNameProcessors: [processors.stripPrefix]
-    });
-    // The ID parameter (which may not be there) is in the format
-    // {HashAlgorithmName}-{HashedPublicKey}
-    const remoteThumbprint = jsonSamlRequest.AuthnRequest?.$?.ID;
-    if (!remoteThumbprint) {
-      return "Missing ID parameter in AuthnRequest";
-    }
-
-    // Hash the local public key and prepend the algorithm used to hash it, in
-    // the representation that the server recognizes
-    const localThumbprint = `${DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER}-${toBase64EncodedThumbprint(publicKey)}`;
-
-    // If they do not match, the response cannot be trusted
-    return localThumbprint === remoteThumbprint
-      ? undefined
-      : "Mismatch between local and remote ID parameter content";
-  } catch {
-    return "Unable to convert saml request from xml to json";
+    }),
+    () => "Unable to convert saml request from xml to json"
+  );
+  if (jsonResult.isErr()) {
+    return err("Unable to convert saml request from xml to json");
   }
+
+  // The ID parameter (which may not be there, as in an empty XML that parses
+  // to `null`) is in the format {HashAlgorithmName}-{HashedPublicKey}
+  const remoteThumbprint = jsonResult.value?.AuthnRequest?.$?.ID;
+  if (!remoteThumbprint) {
+    return err("Missing ID parameter in AuthnRequest");
+  }
+
+  // Hash the local public key, in the representation that the server
+  // recognizes
+  const thumbprintResult = Result.fromThrowable(
+    () => toBase64EncodedThumbprint(publicKey),
+    () => "Unable to compute local thumbprint"
+  )();
+  if (thumbprintResult.isErr()) {
+    return err(thumbprintResult.error);
+  }
+
+  // Prepend the algorithm used to hash the key
+  const localThumbprint = `${DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER}-${thumbprintResult.value}`;
+
+  // If they do not match, the response cannot be trusted
+  return localThumbprint === remoteThumbprint
+    ? ok(undefined)
+    : err("Mismatch between local and remote ID parameter content");
 };
 
 /** Callback version of `verifySamlRequest`. */
@@ -87,12 +100,12 @@ export const lollipopSamlVerify = async (
   onSuccess: () => void,
   onFailure: (reason: string) => void
 ) => {
-  const failureReason = await verifySamlRequest(
+  const verificationResult = await verifySamlRequest(
     urlEncodedSamlRequest,
     publicKey
   );
-  if (failureReason) {
-    onFailure(failureReason);
+  if (verificationResult.isErr()) {
+    onFailure(verificationResult.error);
     return;
   }
   onSuccess();
@@ -214,14 +227,14 @@ export const followNativeRedirectsAndVerifySaml = async (
     });
   }
 
-  const verificationFailure = await verifySamlRequest(SAMLRequest, publicKey);
+  const verificationResult = await verifySamlRequest(SAMLRequest, publicKey);
 
-  if (verificationFailure) {
-    trackLollipopIdpLoginFailure(verificationFailure);
+  if (verificationResult.isErr()) {
+    trackLollipopIdpLoginFailure(verificationResult.error);
     return err({
       kind: "assertionRefVerification",
       details: { url: lastRedirectUrl },
-      reason: verificationFailure
+      reason: verificationResult.error
     });
   }
   return ok(lastRedirectUrl);
