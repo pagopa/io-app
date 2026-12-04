@@ -1,3 +1,4 @@
+import { IODimensions } from "@io-app/design-system";
 import { NonEmptyString } from "@pagopa/ts-commons/lib/strings";
 import { fireEvent, render } from "@testing-library/react-native";
 import I18n from "i18next";
@@ -126,6 +127,22 @@ describe("CgnFeaturedOpportunities", () => {
     expect(getByText("Partner 3")).toBeTruthy();
     expect(queryByText("Partner 4")).toBeNull();
     expect(queryByText("Partner 5")).toBeNull();
+  });
+
+  it("keeps the screen gutter after the last opportunity when scrolling to the end", () => {
+    const { getByTestId } = render(
+      <CgnFeaturedOpportunities
+        hasConfiguredOpportunities
+        isLoading={false}
+        onSelect={jest.fn()}
+        opportunities={[makeOpportunity(1), makeOpportunity(2)]}
+      />
+    );
+
+    const list = getByTestId("CgnFeaturedOpportunities");
+    expect(StyleSheet.flatten(list.props.contentContainerStyle)).toMatchObject({
+      paddingHorizontal: IODimensions.padding.screen.default
+    });
   });
 
   it("requests the original merchant logo URL including its query on Android", () => {
