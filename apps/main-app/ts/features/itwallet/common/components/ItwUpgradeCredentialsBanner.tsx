@@ -55,7 +55,7 @@ export const ItwUpgradeCredentialsBanner = () => {
       labelClose={I18n.t("global.buttons.close")}
       onClose={onClose}
       onPress={onPress}
-      pictogramName="premiumCredentials"
+      pictogramName="credentialUpgrade"
       title={title}
     />
   );
