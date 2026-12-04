@@ -1,3 +1,5 @@
+import { HSpacer } from "@io-app/design-system";
+
 import { FeaturedCardsCarousel } from "../../../../components/FeaturedCardsCarousel";
 import { TestID, WithTestID } from "../../../../types/WithTestID";
 import {
@@ -12,6 +14,7 @@ export type FeaturedServicesCarouselProps = WithTestID<{
 }>;
 
 const skeletonItems = Array.from({ length: 5 }, (_, index) => index);
+const ServicesFooter = () => <HSpacer size={48} />;
 
 export const FeaturedServicesCarousel = ({
   services,
@@ -21,6 +24,7 @@ export const FeaturedServicesCarousel = ({
     cardWidth={CARD_WIDTH}
     data={services}
     keyExtractor={item => item.id}
+    ListFooterComponent={ServicesFooter}
     renderItem={({ item }) => <FeaturedServiceCard {...item} />}
     testID={testID}
   />
@@ -30,6 +34,7 @@ export const FeaturedServicesCarouselSkeleton = ({ testID }: TestID) => (
   <FeaturedCardsCarousel
     cardWidth={CARD_WIDTH}
     data={skeletonItems}
+    ListFooterComponent={ServicesFooter}
     renderItem={() => <FeaturedServiceCardSkeleton />}
     testID={testID}
   />
