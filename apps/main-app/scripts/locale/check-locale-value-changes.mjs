@@ -16,6 +16,10 @@
  * hand. Translations (i.e. value changes) may only land through the automated
  * `lokalise/lokalise-pull-action`, which opens PRs from a `lok_*` branch.
  *
+ * The `remote.json` files are stricter: their content overrides the app texts
+ * at runtime, so they can't be edited at all (no added or removed keys either)
+ * outside those PRs. Only an empty `remote.json` (`{}`) may be added.
+ *
  * This script compares the base revision of each tracked locale file with the
  * `HEAD` revision and fails when the value of a key that exists in both
  * revisions has changed. Values are compared as raw JSON source text, so a
@@ -39,6 +43,12 @@ import { execFileSync } from "node:child_process";
 
 /** Root that contains every localized bundle we want to protect. */
 const LOCALES_DIR = "apps/main-app/locales";
+
+/**
+ * Namespace overridden at runtime by the copy published on the CDN: its keys
+ * and values can only come from Lokalise, so any manual edit is rejected.
+ */
+const REMOTE_NAMESPACE_FILE = "remote.json";
 
 /** Marks a parsed leaf value wrapped together with its raw JSON source text. */
 const RAW_SOURCE = Symbol("rawSource");
@@ -158,6 +168,61 @@ function findChangedValues(baseContent, headContent) {
   return changes;
 }
 
+/**
+ * Whether `file` belongs to the remote namespace.
+ *
+ * @param {string} file
+ * @returns {boolean}
+ */
+function isRemoteNamespaceFile(file) {
+  return file.endsWith(`/${REMOTE_NAMESPACE_FILE}`);
+}
+
+/**
+ * Finds the remote namespace files edited by this branch. Only adding an empty
+ * file (`{}`) is allowed, to bootstrap the namespace of a new language.
+ *
+ * @returns {{ file: string; status: string }[]}
+ */
+function findRemoteNamespaceEdits() {
+  return git([
+    "diff",
+    "--name-status",
+    "--no-renames",
+    `${baseRef}...HEAD`,
+    "--",
+    LOCALES_DIR
+  ])
+    .split("\n")
+    .map(line => line.trim().split(/\s+/))
+    .filter(([, file]) => file !== undefined && isRemoteNamespaceFile(file))
+    .map(([status, file]) => ({ file, status }))
+    .filter(
+      ({ file, status }) =>
+        status !== "A" ||
+        Object.keys(JSON.parse(git(["show", `HEAD:${file}`]))).length > 0
+    );
+}
+
+/** Fails when this branch edits a remote namespace file. */
+function checkRemoteNamespaceEdits() {
+  const edits = findRemoteNamespaceEdits();
+  if (edits.length === 0) {
+    return;
+  }
+  console.error(
+    `❌ Manual changes to \`${REMOTE_NAMESPACE_FILE}\` locale files are not allowed.\n` +
+      "   Their content is published on the CDN and overrides the app texts at\n" +
+      "   runtime, so keys and values can only come from the Lokalise pull\n" +
+      "   automation (PRs opened from a `lok_*` branch). Add or edit the keys on\n" +
+      "   Lokalise instead. A new language may only add an empty file (`{}`).\n"
+  );
+  for (const { file, status } of edits) {
+    console.error(`  ${status}  ${file}`);
+  }
+  process.exit(1);
+}
+
 function main() {
   // Make sure the base ref is available (shallow clones need this in CI).
   try {
@@ -169,6 +234,8 @@ function main() {
     );
     process.exit(2);
   }
+
+  checkRemoteNamespaceEdits();
 
   // Only inspect locale files that were modified in this PR: added files only
   // introduce new keys and deleted files only remove keys, both are allowed.
