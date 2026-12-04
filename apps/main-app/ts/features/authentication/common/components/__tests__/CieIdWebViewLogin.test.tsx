@@ -434,7 +434,8 @@ describe("CieIdWebViewLogin", () => {
       expect(onFailure).toHaveBeenCalledWith({
         kind: "loginErrorPage",
         details: { errorCode: "19", errorMessage: "annullato" },
-        reason: "login failure with code (19) and message (annullato)"
+        reason:
+          "login failure with code (19) and message (Autenticazione fallita per ripetuta sottomissione di credenziali errate (superato numero  tentativi secondo le policy adottate) )"
       });
     });
   });

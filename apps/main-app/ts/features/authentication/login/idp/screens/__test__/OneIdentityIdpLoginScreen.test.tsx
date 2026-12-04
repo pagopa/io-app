@@ -147,7 +147,7 @@ describe("OneIdentityIdpLoginScreen", () => {
     expect(mockDispatch).toHaveBeenCalledWith(
       loginFailure({
         error: new Error(
-          "login failure with code (err-code) and message (n/a)"
+          "login failure with code (err-code) and message (N/A)"
         ),
         idp: mockIdp.id as keyof IdpData
       })
@@ -161,7 +161,7 @@ describe("OneIdentityIdpLoginScreen", () => {
         failure: {
           kind: "loginErrorPage",
           details: { errorCode: "err-code" },
-          reason: "login failure with code (err-code) and message (n/a)"
+          reason: "login failure with code (err-code) and message (N/A)"
         },
         idp: mockIdp.id
       }

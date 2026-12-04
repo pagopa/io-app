@@ -149,25 +149,27 @@ describe("onLoginUriChanged", () => {
       name: "code and message",
       url: `${errorPage}?errorCode=1001&errorMessage=minor`,
       details: { errorCode: "1001", errorMessage: "minor" },
-      reason: "login failure with code (1001) and message (minor)"
+      reason:
+        "login failure with code (1001) and message (Cittadino minore di 14 anni)"
     },
     {
       name: "code only",
       url: `${errorPage}?errorCode=1001`,
       details: { errorCode: "1001", errorMessage: undefined },
-      reason: "login failure with code (1001) and message (n/a)"
+      reason:
+        "login failure with code (1001) and message (Cittadino minore di 14 anni)"
     },
     {
       name: "message only",
       url: `${errorPage}?errorMessage=minor`,
       details: { errorCode: undefined, errorMessage: "minor" },
-      reason: "login failure with code (n/a) and message (minor)"
+      reason: "login failure with code (N/A) and message (N/A)"
     },
     {
       name: "no code or message",
       url: errorPage,
       details: { errorCode: undefined, errorMessage: undefined },
-      reason: "login failure with code (n/a) and message (n/a)"
+      reason: "login failure with code (N/A) and message (N/A)"
     }
   ])(
     "should report a loginErrorPage failure with $name in its reason",

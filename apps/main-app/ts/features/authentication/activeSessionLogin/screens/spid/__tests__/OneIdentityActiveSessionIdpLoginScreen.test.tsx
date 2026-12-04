@@ -143,7 +143,7 @@ describe("OneIdentityActiveSessionIdpLoginScreen", () => {
 
     expect(mockDispatch).toHaveBeenCalledWith(activeSessionLoginFailure());
     expect(trackLoginFailure).toHaveBeenCalledWith({
-      reason: "login failure with code (err-code) and message (n/a)",
+      reason: "login failure with code (err-code) and message (N/A)",
       idp: mockIdp.id,
       flow: "reauth"
     });
@@ -156,7 +156,7 @@ describe("OneIdentityActiveSessionIdpLoginScreen", () => {
         failure: {
           kind: "loginErrorPage",
           details: { errorCode: "err-code" },
-          reason: "login failure with code (err-code) and message (n/a)"
+          reason: "login failure with code (err-code) and message (N/A)"
         },
         idp: mockIdp.id
       }
@@ -181,7 +181,7 @@ describe("OneIdentityActiveSessionIdpLoginScreen", () => {
         failure: {
           kind: "loginErrorPage",
           details: { errorCode: AUTH_ERRORS.ERROR_1004 },
-          reason: "login failure with code (1004) and message (n/a)"
+          reason: "login failure with code (1004) and message (N/A)"
         },
         idp: mockIdp.id
       }

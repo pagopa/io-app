@@ -128,7 +128,7 @@ describe("OneIdentityCieIdLoginScreen", () => {
     expect(mockDispatch).toHaveBeenCalledWith(
       loginFailure({
         error: new Error(
-          "login failure with code (err-code) and message (n/a)"
+          "login failure with code (err-code) and message (N/A)"
         ),
         idp: "cieid"
       })
@@ -143,7 +143,7 @@ describe("OneIdentityCieIdLoginScreen", () => {
       authErrorReplaceAction({
         kind: "loginErrorPage",
         details: { errorCode: "err-code" },
-        reason: "login failure with code (err-code) and message (n/a)"
+        reason: "login failure with code (err-code) and message (N/A)"
       })
     );
     expect(mockReplace).not.toHaveBeenCalled();

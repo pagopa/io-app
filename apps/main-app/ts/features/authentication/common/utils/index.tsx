@@ -167,13 +167,12 @@ export const onLoginUriChanged =
           return true;
         } else {
           // In case of login failure
-          const { errorCode = "N/A", errorMessage } = loginResult;
+          const { errorCode, errorMessage } = loginResult;
           onFailure({
             kind: "loginErrorPage",
             details: { errorCode, errorMessage },
-            reason: `login failure with code (${errorCode}) and message (${getIdpErrorCodeDescription(errorCode)})`
+            reason: `login failure with code (${errorCode || "N/A"}) and message (${getIdpErrorCodeDescription(errorCode || "N/A")})`
           });
-          return true;
         }
       }
     }

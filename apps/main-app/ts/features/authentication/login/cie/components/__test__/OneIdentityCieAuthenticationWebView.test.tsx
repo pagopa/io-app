@@ -509,7 +509,8 @@ describe("OneIdentityCieAuthenticationWebView", () => {
           kind: "loginErrorPage",
           details: { errorCode: "19", errorMessage: "annullato" }
         },
-        expectedReason: "login failure with code (19) and message (annullato)"
+        expectedReason:
+          "login failure with code (19) and message (Autenticazione fallita per ripetuta sottomissione di credenziali errate (superato numero  tentativi secondo le policy adottate) )"
       }
     ])(
       "should set the failure and track its reason on $name",
