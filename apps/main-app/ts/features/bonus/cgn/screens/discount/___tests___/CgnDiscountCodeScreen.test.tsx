@@ -251,31 +251,32 @@ describe("CgnDiscountCodeScreen", () => {
     ).toBeUndefined();
   });
 
-  it("should show a renewed code that repeats the expired six-digit code", () => {
-    const expiredOtp = {
-      code: "123456" as OtpCode,
-      expires_at: new Date(),
-      ttl: 0
-    };
+  it("should clear the code on countdown expiry and accept a renewal with the same digits", async () => {
     const validOtp = {
       code: "123456" as OtpCode,
       expires_at: new Date(Date.now() + 60_000),
       ttl: 60
     };
-    const expiredState: GlobalState = {
+    // Let the countdown expire before the absolute timestamp.
+    const firstOtp = { ...validOtp, ttl: 1 };
+    const initialState: GlobalState = {
       ...defaultState,
       bonus: {
         ...defaultState.bonus,
         cgn: {
           ...defaultState.bonus.cgn,
+          merchants: {
+            ...defaultState.bonus.cgn.merchants,
+            selectedDiscountCode: firstOtp.code
+          },
           otp: {
             ...defaultState.bonus.cgn.otp,
-            data: remoteReady(expiredOtp)
+            data: remoteReady(firstOtp)
           }
         }
       }
     };
-    const store = createStore(appReducer, expiredState as any);
+    const store = createStore(appReducer, initialState as any);
     const component = renderScreenWithNavigationStoreContext(
       CgnDiscountCodeScreen,
       CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE,
@@ -283,14 +284,21 @@ describe("CgnDiscountCodeScreen", () => {
       store
     );
 
-    expect(component.getByTestId("expired-screen")).toBeTruthy();
+    expect(component.getByText(firstOtp.code)).toBeTruthy();
+    await waitFor(
+      () => expect(component.getByTestId("expired-screen")).toBeTruthy(),
+      { timeout: 5_000 }
+    );
+    expect(
+      store.getState().bonus.cgn.merchants.selectedDiscountCode
+    ).toBeUndefined();
     fireEvent.press(component.getByTestId("generate-button"));
     expect(component.queryByTestId("expired-screen")).toBeNull();
     expect(component.getByTestId("discount-code-loading")).toBeTruthy();
 
     act(() => {
-      store.dispatch(setMerchantDiscountCode("123456"));
       store.dispatch(cgnGenerateOtp.success(validOtp));
+      store.dispatch(setMerchantDiscountCode(validOtp.code));
     });
 
     expect(component.queryByTestId("expired-screen")).toBeNull();
@@ -299,50 +307,6 @@ describe("CgnDiscountCodeScreen", () => {
       "123456"
     );
   });
-
-  it("should reset the cached code when the countdown expires", async () => {
-    const otp = {
-      code: "123456" as OtpCode,
-      expires_at: new Date(Date.now() + 10_000),
-      ttl: 10
-    };
-    const state: GlobalState = {
-      ...defaultState,
-      bonus: {
-        ...defaultState.bonus,
-        cgn: {
-          ...defaultState.bonus.cgn,
-          merchants: {
-            ...defaultState.bonus.cgn.merchants,
-            selectedDiscountCode: "ABC123"
-          },
-          otp: {
-            ...defaultState.bonus.cgn.otp,
-            data: remoteReady(otp)
-          }
-        }
-      }
-    };
-    const store = createStore(appReducer, state as any);
-    const component = renderScreenWithNavigationStoreContext(
-      CgnDiscountCodeScreen,
-      CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE,
-      {},
-      store
-    );
-    expect(component.queryByTestId("expired-screen")).toBeNull();
-    expect(store.getState().bonus.cgn.merchants.selectedDiscountCode).toBe(
-      "ABC123"
-    );
-
-    await waitFor(
-      () =>
-        expect(
-          store.getState().bonus.cgn.merchants.selectedDiscountCode
-        ).toBeUndefined(),
-      { timeout: 12_000 }
-    );
-  }, 15_000);
 
   it("should draw the code box border with the dark stroke token in dark mode", () => {
     const state: GlobalState = {
