@@ -1,3 +1,49 @@
+## 3.45.0-canary.8246 (2026-12-04)
+
+### Features
+
+- **IT-Wallet:** [[SIW-5593](https://pagopa.atlassian.net/browse/SIW-5593)] Edit thank you page ([#8971](https://github.com/pagopa/io-app/pull/8971))
+- [[IOCOM-3413](https://pagopa.atlassian.net/browse/IOCOM-3413)] Specific i18n key for continue CTA in SEND preconditions bottomsheet ([#8966](https://github.com/pagopa/io-app/pull/8966))
+- [[SIW-5591](https://pagopa.atlassian.net/browse/SIW-5591)] show add document first in tour guide ([#8964](https://github.com/pagopa/io-app/pull/8964))
+- **IT-Wallet:** [[SIW-5601](https://pagopa.atlassian.net/browse/SIW-5601)] Add expiration date info tooltip and tracking for PID credentials ([#8959](https://github.com/pagopa/io-app/pull/8959))
+- [[IOCOM-3396](https://pagopa.atlassian.net/browse/IOCOM-3396)] Messages' CSAT survey evolution ([#8914](https://github.com/pagopa/io-app/pull/8914))
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-5592](https://pagopa.atlassian.net/browse/SIW-5592)] edge case allowing IT-Wallet upgrade without creating a new Wallet Instance ([#8961](https://github.com/pagopa/io-app/pull/8961))
+- **IT-Wallet:** [[SIW-5585](https://pagopa.atlassian.net/browse/SIW-5585)] Validate the URL returned by CieID before loading it ([#8963](https://github.com/pagopa/io-app/pull/8963))
+- **IT-Wallet:** [[SIW-000](https://pagopa.atlassian.net/browse/SIW-000)] Track add-to-wallet entry points in Mixpanel ([#8962](https://github.com/pagopa/io-app/pull/8962))
+- [[IOPLT-2329](https://pagopa.atlassian.net/browse/IOPLT-2329)] Publish the Design System after the version bump ([#8958](https://github.com/pagopa/io-app/pull/8958))
+- [[IOPLT-2328](https://pagopa.atlassian.net/browse/IOPLT-2328)] Pass `GITHUB_TOKEN` to` bump-ds-version` workflow ([#8957](https://github.com/pagopa/io-app/pull/8957))
+- **IT-Wallet:** [[SIW-000](https://pagopa.atlassian.net/browse/SIW-000)] Bump `io-react-native-integrity` to 1.1.0 to fix invalid StrongBox attestation chain ([#8945](https://github.com/pagopa/io-app/pull/8945))
+
+### Chores
+
+- [[IOPLT-2214](https://pagopa.atlassian.net/browse/IOPLT-2214)] Archive message `Switch Access/Control` support ([#8801](https://github.com/pagopa/io-app/pull/8801))
+- [[IOPLT-2221](https://pagopa.atlassian.net/browse/IOPLT-2221)] Adjust fiscal code `a11y`, refine profile labels ([#8818](https://github.com/pagopa/io-app/pull/8818))
+- [[IOPLT-2218](https://pagopa.atlassian.net/browse/IOPLT-2218)] Edit email `a11y` switch access remediation ([#8815](https://github.com/pagopa/io-app/pull/8815))
+- [[IOPLT-2332](https://pagopa.atlassian.net/browse/IOPLT-2332)]  Refine Nx release generated changelog ([#8976](https://github.com/pagopa/io-app/pull/8976))
+- setup android r8 optimized resource shrinking ([cc3ce4159](https://github.com/pagopa/io-app/commit/cc3ce4159))
+- **IT-Wallet:** [[SIW-5599](https://pagopa.atlassian.net/browse/SIW-5599)] Update mDL assistance contact email ([#8972](https://github.com/pagopa/io-app/pull/8972))
+- release 3.45.0-rc.3 ([e05ad6800](https://github.com/pagopa/io-app/commit/e05ad6800))
+- [[IOPLT-2327](https://pagopa.atlassian.net/browse/IOPLT-2327)] Restores Ephemeral session behaviour on expo-web-browser usage ([#8955](https://github.com/pagopa/io-app/pull/8955))
+- release 3.45.0-rc.2 ([639f487d2](https://github.com/pagopa/io-app/commit/639f487d2))
+- release 3.45.0-rc.1 ([587b86d99](https://github.com/pagopa/io-app/commit/587b86d99))
+- **IT-Wallet:** [[SIW-0000](https://pagopa.atlassian.net/browse/SIW-0000)] start CieID WebView in incognito mode ([#8947](https://github.com/pagopa/io-app/pull/8947))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- Cristiano Tofani
+- Damiano Plebani
+- DavideOnano @DavideOnano
+- Emanuele Dall'Ara @LeleDallas
+- Gianluca Spada
+- LazyAfternoons @LazyAfternoons
+- MonicaRungi-EY
+- Riccardo Sacco @riccardosacco99
+- Simone Bartolini @s-bartolini
+
 ## 3.45.0-rc.3 (2026-12-02)
 
 ### Features
