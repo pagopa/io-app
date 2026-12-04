@@ -1,5 +1,5 @@
-import { call, put } from "typed-redux-saga/macro";
-import { ActionType } from "typesafe-actions";
+import { call, put, race, take } from "typed-redux-saga/macro";
+import { ActionType, getType } from "typesafe-actions";
 
 import { SagaCallReturnType } from "../../../../../../types/utils";
 import { getNetworkError } from "../../../../../../utils/errors";
@@ -7,7 +7,10 @@ import { readablePrivacyReport } from "../../../../../../utils/reporters";
 import { withRefreshApiCall } from "../../../../../authentication/fastLogin/saga/utils";
 import { BackendCGN } from "../../../api/backendCgn";
 import { setMerchantDiscountCode } from "../../../store/actions/merchants";
-import { cgnGenerateOtp as cgnGenerateOtpAction } from "../../../store/actions/otp";
+import {
+  cgnGenerateOtp as cgnGenerateOtpAction,
+  resetOtpState
+} from "../../../store/actions/otp";
 
 // handle the request for CGN Otp code generation
 export function* cgnGenerateOtp(
@@ -50,4 +53,13 @@ export function* cgnGenerateOtp(
     yield* put(cgnGenerateOtpAction.failure(getNetworkError(e)));
     action.payload.onError();
   }
+}
+
+export function* cgnGenerateOtpUntilReset(
+  ...args: Parameters<typeof cgnGenerateOtp>
+) {
+  yield* race({
+    otp: call(cgnGenerateOtp, ...args),
+    reset: take(getType(resetOtpState))
+  });
 }
