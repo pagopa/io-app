@@ -1,5 +1,6 @@
 import { ZendeskCategory } from "@io-app/api-types/generated/definitions/content/ZendeskCategory";
 import {
+  Body,
   Divider,
   ListItemAction,
   ListItemHeader,
@@ -76,6 +77,11 @@ type Props = {
     | IssuanceFailure
     | ItwFailure
     | RemoteFailure;
+  /**
+   * When provided, the modal shows only a link to this FAQ article instead of
+   * the other support methods.
+   */
+  faqLink?: string;
   supportChatEnabled: boolean;
   supportLink?: string;
   /** Overrides the Zendesk category derived from the wallet status. */
@@ -90,6 +96,7 @@ type Props = {
 export const useItwFailureSupportModal = ({
   failure,
   credentialType,
+  faqLink,
   supportChatEnabled,
   zendeskCategory,
   zendeskSubcategory,
@@ -108,6 +115,19 @@ export const useItwFailureSupportModal = ({
   };
 
   const getContactMethods = (): Array<JSX.Element> => {
+    if (faqLink) {
+      return [
+        <ListItemAction
+          icon="externalLink"
+          key="contact-method-faq"
+          label={I18n.t("features.itWallet.support.faq.action")}
+          onPress={() => void Linking.openURL(faqLink)}
+          testID="contact-method-faq"
+          variant="primary"
+        />
+      ];
+    }
+
     if (supportChatEnabled) {
       return [
         <ListItemAction
@@ -191,6 +211,9 @@ export const useItwFailureSupportModal = ({
     title: "",
     component: (
       <VStack space={24}>
+        {faqLink && (
+          <Body>{I18n.t("features.itWallet.support.faq.description")}</Body>
+        )}
         {hasContactMethods && (
           <View>
             <ListItemHeader
@@ -214,7 +237,11 @@ export const useItwFailureSupportModal = ({
         {code && (
           <View>
             <ListItemHeader
-              label={I18n.t("features.itWallet.support.additionalDataTitle")}
+              label={I18n.t(
+                faqLink
+                  ? "features.itWallet.support.faq.detailsTitle"
+                  : "features.itWallet.support.additionalDataTitle"
+              )}
             />
             <ListItemInfoCopy
               accessibilityHint={I18n.t("clipboard.copyIntoClipboard")}
