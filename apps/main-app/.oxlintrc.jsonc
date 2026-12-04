@@ -1,5 +1,6 @@
 {
   "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "extends": ["../../.oxlintrc.jsonc"],
   "plugins": [],
   "categories": {
     "correctness": "off"
@@ -346,51 +347,12 @@
       "plugins": ["typescript", "react"]
     },
     {
-      // Data-driven tests derive titles dynamically (loop variables, `fn.name`,
-      // ternaries), and saga tests assert through redux-saga-test-plan's
-      // chainable APIs rather than a bare `expect`. The trailing assert helpers
-      // hold the assertions for a parameterised suite.
       "files": ["**/*.test.{ts,tsx}", "**/__tests__/**/*.{ts,tsx}"],
       "rules": {
-        // Mirrors @pagopa/eslint-config/jest, which master applies to test files
-        "jest/no-alias-methods": "error",
-        "jest/no-commented-out-tests": "warn",
-        "jest/no-deprecated-functions": "error",
-        "jest/no-done-callback": "error",
-        "jest/no-export": "error",
+        // Restores the test-file severity that the `**/*.{ts,tsx}` block above lowers
         "jest/no-focused-tests": "error",
         "jest/no-identical-title": "error",
-        "jest/no-interpolation-in-snapshots": "error",
-        "jest/no-jasmine-globals": "error",
-        "jest/no-standalone-expect": "error",
-        "jest/no-test-prefixes": "error",
-        "jest/prefer-equality-matcher": "error",
-        "jest/prefer-expect-resolves": "error",
-        "jest/prefer-spy-on": "error",
-        "jest/prefer-todo": "error",
-        "jest/valid-describe-callback": "error",
-        "jest/valid-expect": "error",
-        "jest/valid-expect-in-promise": "error",
-        "jest/valid-title": [
-          "error",
-          {
-            "ignoreTypeOfDescribeName": true,
-            "ignoreTypeOfTestName": true
-          }
-        ],
-        "jest/expect-expect": [
-          "warn",
-          {
-            "assertFunctionNames": [
-              "expect",
-              "expectSaga",
-              "testSaga",
-              "commonAccessibilityTestCode",
-              "testIsAppSupportedSelector",
-              "testRootModal"
-            ]
-          }
-        ]
+        "jest/valid-expect": "error"
       },
       "plugins": ["jest"]
     },
