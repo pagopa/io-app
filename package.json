@@ -22,6 +22,7 @@
     "@nx/jest": "catalog:",
     "@nx/js": "catalog:",
     "@nx/oxlint": "catalog:",
+    "@pagopa/oxlint-config": "gh:0.0.5",
     "@react-native/metro-config": "0.83.10",
     "@swc-node/register": "~1.11.1",
     "@swc/core": "~1.15.5",

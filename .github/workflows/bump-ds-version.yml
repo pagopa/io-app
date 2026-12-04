@@ -13,6 +13,7 @@ on:
           - patch
 permissions:
   contents: write
+  packages: read
   actions: write
 jobs:
   bump:
