@@ -1,7 +1,7 @@
 import { NonEmptyString } from "@pagopa/ts-commons/lib/strings";
 import { fireEvent, render } from "@testing-library/react-native";
 import I18n from "i18next";
-import { StyleSheet } from "react-native";
+import { FlatList, StyleSheet } from "react-native";
 
 import { ResolvedCgnFeaturedOpportunity } from "../../../store/actions/merchants";
 import { CgnFeaturedOpportunities } from "../CgnFeaturedOpportunities";
@@ -93,6 +93,21 @@ describe("CgnFeaturedOpportunities", () => {
       expect(getByText("Description 1")).toBeTruthy();
     }
   );
+
+  it("does not add trailing scroll space after a single opportunity", () => {
+    const { UNSAFE_getByType } = render(
+      <CgnFeaturedOpportunities
+        hasConfiguredOpportunities
+        isLoading={false}
+        onSelect={jest.fn()}
+        opportunities={[makeOpportunity(1)]}
+      />
+    );
+
+    expect(
+      UNSAFE_getByType(FlatList).props.ListFooterComponent
+    ).toBeUndefined();
+  });
 
   it("renders at most 3 opportunities", () => {
     const opportunities = [1, 2, 3, 4, 5].map(makeOpportunity);

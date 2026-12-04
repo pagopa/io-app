@@ -3,12 +3,11 @@ import { FlatList, FlatListProps, StyleSheet } from "react-native";
 
 type Props<T> = Pick<
   FlatListProps<T>,
-  "data" | "keyExtractor" | "renderItem" | "testID"
+  "data" | "keyExtractor" | "ListFooterComponent" | "renderItem" | "testID"
 > & { cardWidth: number };
 
 const CARD_SPACING = 8;
 const CardSeparator = () => <HSpacer size={CARD_SPACING} />;
-const ListFooter = () => <HSpacer size={48} />;
 
 const styles = StyleSheet.create({
   list: {
@@ -33,7 +32,6 @@ export const FeaturedCardsCarousel = <T,>({
       })}
       horizontal
       ItemSeparatorComponent={CardSeparator}
-      ListFooterComponent={ListFooter}
       showsHorizontalScrollIndicator={false}
       snapToAlignment="start"
       snapToInterval={interval}
