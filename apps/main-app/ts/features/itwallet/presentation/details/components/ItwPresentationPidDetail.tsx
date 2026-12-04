@@ -10,6 +10,7 @@ import { useIODispatch, useIOSelector } from "../../../../../store/hooks";
 import { ItwCredentialClaim } from "../../../common/components/ItwCredentialClaim";
 import { ItwEidLifecycleAlert } from "../../../common/components/ItwEidLifecycleAlert";
 import { ItwIssuanceMetadata } from "../../../common/components/ItwIssuanceMetadata";
+import { useItwPidExpirationDateInfo } from "../../../common/hooks/useItwPidExpirationDateInfo";
 import { itwSetClaimValuesHidden } from "../../../common/store/actions/preferences";
 import { itwIsClaimValueHiddenSelector } from "../../../common/store/selectors/preferences";
 import {
@@ -27,6 +28,7 @@ export const ItwPresentationPidDetail = ({ credential }: Props) => {
   const dispatch = useIODispatch();
   const navigation = useIONavigation();
   const { name: currentScreenName } = useRoute();
+  const expirationDateInfo = useItwPidExpirationDateInfo("detail");
 
   const listItemHeaderLabel = I18n.t(
     "features.itWallet.presentation.itWalletId.listItemHeader"
@@ -75,11 +77,17 @@ export const ItwPresentationPidDetail = ({ credential }: Props) => {
       {claims.map((claim, index) => (
         <Fragment key={claim.id}>
           {index !== 0 && <Divider />}
-          <ItwCredentialClaim claim={claim} hidden={claimsHidden} isPreview />
+          <ItwCredentialClaim
+            claim={claim}
+            endElement={expirationDateInfo.endElement}
+            hidden={claimsHidden}
+            isPreview
+          />
         </Fragment>
       ))}
       {claims.length > 0 && <Divider />}
       <ItwIssuanceMetadata credential={credential} />
+      {expirationDateInfo.bottomSheet}
     </View>
   );
 };

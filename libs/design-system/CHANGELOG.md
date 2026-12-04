@@ -1,3 +1,98 @@
+## 10.0.1 (2026-12-02)
+
+### Bug Fixes
+
+- [IOPLT-2329] Publish the Design System after the version bump ([#8958](https://github.com/pagopa/io-app/pull/8958))
+
+### ❤️ Thank You
+
+- Damiano Plebani
+
+# 10.0.0 (2026-12-02)
+
+### Features
+
+- **IT-WalleT:** [SIW-5559] track CieID native error message in Mixpanel ([#8931](https://github.com/pagopa/io-app/pull/8931))
+- [IOPLT-2315] Increase guided tour overlay contrast ([#8928](https://github.com/pagopa/io-app/pull/8928))
+- **IT-Wallet:** [SIW-2557] Add XState inspector support ([#8558](https://github.com/pagopa/io-app/pull/8558))
+- [IOCOM-3154] messages section tab navigation de-anchor ([#8629](https://github.com/pagopa/io-app/pull/8629))
+- **IT-Wallet:** [SIW-5404] Add verified image handling and logo integration for credentials AS ([#8806](https://github.com/pagopa/io-app/pull/8806))
+- **IT-Wallet:** [SIW-5414] Fix double entry point in bottomsheet accessibility ([#8822](https://github.com/pagopa/io-app/pull/8822))
+
+### Bug Fixes
+
+- [IOPLT-2328] Pass `GITHUB_TOKEN` to` bump-ds-version` workflow ([#8957](https://github.com/pagopa/io-app/pull/8957))
+- **IT-Wallet:** [SIW-000] Bump `io-react-native-integrity` to 1.1.0 to fix invalid StrongBox attestation chain ([#8945](https://github.com/pagopa/io-app/pull/8945))
+- [IOPLT-000] `react-native-screens` patch ([#8905](https://github.com/pagopa/io-app/pull/8905))
+- **IT-Wallet:** [SIW-5469] resolve Android BLE error code 2 ([#8878](https://github.com/pagopa/io-app/pull/8878))
+- [IEL-740] Correct iOS bottom sheet keyboard focus order ([#8824](https://github.com/pagopa/io-app/pull/8824))
+- **IT-Wallet:** [SIW-5431,SIW-5225] fix mdoc remote presentation, proximity ios termination and bump deps ([#8834](https://github.com/pagopa/io-app/pull/8834))
+- [IOPLT-2115] Skip PR title checks for Renovate PRs ([#8654](https://github.com/pagopa/io-app/pull/8654))
+
+### Chores
+
+- Design-system release 10.0.0 ([12a1bad92](https://github.com/pagopa/io-app/commit/12a1bad92))
+- release 3.45.0-rc.2 ([639f487d2](https://github.com/pagopa/io-app/commit/639f487d2))
+- release 3.45.0-rc.1 ([587b86d99](https://github.com/pagopa/io-app/commit/587b86d99))
+- release 3.45.0-rc.0 ([7a1ad8c66](https://github.com/pagopa/io-app/commit/7a1ad8c66))
+- release 3.44.0-rc.11 ([34f7d65bd](https://github.com/pagopa/io-app/commit/34f7d65bd))
+- release 3.44.0-rc.10 ([610b7b0c3](https://github.com/pagopa/io-app/commit/610b7b0c3))
+- release 3.44.0-rc.9 ([808e236e6](https://github.com/pagopa/io-app/commit/808e236e6))
+- release 3.44.0-rc.8 ([37d9a3401](https://github.com/pagopa/io-app/commit/37d9a3401))
+- release 3.44.0-rc.7 ([08ab74b0b](https://github.com/pagopa/io-app/commit/08ab74b0b))
+- [IOPLT-2309] Bump `knip` to `6.48.0` ([#8917](https://github.com/pagopa/io-app/pull/8917))
+- release 3.44.0-rc.6 ([f9fc22c80](https://github.com/pagopa/io-app/commit/f9fc22c80))
+- release 3.44.0-rc.5 ([e037456fb](https://github.com/pagopa/io-app/commit/e037456fb))
+- release 3.44.0-rc.4 ([ba4099889](https://github.com/pagopa/io-app/commit/ba4099889))
+- release 3.44.0-rc.3 ([15bc81a2e](https://github.com/pagopa/io-app/commit/15bc81a2e))
+- [IOPLT-2300] Enforce the `no-hardcoded-colors` lint rule ([#8894](https://github.com/pagopa/io-app/pull/8894))
+- release 3.44.0-rc.2 ([7441bce5e](https://github.com/pagopa/io-app/commit/7441bce5e))
+- release 3.44.0-rc.1 ([7034dfc41](https://github.com/pagopa/io-app/commit/7034dfc41))
+- [IOPLT-2196] Add missing `a11y` to `NumberPad` component ([#8764](https://github.com/pagopa/io-app/pull/8764))
+- [IOPID-4272] Upgrade `react-native-webview` to `14.0.1` ([#8773](https://github.com/pagopa/io-app/pull/8773))
+- [IOPLT-2153] Reintroduce migration of `@pagopa/io-react-native-http-client` to `@io-app/expo-http-client` ([#8880](https://github.com/pagopa/io-app/pull/8880))
+- release 3.44.0-rc.0 ([f5601fb33](https://github.com/pagopa/io-app/commit/f5601fb33))
+- release 3.43.0-rc.11 ([170938e3a](https://github.com/pagopa/io-app/commit/170938e3a))
+- [IOPLT-2153] Migrate `@pagopa/io-react-native-http-client` to `@io-app/expo-http-client` ([#8849](https://github.com/pagopa/io-app/pull/8849))
+- release 3.43.0-rc.10 ([77a4daeab](https://github.com/pagopa/io-app/commit/77a4daeab))
+- [IOPLT-2193] Adjust switch access order for `ListItem` component ([#8757](https://github.com/pagopa/io-app/pull/8757))
+- [IOPLT-2213] Improve `Banner` component a11y ([#8800](https://github.com/pagopa/io-app/pull/8800))
+- [IOPLT-2216] Hide `Toast` component to `a11y` switch control ([#8812](https://github.com/pagopa/io-app/pull/8812))
+- **IT-Wallet:** [SIW-5384] Use SDK flag for credential offer support ([#8857](https://github.com/pagopa/io-app/pull/8857))
+- release 3.43.0-rc.9 ([449c4a5c2](https://github.com/pagopa/io-app/commit/449c4a5c2))
+- release 3.43.0-rc.8 ([a5fc4a3c7](https://github.com/pagopa/io-app/commit/a5fc4a3c7))
+- release 3.43.0-rc.7 ([b02519d12](https://github.com/pagopa/io-app/commit/b02519d12))
+- release 3.43.0-rc.6 ([e852caad6](https://github.com/pagopa/io-app/commit/e852caad6))
+- [IOPLT-2266] Bump `oxfmt` to `0.76` ([#8845](https://github.com/pagopa/io-app/pull/8845))
+- [IOPLT-2109] Update dev server `supertest` dependency ([#8641](https://github.com/pagopa/io-app/pull/8641))
+- release 3.43.0-rc.5 ([d852dec59](https://github.com/pagopa/io-app/commit/d852dec59))
+- release 3.43.0-rc.4 ([4bc91558b](https://github.com/pagopa/io-app/commit/4bc91558b))
+- [IOPLT-2256] Bump `@faker-js/faker` to `10.x` ([#8832](https://github.com/pagopa/io-app/pull/8832))
+- release 3.43.0-rc.3 ([3c24b9759](https://github.com/pagopa/io-app/commit/3c24b9759))
+- release 3.43.0-rc.2 ([9d687c287](https://github.com/pagopa/io-app/commit/9d687c287))
+- release 3.43.0-rc.1 ([e6a566904](https://github.com/pagopa/io-app/commit/e6a566904))
+- release 3.43.0-rc.0 ([8c2f22ff4](https://github.com/pagopa/io-app/commit/8c2f22ff4))
+- release 3.42.0-rc.11 ([b66533f40](https://github.com/pagopa/io-app/commit/b66533f40))
+- release 3.42.0-rc.10 ([92dcd1252](https://github.com/pagopa/io-app/commit/92dcd1252))
+- **IT-Wallet:** [SIW-5438] Bump `io-react-native-wallet` to 3.8.4 ([#8808](https://github.com/pagopa/io-app/pull/8808))
+- release 3.42.0-rc.9 ([b57446af7](https://github.com/pagopa/io-app/commit/b57446af7))
+- release 3.42.0-rc.8 ([7341e34fb](https://github.com/pagopa/io-app/commit/7341e34fb))
+
+### ❤️ Thank You
+
+- Alessandro Dell'Oste @adelloste
+- Alessandro Mazzon
+- Andrea
+- Damiano Plebani
+- DavideOnano @DavideOnano
+- Emanuele Dall'Ara @LeleDallas
+- Federico Mastrini @mastro993
+- Gianluca Spada
+- Martino Cesari Tomba @forrest57
+- MonicaRungi-EY
+- Riccardo Sacco @riccardosacco99
+- Simone Bartolini @s-bartolini
+
 # 9.0.0 (2026-10-26)
 
 ### Features

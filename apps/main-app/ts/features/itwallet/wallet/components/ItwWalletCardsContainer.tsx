@@ -13,22 +13,24 @@ import { GuidedTour } from "../../../tour/components/GuidedTour.tsx";
 import { WalletCardsCategoryContainer } from "../../../wallet/components/WalletCardsCategoryContainer";
 import { selectWalletCardsByCategory } from "../../../wallet/store/selectors";
 import { withWalletCategoryFilter } from "../../../wallet/utils";
+import { trackWalletAdd } from "../../analytics";
+import { DocSuIOEngagementBanner } from "../../common/components/DocSuIOEngagementBanner.tsx";
 import {
   ItwEidInfoBottomSheetContent,
   ItwEidInfoBottomSheetTitle
 } from "../../common/components/ItwEidInfoBottomSheetContent";
 import { ItwEidLifecycleAlert } from "../../common/components/ItwEidLifecycleAlert";
-import { ItwL2EngagementBanner } from "../../common/components/ItwL2EngagementBanner.tsx";
 import { ItwWalletReadyBanner } from "../../common/components/ItwWalletReadyBanner";
 import { useItwStatusIconColor } from "../../common/hooks/useItwStatusIconColor.ts";
 import {
-  itwShouldRenderL2EngagementBannerSelector,
-  itwShouldRenderNewItWalletSelector
+  itwShouldRenderNewItWalletSelector,
+  shouldRenderDocSuIOEngagementBannerSelector
 } from "../../common/store/selectors";
 import {
   itwShouldHideEidLifecycleAlert,
   itwShouldRenderNonDismissibleUpgradeBannerSelector,
-  itwShouldRenderUpgradeBannerSelector
+  itwShouldRenderUpgradeBannerSelector,
+  itwShouldRenderUpgradeCredentialsBannerSelector
 } from "../../common/store/selectors/upgrade";
 import { ItwEidStatus } from "../../common/utils/itwTypesUtils.ts";
 import {
@@ -38,11 +40,13 @@ import {
 import { ItwDiscoveryBanner } from "../../discovery/components/ItwDiscoveryBanner.tsx";
 import { ItwNonDismissibleUpgradeBanner } from "../../discovery/components/ItwNonDismissibleUpgradeBanner.tsx";
 import { itwLifecycleIsITWalletValidSelector } from "../../lifecycle/store/selectors";
+import { ITW_ROUTES } from "../../navigation/routes";
 import { useItwGuidedTour } from "../../tour/hooks/useItwGuidedTour.ts";
 import {
   ITW_TOUR_GROUP_ID,
   ITW_TOUR_STEP_CREDENTIALS
 } from "../../tour/utils/constants.ts";
+import { ItwUpgradeCredentialsBanner } from "./ItwUpgradeCredentialsBanner";
 import { ItwWalletIdCard } from "./ItwWalletIdCard.tsx";
 
 const LIFECYCLE_STATUS: Array<ItwEidStatus> = [
@@ -62,10 +66,15 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
   const shouldRenderNonDismissibleUpgradeBanner = useIOSelector(
     itwShouldRenderNonDismissibleUpgradeBannerSelector
   );
-  const shouldRenderL2EngagementBanner = useIOSelector(
-    itwShouldRenderL2EngagementBannerSelector
+  const shouldRenderDocSuIOEngagementBanner = useIOSelector(
+    shouldRenderDocSuIOEngagementBannerSelector
   );
   const isItWalletValid = useIOSelector(itwLifecycleIsITWalletValidSelector);
+  const shouldRenderItwWalletReadyBanner =
+    !shouldRenderDocSuIOEngagementBanner && !shouldRenderUpgradeBanner;
+  const shouldRenderUpgradeCredentialsBanner = useIOSelector(
+    itwShouldRenderUpgradeCredentialsBannerSelector
+  );
 
   // Cards of other categories rebuild this array even when ITW cards are unchanged
   const cards = useIOSelector(
@@ -111,11 +120,31 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
       return (
         <>
           <ListItemHeader
+            endElement={{
+              type: "buttonLink",
+              componentProps: {
+                accessibilityLabel: I18n.t(
+                  "features.itWallet.wallet.addCredentialButton.accessibilityLabel"
+                ),
+                label: I18n.t(
+                  "features.itWallet.wallet.addCredentialButton.label"
+                ),
+                onPress: () => {
+                  trackWalletAdd("secondary_cta");
+                  navigation.navigate(ITW_ROUTES.MAIN, {
+                    screen: ITW_ROUTES.L3_ONBOARDING
+                  });
+                },
+                testID: "walletCardsCategoryItwAddButtonTestID"
+              }
+            }}
             label={I18n.t("features.wallet.cards.categories.itw")}
             testID={"walletCardsCategoryItwIdCardHeaderTestID"}
           />
+          {/* The wallet ready banner sits above the PID card to promote the catalog */}
+          {shouldRenderItwWalletReadyBanner && <ItwWalletReadyBanner />}
           {/* IT-Wallet renders the PID card below the header */}
-          <View style={styles.cardsWrapper}>
+          <View style={styles.cardsWrapper} testID="itwWalletIdCardTestID">
             <ItwWalletIdCard isStacked={hasCards} />
           </View>
         </>
@@ -154,7 +183,9 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
     eidInfoBottomSheet.present,
     iconColor,
     isItWalletValid,
-    isNewItwRenderable
+    isNewItwRenderable,
+    navigation,
+    shouldRenderItwWalletReadyBanner
   ]);
 
   const eidLifecycleAlert = shouldHideEidAlert ? null : (
@@ -170,6 +201,7 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
     // children together with the rest of the wallet, announcing the header
     // after the cards
     <View collapsable={false} testID="itwWalletCardsSectionTestID">
+      {shouldRenderUpgradeCredentialsBanner && <ItwUpgradeCredentialsBanner />}
       {/* With IT-Wallet the lifecycle alert must be displayed above the header. */}
       {isNewItwRenderable ? (
         <>
@@ -208,9 +240,11 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
           </GuidedTour>
         )}
 
-        {shouldRenderL2EngagementBanner && <ItwL2EngagementBanner />}
+        {shouldRenderDocSuIOEngagementBanner && <DocSuIOEngagementBanner />}
 
-        {!shouldRenderL2EngagementBanner && <ItwWalletReadyBanner />}
+        {!isNewItwRenderable && shouldRenderItwWalletReadyBanner && (
+          <ItwWalletReadyBanner />
+        )}
       </View>
       {eidInfoBottomSheet.bottomSheet}
     </View>

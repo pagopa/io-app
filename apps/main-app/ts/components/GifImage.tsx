@@ -1,4 +1,4 @@
-import { BodySmall, Icon, useIOTheme, VStack } from "@io-app/design-system";
+import { BodySmall, Icon, useIOColors, VStack } from "@io-app/design-system";
 import { useIsFocused } from "@react-navigation/native";
 import {
   Image,
@@ -15,7 +15,10 @@ import { useAnimationPlayback } from "../hooks/useAnimationPlayback";
 type Props = Omit<ImageProps, "source"> & {
   /** Starts playback when the component mounts. Defaults to `true`. */
   autoPlay?: boolean;
-  /** Stops playback after this duration. Defaults to eight seconds. */
+  /**
+   * Stops playback after this duration. Defaults to eight seconds. `Infinity`
+   * keeps playing until the user stops it.
+   */
   maxDurationMs?: number;
   /** Accessible name announced while the animation is playing. */
   pauseAccessibilityLabel: string;
@@ -56,7 +59,7 @@ const FocusedGifImage = ({
   style,
   ...imageProps
 }: Props) => {
-  const theme = useIOTheme();
+  const colors = useIOColors();
   const reduceMotion = useReducedMotion();
   const { imageKey, isPlaying, togglePlayback } = useAnimationPlayback({
     autoPlay,
@@ -97,7 +100,7 @@ const FocusedGifImage = ({
         {showPlayOverlay && (
           <VStack space={8} style={styles.playOverlay}>
             <BodySmall>{playAccessibilityLabel}</BodySmall>
-            <Icon color={theme["interactiveElem-default"]} name="play" />
+            <Icon color={colors.icon.action} name="play" />
           </VStack>
         )}
       </View>
