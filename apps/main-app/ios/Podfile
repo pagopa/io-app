@@ -21,6 +21,14 @@ index_of_max = min_ios_versions_supported.each_with_index.max_by { |number, _| n
 platform :ios, min_ios_versions_supported[index_of_max] 
 
 prepare_react_native_project!
+
+# Build the vendored SDK before CocoaPods validates the local ExpoCie framework.
+pre_install do |_installer|
+  cie_sdk_dir = File.expand_path("../../../libs/expo-cie/ios/CieSDK", __dir__)
+  unless system("bash", ".build.sh", chdir: cie_sdk_dir)
+    raise "Failed to build the local CIE SDK framework"
+  end
+end
  
 linkage = ENV['USE_FRAMEWORKS']
 if linkage != nil
