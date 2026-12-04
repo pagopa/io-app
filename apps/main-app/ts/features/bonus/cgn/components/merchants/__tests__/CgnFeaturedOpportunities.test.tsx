@@ -1,7 +1,7 @@
 import { NonEmptyString } from "@pagopa/ts-commons/lib/strings";
 import { fireEvent, render } from "@testing-library/react-native";
 import I18n from "i18next";
-import { FlatList, StyleSheet } from "react-native";
+import { FlatList, Platform, StyleSheet } from "react-native";
 
 import { ResolvedCgnFeaturedOpportunity } from "../../../store/actions/merchants";
 import { CgnFeaturedOpportunities } from "../CgnFeaturedOpportunities";
@@ -126,6 +126,27 @@ describe("CgnFeaturedOpportunities", () => {
     expect(getByText("Partner 3")).toBeTruthy();
     expect(queryByText("Partner 4")).toBeNull();
     expect(queryByText("Partner 5")).toBeNull();
+  });
+
+  it("requests the original merchant logo URL including its query on Android", () => {
+    jest.replaceProperty(Platform, "OS", "android");
+    const opportunity = makeOpportunity(1);
+    const uri = "https://example.com/logo?id=42&v=1" as NonEmptyString;
+    const { getByTestId } = render(
+      <CgnFeaturedOpportunities
+        hasConfiguredOpportunities
+        isLoading={false}
+        onSelect={jest.fn()}
+        opportunities={[
+          {
+            ...opportunity,
+            merchant: { ...opportunity.merchant, imageUrl: uri }
+          }
+        ]}
+      />
+    );
+
+    expect(getByTestId("avatar_image").props.source).toEqual({ uri });
   });
 
   it("stretches cards with and without a logo to fill the carousel row", () => {
