@@ -91,6 +91,7 @@ export const CgnFeaturedOpportunityCard = ({
           <Avatar
             imageResizeMode="cover"
             logoUri={{ uri: merchant.imageUrl }}
+            preserveLogoUri
             size="small"
           />
         )}
