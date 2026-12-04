@@ -1,12 +1,16 @@
 import { Otp } from "@io-app/api-types/generated/definitions/cgn/Otp";
 import { OtpCode } from "@io-app/api-types/generated/definitions/cgn/OtpCode";
 import { readableReport } from "@pagopa/ts-commons/lib/reporters";
+import { runSaga, stdChannel } from "redux-saga";
 import { testSaga } from "redux-saga-test-plan";
 
-import { cgnGenerateOtp } from "..";
+import { cgnGenerateOtp, cgnGenerateOtpUntilReset } from "..";
 import { getGenericError } from "../../../../../../../utils/errors";
 import { setMerchantDiscountCode } from "../../../../store/actions/merchants";
-import { cgnGenerateOtp as cgnGenerateOtpAction } from "../../../../store/actions/otp";
+import {
+  cgnGenerateOtp as cgnGenerateOtpAction,
+  resetOtpState
+} from "../../../../store/actions/otp";
 
 describe("cgnGenerateOtp", () => {
   const otpResult: Otp = {
@@ -19,6 +23,34 @@ describe("cgnGenerateOtp", () => {
     onError: jest.fn()
   });
   const fetchGenerateOtp = jest.fn();
+
+  it.each([
+    { name: "success", response: { status: 200, value: otpResult } },
+    { name: "failure", response: { status: 500 } }
+  ])(
+    "ignores a late $name after opening another offer",
+    async ({ response }) => {
+      const channel = stdChannel();
+      const dispatch = jest.fn();
+      const callbacks = { onSuccess: jest.fn(), onError: jest.fn() };
+      const generateOtp = jest
+        .fn()
+        .mockResolvedValue({ _tag: "Right", right: response });
+      const task = runSaga(
+        { channel, dispatch },
+        cgnGenerateOtpUntilReset,
+        generateOtp,
+        cgnGenerateOtpAction.request(callbacks)
+      );
+      expect(generateOtp).toHaveBeenCalledTimes(1);
+      channel.put(resetOtpState());
+      await task.toPromise();
+
+      expect(dispatch).not.toHaveBeenCalled();
+      expect(callbacks.onSuccess).not.toHaveBeenCalled();
+      expect(callbacks.onError).not.toHaveBeenCalled();
+    }
+  );
 
   it("should dispatch success action on successful API call", () => {
     testSaga(cgnGenerateOtp, fetchGenerateOtp, requestAction)
