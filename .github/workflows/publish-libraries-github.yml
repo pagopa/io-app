@@ -1,0 +1,42 @@
+name: Publish libraries to GitHub Packages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: publish-libraries-github-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  github-package:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    environment: prod-libs
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-pnpm
+      - name: Install npm 11
+        run: npm install -g npm@11.7.0
+      - name: Publish the selected library to GitHub Packages
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^([a-z0-9]+(-[a-z0-9]+)*)-v[0-9]+\. ]]; then
+            echo "::error::Expected a library release tag, got '$RELEASE_TAG'"
+            exit 1
+          fi
+          LIBRARY=${BASH_REMATCH[1]}
+          cd "libs/$LIBRARY"
+          VERSION=$(node -p "require('./package.json').version")
+          if [[ "$RELEASE_TAG" != "$LIBRARY-v$VERSION" ]]; then
+            echo "::error::Release tag '$RELEASE_TAG' does not match package version '$VERSION'"
+            exit 1
+          fi
+          NPM_CONFIG="$RUNNER_TEMP/github-packages.npmrc"
+          printf '%s\n' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG"
+          npm publish --access=public --registry=https://npm.pkg.github.com --userconfig="$NPM_CONFIG"
