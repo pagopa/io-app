@@ -1,6 +1,6 @@
-import { HSpacer, IODimensions, IODimensionScale } from "@io-app/design-system";
-import { FlatList, FlatListProps, StyleSheet } from "react-native";
+import { HSpacer } from "@io-app/design-system";
 
+import { FeaturedCardsCarousel } from "../../../../components/FeaturedCardsCarousel";
 import { TestID, WithTestID } from "../../../../types/WithTestID";
 import {
   CARD_WIDTH,
@@ -10,61 +10,32 @@ import {
 } from "./FeaturedServiceCard";
 
 export type FeaturedServicesCarouselProps = WithTestID<{
-  services: Array<FeaturedServiceCardProps>;
+  services: ReadonlyArray<FeaturedServiceCardProps>;
 }>;
 
-const CARD_SPACING: IODimensionScale = 8;
-const CARD_TOTAL_WIDTH = CARD_WIDTH + CARD_SPACING;
+const skeletonItems = Array.from({ length: 5 }, (_, index) => index);
+const ServicesFooter = () => <HSpacer size={48} />;
 
-const style = StyleSheet.create({
-  list: {
-    marginHorizontal: -IODimensions.padding.screen.default,
-    paddingHorizontal: IODimensions.padding.screen.default
-  }
-});
-
-const FeaturedServicesCarouselBaseComponent = <T,>({
-  data,
-  ...props
-}: WithTestID<FlatListProps<T>>) => (
-  <FlatList
-    {...props}
-    data={data}
-    decelerationRate="fast"
-    getItemLayout={(_, index) => ({
-      offset: CARD_TOTAL_WIDTH * index,
-      length: CARD_TOTAL_WIDTH,
-      index
-    })}
-    horizontal={true}
-    ItemSeparatorComponent={() => <HSpacer size={CARD_SPACING} />}
-    keyExtractor={(_, index) => `featured_service_card_${index.toString()}`}
-    ListFooterComponent={() => <HSpacer size={48} />}
-    showsHorizontalScrollIndicator={false}
-    snapToAlignment="start"
-    snapToInterval={CARD_TOTAL_WIDTH}
-    style={style.list}
-  />
-);
-
-const FeaturedServicesCarousel = ({
+export const FeaturedServicesCarousel = ({
   services,
   testID
 }: FeaturedServicesCarouselProps) => (
-  <FeaturedServicesCarouselBaseComponent
+  <FeaturedCardsCarousel
+    cardWidth={CARD_WIDTH}
     data={services}
+    keyExtractor={item => item.id}
+    ListFooterComponent={ServicesFooter}
     renderItem={({ item }) => <FeaturedServiceCard {...item} />}
     testID={testID}
   />
 );
 
-const FeaturedServicesCarouselSkeleton = ({ testID }: TestID) => (
-  <FeaturedServicesCarouselBaseComponent
-    data={Array.from({ length: 5 })}
+export const FeaturedServicesCarouselSkeleton = ({ testID }: TestID) => (
+  <FeaturedCardsCarousel
+    cardWidth={CARD_WIDTH}
+    data={skeletonItems}
+    ListFooterComponent={ServicesFooter}
     renderItem={() => <FeaturedServiceCardSkeleton />}
-    scrollEnabled
     testID={testID}
   />
 );
-
-export { FeaturedServicesCarousel, FeaturedServicesCarouselSkeleton };
