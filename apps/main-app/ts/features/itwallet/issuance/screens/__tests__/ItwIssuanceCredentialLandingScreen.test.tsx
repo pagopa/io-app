@@ -178,9 +178,36 @@ describe("ItwIssuanceCredentialLandingScreen", () => {
       });
     });
 
-    it("primary action navigates to identification with level l3 when whitelisted", () => {
+    it("primary action navigates to the IT-Wallet upgrade when whitelisted with Documenti su IO", () => {
       mockSelectors({
         pidStatus: "jwtExpired",
+        isItwValid: true,
+        isItwL3: false,
+        isWhitelisted: true
+      });
+
+      const { getByText } = renderComponent();
+
+      fireEvent.press(
+        getByText(
+          I18n.t("features.itWallet.issuance.confirmIdentity.primaryAction")
+        )
+      );
+
+      expect(mockNavigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
+        screen: ITW_ROUTES.DISCOVERY.INFO,
+        params: {
+          level: "l3",
+          credentialType: "mDL"
+        }
+      });
+    });
+
+    it("primary action navigates to identification with level l3 when IT-Wallet is active", () => {
+      mockSelectors({
+        pidStatus: "jwtExpired",
+        isItwValid: true,
+        isItwL3: true,
         isWhitelisted: true
       });
 
