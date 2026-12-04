@@ -1,0 +1,13 @@
+# Same scenario as tests/deep-link-cold-start.e2e.ts
+appId: it.pagopa.app.io
+name: a deep link on a cold start opens the landing screen when logged out
+---
+- clearState
+- stopApp
+- openLink: ioit://main/wallet
+- extendedWaitUntil:
+    visible:
+      id: LandingScreen
+    timeout: 180000
+- assertVisible:
+    id: landing-button-login-spid

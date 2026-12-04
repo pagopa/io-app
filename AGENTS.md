@@ -21,3 +21,4 @@ Before writing code, read `CODING_STANDARDS.md#general` and every other section 
 - Building components or screens → `CODING_STANDARDS.md#ui`
 - Using or adding colors → `CODING_STANDARDS.md#colors`
 - Writing tests or fixing a bug → `CODING_STANDARDS.md#testing`
+- Writing or changing an end-to-end test (`apps/main-app-e2e/`) → `apps/main-app-e2e/AGENTS.md`
