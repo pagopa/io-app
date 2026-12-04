@@ -27,7 +27,8 @@ import {
   TrackItwDeactivation,
   TrackQualtricsSurvey,
   TrackSaveCredentialSuccess,
-  TrackStartCredentialUpgradeProperties
+  TrackStartCredentialUpgradeProperties,
+  WalletAddEntryPoint
 } from "./utils/types";
 
 // Screen view events
@@ -100,6 +101,13 @@ export const trackItwDiscoveryBanner = (
   void mixpanelTrack(
     ITW_SCREENVIEW_EVENTS.ITW_BANNER,
     buildEventProperties("UX", "screen_view", properties)
+  );
+};
+
+export const trackItwDiscoveryNewUser = () => {
+  void mixpanelTrack(
+    ITW_SCREENVIEW_EVENTS.ITW_DISCOVERY_NEW_USER,
+    buildEventProperties("UX", "screen_view")
   );
 };
 
@@ -190,10 +198,10 @@ export const trackItWalletIDMethodSelected = (
   );
 };
 
-export const trackWalletAdd = () => {
+export const trackWalletAdd = (add_entry_point: WalletAddEntryPoint) => {
   void mixpanelTrack(
     ITW_ACTIONS_EVENTS.WALLET_ADD,
-    buildEventProperties("UX", "action")
+    buildEventProperties("UX", "action", { add_entry_point })
   );
 };
 
@@ -210,6 +218,15 @@ export const trackWalletCredentialShowIssuer = (
   void mixpanelTrack(
     ITW_ACTIONS_EVENTS.ITW_CREDENTIAL_SHOW_ISSUER,
     buildEventProperties("UX", "action", properties)
+  );
+};
+
+export const trackItwCredentialExpiringDateInfo = (
+  credential_screen_type: ItwCredentialInfoDetails["credential_screen_type"]
+) => {
+  void mixpanelTrack(
+    ITW_ACTIONS_EVENTS.ITW_CREDENTIAL_EXPIRING_DATE_INFO,
+    buildEventProperties("UX", "action", { credential_screen_type })
   );
 };
 

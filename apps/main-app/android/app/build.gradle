@@ -93,6 +93,12 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
+// ABIs to build, from the `reactNativeArchitectures` property (overridable with -P)
+def reactNativeArchitectures() {
+    def value = project.getProperties().get("reactNativeArchitectures")
+    return value ? value.split(",") : ["armeabi-v7a", "arm64-v8a", "x86", "x86_64"]
+}
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -123,9 +129,14 @@ android {
         applicationId "it.pagopa.io.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 100155339
-        versionName "3.44.0.8"
+        versionCode 100155347
+        versionName "3.45.0.4"
         multiDexEnabled true
+        // Keep prebuilt native libs of dependencies aligned with the ABIs we compile,
+        // so the bundle never ships ABIs missing our own native code
+        ndk {
+            abiFilters(*reactNativeArchitectures().toList())
+        }
         manifestPlaceholders = [usesCleartextTraffic: "true"]
         // The resConfigs attribute will remove all not required localized resources while building the application,
         // including the localized resources from libraries.

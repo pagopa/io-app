@@ -13,7 +13,7 @@ on:
           - patch
 permissions:
   contents: write
-  actions: read
+  actions: write
 jobs:
   bump:
     runs-on: ubuntu-latest
@@ -28,7 +28,17 @@ jobs:
       - name: Install dependencies
         run: pnpm install
       - name: Bump Design System Version
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           pnpm nx run io-app-design-system:release ${{ github.event.inputs.releaseLevel }}
+      # Releases created with GITHUB_TOKEN don't trigger `release` workflows, so the publish workflows are dispatched on the new tag
+      - name: Publish the Design System
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RELEASE_TAG="design-system-v$(node -p "require('./libs/design-system/package.json').version")"
+          gh workflow run design-system-release.yml --ref "$RELEASE_TAG"
+          gh workflow run design-system-github-release.yml --ref "$RELEASE_TAG"
