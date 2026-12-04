@@ -223,7 +223,7 @@ describe("OneIdentityActiveSessionIdpLoginScreen", () => {
             statusCode: 500,
             url: `${MOCK_VALID_CALLBACK_URL}/extra-path`
           },
-          reason: "WebView HTTP error 500 on api-app.io.pagopa.it"
+          reason: "WebView HTTP error 500 (description: undefined)"
         },
         idp: mockIdp.id
       }
@@ -258,7 +258,7 @@ describe("OneIdentityActiveSessionIdpLoginScreen", () => {
         failure: {
           kind: "webViewHttp",
           details: { statusCode: 500, url: "https://example.com/some-path" },
-          reason: "WebView HTTP error 500 on example.com"
+          reason: "WebView HTTP error 500 (description: undefined)"
         },
         idp: mockIdp.id
       }
@@ -290,7 +290,7 @@ describe("OneIdentityActiveSessionIdpLoginScreen", () => {
             description: "net::ERR_INTERNET_DISCONNECTED",
             url: "https://example.com/authorize"
           },
-          reason: "WebView error -2 on example.com"
+          reason: "WebView error -2 (domain: undefined)"
         },
         idp: mockIdp.id
       }

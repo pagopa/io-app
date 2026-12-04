@@ -13,7 +13,7 @@ import {
 import { useHeaderSecondLevel } from "../../../../../hooks/useHeaderSecondLevel";
 import { useIONavigation } from "../../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../../store/hooks";
-import { getNativeRejectionCode } from "../../../../../utils/errors";
+import { unknownToString } from "../../../../../utils/errors";
 import { useLollipopLoginSource } from "../../../../lollipop/hooks/useLollipopLoginSource";
 import { trackLoginFailure } from "../../../common/analytics";
 import { trackLoginSpidError } from "../../../common/analytics/spidAnalytics";
@@ -29,7 +29,7 @@ import {
   WHITELISTED_DOMAINS
 } from "../../../common/utils/cie";
 import {
-  getErrorCodeOrMessage,
+  getLoginFailureErrorInfo,
   LoginFailure
 } from "../../../common/utils/loginFailure";
 import { LoadingOverlay } from "../../../login/cie/shared/LoadingSpinnerOverlay";
@@ -123,20 +123,19 @@ const ActiveSessionCieIdLoginScreen = () => {
 
   const handleLoginFailure = useCallback(
     (failure: LoginFailure) => {
-      const errorCodeOrMessage = getErrorCodeOrMessage(failure);
-      const { errorCode, errorMessage } =
-        failure.kind === "loginErrorPage" ? failure.details : {};
+      const { errorCodeOrMessage, errorCode, errorMessage } =
+        getLoginFailureErrorInfo(failure);
       if (errorCode !== AUTH_ERRORS.ERROR_1004) {
         dispatch(activeSessionLoginFailure());
       }
       trackLoginFailure({
-        reason: `login failure with code ${errorCodeOrMessage ?? "n/a"}`,
+        reason: failure.reason,
         idp: "cieid",
         flow: "reauth"
       });
       trackLoginSpidError(errorCodeOrMessage, {
         idp: IdpCIE_ID.id,
-        ...(errorMessage ? { "error message": errorMessage } : {}),
+        "error message": errorMessage,
         flow: "reauth"
       });
       // `replace` drops the failed login screen, so retrying mounts a new
@@ -208,11 +207,10 @@ const ActiveSessionCieIdLoginScreen = () => {
         // TODO: error tracking opening url https://pagopa.atlassian.net/browse/IOPID-2079
         const cieIdAppUrl = `CIEID://${url}&sourceApp=${IO_LOGIN_CIE_SOURCE_APP}`;
         Linking.openURL(cieIdAppUrl).catch((error: unknown) => {
-          const code = getNativeRejectionCode(error);
           handleLoginFailure({
             kind: "idpAppNotOpened",
-            details: { code, url: cieIdAppUrl },
-            reason: `idp app not opened with code (${code || "n/a"})`
+            details: { url: cieIdAppUrl },
+            reason: unknownToString(error)
           });
         });
       } else {
@@ -222,8 +220,11 @@ const ActiveSessionCieIdLoginScreen = () => {
             if (result.id === "ERROR") {
               handleLoginFailure({
                 kind: "cieIdApp",
-                details: { errorCode: result.code },
-                reason: `CieID app failure with code (${result.code})`
+                details: {
+                  errorCode: result.code,
+                  cause: result.message
+                },
+                reason: `CieID app failure with code (${result.code}) caused by ${result.message ?? "n/a"}`
               });
             } else {
               checkIfUrlIsWhitelisted(result.url);

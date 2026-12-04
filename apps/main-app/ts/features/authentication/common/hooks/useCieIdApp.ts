@@ -2,7 +2,7 @@ import { openCieIdApp } from "@pagopa/io-react-native-cieid";
 import { useCallback, useEffect } from "react";
 import { Linking } from "react-native";
 
-import { getNativeRejectionCode } from "../../../../utils/errors";
+import { unknownToString } from "../../../../utils/errors";
 import { isAndroid, isIos } from "../../../../utils/platform";
 import { CIE_ENVS, CieEnv } from "../../login/cie/utils";
 import {
@@ -83,8 +83,11 @@ export const useCieIdApp: UseCieIdApp = ({
             } else {
               onFailure({
                 kind: "cieIdApp",
-                details: { errorCode: result.code },
-                reason: `CieID app failure with code (${result.code})`
+                details: {
+                  errorCode: result.code,
+                  cause: result.message
+                },
+                reason: `CieID app failure with code (${result.code}) caused by ${result.message ?? "n/a"}`
               });
             }
           },
@@ -96,12 +99,10 @@ export const useCieIdApp: UseCieIdApp = ({
       if (isIos) {
         const cieIdAppUrl = `CIEID://${url}&sourceApp=${IO_LOGIN_CIE_SOURCE_APP}`;
         Linking.openURL(cieIdAppUrl).catch((error: unknown) => {
-          // The rejection message is just the URL with a prefix
-          const code = getNativeRejectionCode(error);
           onFailure({
             kind: "idpAppNotOpened",
-            details: { code, url: cieIdAppUrl },
-            reason: `idp app not opened with code (${code || "n/a"})`
+            details: { url: cieIdAppUrl },
+            reason: unknownToString(error)
           });
         });
       }

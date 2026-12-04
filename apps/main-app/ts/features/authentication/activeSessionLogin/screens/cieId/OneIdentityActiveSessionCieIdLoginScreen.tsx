@@ -16,7 +16,7 @@ import {
 } from "../../../common/utils";
 import { AUTH_ERRORS } from "../../../common/utils/authError";
 import {
-  getErrorCodeOrMessage,
+  getLoginFailureErrorInfo,
   LoginFailure
 } from "../../../common/utils/loginFailure";
 import { cieEnvSelector } from "../../../login/cie/store/selectors";
@@ -59,9 +59,8 @@ export const OneIdentityActiveSessionCieIdLoginScreen = ({
 
   const handleLoginFailure = useCallback(
     (failure: LoginFailure) => {
-      const errorCodeOrMessage = getErrorCodeOrMessage(failure);
-      const { errorMessage } =
-        failure.kind === "loginErrorPage" ? failure.details : {};
+      const { errorCodeOrMessage, errorMessage } =
+        getLoginFailureErrorInfo(failure);
       const isDifferentFiscalCode =
         failure.kind === "loginErrorPage" &&
         failure.details.errorCode === AUTH_ERRORS.ERROR_1004;

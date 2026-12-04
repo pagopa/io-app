@@ -442,7 +442,28 @@ describe("OneIdentityCieAuthenticationWebView", () => {
       expect(mockUseDebugInfo).toHaveBeenLastCalledWith({});
     });
 
-    it("should set the failure of the login source and track its reason", () => {
+    const loginSourceFailure: LoginFailure = {
+      kind: "reserve",
+      details: { url: "https://example.com/api/auth/v1/reserve" },
+      reason: "Unexpected HTTP status 500"
+    };
+
+    it("should set the failure of the login source", () => {
+      mockUseOneIdentityLoginSource({
+        loginSourceState: { status: "failure", failure: loginSourceFailure }
+      });
+
+      render(
+        <OneIdentityCieAuthenticationWebView
+          flow={LOGIN_TYPES.AUTH}
+          onAuthenticationUrlReceived={onAuthenticationUrlReceived}
+        />
+      );
+
+      expect(mockUseDebugInfo).toHaveBeenLastCalledWith(loginSourceFailure);
+    });
+
+    it("should track the reason of a failure of the login source", () => {
       jest.spyOn(utilsAnalytics, "trackLoginError").mockImplementation();
       mockUseOneIdentityLoginSource();
 
@@ -455,15 +476,9 @@ describe("OneIdentityCieAuthenticationWebView", () => {
       const { onFailure } = jest.mocked(
         useOneIdentityLoginSourceModule.useOneIdentityLoginSource
       ).mock.calls[0][0];
-      const failure: LoginFailure = {
-        kind: "reserve",
-        details: { url: "https://example.com/api/auth/v1/reserve" },
-        reason: "Unexpected HTTP status 500"
-      };
 
-      act(() => onFailure(failure));
+      act(() => onFailure(loginSourceFailure));
 
-      expect(mockUseDebugInfo).toHaveBeenLastCalledWith(failure);
       expect(utilsAnalytics.trackLoginError).toHaveBeenCalledTimes(1);
       expect(utilsAnalytics.trackLoginError).toHaveBeenCalledWith(
         "cie",
@@ -542,7 +557,7 @@ describe("OneIdentityCieAuthenticationWebView", () => {
             url: "https://example.com/error?token=secret"
           }
         },
-        expectedReason: "WebView error -2 on example.com"
+        expectedReason: "WebView error -2 (domain: undefined)"
       },
       {
         name: "an HTTP error",
@@ -558,7 +573,7 @@ describe("OneIdentityCieAuthenticationWebView", () => {
             url: "https://example.com/error?token=secret"
           }
         },
-        expectedReason: "WebView HTTP error 500 on example.com"
+        expectedReason: "WebView HTTP error 500 (description: undefined)"
       }
     ])(
       "should set the failure and track $name only once, without its URL",

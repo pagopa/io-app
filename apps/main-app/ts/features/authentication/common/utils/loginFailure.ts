@@ -1,11 +1,12 @@
-import { CieIdModuleErrorCodes } from "@pagopa/io-react-native-cieid";
+import {
+  CieIdErrorMessage,
+  CieIdModuleErrorCodes
+} from "@pagopa/io-react-native-cieid";
 import { Event as CieEvent } from "@pagopa/react-native-cie";
 import {
   WebViewErrorEvent,
   WebViewHttpErrorEvent
 } from "react-native-webview/lib/WebViewTypes";
-
-import { safeUrlParse } from "../../../../utils/url";
 
 /**
  * An event of the CIE SDK. `"Function not supported"` is sent by the iOS SDK
@@ -31,29 +32,19 @@ export type LoginFailureOf<K extends LoginFailureKind> = Extract<
 export const getWebViewFailure = ({
   nativeEvent
 }: WebViewErrorEvent | WebViewHttpErrorEvent): LoginFailure => {
-  // The host of the page tells the IdP from the IO backend; the full URL may
-  // have a query string, so it never reaches the reason
-  const onHost = safeUrlParse(nativeEvent.url).match(
-    parsedUrl => (parsedUrl.host ? ` on ${parsedUrl.host}` : ""),
-    () => ""
-  );
   if ("statusCode" in nativeEvent) {
     const { description, statusCode, url } = nativeEvent;
     return {
       kind: "webViewHttp",
       details: { description, statusCode, url },
-      reason: description
-        ? `WebView HTTP error ${statusCode} (${description})${onHost}`
-        : `WebView HTTP error ${statusCode}${onHost}`
+      reason: `WebView HTTP error ${statusCode} (description: ${description})`
     };
   }
   const { code, description, domain, url } = nativeEvent;
   return {
     kind: "webViewNative",
     details: { code, description, domain, url },
-    reason: domain
-      ? `WebView error ${code} (${domain})${onHost}`
-      : `WebView error ${code}${onHost}`
+    reason: `WebView error ${code} (domain: ${domain})`
   };
 };
 
@@ -62,14 +53,23 @@ export const getWebViewFailure = ({
  * failure: it selects the `AuthErrorScreen` content and is tracked as the error
  * code.
  */
-export const getErrorCodeOrMessage = (
-  failure: LoginFailure
-): string | undefined => {
-  const { errorCode, errorMessage } =
-    failure.kind === "cieIdApp" || failure.kind === "loginErrorPage"
-      ? failure.details
-      : {};
-  return errorCode || errorMessage;
+export const getLoginFailureErrorInfo = (failure?: LoginFailure) => {
+  switch (failure?.kind) {
+    case "cieIdApp":
+      return {
+        errorCodeOrMessage:
+          failure.details.errorCode || failure.details.errorMessage
+      };
+    case "loginErrorPage":
+      return {
+        errorCodeOrMessage:
+          failure.details.errorCode || failure.details.errorMessage,
+        errorCode: failure.details.errorCode,
+        errorMessage: failure.details.errorMessage
+      };
+    default:
+      return {};
+  }
 };
 
 type LoginFailureDetailsMap = {
@@ -87,6 +87,7 @@ type LoginFailureDetailsMap = {
   cieErrorPage: { title: string; url: string };
   /** The CieID app returned an error. */
   cieIdApp: {
+    cause?: CieIdErrorMessage | null;
     /** The error code of the CieID SDK, on Android only. */
     errorCode?: CieIdModuleErrorCodes;
     /** The `cieid_error_message` of the return deep link, on iOS only. */

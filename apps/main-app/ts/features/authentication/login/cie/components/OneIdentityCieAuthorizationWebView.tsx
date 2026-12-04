@@ -19,7 +19,10 @@ import { loginFailure, loginSuccess } from "../../../common/store/actions";
 import { AUTH_LEVELS, LOGIN_TYPES } from "../../../common/utils";
 import { AUTH_ERRORS } from "../../../common/utils/authError";
 import { LoginType } from "../../../common/utils/index";
-import { LoginFailure } from "../../../common/utils/loginFailure";
+import {
+  getLoginFailureErrorInfo,
+  LoginFailure
+} from "../../../common/utils/loginFailure";
 
 type OneIdentityCieAuthorizationWebViewProps = {
   authorizationUrl: string;
@@ -91,9 +94,8 @@ const OneIdentityCieAuthorizationWebViewContent = ({
 
   const handleLoginFailure = useCallback(
     (failure: LoginFailure) => {
-      const isDataSharingDenied =
-        failure.kind === "loginErrorPage" &&
-        failure.details.errorCode === AUTH_ERRORS.ERROR_22;
+      const { errorCode } = getLoginFailureErrorInfo(failure);
+      const isDataSharingDenied = errorCode === AUTH_ERRORS.ERROR_22;
       if (isDataSharingDenied) {
         trackLoginCieDataSharingError();
       }

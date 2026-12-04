@@ -111,7 +111,7 @@ describe("CieWebViewLogin", () => {
         description: nativeEvent.description,
         url: nativeEvent.url
       },
-      reason: "WebView error -2 on example.com"
+      reason: "WebView error -2 (domain: undefined)"
     });
   });
 
@@ -130,7 +130,7 @@ describe("CieWebViewLogin", () => {
     expect(onFailure).toHaveBeenCalledWith({
       kind: "webViewHttp",
       details: { statusCode: nativeEvent.statusCode, url: nativeEvent.url },
-      reason: "WebView HTTP error 500 on example.com"
+      reason: "WebView HTTP error 500 (description: undefined)"
     });
   });
 

@@ -91,8 +91,11 @@ export const OneIdentityCieAuthenticationWebView = ({
   });
 
   const handleFailure = useCallback((failure: LoginFailure) => {
-    setWebViewState({ status: "failure", failure });
+    trackLoginError("cie", new Error(failure.reason));
+  }, []);
 
+  const handleLoginFailure = useCallback((failure: LoginFailure) => {
+    setWebViewState({ status: "failure", failure });
     trackLoginError("cie", new Error(failure.reason));
   }, []);
 
@@ -116,7 +119,7 @@ export const OneIdentityCieAuthenticationWebView = ({
     const { title, url } = event.nativeEvent;
 
     if (isErrorPage(title)) {
-      handleFailure({
+      handleLoginFailure({
         kind: "cieErrorPage",
         details: { title, url },
         reason: title
@@ -147,7 +150,7 @@ export const OneIdentityCieAuthenticationWebView = ({
       // The success callback is intentionally ignored (no-op), as a success URL
       // is not expected to be handled here.
       const bearerTokenFoundInUrl = onLoginUriChanged(
-        handleFailure,
+        handleLoginFailure,
         () => null,
         "cie",
         flow
@@ -156,7 +159,7 @@ export const OneIdentityCieAuthenticationWebView = ({
       return !bearerTokenFoundInUrl;
     },
     [
-      handleFailure,
+      handleLoginFailure,
       onAuthenticationUrlReceived,
       shouldBlockUrlNavigationWhileCheckingLollipop,
       flow
@@ -165,9 +168,9 @@ export const OneIdentityCieAuthenticationWebView = ({
 
   const handleWebViewError = useCallback(
     (event: WebViewErrorEvent | WebViewHttpErrorEvent): void => {
-      handleFailure(getWebViewFailure(event));
+      handleLoginFailure(getWebViewFailure(event));
     },
-    [handleFailure]
+    [handleLoginFailure]
   );
 
   const handleRetry = useCallback(() => {
@@ -181,10 +184,15 @@ export const OneIdentityCieAuthenticationWebView = ({
 
   // Set only on failure, so the debug indicator doesn't show up while
   // authenticating
-  const debugInfo = useMemo(
-    () => (webViewState.status === "failure" ? webViewState.failure : {}),
-    [webViewState]
-  );
+  const debugInfo = useMemo(() => {
+    if (webViewState.status === "failure") {
+      return webViewState.failure;
+    }
+    if (loginSourceState.status === "failure") {
+      return loginSourceState.failure;
+    }
+    return {};
+  }, [webViewState, loginSourceState]);
   useDebugInfo(debugInfo);
 
   if (

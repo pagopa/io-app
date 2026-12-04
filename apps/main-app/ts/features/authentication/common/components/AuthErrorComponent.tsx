@@ -10,7 +10,7 @@ import UnlockAccessComponent, {
   UnlockAccessProps
 } from "../../login/unlockAccess/components/UnlockAccessComponent";
 import { AUTH_ERRORS, getAuthErrorDetails } from "../utils/authError";
-import { getErrorCodeOrMessage, LoginFailure } from "../utils/loginFailure";
+import { getLoginFailureErrorInfo, LoginFailure } from "../utils/loginFailure";
 
 export type AuthErrorComponentProps = UnlockAccessProps & {
   /** The login failure, which selects the content. Generic content if missing. */
@@ -25,8 +25,8 @@ const AuthErrorComponent = ({
   onRetry,
   onCancel
 }: AuthErrorComponentProps) => {
-  const authErrorKey =
-    (failure && getErrorCodeOrMessage(failure)) ?? AUTH_ERRORS.GENERIC_ERROR;
+  const { errorCodeOrMessage: authErrorKey = AUTH_ERRORS.GENERIC_ERROR } =
+    getLoginFailureErrorInfo(failure);
 
   const footerWithCloseButton = useMemo(
     () => ({

@@ -133,13 +133,13 @@ describe("CieRequestAuthenticationOverlay", () => {
     name: string;
   }>([
     {
-      name: "the legacy string for a key generation failure",
+      name: "the reason of a key generation failure",
       failure: {
         kind: "keyGeneration",
         details: { description: "Key generation failed" },
         reason: "Unable to generate ephemeral public key"
       },
-      expected: "Missing publicKey"
+      expected: "Unable to generate ephemeral public key"
     },
     {
       name: "the reason of a native redirects failure",

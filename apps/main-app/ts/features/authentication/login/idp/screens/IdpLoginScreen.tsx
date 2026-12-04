@@ -153,12 +153,9 @@ const IdpLoginScreen = () => {
 
   const handleLoginFailure = useCallback(
     (loginErrorPageFailure: LoginFailureOf<"loginErrorPage">) => {
-      const { errorCode, errorMessage } = loginErrorPageFailure.details;
       dispatch(
         loginFailure({
-          error: new Error(
-            `login failure with code ${errorCode || errorMessage || "n/a"}`
-          ),
+          error: new Error(loginErrorPageFailure.reason),
           idp
         })
       );

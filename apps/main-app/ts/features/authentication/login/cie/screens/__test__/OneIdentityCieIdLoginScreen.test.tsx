@@ -184,7 +184,7 @@ describe("OneIdentityCieIdLoginScreen", () => {
             description: "net::ERR_INTERNET_DISCONNECTED",
             url: "https://example.com/authorize"
           },
-          reason: "WebView error -2 on example.com"
+          reason: "WebView error -2 (domain: undefined)"
         }
       })
     );

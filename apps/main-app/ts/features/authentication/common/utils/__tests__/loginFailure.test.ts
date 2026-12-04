@@ -4,7 +4,7 @@ import {
 } from "react-native-webview/lib/WebViewTypes";
 
 import {
-  getErrorCodeOrMessage,
+  getLoginFailureErrorInfo,
   getWebViewFailure,
   LoginFailure
 } from "../loginFailure";
@@ -33,7 +33,7 @@ describe("getWebViewFailure", () => {
           statusCode: 403,
           url: URL_WITH_QUERY
         },
-        reason: "WebView HTTP error 403 (Forbidden) on example.com"
+        reason: "WebView HTTP error 403 (description: Forbidden)"
       }
     },
     {
@@ -44,7 +44,7 @@ describe("getWebViewFailure", () => {
       expected: {
         kind: "webViewHttp",
         details: { description: "", statusCode: 500, url: URL_WITH_QUERY },
-        reason: "WebView HTTP error 500 on example.com"
+        reason: "WebView HTTP error 500 (description: )"
       }
     },
     {
@@ -65,7 +65,7 @@ describe("getWebViewFailure", () => {
           domain: "NSURLErrorDomain",
           url: URL_WITH_QUERY
         },
-        reason: "WebView error -1009 (NSURLErrorDomain) on example.com"
+        reason: "WebView error -1009 (domain: NSURLErrorDomain)"
       }
     },
     {
@@ -81,27 +81,11 @@ describe("getWebViewFailure", () => {
           domain: undefined,
           url: URL_WITH_QUERY
         },
-        reason: "WebView error -2 on example.com"
-      }
-    },
-    {
-      name: "a native error on a page with no host",
-      event: {
-        nativeEvent: { code: -2, description: "offline", url: "" }
-      } as WebViewErrorEvent,
-      expected: {
-        kind: "webViewNative",
-        details: {
-          code: -2,
-          description: "offline",
-          domain: undefined,
-          url: ""
-        },
-        reason: "WebView error -2"
+        reason: "WebView error -2 (domain: undefined)"
       }
     }
   ])(
-    "should map $name, with the host only in the reason",
+    "should map $name, without the URL in the reason",
     ({ event, expected }) => {
       const failure = getWebViewFailure(event);
 
@@ -111,10 +95,10 @@ describe("getWebViewFailure", () => {
   );
 });
 
-describe("getErrorCodeOrMessage", () => {
+describe("getLoginFailureErrorInfo", () => {
   test.each<{
-    expected: string | undefined;
-    failure: LoginFailure;
+    expected: ReturnType<typeof getLoginFailureErrorInfo>;
+    failure: LoginFailure | undefined;
     name: string;
   }>([
     {
@@ -124,7 +108,11 @@ describe("getErrorCodeOrMessage", () => {
         details: { errorCode: "1004", errorMessage: "different fiscal code" },
         reason: "a reason"
       },
-      expected: "1004"
+      expected: {
+        errorCodeOrMessage: "1004",
+        errorCode: "1004",
+        errorMessage: "different fiscal code"
+      }
     },
     {
       name: "the message of a login error page failure without code",
@@ -133,7 +121,11 @@ describe("getErrorCodeOrMessage", () => {
         details: { errorMessage: "Missing SAMLResponse in ACS" },
         reason: "a reason"
       },
-      expected: "Missing SAMLResponse in ACS"
+      expected: {
+        errorCodeOrMessage: "Missing SAMLResponse in ACS",
+        errorCode: undefined,
+        errorMessage: "Missing SAMLResponse in ACS"
+      }
     },
     {
       name: "the message of a login error page failure with an empty code",
@@ -142,12 +134,20 @@ describe("getErrorCodeOrMessage", () => {
         details: { errorCode: "", errorMessage: "Missing SAMLResponse in ACS" },
         reason: "a reason"
       },
-      expected: "Missing SAMLResponse in ACS"
+      expected: {
+        errorCodeOrMessage: "Missing SAMLResponse in ACS",
+        errorCode: "",
+        errorMessage: "Missing SAMLResponse in ACS"
+      }
     },
     {
       name: "nothing for a login error page failure with no code or message",
       failure: { kind: "loginErrorPage", details: {}, reason: "a reason" },
-      expected: undefined
+      expected: {
+        errorCodeOrMessage: undefined,
+        errorCode: undefined,
+        errorMessage: undefined
+      }
     },
     {
       name: "the code of a CieID app failure",
@@ -156,7 +156,7 @@ describe("getErrorCodeOrMessage", () => {
         details: { errorCode: "CIEID_OPERATION_CANCEL" },
         reason: "a reason"
       },
-      expected: "CIEID_OPERATION_CANCEL"
+      expected: { errorCodeOrMessage: "CIEID_OPERATION_CANCEL" }
     },
     {
       name: "the message of a CieID app failure",
@@ -165,7 +165,7 @@ describe("getErrorCodeOrMessage", () => {
         details: { errorMessage: "Operazione_annullata_dall'utente" },
         reason: "a reason"
       },
-      expected: "Operazione_annullata_dall'utente"
+      expected: { errorCodeOrMessage: "Operazione_annullata_dall'utente" }
     },
     {
       name: "nothing for any other kind",
@@ -174,9 +174,10 @@ describe("getErrorCodeOrMessage", () => {
         details: { description: "", statusCode: 500, url: URL_WITH_QUERY },
         reason: "a reason"
       },
-      expected: undefined
-    }
+      expected: {}
+    },
+    { name: "nothing for no failure", failure: undefined, expected: {} }
   ])("should return $name", ({ expected, failure }) => {
-    expect(getErrorCodeOrMessage(failure)).toBe(expected);
+    expect(getLoginFailureErrorInfo(failure)).toStrictEqual(expected);
   });
 });

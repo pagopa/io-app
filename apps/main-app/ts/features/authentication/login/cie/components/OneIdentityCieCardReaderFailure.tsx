@@ -18,9 +18,7 @@ export const OneIdentityCieCardReaderFailure = ({
   const debugInfo = useMemo(() => ({ failure }), [failure]);
   useDebugInfo(debugInfo);
 
-  const { attemptsLeft, event } = failure.details;
-
-  switch (event) {
+  switch (failure.details.event) {
     case "AUTHENTICATION_ERROR":
     case "ON_NO_INTERNET_CONNECTION": {
       return <CieUnexpectedErrorScreen />;
@@ -46,7 +44,11 @@ export const OneIdentityCieCardReaderFailure = ({
     case "PIN Locked":
       return (
         <CieWrongPin
-          remainingCount={event === "ON_CARD_PIN_LOCKED" ? 0 : attemptsLeft}
+          remainingCount={
+            failure.details.event === "ON_CARD_PIN_LOCKED"
+              ? 0
+              : failure.details.attemptsLeft
+          }
         />
       );
     default:

@@ -187,7 +187,7 @@ describe("OneIdentityIdpLoginScreen", () => {
         failure: {
           kind: "webViewHttp",
           details: { statusCode: 403, url: `${apiUrlPrefix}/some-path` },
-          reason: "WebView HTTP error 403 on api-app.io.pagopa.it"
+          reason: "WebView HTTP error 403 (description: undefined)"
         },
         idp: mockIdp.id
       }
@@ -227,7 +227,7 @@ describe("OneIdentityIdpLoginScreen", () => {
         failure: {
           kind: "webViewHttp",
           details: { statusCode: 500, url: `${apiUrlPrefix}/some-path` },
-          reason: "WebView HTTP error 500 on api-app.io.pagopa.it"
+          reason: "WebView HTTP error 500 (description: undefined)"
         },
         idp: mockIdp.id
       }
@@ -288,7 +288,7 @@ describe("OneIdentityIdpLoginScreen", () => {
             description: "net::ERR_INTERNET_DISCONNECTED",
             url: "https://example.com/authorize"
           },
-          reason: "WebView error -2 on example.com"
+          reason: "WebView error -2 (domain: undefined)"
         },
         idp: mockIdp.id
       }

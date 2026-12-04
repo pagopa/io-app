@@ -166,14 +166,14 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
         description: "net::ERR_INTERNET_DISCONNECTED",
         url: "https://idserver.example.com/broken"
       },
-      reason: "WebView error -2 on idserver.example.com"
+      reason: "WebView error -2 (domain: undefined)"
     };
 
     getProps().onFailure(failure);
 
     expect(mockDispatch).toHaveBeenCalledWith(activeSessionLoginFailure());
     expect(commonAnalytics.trackLoginFailure).toHaveBeenCalledWith({
-      reason: "WebView error -2 on idserver.example.com",
+      reason: "WebView error -2 (domain: undefined)",
       idp: "cie",
       flow: "reauth"
     });
@@ -230,14 +230,14 @@ describe("OneIdentityActiveSessionLoginCieAuthorizationWebView", () => {
         statusCode: 500,
         url: "https://idserver.example.com/broken?token=secret"
       },
-      reason: "WebView HTTP error 500 on idserver.example.com"
+      reason: "WebView HTTP error 500 (description: )"
     };
 
     getProps().onFailure(failure);
 
     expect(mockDispatch).toHaveBeenCalledWith(activeSessionLoginFailure());
     expect(commonAnalytics.trackLoginFailure).toHaveBeenCalledWith({
-      reason: "WebView HTTP error 500 on idserver.example.com",
+      reason: "WebView HTTP error 500 (description: )",
       idp: "cie",
       flow: "reauth"
     });

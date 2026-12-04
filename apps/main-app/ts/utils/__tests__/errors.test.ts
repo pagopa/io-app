@@ -1,4 +1,4 @@
-import { getError, getNativeRejectionCode, unknownToString } from "../errors";
+import { getError, unknownToString } from "../errors";
 
 describe("getError", () => {
   it("should return the same Error instance when given an Error", () => {
@@ -49,41 +49,6 @@ describe("getError", () => {
     const result = getError("");
     expect(result).toBeInstanceOf(Error);
     expect(result.message).toBe("");
-  });
-});
-
-describe("getNativeRejectionCode", () => {
-  it.each<{ error: unknown; expected: string | undefined; name: string }>([
-    {
-      name: "the code of an Error with a string code",
-      error: Object.assign(new Error("Unable to open URL"), {
-        code: "EUNSPECIFIED"
-      }),
-      expected: "EUNSPECIFIED"
-    },
-    {
-      name: "the code of a plain object with a string code",
-      error: { code: "EUNSPECIFIED" },
-      expected: "EUNSPECIFIED"
-    },
-    {
-      name: "undefined for an Error without a code",
-      error: new Error("Unable to open URL"),
-      expected: undefined
-    },
-    {
-      name: "undefined for a code that is not a string",
-      error: { code: 42 },
-      expected: undefined
-    },
-    { name: "undefined for null", error: null, expected: undefined },
-    {
-      name: "undefined for a string",
-      error: "EUNSPECIFIED",
-      expected: undefined
-    }
-  ])("should return $name", ({ error, expected }) => {
-    expect(getNativeRejectionCode(error)).toBe(expected);
   });
 });
 

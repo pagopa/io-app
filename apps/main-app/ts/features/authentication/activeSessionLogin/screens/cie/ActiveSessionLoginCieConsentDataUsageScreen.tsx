@@ -32,7 +32,7 @@ import {
 import { AUTH_ERRORS } from "../../../common/utils/authError";
 import { ReauthLoginType } from "../../../common/utils/index";
 import {
-  getErrorCodeOrMessage,
+  getLoginFailureErrorInfo,
   getWebViewFailure,
   LoginFailure
 } from "../../../common/utils/loginFailure";
@@ -107,8 +107,7 @@ const ActiveSessionLoginCieConsentDataUsageScreen = () => {
 
   const handleLoginFailure = useCallback(
     (failure: LoginFailure) => {
-      const { errorCode } =
-        failure.kind === "loginErrorPage" ? failure.details : {};
+      const { errorCode } = getLoginFailureErrorInfo(failure);
       if (errorCode !== AUTH_ERRORS.ERROR_1004) {
         dispatch(activeSessionLoginFailure());
       }
@@ -118,7 +117,7 @@ const ActiveSessionLoginCieConsentDataUsageScreen = () => {
       setHasError(true);
       navigateToErrorScreen(failure);
       trackLoginFailure({
-        reason: `login CIE failure with code ${getErrorCodeOrMessage(failure) ?? "n/a"}`,
+        reason: failure.reason,
         idp: "cie",
         flow: loginType
       });

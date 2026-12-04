@@ -157,21 +157,24 @@ const ActiveSessionIdpLoginScreen = () => {
   );
 
   const handleLoginFailure = useCallback(
-    (failure: LoginFailureOf<"loginErrorPage">) => {
-      const { errorCode, errorMessage } = failure.details;
+    (loginErrorPageFailure: LoginFailureOf<"loginErrorPage">) => {
+      const { errorCode } = loginErrorPageFailure.details;
       setIsFinishingLogin(true);
       if (errorCode !== AUTH_ERRORS.ERROR_1004) {
         dispatch(activeSessionLoginFailure());
       }
       trackLoginFailure({
-        reason: `login failure with code ${errorCode || errorMessage || "n/a"}`,
+        reason: loginErrorPageFailure.reason,
         idp,
         flow: "reauth"
       });
 
-      handleSendAssistanceLog(choosenTool, getSpidErrorAssistanceLog(failure));
+      handleSendAssistanceLog(
+        choosenTool,
+        getSpidErrorAssistanceLog(loginErrorPageFailure)
+      );
       setRequestState(pot.noneError(SpidLoginErrorType.LOGIN_ERROR));
-      setFailure(failure);
+      setFailure(loginErrorPageFailure);
     },
     [choosenTool, dispatch, idp]
   );

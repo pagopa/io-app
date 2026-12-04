@@ -92,18 +92,6 @@ export const serializeError = (error: Error) => ({
 });
 
 /**
- * The `code` a native module sets on a rejected promise (e.g. `EUNSPECIFIED`
- * from `Linking.openURL`), or `undefined` if the error has none.
- */
-export const getNativeRejectionCode = (error: unknown): string | undefined =>
-  typeof error === "object" &&
-  error !== null &&
-  "code" in error &&
-  typeof error.code === "string"
-    ? error.code
-    : undefined;
-
-/**
  * Safely converts an `unknown` value into a descriptive string.
  *
  * @param {unknown} input - The value to be stringified (often from a catch

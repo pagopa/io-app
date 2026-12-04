@@ -21,7 +21,7 @@ import {
   LOGIN_TYPES
 } from "../../../common/utils";
 import {
-  getErrorCodeOrMessage,
+  getLoginFailureErrorInfo,
   LoginFailure
 } from "../../../common/utils/loginFailure";
 import {
@@ -84,9 +84,8 @@ const OneIdentityCieIdLoginScreenContent = () => {
 
   const handleLoginFailure = useCallback(
     (failure: LoginFailure) => {
-      const errorCodeOrMessage = getErrorCodeOrMessage(failure);
-      const { errorMessage } =
-        failure.kind === "loginErrorPage" ? failure.details : {};
+      const { errorCodeOrMessage, errorMessage } =
+        getLoginFailureErrorInfo(failure);
 
       trackLoginSpidError(errorCodeOrMessage, {
         idp: IdpCIE_ID.id,

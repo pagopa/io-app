@@ -1,7 +1,8 @@
 import { generate, PublicKey } from "@io-app/expo-crypto";
+import { openCieIdApp } from "@pagopa/io-react-native-cieid";
 import { StackActions } from "@react-navigation/native";
 import { act, fireEvent } from "@testing-library/react-native";
-import { EmitterSubscription, Linking } from "react-native";
+import { EmitterSubscription, Linking, Platform } from "react-native";
 import { createStore } from "redux";
 
 import { applicationChangeState } from "../../../../store/actions/application";
@@ -39,6 +40,11 @@ jest.mock("@react-navigation/native", () => {
     })
   };
 });
+
+jest.mock("@pagopa/io-react-native-cieid", () => ({
+  ...jest.requireActual("@pagopa/io-react-native-cieid"),
+  openCieIdApp: jest.fn()
+}));
 
 jest.mock("react-redux", () => ({
   ...jest.requireActual("react-redux"),
@@ -229,6 +235,71 @@ describe("ActiveSessionCieIdLoginScreen", () => {
       expect.objectContaining({
         screen: AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN
       })
+    );
+  });
+
+  describe("on Android", () => {
+    beforeEach(() => {
+      jest.replaceProperty(Platform, "OS", "android");
+    });
+
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    it.each([
+      {
+        name: "with its message as the cause",
+        message: "NFC_TIMEOUT" as const,
+        expectedReason:
+          "CieID app failure with code (GENERIC_ERROR) caused by NFC_TIMEOUT"
+      },
+      {
+        name: "without a cause when it has no message",
+        message: undefined,
+        expectedReason:
+          "CieID app failure with code (GENERIC_ERROR) caused by n/a"
+      }
+    ])(
+      "should call handleLoginFailure with the error code $name when openCieIdApp fails",
+      ({ expectedReason, message }) => {
+        jest.mocked(openCieIdApp).mockImplementationOnce((_url, callback) => {
+          callback({
+            id: "ERROR",
+            code: "GENERIC_ERROR",
+            userInfo: null,
+            message
+          });
+        });
+        jest.spyOn(loginHooks, "useLollipopLoginSource").mockReturnValue({
+          lollipopCheckStatus: { status: "none" },
+          retryLollipopLogin: jest.fn(),
+          shouldBlockUrlNavigationWhileCheckingLollipop: jest
+            .fn()
+            .mockReturnValue(false),
+          webviewSource: { uri: "https://example.com/login" }
+        });
+
+        const { getByTestId } = renderComponent();
+
+        act(() => {
+          fireEvent(
+            getByTestId("cie-id-webview"),
+            "onShouldStartLoadWithRequest",
+            {
+              url: "https://idserver.servizicie.interno.gov.it/idp/livello2"
+            }
+          );
+        });
+
+        expect(mockNavigationDispatch).toHaveBeenCalledWith(
+          authErrorReplaceAction({
+            kind: "cieIdApp",
+            details: { errorCode: "GENERIC_ERROR", cause: message },
+            reason: expectedReason
+          })
+        );
+      }
     );
   });
 

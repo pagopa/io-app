@@ -30,6 +30,7 @@ import {
   originSchemasWhiteList
 } from "../../../common/utils";
 import {
+  getLoginFailureErrorInfo,
   getWebViewFailure,
   LoginFailure,
   LoginFailureOf
@@ -108,13 +109,8 @@ const CieConsentDataUsageScreen = () => {
 
   const handleLoginFailure = useCallback(
     (failure: LoginFailureOf<"loginErrorPage">) => {
-      const { errorCode, errorMessage } = failure.details;
       setFailure(failure);
-      loginFailureDispatch(
-        new Error(
-          `login CIE failure with code ${errorCode || errorMessage || "n/a"}`
-        )
-      );
+      loginFailureDispatch(new Error(failure.reason));
     },
     [loginFailureDispatch]
   );
@@ -139,10 +135,9 @@ const CieConsentDataUsageScreen = () => {
   });
 
   useEffect(() => {
-    if (
-      failure?.kind === "loginErrorPage" &&
-      failure.details.errorCode === "22"
-    ) {
+    const { errorCode } = getLoginFailureErrorInfo(failure);
+
+    if (errorCode === "22") {
       trackLoginCieDataSharingError();
     }
   }, [failure]);
