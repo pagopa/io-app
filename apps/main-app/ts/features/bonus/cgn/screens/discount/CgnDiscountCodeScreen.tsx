@@ -9,22 +9,27 @@ import {
 } from "@io-app/design-system";
 import { Second } from "@pagopa/ts-commons/lib/units";
 import I18n from "i18next";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import Barcode from "react-native-barcode-builder";
 
-import { isReady } from "../../../../../common/model/RemoteValue";
+import {
+  isError,
+  isLoading,
+  isReady
+} from "../../../../../common/model/RemoteValue";
+import { LoadingScreenContent } from "../../../../../components/screens/LoadingScreenContent";
 import { OperationResultScreenContent } from "../../../../../components/screens/OperationResultScreenContent";
 import { IOScrollView } from "../../../../../components/ui/IOScrollView";
 import { useIONavigation } from "../../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../../store/hooks";
 import { clipboardSetStringWithFeedback } from "../../../../../utils/clipboard";
 import { CgnDiscountExpireProgressBar } from "../../components/merchants/discount/CgnDiscountExpireProgressBar";
-import CGN_ROUTES from "../../navigation/routes";
 import { resetMerchantDiscountCode } from "../../store/actions/merchants";
 import { cgnGenerateOtp } from "../../store/actions/otp";
 import { cgnSelectedDiscountCodeSelector } from "../../store/reducers/merchants";
 import { cgnOtpDataSelector } from "../../store/reducers/otp";
+import CGNDiscountExpiredScreen from "./CGNDiscountExpiredScreen";
 
 const getOtpTTL = (otp: Otp): Second => {
   const now = new Date();
@@ -48,7 +53,7 @@ const CgnDiscountCodeScreen = () => {
   const dispatch = useIODispatch();
   const discountCode = useIOSelector(cgnSelectedDiscountCodeSelector);
   const discountOtp = useIOSelector(cgnOtpDataSelector);
-  const [isDiscountCodeExpired, setIsDiscountCodeExpired] = useState(false);
+  const [expiredOtp, setExpiredOtp] = useState<Otp | undefined>();
   const navigation = useIONavigation();
   const colors = useIOColors();
 
@@ -56,10 +61,7 @@ const CgnDiscountCodeScreen = () => {
     dispatch(
       cgnGenerateOtp.request({
         onSuccess: () => null,
-        onError: () =>
-          navigation.navigate(CGN_ROUTES.DETAILS.MAIN, {
-            screen: CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE_FAILURE
-          })
+        onError: () => undefined
       })
     );
   };
@@ -74,15 +76,46 @@ const CgnDiscountCodeScreen = () => {
     clipboardSetStringWithFeedback(discountCode);
   };
 
+  const isDiscountCodeExpired =
+    isReady(discountOtp) &&
+    (getOtpExpirationTotal(discountOtp.value) <= 0 ||
+      expiredOtp === discountOtp.value);
+  const shouldShowHeader =
+    Boolean(discountCode) &&
+    !isDiscountCodeExpired &&
+    !isError(discountOtp) &&
+    !isLoading(discountOtp);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({ headerShown: shouldShowHeader });
+  }, [navigation, shouldShowHeader]);
+
   useEffect(() => {
-    if (isReady(discountOtp)) {
-      setIsDiscountCodeExpired(getOtpExpirationTotal(discountOtp.value) <= 0);
+    // reset discount code if expired to avoid showing it again when server is down
+    if (isDiscountCodeExpired) {
+      dispatch(resetMerchantDiscountCode());
     }
-  }, [discountOtp]);
+  }, [discountOtp, isDiscountCodeExpired, dispatch]);
+
+  if (isError(discountOtp)) {
+    return <CGNDiscountExpiredScreen />;
+  }
+
+  if (isLoading(discountOtp)) {
+    return (
+      <LoadingScreenContent
+        action={{
+          label: I18n.t("global.buttons.close"),
+          onPress: onClose,
+          testID: "close-button"
+        }}
+        testID="discount-code-loading"
+        title={I18n.t("global.genericWaiting")}
+      />
+    );
+  }
 
   if (isDiscountCodeExpired) {
-    // reset discount code if expired to avoid showing it again when server is down
-    dispatch(resetMerchantDiscountCode());
     return (
       <OperationResultScreenContent
         action={{
@@ -90,7 +123,6 @@ const CgnDiscountCodeScreen = () => {
           onPress: generateNewDiscountCode,
           testID: "generate-button"
         }}
-        isHeaderVisible
         pictogram="timing"
         secondaryAction={{
           label: I18n.t("global.buttons.close"),
@@ -147,11 +179,13 @@ const CgnDiscountCodeScreen = () => {
               <>
                 <VSpacer size={16} />
                 <CgnDiscountExpireProgressBar
-                  secondsExpirationTotal={getOtpExpirationTotal(
-                    discountOtp.value
-                  )}
+                  secondsExpirationTotal={discountOtp.value.ttl}
                   secondsToExpiration={getOtpTTL(discountOtp.value)}
-                  setIsExpired={setIsDiscountCodeExpired}
+                  setIsExpired={isExpired => {
+                    if (isExpired) {
+                      setExpiredOtp(discountOtp.value);
+                    }
+                  }}
                 />
               </>
             )}
@@ -162,7 +196,6 @@ const CgnDiscountCodeScreen = () => {
             type: "SingleButton",
             primary: {
               label: I18n.t(`bonus.cgn.merchantDetail.discount.copyButton`),
-              disabled: isDiscountCodeExpired,
               onPress: handleOnPressCopy
             }
           }}
