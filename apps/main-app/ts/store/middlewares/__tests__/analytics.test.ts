@@ -149,7 +149,7 @@ describe("analytics", () => {
 
     it("should call 'mixpanelTrack' for 'cieAuthenticationError' with proper parameters", () => {
       const action = cieAuthenticationError({
-        reason: "GENERIC",
+        reason: "GENERIC_ERROR",
         flow: "auth"
       });
 
@@ -161,7 +161,7 @@ describe("analytics", () => {
       expect(mockMixpanelTrack.mock.calls[0][1]).toEqual({
         event_category: "KO",
         event_type: undefined,
-        reason: "GENERIC",
+        reason: "GENERIC_ERROR",
         flow: "auth"
       });
     });
