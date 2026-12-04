@@ -154,7 +154,8 @@ const ContentView = ({ failure }: ContentViewProps) => {
               invalidStatusDetails.message?.description ??
               defaultInvalidStatusMessage.description,
             pictogram: "accessDenied",
-            ...(supportModal.hasContactMethods
+            ...(supportModal.hasContactMethods &&
+            !isInvalidStatusWithoutCustomMessage
               ? { action: supportModalAction, secondaryAction: closeAction }
               : { action: closeAction, secondaryAction: supportModalAction })
           };
