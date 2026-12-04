@@ -58,9 +58,12 @@ export const WrappedListItemMessage = memo(
     const serviceId = message.serviceId;
     const organizationFiscalCode = message.organizationFiscalCode;
 
+    const isProcessing = useIOSelector(isArchivingInProcessingModeSelector);
+
     const isPaymentMessageWithPaidNotice = useIOSelector(state =>
       isPaymentMessageWithPaidNoticeSelector(state, message.category)
     );
+
     const isSelected = useIOSelector(state =>
       isMessageScheduledForArchivingSelector(state, message.id)
     );
@@ -196,9 +199,14 @@ export const WrappedListItemMessage = memo(
         avatarDouble={avatarDouble}
         formattedDate={messageDate}
         isRead={isRead}
-        messageId={message.id}
         messageTitle={messageTitle}
-        onLongPress={() => toggleScheduledMessageArchivingCallback(true)}
+        // Accessibility label is not announced if the onLongPress
+        // event is triggered, so we have to force the announcement
+        onLongPress={
+          isInboxOrArchiveSource(source) && !isProcessing
+            ? () => toggleScheduledMessageArchivingCallback(true)
+            : undefined
+        }
         onPress={onPressCallback}
         organizationName={organizationName}
         selected={isSelected}
