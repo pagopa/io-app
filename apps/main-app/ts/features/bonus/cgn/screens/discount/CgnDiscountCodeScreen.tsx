@@ -104,6 +104,11 @@ const CgnDiscountCodeScreen = () => {
   if (isLoading(discountOtp)) {
     return (
       <LoadingScreenContent
+        action={{
+          label: I18n.t("global.buttons.close"),
+          onPress: onClose,
+          testID: "close-button"
+        }}
         testID="discount-code-loading"
         title={I18n.t("global.genericWaiting")}
       />
@@ -118,7 +123,6 @@ const CgnDiscountCodeScreen = () => {
           onPress: generateNewDiscountCode,
           testID: "generate-button"
         }}
-        isHeaderVisible
         pictogram="timing"
         secondaryAction={{
           label: I18n.t("global.buttons.close"),

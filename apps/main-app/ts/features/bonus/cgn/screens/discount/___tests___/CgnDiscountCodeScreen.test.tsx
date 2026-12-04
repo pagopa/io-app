@@ -104,7 +104,7 @@ describe("CgnDiscountCodeScreen", () => {
     expect(mockPop).toHaveBeenCalledTimes(1);
   });
 
-  it("should show a loading screen while the OTP request is pending", () => {
+  it("should allow closing but not generating another code while renewal is pending", () => {
     const loadingState: GlobalState = {
       ...globalState,
       bonus: {
@@ -122,6 +122,9 @@ describe("CgnDiscountCodeScreen", () => {
     const component = renderComponent(loadingState);
 
     expect(component.getByTestId("discount-code-loading")).toBeTruthy();
+    expect(component.queryByTestId("generate-button")).toBeNull();
+    fireEvent.press(component.getByTestId("close-button"));
+    expect(mockPop).toHaveBeenCalledTimes(1);
   });
 
   it("should hide the navigation header when the code has expired", () => {
