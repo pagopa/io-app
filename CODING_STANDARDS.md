@@ -57,6 +57,7 @@ Lokalise owns every value under `apps/main-app/locales/`; CI rejects value chang
 - Render every user-facing string through an `I18n.t(...)` key.
 - Add new keys only to the base locale `apps/main-app/locales/it/index.json`; Lokalise fills in the other languages.
 - Leave existing values untouched. When asked for a copy change, report each full dotted key path (e.g. `features.wallet.title`) with its locale and tell the user to edit it on Lokalise.
+- English translations are provided by Lokalized. Assume strings are Italian only.
 
 ## Testing
 
@@ -81,7 +82,7 @@ Before pushing:
 
 Then push the branch, open the pre-filled PR creation page, and stop as soon as it opens:
 
-```
+```bash
 gh pr create --web --title <title> --body <body>
 ```
 
