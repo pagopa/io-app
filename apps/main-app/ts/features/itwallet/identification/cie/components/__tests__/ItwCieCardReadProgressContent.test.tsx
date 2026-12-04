@@ -44,8 +44,7 @@ const renderContent = () => {
 };
 
 const IT_SEARCHING_SUBTITLES = {
-  top:
-    "Mantieni il contatto con la carta nell’area superiore del telefono, senza muoverlo.",
+  top: "Mantieni il contatto con la carta nell’area superiore del telefono, senza muoverlo.",
   center:
     "Mantieni il contatto con la carta nell’area centrale del telefono, senza muoverlo.",
   bottom:
