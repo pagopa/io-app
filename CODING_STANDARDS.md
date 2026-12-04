@@ -56,6 +56,7 @@ Lokalise owns every value under `apps/main-app/locales/`; CI rejects value chang
 
 - Render every user-facing string through an `I18n.t(...)` key.
 - Add new keys only to the base locale `apps/main-app/locales/it/index.json`; Lokalise fills in the other languages.
+- Never edit `apps/main-app/locales/*/remote.json` (keys included): its texts are overridden from the CDN at runtime, so keys and values come only from Lokalise `lok_*` PRs.
 - Leave existing values untouched. When asked for a copy change, report each full dotted key path (e.g. `features.wallet.title`) with its locale and tell the user to edit it on Lokalise.
 - English translations are provided by Lokalized. Assume strings are Italian only.
 

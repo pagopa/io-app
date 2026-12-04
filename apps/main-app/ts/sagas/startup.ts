@@ -10,6 +10,7 @@ import {
   call,
   cancel,
   fork,
+  join,
   put,
   select,
   take,
@@ -163,6 +164,7 @@ import { checkAcceptedTosSaga } from "./startup/checkAcceptedTosSaga";
 import { checkConfiguredPinSaga } from "./startup/checkConfiguredPinSaga";
 import { checkItWalletIdentitySaga } from "./startup/checkItWalletIdentitySaga";
 import { checkProfileEnabledSaga } from "./startup/checkProfileEnabledSaga";
+import { loadRemoteLocalesSaga } from "./startup/loadRemoteLocalesSaga";
 
 export const WAIT_INITIALIZE_SAGA = 5000 as Millisecond;
 
@@ -266,6 +268,10 @@ export function* initializeApplicationSaga(
    */
   yield* fork(watchSessionRefreshInOfflineSaga);
 
+  // Load the remote translations in parallel with the next checks: the startup
+  // waits for them before leaving the IngressScreen
+  const loadRemoteLocalesTask = yield* fork(loadRemoteLocalesSaga);
+
   // Since the backend.json is done in parallel with the startup saga,
   // we need to synchronize the two tasks, to be sure to have loaded the remote FF
   // before using them.
@@ -292,6 +298,9 @@ export function* initializeApplicationSaga(
   if (isBlockingScreen) {
     return;
   }
+
+  // Every screen after the IngressScreen must render the remote translations
+  yield* join(loadRemoteLocalesTask);
 
   // Whether the user is currently logged in.
   const previousSessionToken: ReturnType<typeof sessionTokenSelector> =
