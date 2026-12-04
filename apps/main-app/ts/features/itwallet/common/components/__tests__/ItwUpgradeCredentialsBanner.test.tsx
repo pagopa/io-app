@@ -21,11 +21,6 @@ jest.mock("../../../../../mixpanel", () => ({
 
 const isUpgradeBannerVisible = itwIsBannerVisibleSelector("upgradeCredentials");
 
-const UpgradeBannerScreen = () =>
-  useIOSelector(isUpgradeBannerVisible) ? (
-    <ItwUpgradeCredentialsBanner />
-  ) : null;
-
 const bannerProperties = {
   banner_id: "itwUpgradeCredentialsBanner",
   banner_page: "MESSAGES_HOME",
@@ -36,15 +31,20 @@ const bannerProperties = {
 };
 
 const renderBanner = () => {
+  const onDismiss = jest.fn();
   const store = createStore(appReducer);
   store.dispatch(applicationChangeState("active"));
   const screen = renderScreenWithNavigationStoreContext(
-    UpgradeBannerScreen,
+    function UpgradeBannerScreen() {
+      return useIOSelector(isUpgradeBannerVisible) ? (
+        <ItwUpgradeCredentialsBanner onDismiss={onDismiss} />
+      ) : null;
+    },
     MESSAGES_ROUTES.MESSAGES_HOME,
     {},
     store
   );
-  return { screen, store };
+  return { onDismiss, screen, store };
 };
 
 describe("ItwUpgradeCredentialsBanner", () => {
@@ -109,13 +109,14 @@ describe("ItwUpgradeCredentialsBanner", () => {
     expect(isUpgradeBannerVisible(store.getState())).toBe(true);
   });
 
-  it("tracks and persists dismissal from the close button", () => {
-    const { screen, store } = renderBanner();
+  it("tracks and persists dismissal and notifies the picker", () => {
+    const { onDismiss, screen, store } = renderBanner();
     const label = I18n.t("global.buttons.close");
 
     fireEvent.press(screen.getByRole("button", { name: label }));
 
     expect(isUpgradeBannerVisible(store.getState())).toBe(false);
+    expect(onDismiss).toHaveBeenCalledTimes(1);
     expect(
       store.getState().features.itWallet.banners.upgradeCredentials
         ?.dismissCount

@@ -14,7 +14,11 @@ import {
 } from "../../analytics";
 import { itwCloseBanner } from "../store/actions/banners";
 
-export const ItwUpgradeCredentialsBanner = () => {
+type Props = {
+  onDismiss: () => void;
+};
+
+export const ItwUpgradeCredentialsBanner = ({ onDismiss }: Props) => {
   const dispatch = useIODispatch();
   const navigation = useIONavigation();
   const title = I18n.t("features.itWallet.issuance.upgrade.banner.title");
@@ -45,6 +49,7 @@ export const ItwUpgradeCredentialsBanner = () => {
   const onClose = () => {
     trackItwBannerClosure(bannerProperties);
     dispatch(itwCloseBanner("upgradeCredentials"));
+    onDismiss();
   };
 
   return (

@@ -13,8 +13,6 @@ import {
   useIOSelector,
   useIOStore
 } from "../../../../store/hooks";
-import { ItwUpgradeCredentialsBanner } from "../../../itwallet/common/components/ItwUpgradeCredentialsBanner";
-import { itwShouldRenderUpgradeCredentialsBannerSelector } from "../../../itwallet/common/store/selectors/upgrade";
 import { LandingScreenBannerPicker } from "../../../landingScreenMultiBanner/components/LandingScreenBannerPicker";
 import { trackPullToRefresh } from "../../analytics";
 import {
@@ -39,10 +37,6 @@ import { WrappedListItemMessage } from "./WrappedListItemMessage";
 const styles = StyleSheet.create({
   contentContainer: {
     flexGrow: 1
-  },
-  upgradeBanner: {
-    marginHorizontal: 16,
-    marginVertical: 16
   }
 });
 type MessageListProps = {
@@ -80,9 +74,6 @@ export const MessageList = forwardRef<
   );
   const isRefreshing = useIOSelector(state =>
     shouldShowRefreshControllOnListSelector(state, category)
-  );
-  const shouldRenderUpgradeCredentialsBanner = useIOSelector(
-    itwShouldRenderUpgradeCredentialsBannerSelector
   );
   const isLoading = messageList === undefined;
 
@@ -148,11 +139,6 @@ export const MessageList = forwardRef<
     <View>
       {NavigationBar}
       {category === "INBOX" && <LandingScreenBannerPicker />}
-      {category === "INBOX" && shouldRenderUpgradeCredentialsBanner && (
-        <View style={styles.upgradeBanner}>
-          <ItwUpgradeCredentialsBanner />
-        </View>
-      )}
     </View>
   );
 
