@@ -90,10 +90,10 @@ const handleGetMessages: RouteHandler = (req, res) => {
       ? MessagesDB.findAllArchived()
       : MessagesDB.findAllInbox();
 
-  // eslint-disable-next-line functional/no-let, no-undef-init
+  // eslint-disable-next-line functional/no-let
   let indexes:
     | undefined
-    | { backward: boolean; endIndex: number; startIndex: number } = undefined;
+    | { backward: boolean; endIndex: number; startIndex: number };
   try {
     indexes = MessagesService.computeGetMessagesQueryIndexes(
       params,
