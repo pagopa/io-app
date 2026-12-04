@@ -10,6 +10,11 @@ runs:
       with:
         node-version-file: ".node-version"
         cache: "pnpm"
+        # GitHub Packages auth; the default scope (@pagopa) would route every @pagopa package there
+        registry-url: "https://npm.pkg.github.com"
+        scope: "@io-app"
     - name: Install dependencies
       run: pnpm install --frozen-lockfile
       shell: bash
+      env:
+        NODE_AUTH_TOKEN: ${{ github.token }}

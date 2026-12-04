@@ -66,9 +66,9 @@ catalog:
   eslint-plugin-jest: "^29.15.5"
   eslint-plugin-react-native-a11y: "^3.3.0"
   # eslint-plugin-oxlint must track oxlint's minor version (peer `~x.y.0`)
-  oxlint: "~1.83.0"
-  oxlint-tsgolint: "^0.23.0"
-  eslint-plugin-oxlint: "~1.83.0"
+  oxlint: "~1.96.0"
+  oxlint-tsgolint: "^7.0.2009"
+  eslint-plugin-oxlint: "~1.96.0"
 
   # --- React Native ---
   "@react-native/typescript-config": "0.83.10"
