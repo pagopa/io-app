@@ -368,7 +368,7 @@ export const storeWalletActivationFeedbackBannerDataAction = ({
   // Store banner data only for:
   // - credential-triggered activation (credentialType set): user skips success page
   // - upgrade flow (mode === "upgrade")
-  // Regular issuance with "Add document" CTA keeps the banner on the success page directly.
+  // Regular issuance does not show this survey: its success page has no banner.
   // This survey is reserved to IT-Wallet (L3): "Documenti su IO" (L2/l2-fallback) must never trigger it.
   if (
     context.level !== "l3" ||

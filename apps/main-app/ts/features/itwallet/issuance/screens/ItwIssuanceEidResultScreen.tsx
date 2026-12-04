@@ -7,15 +7,10 @@ import { OperationResultScreenContent } from "../../../../components/screens/Ope
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks.ts";
 import { useAvoidHardwareBackButton } from "../../../../utils/useAvoidHardwareBackButton";
-import {
-  getMixPanelCredential,
-  toSurveyAuthMethod
-} from "../../analytics/utils";
-import ItwActivationSuccessFeedbackBanner from "../../common/components/ItwActivationSuccessFeedbackBanner";
+import { getMixPanelCredential } from "../../analytics/utils";
 import { useItwCredentialName } from "../../common/hooks/useItwCredentialName";
 import { useItwDisableGestureNavigation } from "../../common/hooks/useItwDisableGestureNavigation";
 import { CredentialMetadata } from "../../common/utils/itwTypesUtils.ts";
-import { itwIsWalletEmptySelector } from "../../credentials/store/selectors";
 import { itwLifecycleIsITWalletValidSelector } from "../../lifecycle/store/selectors";
 import { ItwCredentialIssuanceMachineContext } from "../../machine/credential/provider";
 import { ItwEidIssuanceMachineContext } from "../../machine/eid/provider";
@@ -24,7 +19,6 @@ import {
   isL3FeaturesEnabledSelector,
   selectCredentialOfferUri,
   selectCredentialType,
-  selectIdentification,
   selectIsLoading,
   selectIssuanceMode,
   selectUpgradeFailedCredentials
@@ -56,7 +50,6 @@ export const ItwIssuanceEidResultScreen = () => {
   const isL3IssuanceFlow = ItwEidIssuanceMachineContext.useSelector(
     isL3FeaturesEnabledSelector
   );
-  const isWalletEmpty = useIOSelector(itwIsWalletEmptySelector);
   const isEidMachineLoading =
     ItwEidIssuanceMachineContext.useSelector(selectIsLoading);
 
@@ -187,132 +180,77 @@ export const ItwIssuanceEidResultScreen = () => {
     );
   }
 
-  return (
-    <ItwEidSuccessResultContent
-      isWalletEmpty={isWalletEmpty}
-      onAddDocument={handleAddCredential}
-      onGoToWallet={handleGoToWalletWithTracking}
-    />
-  );
+  return <ItwEidSuccessResultContent onAddDocument={handleAddCredential} />;
 };
 
 /**
  * IT-Wallet (L3) success TYP shown after the PID has been obtained (both in the
  * standard issuance flow and at the end of the "Documenti su IO" → IT-Wallet
- * upgrade flow). Two versions are shown depending on whether the wallet already
- * contains at least one digital document (the eID/PID is not counted,
- * regardless of "Documenti su IO" activation)
+ * upgrade flow). Two versions are shown depending on whether the user had
+ * documents upgraded in the upgrade flow. Both expose a single CTA that opens
+ * the catalogue.
  */
 const ItwEidSuccessResultContent = ({
-  isWalletEmpty,
-  onAddDocument,
-  onGoToWallet,
-  docStatus = "not_active",
-  showBanner = true
+  hasUpgradedCredentials = false,
+  onAddDocument
 }: {
-  docStatus?: "active" | "not_active";
-  isWalletEmpty: boolean;
+  hasUpgradedCredentials?: boolean;
   onAddDocument: () => void;
-  onGoToWallet: () => void;
-  showBanner?: boolean;
 }) => {
-  const identification =
-    ItwEidIssuanceMachineContext.useSelector(selectIdentification);
-  const authMethod = toSurveyAuthMethod(identification);
-
-  if (isWalletEmpty) {
+  if (!hasUpgradedCredentials) {
     return (
       <OperationResultScreenContent
         action={{
           label: I18n.t(
-            "features.itWallet.issuance.eidResult.success.itw.withoutDocuments.primaryAction"
+            "features.itWallet.issuance.eidResult.success.itw.withDocuments.primaryAction"
           ),
-          onPress: onGoToWallet
+          onPress: onAddDocument,
+          icon: "addSmall",
+          iconPosition: "end"
         }}
         pictogram="success"
         subtitle={I18n.t(
           "features.itWallet.issuance.eidResult.success.itw.withoutDocuments.subtitle"
         )}
         title={I18n.t("features.itWallet.issuance.eidResult.success.itw.title")}
-      >
-        {showBanner && (
-          <ItwActivationSuccessFeedbackBanner
-            authMethod={authMethod}
-            docStatus={docStatus}
-            style={{ marginVertical: 24 }}
-          />
-        )}
-      </OperationResultScreenContent>
+      />
     );
   }
 
   return (
-    <ItwIssuanceEidIssuanceResultContent
-      docStatus={docStatus}
-      onAddCredential={onAddDocument}
-      onBackToWallet={onGoToWallet}
-      showBanner={showBanner}
-    />
+    <ItwIssuanceEidIssuanceResultContent onAddCredential={onAddDocument} />
   );
-};
-
-type ItwIssuanceEidIssuanceResultContentProps = {
-  docStatus: "active" | "not_active";
-  onAddCredential: () => void;
-  onBackToWallet: () => void;
-  showBanner?: boolean;
 };
 
 const ItwIssuanceEidIssuanceResultContent = ({
-  docStatus,
-  onAddCredential,
-  onBackToWallet,
-  showBanner = true
-}: ItwIssuanceEidIssuanceResultContentProps) => {
-  const identification =
-    ItwEidIssuanceMachineContext.useSelector(selectIdentification);
-
-  const authMethod = toSurveyAuthMethod(identification);
-
-  return (
-    <OperationResultScreenContent
-      action={{
-        label: I18n.t(
-          "features.itWallet.issuance.eidResult.success.itw.withDocuments.primaryAction"
-        ),
-        onPress: onAddCredential,
-        icon: "addSmall",
-        iconPosition: "end"
-      }}
-      pictogram="success"
-      secondaryAction={{
-        label: I18n.t(
-          "features.itWallet.issuance.eidResult.success.secondaryAction"
-        ),
-        onPress: onBackToWallet
-      }}
-      subtitle={I18n.t(
-        "features.itWallet.issuance.eidResult.success.itw.withDocuments.subtitle"
-      )}
-      title={I18n.t("features.itWallet.issuance.eidResult.success.itw.title")}
-    >
-      {showBanner && (
-        <ItwActivationSuccessFeedbackBanner
-          authMethod={authMethod}
-          docStatus={docStatus}
-          style={{ marginVertical: 24 }}
-        />
-      )}
-    </OperationResultScreenContent>
-  );
-};
+  onAddCredential
+}: {
+  onAddCredential: () => void;
+}) => (
+  <OperationResultScreenContent
+    action={{
+      label: I18n.t(
+        "features.itWallet.issuance.eidResult.success.itw.withDocuments.primaryAction"
+      ),
+      onPress: onAddCredential,
+      icon: "addSmall",
+      iconPosition: "end"
+    }}
+    pictogram="success"
+    subtitle={I18n.t(
+      "features.itWallet.issuance.eidResult.success.itw.withDocuments.subtitle"
+    )}
+    title={I18n.t(
+      "features.itWallet.issuance.eidResult.success.itw.withDocuments.title"
+    )}
+  />
+);
 
 const ItwIssuanceEidUpgradeResultContent = ({
   failedCredentials
 }: {
   failedCredentials: ReadonlyArray<CredentialMetadata>;
 }) => {
-  const route = useRoute();
   const machineRef = ItwEidIssuanceMachineContext.useActorRef();
   const isLoading = ItwEidIssuanceMachineContext.useSelector(selectIsLoading);
   const hasUpgradedCredentials = ItwEidIssuanceMachineContext.useSelector(
@@ -327,14 +265,6 @@ const ItwIssuanceEidUpgradeResultContent = ({
   const handleAddCredential = () => {
     machineRef.send({ type: "add-new-credential" });
     trackAddFirstCredential();
-  };
-
-  const handleGoToWalletWithTracking = () => {
-    handleBackToWallet();
-    trackBackToWallet({
-      exit_page: route.name,
-      credential: "ITW_PID"
-    });
   };
 
   if (isLoading) {
@@ -369,17 +299,13 @@ const ItwIssuanceEidUpgradeResultContent = ({
     );
   }
 
-  // The upgrade flow means the user already had DocIO (L2) active, so docStatus is "active".
-  // The survey banner is shown in WalletHome (via Redux) instead of here.
-  // The empty wallet state is determined by whether any credentials were upgraded, not by the Redux store,
+  // The variant is determined by whether any credentials were upgraded, not by the Redux store,
   // which is cleared before the new credentials are added, causing a UI glitch.
+  // The survey banner is shown in WalletHome (via Redux) instead of here.
   return (
     <ItwEidSuccessResultContent
-      docStatus="active"
-      isWalletEmpty={!hasUpgradedCredentials}
+      hasUpgradedCredentials={hasUpgradedCredentials}
       onAddDocument={handleAddCredential}
-      onGoToWallet={handleGoToWalletWithTracking}
-      showBanner={false}
     />
   );
 };

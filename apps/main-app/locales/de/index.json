@@ -1317,6 +1317,9 @@
         "success": "Vorgang erfolgreich!"
       }
     },
+    "preconditions": {
+      "continue": "Weiter"
+    },
     "search": {
       "emptyState": {
         "title": "Mindestens drei Zeichen eingeben"

@@ -88,7 +88,7 @@ const WalletHomeScreen = ({ route }: ScreenProps) => {
   }, [isRefreshingContent]);
 
   const handleAddToWalletButtonPress = useCallback(() => {
-    trackWalletAdd();
+    trackWalletAdd("header_button");
 
     navigation.navigate(ITW_ROUTES.MAIN, {
       screen: isItWalletEnabled

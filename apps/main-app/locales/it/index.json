@@ -1289,6 +1289,11 @@
               "subtitle": "Il PIN della tua CIE è stato bloccato. Per sbloccarlo e impostarne un nuovo, dovrai inserire il codice PUK nell’app CieID.",
               "title": "Hai inserito un PIN errato per troppe volte"
             },
+            "notDetected": {
+              "status": "Carta non rilevata",
+              "subtitle": "Assicurati che la carta si trovi su una superficie stabile. Rimuovi eventuali cover dal telefono.",
+              "title": "Non riesco a rilevare la carta"
+            },
             "tagLost": {
               "subtitle": "Riprova e tieni fermo il telefono per la lettura.",
               "title": "Hai rimosso il telefono troppo presto!"
@@ -1338,8 +1343,15 @@
             "nfc": {
               "buttonLink": "Come funziona?",
               "cta": "Inizia lettura CIE",
-              "description": "Dovrai poggiare il retro del telefono sulla carta e tenerlo fermo per la lettura.",
-              "title": "Posiziona la tua CIE su una superficie stabile per la lettura"
+              "placing": {
+                "description": {
+                  "bottom": "Posiziona la CIE su una superficie stabile e avvicina **l’area inferiore** del telefono come in figura. Se usi una cover spessa, rimuovila.",
+                  "center": "Posiziona la CIE su una superficie stabile e avvicina **l’area centrale** del telefono come in figura. Se usi una cover spessa, rimuovila.",
+                  "top": "Posiziona la CIE su una superficie stabile e avvicina **l’area superiore** del telefono come in figura. Se usi una cover spessa, rimuovila.",
+                  "unknown": "Posiziona il retro del telefono sulla CIE, su una superficie stabile. Se usi una cover spessa, rimuovila."
+                },
+                "title": "Poggia il retro del telefono sulla carta"
+              }
             },
             "pin": {
               "buttonLink": "Dove trovo il PIN della CIE?",
@@ -1353,27 +1365,54 @@
               "completed": {
                 "title": "Lettura completata!"
               },
-              "idle": {
-                "title": "Poggia il retro del telefono sulla CIE."
+              "inProgress": {
+                "subtitle": "Ci siamo quasi, non muovere il telefono o la carta.",
+                "title": "Lettura in corso"
               },
-              "reading": {
-                "subtitle": "Non muovere il telefono.",
-                "title": "La lettura è in corso..."
+              "lost": {
+                "subtitle": {
+                  "bottom": "Riavvicina il telefono alla carta. Spostalo in corrispondenza dell’area inferiore finché non senti un suono o una vibrazione.",
+                  "center": "Riavvicina il telefono alla carta. Spostalo in corrispondenza dell’area centrale finché non senti un suono o una vibrazione.",
+                  "top": "Riavvicina il telefono alla carta. Spostalo in corrispondenza dell’area superiore finché non senti un suono o una vibrazione.",
+                  "unknown": "Riavvicina il telefono alla carta. Spostalo lentamente finché non senti un suono o una vibrazione."
+                },
+                "title": "Non rilevo più la carta"
+              },
+              "reposition": {
+                "subtitle": {
+                  "bottom": "Usa l’area inferiore del telefono. Il suono o la vibrazione indicano che la carta è stata rilevata.",
+                  "center": "Usa l’area centrale del telefono. Il suono o la vibrazione indicano che la carta è stata rilevata.",
+                  "top": "Usa l’area superiore del telefono. Il suono o la vibrazione indicano che la carta è stata rilevata.",
+                  "unknown": "Il suono o la vibrazione indicano che la carta è stata rilevata."
+                },
+                "title": "Sposta il telefono finché senti un suono o una vibrazione"
+              },
+              "searching": {
+                "subtitle": {
+                  "bottom": "Mantieni il contatto con la carta nell’area inferiore del telefono, senza muoverlo.",
+                  "center": "Mantieni il contatto con la carta nell’area centrale del telefono, senza muoverlo.",
+                  "top": "Mantieni il contatto con la carta nell’area superiore del telefono, senza muoverlo."
+                },
+                "title": "Avvio della lettura..."
+              },
+              "wait": {
+                "subtitle": "Attendi ancora qualche secondo. Mantieni il telefono a contatto con la carta.",
+                "title": "Sto cercando la carta..."
               }
             },
             "ios": {
               "completed": {
-                "status": "🔵🔵🔵🔵🔵🔵🔵🔵\nFatto!",
+                "alert": "Fatto!",
                 "title": "Lettura completata!"
               },
-              "idle": {
-                "status": "⚪⚪⚪⚪⚪⚪⚪⚪\nPosiziona il telefono sulla CIE per iniziare la lettura.",
-                "title": "Poggia il retro del telefono sulla CIE."
+              "inProgress": {
+                "title": "La lettura è in corso. Non muovere il telefono o la carta."
               },
-              "reading": {
-                "status": "Non muovere il telefono.",
-                "subtitle": "Non muovere la carta.",
-                "title": "Lettura in corso..."
+              "searching": {
+                "lost": "La lettura si è interrotta.\nProva a spostare il telefono finché non senti un suono o una vibrazione.",
+                "reposition": "Sposta lentamente il telefono finché non senti un suono o una vibrazione.",
+                "title": "Mantieni il contatto con la carta nell’area superiore del telefono",
+                "wait": "Sto cercando la carta. Attendi ancora qualche secondo."
               }
             }
           },
@@ -1599,10 +1638,10 @@
               "title": "Il tuo portafoglio IT-Wallet è pronto!",
               "withDocuments": {
                 "primaryAction": "Aggiungi documento",
-                "subtitle": "Ora puoi aggiungere i nuovi documenti disponibili!"
+                "subtitle": "Ora puoi aggiungere i nuovi documenti disponibili!",
+                "title": "Hai attivato IT-Wallet e aggiornato i tuoi documenti"
               },
               "withoutDocuments": {
-                "primaryAction": "Esplora IT-Wallet",
                 "subtitle": "Ora puoi aggiungere il tuo primo documento digitale su IO!"
               }
             },
@@ -4193,10 +4232,12 @@
       "message": {
         "archive": "archiviare",
         "description": "{{newMessage}} {{selected}}, ricevuto da {{organizationName}}, {{serviceName}}. {{subject}}. {{receivedAt}}. {{instructions}}",
+        "deselectAction": "Deseleziona messaggio",
         "deselectInstructions": "Tieni premuto per deselezionare",
         "read": "Messaggio",
         "received_at": "ricevuto alle ore",
         "received_on": "ricevuto il",
+        "selectAction": "Seleziona messaggio",
         "selectInstructions": "Tieni premuto per selezionare e in seguito",
         "selected": "selezionato",
         "unarchive": "disarchiviare",
@@ -4260,6 +4301,9 @@
         "failure": "L'operazione non è andata a buon fine",
         "success": "Operazione riuscita!"
       }
+    },
+    "preconditions": {
+      "continue": "Continua"
     },
     "search": {
       "emptyState": {
@@ -4449,7 +4493,11 @@
       "list": {
         "email": "Indirizzo email",
         "fiscalCode": "Codice Fiscale",
-        "nameSurname": "Nome e cognome"
+        "nameSurname": "Nome e cognome",
+        "accessibility": {
+          "fiscalCode": "Mostra codice fiscale",
+          "email": "Modifica indirizzo email"
+        }
       },
       "subtitle": "Qui trovi i tuoi dati anagrafici e di contatto utilizzati dall'app IO",
       "title": "I tuoi dati"
