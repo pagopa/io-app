@@ -28,7 +28,10 @@ import { itwCredentialIssuanceMachine } from "../../../machine/credential/machin
 import { ItwCredentialIssuanceMachineContext } from "../../../machine/credential/provider";
 import { testCredentialIssuanceDeps } from "../../../machine/utils/testDeps";
 import { ITW_ROUTES } from "../../../navigation/routes";
-import { ItwCardOnboardingL3Screen } from "../ItwCardOnboardingL3Screen";
+import {
+  ItwCardOnboardingL3NavigationParams,
+  ItwCardOnboardingL3Screen
+} from "../ItwCardOnboardingL3Screen";
 
 // The list of obtainable credentials is built from the catalogue
 const initialState = appReducer(
@@ -393,6 +396,25 @@ describe("ItwCardOnboardingL3Screen", () => {
       expect(trackSpy).toHaveBeenCalledWith(expect.objectContaining(expected));
     });
 
+    it("tracks the entry point received as route param", () => {
+      const trackSpy = jest
+        .spyOn(analytics, "trackItwWalletSelectItem")
+        .mockImplementation(jest.fn());
+      mockObtained([]);
+      const { getByTestId } = renderComponent({
+        page: 0,
+        entryPoint: ITW_ROUTES.ISSUANCE.EID_RESULT
+      });
+
+      fireEvent.press(getByTestId(`${degree}ModuleTestID`));
+
+      expect(trackSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          add_entry_point: ITW_ROUTES.ISSUANCE.EID_RESULT
+        })
+      );
+    });
+
     it("opens the detail of an up to date credential", () => {
       mockObtained([]);
       const { getByTestId } = renderComponent({ page: 0 });
@@ -452,7 +474,7 @@ describe("ItwCardOnboardingL3Screen", () => {
 });
 
 const renderComponent = (
-  params?: undefined | { page?: number },
+  params?: ItwCardOnboardingL3NavigationParams,
   globalState = initialState
 ) => {
   const mockStore = configureMockStore<GlobalState>();
