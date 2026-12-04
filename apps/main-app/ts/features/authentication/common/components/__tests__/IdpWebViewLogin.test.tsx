@@ -6,7 +6,7 @@ import * as analyticsUtils from "../../../../../utils/analytics";
 import { SpidIdp } from "../../../../../utils/idps";
 import * as supportAssistance from "../../../../../utils/supportAssistance";
 import * as useOneIdentityLoginSourceModule from "../../../../lollipop/hooks/useOneIdentityLoginSource";
-import { getSpidErrorCodeDescription } from "../../../login/idp/utils/spidErrorCode";
+import { getIdpErrorCodeDescription } from "../../../login/idp/utils/idpErrorCode";
 import * as analytics from "../../analytics";
 import * as usePosteIDEducationalModule from "../../hooks/useOneIdentityPosteIDApp2AppEducational";
 import { LoginFailure } from "../../utils/loginFailure";
@@ -469,7 +469,7 @@ describe("IdpWebViewLogin", () => {
       });
       expect(supportAssistance.handleSendAssistanceLog).toHaveBeenCalledWith(
         expect.anything(),
-        `login failed with code (19) : ${getSpidErrorCodeDescription("19")}`
+        `login failed with code (19) : ${getIdpErrorCodeDescription("19")}`
       );
     });
   });

@@ -47,7 +47,7 @@ import {
 } from "../../../common/utils/loginFailure";
 import { usePosteIDApp2AppEducational } from "../../../login/idp/hooks/usePosteIDApp2AppEducational";
 import { ErrorType as SpidLoginErrorType } from "../../../login/idp/store/types";
-import { getSpidErrorAssistanceLog } from "../../../login/idp/utils/spidErrorCode";
+import { getIdpErrorAssistanceLog } from "../../../login/idp/utils/idpErrorCode";
 import { ACS_PATH } from "../../shared/utils";
 import {
   activeSessionLoginFailure,
@@ -171,7 +171,7 @@ const ActiveSessionIdpLoginScreen = () => {
 
       handleSendAssistanceLog(
         choosenTool,
-        getSpidErrorAssistanceLog(loginErrorPageFailure)
+        getIdpErrorAssistanceLog(loginErrorPageFailure)
       );
       setRequestState(pot.noneError(SpidLoginErrorType.LOGIN_ERROR));
       setFailure(loginErrorPageFailure);

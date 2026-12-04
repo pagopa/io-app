@@ -61,7 +61,7 @@ import { usePosteIDApp2AppEducational } from "../hooks/usePosteIDApp2AppEducatio
 import { setSpidLoginRequestState } from "../store/actions";
 import { spidLoginRequestInfoSelector } from "../store/selectors";
 import { ErrorType as SpidLoginErrorType } from "../store/types";
-import { getSpidErrorAssistanceLog } from "../utils/spidErrorCode";
+import { getIdpErrorAssistanceLog } from "../utils/idpErrorCode";
 
 const styles = StyleSheet.create({
   refreshIndicatorContainer: {
@@ -162,7 +162,7 @@ const IdpLoginScreen = () => {
 
       handleSendAssistanceLog(
         choosenTool,
-        getSpidErrorAssistanceLog(loginErrorPageFailure)
+        getIdpErrorAssistanceLog(loginErrorPageFailure)
       );
       setRequestState(pot.noneError(SpidLoginErrorType.LOGIN_ERROR));
       setFailure(loginErrorPageFailure);

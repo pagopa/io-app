@@ -8,6 +8,7 @@ import { getAppVersion } from "../../../../utils/appVersion";
 import { isDevEnv, isLocalEnv } from "../../../../utils/environment";
 import { isStringNullyOrEmpty } from "../../../../utils/strings";
 import { safeUrlParse } from "../../../../utils/url";
+import { getIdpErrorCodeDescription } from "../../login/idp/utils/idpErrorCode";
 import {
   trackSessionTokenFragmentFailure,
   trackSessionTokenSource
@@ -166,12 +167,13 @@ export const onLoginUriChanged =
           return true;
         } else {
           // In case of login failure
-          const { errorCode, errorMessage } = loginResult;
+          const { errorCode = "N/A", errorMessage } = loginResult;
           onFailure({
             kind: "loginErrorPage",
             details: { errorCode, errorMessage },
-            reason: `login failure with code (${errorCode || "n/a"}) and message (${errorMessage || "n/a"})`
+            reason: `login failure with code (${errorCode}) and message (${getIdpErrorCodeDescription(errorCode)})`
           });
+          return true;
         }
       }
     }

@@ -22,7 +22,7 @@ import { useOneIdentityLoginSource } from "../../../lollipop/hooks/useOneIdentit
 import { trackSpidLoginIntent } from "../../activeSessionLogin/screens/analytics";
 import { trackLoginOIConfigurationError } from "../../common/analytics";
 import { LoadingOverlay } from "../../login/cie/shared/LoadingSpinnerOverlay";
-import { getSpidErrorAssistanceLog } from "../../login/idp/utils/spidErrorCode";
+import { getIdpErrorAssistanceLog } from "../../login/idp/utils/idpErrorCode";
 import { useOneIdentityPosteIDApp2AppEducational } from "../hooks/useOneIdentityPosteIDApp2AppEducational";
 import { idpLoginUrlChanged } from "../store/actions";
 import {
@@ -96,10 +96,7 @@ export const IdpWebViewLogin = memo(
 
     const handleLoginError = useCallback(
       (failure: LoginFailureOf<"loginErrorPage">) => {
-        handleSendAssistanceLog(
-          choosenTool,
-          getSpidErrorAssistanceLog(failure)
-        );
+        handleSendAssistanceLog(choosenTool, getIdpErrorAssistanceLog(failure));
 
         onFailure(failure);
       },
