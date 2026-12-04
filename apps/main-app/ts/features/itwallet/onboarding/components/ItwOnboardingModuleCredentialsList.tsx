@@ -1,3 +1,4 @@
+import { RouteProp, useRoute } from "@react-navigation/native";
 import { useCallback } from "react";
 
 import { useOfflineToastGuard } from "../../../../hooks/useOfflineToastGuard";
@@ -28,7 +29,7 @@ import {
   selectIsLoading
 } from "../../machine/credential/selectors";
 import { ITW_ROUTES } from "../../navigation/routes";
-import { getPreviousRouteName } from "../utils";
+import { getPreviousRouteName, ItwCredentialsCatalogueParams } from "../utils";
 import { ItwOnboardingModuleCredential } from "./ItwOnboardingModuleCredential";
 
 type Props = {
@@ -48,6 +49,10 @@ export const ItwOnboardingModuleCredentialsList = ({
 }: Props) => {
   const machineRef = ItwCredentialIssuanceMachineContext.useActorRef();
   const navigation = useIONavigation();
+  const { params } =
+    useRoute<
+      RouteProp<Record<string, ItwCredentialsCatalogueParams | undefined>>
+    >();
 
   const remotelyDisabledCredentials = useIOSelector(
     itwDisabledCredentialsSelector
@@ -157,7 +162,8 @@ export const ItwOnboardingModuleCredentialsList = ({
     trackItwWalletSelectItem({
       wallet_item: getMixPanelCredential(type, isItWalletValid),
       credential_status: credentialStatus,
-      add_entry_point: getPreviousRouteName(navigation) ?? "UNKNOWN"
+      add_entry_point:
+        params?.entryPoint ?? getPreviousRouteName(navigation) ?? "UNKNOWN"
     });
   };
 

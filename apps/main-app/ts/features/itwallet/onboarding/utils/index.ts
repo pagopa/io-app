@@ -5,6 +5,15 @@ import {
   PartialState
 } from "@react-navigation/native";
 
+/** Route params shared by the credentials catalogue screens */
+export type ItwCredentialsCatalogueParams = {
+  /**
+   * Screen the catalogue was opened from, for analytics. Set it when the
+   * navigation resets the stack and removes that screen
+   */
+  entryPoint?: string;
+};
+
 type NestedRoute = NavigationState["routes"][number];
 
 const getFocusedRouteName = (route: NestedRoute): string => {

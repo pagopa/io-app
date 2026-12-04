@@ -82,7 +82,14 @@ describe("navigateToCredentialCatalogAction", () => {
       const navigate = jest.spyOn(args.context.deps.navigation, "navigate");
       navigateToCredentialCatalogAction(args);
       expect(navigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
-        state: { routes: [{ name: expected }] }
+        state: {
+          routes: [
+            {
+              name: expected,
+              params: { entryPoint: ITW_ROUTES.ISSUANCE.EID_RESULT }
+            }
+          ]
+        }
       });
     }
   );
