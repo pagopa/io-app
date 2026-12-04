@@ -11,7 +11,9 @@ const CardSeparator = () => <HSpacer size={CARD_SPACING} />;
 
 const styles = StyleSheet.create({
   list: {
-    marginHorizontal: -IODimensions.padding.screen.default,
+    marginHorizontal: -IODimensions.padding.screen.default
+  },
+  content: {
     paddingHorizontal: IODimensions.padding.screen.default
   }
 });
@@ -24,6 +26,7 @@ export const FeaturedCardsCarousel = <T,>({
   return (
     <FlatList
       {...props}
+      contentContainerStyle={styles.content}
       decelerationRate="fast"
       getItemLayout={(_, index) => ({
         index,
