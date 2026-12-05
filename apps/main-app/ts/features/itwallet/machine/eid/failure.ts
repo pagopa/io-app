@@ -1,6 +1,7 @@
 import { CryptoError } from "@io-app/expo-crypto";
 import { type IntegrityError } from "@pagopa/io-react-native-integrity";
 import { Errors, Trust } from "@pagopa/io-react-native-wallet";
+import { z } from "zod";
 
 import {
   isAnprPid404Failure,
@@ -20,11 +21,18 @@ const {
   IssuerResponseErrorCodes: IssuerCodes
 } = Errors;
 
+const mrtdAuthTimeoutReason = z.object({
+  error: z.literal("invalid_request"),
+  error_code: z.literal("expired_request"),
+  error_description: z.literal("MRTD Validation nonce is expired")
+});
+
 export enum IssuanceFailureType {
   CIE_NOT_MATCHING_AUTHENTICATION_IDENTITY = "CIE_NOT_MATCHING_AUTHENTICATION_IDENTITY",
   CIE_NOT_REGISTERED = "CIE_NOT_REGISTERED",
   HARDWARE_KEY_INVALID = "HARDWARE_KEY_INVALID",
   ISSUER_GENERIC = "ISSUER_GENERIC",
+  MRTD_AUTH_TIMEOUT = "MRTD_AUTH_TIMEOUT",
   MRTD_CHALLENGE_INIT_ERROR = "MRTD_CHALLENGE_INIT_ERROR",
   NOT_MATCHING_IDENTITY = "NOT_MATCHING_IDENTITY",
   PID_ANPR_CREDENTIAL_NOT_FOUND = "PID_ANPR_CREDENTIAL_NOT_FOUND",
@@ -53,6 +61,9 @@ type ReasonTypeByFailure = {
     | Error
     | Errors.IssuerResponseError
     | WebViewError;
+  [IssuanceFailureType.MRTD_AUTH_TIMEOUT]: z.infer<
+    typeof mrtdAuthTimeoutReason
+  >;
   [IssuanceFailureType.MRTD_CHALLENGE_INIT_ERROR]: Errors.IssuerResponseError;
   [IssuanceFailureType.NOT_MATCHING_IDENTITY]: string;
   [IssuanceFailureType.PID_ANPR_CREDENTIAL_NOT_FOUND]: Errors.IssuerResponseError;
@@ -131,6 +142,16 @@ export const mapEventToFailure = (
   }
 
   if (isIssuerResponseError(error)) {
+    if (error.statusCode === 400) {
+      const timeoutReason = mrtdAuthTimeoutReason.safeParse(error.reason);
+      if (timeoutReason.success) {
+        return {
+          type: IssuanceFailureType.MRTD_AUTH_TIMEOUT,
+          reason: timeoutReason.data
+        };
+      }
+    }
+
     return {
       type: IssuanceFailureType.ISSUER_GENERIC,
       reason: error

@@ -119,14 +119,21 @@ const ContentView = ({ failure }: ContentViewProps) => {
     (): OperationResultScreenContentProps => {
       switch (failure.type) {
         case IssuanceFailureType.CIE_NOT_MATCHING_AUTHENTICATION_IDENTITY:
+        case IssuanceFailureType.MRTD_AUTH_TIMEOUT: {
+          const isTimeout =
+            failure.type === IssuanceFailureType.MRTD_AUTH_TIMEOUT;
           return {
             title: I18n.t(
-              "features.itWallet.issuance.cieNotMatchingAuthenticationIdentityError.title"
+              isTimeout
+                ? "features.itWallet.issuance.mrtdAuthTimeout.title"
+                : "features.itWallet.issuance.cieNotMatchingAuthenticationIdentityError.title"
             ),
             subtitle: I18n.t(
-              "features.itWallet.issuance.cieNotMatchingAuthenticationIdentityError.body"
+              isTimeout
+                ? "features.itWallet.issuance.mrtdAuthTimeout.subtitle"
+                : "features.itWallet.issuance.cieNotMatchingAuthenticationIdentityError.body"
             ),
-            pictogram: "attention",
+            pictogram: isTimeout ? "time" : "attention",
             action: {
               label: I18n.t("global.buttons.retry"),
               onPress: () => {
@@ -148,6 +155,7 @@ const ContentView = ({ failure }: ContentViewProps) => {
                 })
             }
           };
+        }
         case IssuanceFailureType.CIE_NOT_REGISTERED:
           return {
             title: I18n.t("features.itWallet.issuance.cieNotRegistered.title"),

@@ -3,6 +3,51 @@ import { Errors } from "@pagopa/io-react-native-wallet";
 import { IssuanceFailureType, mapEventToFailure } from "../failure";
 
 describe("mapEventToFailure", () => {
+  const expiredRequest = {
+    error: "invalid_request",
+    error_code: "expired_request",
+    error_description: "MRTD Validation nonce is expired"
+  };
+
+  test.each([
+    {
+      name: "expired MRTD nonce",
+      statusCode: 400,
+      reason: expiredRequest,
+      expectedType: IssuanceFailureType.MRTD_AUTH_TIMEOUT
+    },
+    {
+      name: "a different invalid request",
+      statusCode: 400,
+      reason: { ...expiredRequest, error_code: "invalid_nonce" },
+      expectedType: IssuanceFailureType.ISSUER_GENERIC
+    },
+    {
+      name: "a different HTTP status",
+      statusCode: 500,
+      reason: expiredRequest,
+      expectedType: IssuanceFailureType.ISSUER_GENERIC
+    }
+  ])("maps $name to $expectedType", ({ statusCode, reason, expectedType }) => {
+    const error = new Errors.IssuerResponseError({
+      message: "MRTD PoP verification failed",
+      reason,
+      statusCode
+    });
+
+    expect(
+      mapEventToFailure({
+        type: "xstate.error.actor.validateMrtdPoPChallenge",
+        actorId: "validateMrtdPoPChallenge",
+        error
+      })
+    ).toStrictEqual({
+      type: expectedType,
+      reason:
+        expectedType === IssuanceFailureType.MRTD_AUTH_TIMEOUT ? reason : error
+    });
+  });
+
   it("maps MRTD tax id code mismatch errors to the dedicated failure", () => {
     const error = new Errors.IssuerResponseError({
       message: "MRTD PoP verification failed",
