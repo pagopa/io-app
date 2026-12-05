@@ -9,6 +9,7 @@ import { GlobalState } from "../../../../../store/reducers/types";
 import * as bottomSheet from "../../../../../utils/hooks/bottomSheet";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
 import * as connectivitySelectors from "../../../../connectivity/store/selectors";
+import * as analytics from "../../../analytics";
 import { itwSetL2Fallback } from "../../../common/store/actions/preferences";
 import * as commonSelectors from "../../../common/store/selectors";
 import * as envSelectors from "../../../common/store/selectors/environment";
@@ -27,7 +28,10 @@ import { itwCredentialIssuanceMachine } from "../../../machine/credential/machin
 import { ItwCredentialIssuanceMachineContext } from "../../../machine/credential/provider";
 import { testCredentialIssuanceDeps } from "../../../machine/utils/testDeps";
 import { ITW_ROUTES } from "../../../navigation/routes";
-import { ItwCardOnboardingL3Screen } from "../ItwCardOnboardingL3Screen";
+import {
+  ItwCardOnboardingL3NavigationParams,
+  ItwCardOnboardingL3Screen
+} from "../ItwCardOnboardingL3Screen";
 
 // The list of obtainable credentials is built from the catalogue
 const initialState = appReducer(
@@ -287,6 +291,18 @@ describe("ItwCardOnboardingL3Screen", () => {
     const ts = CredentialType.EUROPEAN_HEALTH_INSURANCE_CARD;
     const degree = CredentialType.EDUCATION_DEGREE;
 
+    const mockBottomSheetPresent = jest.fn();
+
+    beforeEach(() => {
+      jest
+        .spyOn(bottomSheet, "useIOBottomSheetModal")
+        .mockImplementation(({ component }) => ({
+          present: mockBottomSheetPresent,
+          dismiss: jest.fn(),
+          bottomSheet: <>{component}</>
+        }));
+    });
+
     const mockObtained = (typesToUpgrade: Array<string>) => {
       jest
         .spyOn(catalogueSelectors, "itwAvailableCredentialsListSelector")
@@ -348,6 +364,57 @@ describe("ItwCardOnboardingL3Screen", () => {
       ).toBeNull();
     });
 
+    test.each([
+      {
+        name: "new credential",
+        upgrade: [],
+        type: degree,
+        expected: { wallet_item: "ITW_ED", credential_status: "not_available" }
+      },
+      {
+        name: "up to date credential",
+        upgrade: [],
+        type: ts,
+        expected: { wallet_item: "ITW_TS_V2", credential_status: "valid" }
+      },
+      {
+        name: "credential to upgrade",
+        upgrade: [mdl],
+        type: mdl,
+        expected: { wallet_item: "ITW_PG_V2", credential_status: "not_valid" }
+      }
+    ])("tracks the selection of a $name", ({ upgrade, type, expected }) => {
+      const trackSpy = jest
+        .spyOn(analytics, "trackItwWalletSelectItem")
+        .mockImplementation(jest.fn());
+      mockObtained(upgrade);
+      const { getByTestId } = renderComponent({ page: 0 });
+
+      fireEvent.press(getByTestId(`${type}ModuleTestID`));
+
+      expect(trackSpy).toHaveBeenCalledTimes(1);
+      expect(trackSpy).toHaveBeenCalledWith(expect.objectContaining(expected));
+    });
+
+    it("tracks the entry point received as route param", () => {
+      const trackSpy = jest
+        .spyOn(analytics, "trackItwWalletSelectItem")
+        .mockImplementation(jest.fn());
+      mockObtained([]);
+      const { getByTestId } = renderComponent({
+        page: 0,
+        entryPoint: ITW_ROUTES.ISSUANCE.EID_RESULT
+      });
+
+      fireEvent.press(getByTestId(`${degree}ModuleTestID`));
+
+      expect(trackSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          add_entry_point: ITW_ROUTES.ISSUANCE.EID_RESULT
+        })
+      );
+    });
+
     it("opens the detail of an up to date credential", () => {
       mockObtained([]);
       const { getByTestId } = renderComponent({ page: 0 });
@@ -361,19 +428,11 @@ describe("ItwCardOnboardingL3Screen", () => {
     });
 
     it("upgrades a credential from the upgrade bottom sheet", () => {
-      const present = jest.fn();
-      jest
-        .spyOn(bottomSheet, "useIOBottomSheetModal")
-        .mockImplementation(({ component }) => ({
-          present,
-          dismiss: jest.fn(),
-          bottomSheet: <>{component}</>
-        }));
       mockObtained([mdl]);
       const { getByTestId, getByText } = renderComponent({ page: 0 });
 
       fireEvent.press(getByTestId(`${mdl}ModuleTestID`));
-      expect(present).toHaveBeenCalled();
+      expect(mockBottomSheetPresent).toHaveBeenCalled();
       expect(mockNavigate).not.toHaveBeenCalled();
 
       fireEvent.press(
@@ -415,7 +474,7 @@ describe("ItwCardOnboardingL3Screen", () => {
 });
 
 const renderComponent = (
-  params?: undefined | { page?: number },
+  params?: ItwCardOnboardingL3NavigationParams,
   globalState = initialState
 ) => {
   const mockStore = configureMockStore<GlobalState>();

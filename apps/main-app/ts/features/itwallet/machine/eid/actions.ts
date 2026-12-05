@@ -177,7 +177,9 @@ export const navigateToCredentialCatalogAction = ({
           name:
             context.level === "l2"
               ? ITW_ROUTES.ONBOARDING
-              : ITW_ROUTES.L3_ONBOARDING
+              : ITW_ROUTES.L3_ONBOARDING,
+          // The reset removes the eID result screen the catalogue is opened from
+          params: { entryPoint: ITW_ROUTES.ISSUANCE.EID_RESULT }
         }
       ]
     }

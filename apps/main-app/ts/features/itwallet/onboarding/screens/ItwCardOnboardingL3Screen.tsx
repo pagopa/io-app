@@ -68,6 +68,7 @@ import {
 import { ITW_ROUTES } from "../../navigation/routes.ts";
 import { AsyncCredentialsCatalogue } from "../components/AsyncCredentialsCatalogueWrapper.tsx";
 import { ItwOnboardingModuleCredentialsList } from "../components/ItwOnboardingModuleCredentialsList.tsx";
+import { ItwCredentialsCatalogueParams } from "../utils/index.ts";
 
 const MAX_INDEX = 1;
 
@@ -80,9 +81,10 @@ const fallbackBannerTrackingProperties = {
 const NFC_NOT_SUPPORTED_FAQ_URL =
   "https://assistenza.ioapp.it/hc/it/articles/35541811236113-Cosa-serve-per-usare-IT-Wallet";
 
-export type ItwCardOnboardingL3NavigationParams = {
-  page?: number;
-};
+export type ItwCardOnboardingL3NavigationParams =
+  ItwCredentialsCatalogueParams & {
+    page?: number;
+  };
 
 type Props = IOStackNavigationRouteProps<
   ItwParamsList,
