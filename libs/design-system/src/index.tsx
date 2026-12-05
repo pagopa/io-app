@@ -3,6 +3,7 @@ export * from "./context";
 export * from "./core";
 export * from "./functions";
 export * from "./hooks";
+export * from "./IODSProvider";
 export * from "./utils/accessibility";
 export * from "./utils/fonts";
 export * from "./utils/types";

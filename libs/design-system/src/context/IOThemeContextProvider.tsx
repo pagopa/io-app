@@ -1,35 +1,12 @@
-import {
-  Context,
-  createContext,
-  PropsWithChildren,
-  useCallback,
-  useContext,
-  useMemo,
-  useState
-} from "react";
+import { PropsWithChildren, useCallback, useMemo, useState } from "react";
 import { Appearance, ColorSchemeName } from "react-native";
 
-import { IOColorMode, IOColors, IOColorTheme } from "../core/tokens";
-
-type IOThemeContextType = {
-  /* Color tokens of the resolved mode */
-  colors: IOColorTheme;
-  setTheme: (theme: ColorSchemeName) => void;
-  /* The resolved mode: setting "unspecified" follows the system */
-  themeType: IOColorMode;
-};
-
-export const IOThemeContext: Context<IOThemeContextType> =
-  createContext<IOThemeContextType>({
-    themeType: Appearance.getColorScheme() === "dark" ? "dark" : "light",
-    colors:
-      Appearance.getColorScheme() === "dark" ? IOColors.dark : IOColors.light,
-    setTheme: () => void 0
-  });
-
-export const useIOThemeContext = () => useContext(IOThemeContext);
-
-export const useIOColors = () => useIOThemeContext().colors;
+import { IOColors } from "../core/tokens";
+import {
+  IODSContext,
+  type IOThemeContextType,
+  useIODSContext
+} from "./IODSContext";
 
 type IOThemeContextProviderProps = {
   theme?: ColorSchemeName;
@@ -39,6 +16,7 @@ export const IOThemeContextProvider = ({
   children,
   theme
 }: PropsWithChildren<IOThemeContextProviderProps>) => {
+  const parentValue = useIODSContext();
   const [currentTheme, setCurrentTheme] = useState<ColorSchemeName>(
     theme ?? "unspecified"
   );
@@ -52,7 +30,7 @@ export const IOThemeContextProvider = ({
     setCurrentTheme(newTheme);
   }, []);
 
-  const value = useMemo<IOThemeContextType>(
+  const themeValue = useMemo<IOThemeContextType>(
     () => ({
       themeType: resolvedTheme === "dark" ? "dark" : "light",
       colors: resolvedTheme === "dark" ? IOColors.dark : IOColors.light,
@@ -61,7 +39,10 @@ export const IOThemeContextProvider = ({
     [resolvedTheme, handleThemeChange]
   );
 
-  return (
-    <IOThemeContext.Provider value={value}>{children}</IOThemeContext.Provider>
+  const value = useMemo(
+    () => ({ ...parentValue, ...themeValue }),
+    [parentValue, themeValue]
   );
+
+  return <IODSContext.Provider value={value}>{children}</IODSContext.Provider>;
 };
