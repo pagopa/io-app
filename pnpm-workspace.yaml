@@ -97,3 +97,4 @@ minimumReleaseAgeExclude:
   - "@pagopa/io-react-native-iso18013@0.9.1"
   - "@pagopa/io-react-native-integrity@1.1.0"
   - "@pagopa/io-react-native-cieid@0.6.0"
+  - react-native-bottom-tabs@1.5.1
