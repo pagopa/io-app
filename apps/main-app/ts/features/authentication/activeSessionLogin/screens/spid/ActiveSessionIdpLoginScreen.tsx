@@ -41,9 +41,13 @@ import {
   originSchemasWhiteList
 } from "../../../common/utils";
 import { AUTH_ERRORS } from "../../../common/utils/authError";
+import {
+  LoginFailure,
+  LoginFailureOf
+} from "../../../common/utils/loginFailure";
 import { usePosteIDApp2AppEducational } from "../../../login/idp/hooks/usePosteIDApp2AppEducational";
 import { ErrorType as SpidLoginErrorType } from "../../../login/idp/store/types";
-import { getSpidErrorCodeDescription } from "../../../login/idp/utils/spidErrorCode";
+import { getIdpErrorAssistanceLog } from "../../../login/idp/utils/idpErrorCode";
 import { ACS_PATH } from "../../shared/utils";
 import {
   activeSessionLoginFailure,
@@ -97,9 +101,7 @@ const ActiveSessionIdpLoginScreen = () => {
   const [requestState, setRequestState] = useState<
     pot.Pot<true, SpidLoginErrorType>
   >(pot.none);
-  const [errorCodeOrMessage, setErrorCodeOrMessage] = useState<
-    string | undefined
-  >(undefined);
+  const [failure, setFailure] = useState<LoginFailure | undefined>(undefined);
   const [loginTrace, setLoginTrace] = useState<string | undefined>(undefined);
   const posteIdBottomsheet = usePosteIDApp2AppEducational({
     selectedIdp,
@@ -155,35 +157,24 @@ const ActiveSessionIdpLoginScreen = () => {
   );
 
   const handleLoginFailure = useCallback(
-    (code?: string, message?: string) => {
+    (loginErrorPageFailure: LoginFailureOf<"loginErrorPage">) => {
+      const { errorCode } = loginErrorPageFailure.details;
       setIsFinishingLogin(true);
-      if (code !== AUTH_ERRORS.ERROR_1004) {
+      if (errorCode !== AUTH_ERRORS.ERROR_1004) {
         dispatch(activeSessionLoginFailure());
       }
       trackLoginFailure({
-        reason: `login failure with code ${code || message || "n/a"}`,
+        reason: loginErrorPageFailure.reason,
         idp,
         flow: "reauth"
       });
 
-      const logText = pipe(
-        O.fromNullable(code || message),
-        O.fold(
-          () => "login failed with no error code or message available",
-          _ => {
-            if (code) {
-              return `login failed with code (${code}) : ${getSpidErrorCodeDescription(
-                code
-              )}`;
-            }
-            return `login failed with message ${message}`;
-          }
-        )
+      handleSendAssistanceLog(
+        choosenTool,
+        getIdpErrorAssistanceLog(loginErrorPageFailure)
       );
-
-      handleSendAssistanceLog(choosenTool, logText);
       setRequestState(pot.noneError(SpidLoginErrorType.LOGIN_ERROR));
-      setErrorCodeOrMessage(code || message);
+      setFailure(loginErrorPageFailure);
     },
     [choosenTool, dispatch, idp]
   );
@@ -282,11 +273,11 @@ const ActiveSessionIdpLoginScreen = () => {
     // `replace` drops the failed login webview, so it doesn't stay
     // mounted behind the error screen.
     replace(AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN, {
-      errorCodeOrMessage,
+      failure,
       authMethod: "SPID",
       authLevel: AUTH_LEVELS.L2
     });
-  }, [errorCodeOrMessage, replace]);
+  }, [failure, replace]);
 
   useEffect(() => {
     if (pot.isError(requestState)) {

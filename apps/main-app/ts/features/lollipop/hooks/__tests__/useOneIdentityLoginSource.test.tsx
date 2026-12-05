@@ -26,6 +26,7 @@ import {
   FetchResponse
 } from "../../../authentication/common/utils/fetch";
 import { LoginType } from "../../../authentication/common/utils/index";
+import { LoginFailureOf } from "../../../authentication/common/utils/loginFailure";
 import { isFastLoginEnabledSelector } from "../../../authentication/fastLogin/store/selectors";
 import { lollipopSetEphemeralPublicKey } from "../../store/actions/lollipop";
 import { toBase64EncodedThumbprint } from "../../utils/crypto";
@@ -49,11 +50,11 @@ type RedirectsResult = Awaited<
 >;
 
 const mockPublicKey = { kty: "EC" } as unknown as PublicKey;
-const mockHandleRegenerateEphemeralKey = jest.fn();
+const mockRegenerateEphemeralKey = jest.fn();
 
 jest.mock("../..", () => ({
   ...jest.requireActual("../.."),
-  handleRegenerateEphemeralKey: () => mockHandleRegenerateEphemeralKey()
+  regenerateEphemeralKey: () => mockRegenerateEphemeralKey()
 }));
 
 jest.mock("../../utils/login", () => ({
@@ -159,7 +160,7 @@ describe("useOneIdentityLoginSource", () => {
     jest.resetAllMocks();
 
     jest.mocked(isFastLoginEnabledSelector).mockReturnValue(false);
-    mockHandleRegenerateEphemeralKey.mockResolvedValue(mockPublicKey);
+    mockRegenerateEphemeralKey.mockResolvedValue(ok(mockPublicKey));
     mockIsLocalEnv = false;
   });
 
@@ -287,8 +288,9 @@ describe("useOneIdentityLoginSource", () => {
       expect(result.current.loginSourceState.status).toBe("failure");
     });
     expect(onFailure).toHaveBeenCalledWith({
-      reason: "Unexpected HTTP status 500",
-      url: `${apiUrlPrefix}/api/auth/v1/reserve`
+      kind: "reserve",
+      details: { url: `${apiUrlPrefix}/api/auth/v1/reserve` },
+      reason: "Unexpected HTTP status 500"
     });
   });
 
@@ -426,21 +428,26 @@ describe("useOneIdentityLoginSource", () => {
   });
 
   it("should fail if ephemeral key generation fails", async () => {
-    mockHandleRegenerateEphemeralKey.mockResolvedValueOnce(undefined);
+    mockRegenerateEphemeralKey.mockResolvedValueOnce(
+      err("Key generation failed")
+    );
 
     const { result, onFailure } = setupTest();
+    const failure = {
+      kind: "keyGeneration",
+      details: { description: "Key generation failed" },
+      reason: "Unable to generate ephemeral public key"
+    };
 
     await waitFor(() => {
       expect(result.current.loginSourceState).toEqual({
         status: "failure",
-        error: "Unable to generate ephemeral public key"
+        failure
       });
     });
 
     expect(mockRetriableFetch).not.toHaveBeenCalled();
-    expect(onFailure).toHaveBeenCalledWith({
-      reason: "Unable to generate ephemeral public key"
-    });
+    expect(onFailure).toHaveBeenCalledWith(failure);
   });
 
   it("should clear the session cookies before the reserve request when clearSessionCookies is enabled", async () => {
@@ -597,7 +604,7 @@ describe("useOneIdentityLoginSource", () => {
     it("should block navigation and expose the SAMLRequest URL as verified when LolliPOP succeeds", async () => {
       jest
         .mocked(lollipopSamlVerify)
-        .mockImplementation((_req, _key, onSuccess) => onSuccess());
+        .mockImplementation(async (_req, _key, onSuccess) => onSuccess());
 
       const { result, onFailure } = await setupReadyState();
       const url = "https://idp.example.com/sso?SAMLRequest=encoded-request";
@@ -620,7 +627,9 @@ describe("useOneIdentityLoginSource", () => {
     });
 
     it("should keep the /authorize webviewSource while the assertion-ref is being verified", async () => {
-      jest.mocked(lollipopSamlVerify).mockImplementation(() => undefined);
+      jest
+        .mocked(lollipopSamlVerify)
+        .mockImplementation(() => new Promise(() => undefined));
 
       const { result } = await setupReadyState();
       const authorizeState = result.current.loginSourceState;
@@ -643,8 +652,10 @@ describe("useOneIdentityLoginSource", () => {
     it("should call onFailure with the reason when LolliPOP verification fails", async () => {
       jest
         .mocked(lollipopSamlVerify)
-        .mockImplementation((_req, _key, _onSuccess, onLollipopFailure) =>
-          onLollipopFailure("mismatch")
+        .mockImplementation(async (_req, _key, _onSuccess, onLollipopFailure) =>
+          onLollipopFailure(
+            "Mismatch between local and remote ID parameter content"
+          )
         );
 
       const { result, onFailure } = await setupReadyState();
@@ -659,7 +670,11 @@ describe("useOneIdentityLoginSource", () => {
 
       expect(blocked).toBe(true);
       await waitFor(() => {
-        expect(onFailure).toHaveBeenCalledWith({ reason: "mismatch", url });
+        expect(onFailure).toHaveBeenCalledWith({
+          kind: "assertionRefVerification",
+          details: { url },
+          reason: "Mismatch between local and remote ID parameter content"
+        });
       });
     });
   });
@@ -668,6 +683,15 @@ describe("useOneIdentityLoginSource", () => {
     const ssoUrl = "https://idp.example.com/sso?SAMLRequest=encoded-request";
     const errorUrl =
       "https://dev.oneid.pagopa.it/login/error?error_code=GENERIC_HTML_ERROR";
+    const authorizeUrl = "https://one-identity.example.com/oidc/authorize";
+    const nativeRedirectsFailure = (
+      reason: string,
+      url: string
+    ): LoginFailureOf<"nativeRedirects"> => ({
+      kind: "nativeRedirects",
+      details: { url },
+      reason
+    });
 
     beforeEach(() => {
       mockRetriableFetch.mockResolvedValue(
@@ -685,12 +709,13 @@ describe("useOneIdentityLoginSource", () => {
         const spyTrackLoginOIConfigurationError = jest
           .spyOn(authenticationAnalytics, "trackLoginOIConfigurationError")
           .mockImplementation();
-        jest.mocked(followNativeRedirectsAndVerifySaml).mockResolvedValue(
-          err({
-            reason: "Missing SAMLRequest parameter in URL",
-            url: errorUrl
-          })
+        const failure = nativeRedirectsFailure(
+          "Missing SAMLRequest parameter in URL",
+          errorUrl
         );
+        jest
+          .mocked(followNativeRedirectsAndVerifySaml)
+          .mockResolvedValue(err(failure));
         const { result, onFailure } = setupTest({
           flow,
           followRedirectsNatively: true
@@ -704,9 +729,7 @@ describe("useOneIdentityLoginSource", () => {
           errorUrl,
           flow
         );
-        expect(onFailure).toHaveBeenCalledWith({
-          reason: expect.stringContaining("Missing SAMLRequest")
-        });
+        expect(onFailure).toHaveBeenCalledWith(failure);
       }
     );
 
@@ -721,7 +744,6 @@ describe("useOneIdentityLoginSource", () => {
         url: "https://dev.oneid.pagopa.it/login/error",
         expected: 1
       },
-      { name: "a missing native URL", url: undefined, expected: 0 },
       { name: "an ordinary URL", url: ssoUrl, expected: 0 }
     ])(
       "should handle $name in native rejections",
@@ -731,7 +753,9 @@ describe("useOneIdentityLoginSource", () => {
           .mockImplementation();
         jest
           .mocked(followNativeRedirectsAndVerifySaml)
-          .mockResolvedValue(err({ reason: "NativeRedirectError", url }));
+          .mockResolvedValue(
+            err(nativeRedirectsFailure("NativeRedirectError", url))
+          );
 
         const { result, onFailure } = setupTest({
           followRedirectsNatively: true
@@ -757,11 +781,13 @@ describe("useOneIdentityLoginSource", () => {
       const spyTrackLoginOIConfigurationError = jest
         .spyOn(authenticationAnalytics, "trackLoginOIConfigurationError")
         .mockImplementation();
+      const failure = nativeRedirectsFailure(
+        "Missing SAMLRequest parameter in URL",
+        ssoUrl
+      );
       jest
         .mocked(followNativeRedirectsAndVerifySaml)
-        .mockResolvedValue(
-          err({ reason: "Missing SAMLRequest parameter in URL", url: ssoUrl })
-        );
+        .mockResolvedValue(err(failure));
       const { result, onFailure } = setupTest({
         followRedirectsNatively: true
       });
@@ -771,9 +797,7 @@ describe("useOneIdentityLoginSource", () => {
       });
 
       expect(spyTrackLoginOIConfigurationError).not.toHaveBeenCalled();
-      expect(onFailure).toHaveBeenCalledWith({
-        reason: expect.stringContaining("Missing SAMLRequest")
-      });
+      expect(onFailure).toHaveBeenCalledWith(failure);
     });
 
     it("should not follow the redirects natively when disabled", async () => {
@@ -839,33 +863,49 @@ describe("useOneIdentityLoginSource", () => {
       });
     });
 
-    it.each([
+    it.each<{
+      failure: LoginFailureOf<"assertionRefVerification" | "nativeRedirects">;
+      name: string;
+    }>([
       {
         name: "a native error",
-        reason: 'NativeRedirectError {"error":"REDIRECTING_ERROR"}'
+        failure: nativeRedirectsFailure(
+          'NativeRedirectError {"error":"REDIRECTING_ERROR"}',
+          authorizeUrl
+        )
       },
       {
         name: "a SAML verification error",
-        reason: "Mismatch between local and remote ID parameter content"
+        failure: {
+          kind: "assertionRefVerification",
+          details: { url: ssoUrl },
+          reason: "Mismatch between local and remote ID parameter content"
+        }
       },
-      { name: "missing redirects", reason: "Missing Redirects" }
-    ])("should fail with the reported reason on $name", async ({ reason }) => {
-      jest
-        .mocked(followNativeRedirectsAndVerifySaml)
-        .mockResolvedValue(err({ reason }));
+      {
+        name: "missing redirects",
+        failure: nativeRedirectsFailure("Missing Redirects", authorizeUrl)
+      }
+    ])(
+      "should fail with the reported failure on $name",
+      async ({ failure }) => {
+        jest
+          .mocked(followNativeRedirectsAndVerifySaml)
+          .mockResolvedValue(err(failure));
 
-      const { result, onFailure } = setupTest({
-        followRedirectsNatively: true
-      });
-
-      await waitFor(() => {
-        expect(result.current.loginSourceState).toEqual({
-          status: "failure",
-          error: reason
+        const { result, onFailure } = setupTest({
+          followRedirectsNatively: true
         });
-      });
-      expect(onFailure).toHaveBeenCalledWith({ reason });
-    });
+
+        await waitFor(() => {
+          expect(result.current.loginSourceState).toEqual({
+            status: "failure",
+            failure
+          });
+        });
+        expect(onFailure).toHaveBeenCalledWith(failure);
+      }
+    );
 
     it("should discard the result of a stale native redirects flow when generateLoginSource is called again", async () => {
       const spyTrackLoginOIConfigurationError = jest
@@ -948,7 +988,12 @@ describe("useOneIdentityLoginSource", () => {
       });
       await act(async () => {
         resolveStaleRedirects(
-          err({ reason: "Missing SAMLRequest parameter in URL", url: errorUrl })
+          err(
+            nativeRedirectsFailure(
+              "Missing SAMLRequest parameter in URL",
+              errorUrl
+            )
+          )
         );
       });
 
@@ -963,14 +1008,14 @@ describe("useOneIdentityLoginSource", () => {
     it.each([
       {
         name: "missing redirects",
-        failure: { reason: "Missing Redirects" }
+        failure: nativeRedirectsFailure("Missing Redirects", authorizeUrl)
       },
       {
         name: "a configuration error",
-        failure: {
-          reason: "Missing SAMLRequest parameter in URL",
-          url: errorUrl
-        }
+        failure: nativeRedirectsFailure(
+          "Missing SAMLRequest parameter in URL",
+          errorUrl
+        )
       }
     ])(
       "should not track or fail when $name resolves after unmount",

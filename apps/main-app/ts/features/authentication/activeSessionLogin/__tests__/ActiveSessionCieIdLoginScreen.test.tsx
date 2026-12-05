@@ -1,6 +1,8 @@
+import { generate, PublicKey } from "@io-app/expo-crypto";
+import { openCieIdApp } from "@pagopa/io-react-native-cieid";
 import { StackActions } from "@react-navigation/native";
 import { act, fireEvent } from "@testing-library/react-native";
-import { EmitterSubscription, Linking } from "react-native";
+import { EmitterSubscription, Linking, Platform } from "react-native";
 import { createStore } from "redux";
 
 import { applicationChangeState } from "../../../../store/actions/application";
@@ -9,6 +11,7 @@ import { renderScreenWithNavigationStoreContext } from "../../../../utils/testWr
 import * as loginHooks from "../../../lollipop/hooks/useLollipopLoginSource";
 import { AUTHENTICATION_ROUTES } from "../../common/navigation/routes";
 import { AUTH_LEVELS } from "../../common/utils";
+import { LoginFailure } from "../../common/utils/loginFailure";
 import ActiveSessionCieIdLoginScreen from "../screens/cieId/ActiveSessionCieIdLoginScreen";
 import {
   activeSessionLoginFailure,
@@ -38,6 +41,11 @@ jest.mock("@react-navigation/native", () => {
   };
 });
 
+jest.mock("@pagopa/io-react-native-cieid", () => ({
+  ...jest.requireActual("@pagopa/io-react-native-cieid"),
+  openCieIdApp: jest.fn()
+}));
+
 jest.mock("react-redux", () => ({
   ...jest.requireActual("react-redux"),
   useDispatch: () => mockDispatch
@@ -57,6 +65,12 @@ jest.mock("../../../../hooks/useHeaderSecondLevel", () => ({
   useHeaderSecondLevel: (...args: Array<any>) =>
     mockUseHeaderSecondLevel(...args)
 }));
+
+// The global mock of `generate` resolves `undefined`: a real key lets the
+// login go on with the Lollipop headers.
+beforeEach(() => {
+  jest.mocked(generate).mockResolvedValue({ kty: "EC" } as PublicKey);
+});
 
 describe("ActiveSessionCieIdLoginScreen", () => {
   afterEach(() => {
@@ -122,7 +136,11 @@ describe("ActiveSessionCieIdLoginScreen", () => {
 
     expect(mockDispatch).toHaveBeenCalledWith(activeSessionLoginFailure());
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
-      authErrorReplaceAction("invalid_cf")
+      authErrorReplaceAction({
+        kind: "loginErrorPage",
+        details: { errorCode: "invalid_cf" },
+        reason: expect.any(String)
+      })
     );
     expect(mockReplace).not.toHaveBeenCalledWith(
       AUTHENTICATION_ROUTES.MAIN,
@@ -206,13 +224,82 @@ describe("ActiveSessionCieIdLoginScreen", () => {
     renderComponent();
 
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
-      authErrorReplaceAction(message)
+      authErrorReplaceAction({
+        kind: "cieIdApp",
+        details: { errorMessage: message },
+        reason: expect.any(String)
+      })
     );
     expect(mockReplace).not.toHaveBeenCalledWith(
       AUTHENTICATION_ROUTES.MAIN,
       expect.objectContaining({
         screen: AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN
       })
+    );
+  });
+
+  describe("on Android", () => {
+    beforeEach(() => {
+      jest.replaceProperty(Platform, "OS", "android");
+    });
+
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    it.each([
+      {
+        name: "with its message as the cause",
+        message: "NFC_TIMEOUT" as const,
+        expectedReason:
+          "CieID app failure with code (GENERIC_ERROR) caused by NFC_TIMEOUT"
+      },
+      {
+        name: "without a cause when it has no message",
+        message: undefined,
+        expectedReason:
+          "CieID app failure with code (GENERIC_ERROR) caused by n/a"
+      }
+    ])(
+      "should call handleLoginFailure with the error code $name when openCieIdApp fails",
+      ({ expectedReason, message }) => {
+        jest.mocked(openCieIdApp).mockImplementationOnce((_url, callback) => {
+          callback({
+            id: "ERROR",
+            code: "GENERIC_ERROR",
+            userInfo: null,
+            message
+          });
+        });
+        jest.spyOn(loginHooks, "useLollipopLoginSource").mockReturnValue({
+          lollipopCheckStatus: { status: "none" },
+          retryLollipopLogin: jest.fn(),
+          shouldBlockUrlNavigationWhileCheckingLollipop: jest
+            .fn()
+            .mockReturnValue(false),
+          webviewSource: { uri: "https://example.com/login" }
+        });
+
+        const { getByTestId } = renderComponent();
+
+        act(() => {
+          fireEvent(
+            getByTestId("cie-id-webview"),
+            "onShouldStartLoadWithRequest",
+            {
+              url: "https://idserver.servizicie.interno.gov.it/idp/livello2"
+            }
+          );
+        });
+
+        expect(mockNavigationDispatch).toHaveBeenCalledWith(
+          authErrorReplaceAction({
+            kind: "cieIdApp",
+            details: { errorCode: "GENERIC_ERROR", cause: message },
+            reason: expectedReason
+          })
+        );
+      }
     );
   });
 
@@ -236,9 +323,9 @@ describe("ActiveSessionCieIdLoginScreen", () => {
   });
 });
 
-const authErrorReplaceAction = (errorCodeOrMessage?: string) =>
+const authErrorReplaceAction = (failure: LoginFailure) =>
   StackActions.replace(AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN, {
-    errorCodeOrMessage,
+    failure,
     authMethod: "CIE_ID",
     authLevel: AUTH_LEVELS.L2
   });

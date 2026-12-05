@@ -23,7 +23,7 @@ import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { isMixpanelEnabled } from "../../../../store/reducers/persistedPreferences";
 import { getAppVersion } from "../../../../utils/appVersion";
-import { handleRegenerateEphemeralKey } from "../../../lollipop";
+import { regenerateEphemeralKey } from "../../../lollipop";
 import { ephemeralKeyTagSelector } from "../../../lollipop/store/reducers/lollipop";
 import { testLoginCleanUp, testLoginRequest } from "../../common/store/actions";
 import { testLoginSelector } from "../store/reducers/testLogin";
@@ -114,8 +114,7 @@ const TestAuthenticationScreen = () => {
         O.some(ephemeralKeyTag),
         O.map((keyTag: string) =>
           TE.tryCatch(
-            () =>
-              handleRegenerateEphemeralKey(keyTag, mixpanelEnabled, dispatch),
+            () => regenerateEphemeralKey(keyTag, mixpanelEnabled, dispatch),
             E.toError
           )
         ),
