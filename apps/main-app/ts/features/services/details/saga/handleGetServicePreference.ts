@@ -1,4 +1,3 @@
-import * as E from "fp-ts/lib/Either";
 import { call, put } from "typed-redux-saga/macro";
 import { ActionType } from "typesafe-actions";
 
@@ -42,7 +41,7 @@ export function* handleGetServicePreference(
         action
       )) as unknown as SagaCallReturnType<typeof getServicePreference>;
 
-    if (E.isRight(response)) {
+    if ("right" in response) {
       if (response.right.status === 401) {
         return;
       }
