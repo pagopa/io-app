@@ -1,12 +1,13 @@
 import { createStackNavigator } from "@react-navigation/stack";
 
-import { PnStackNavigator } from "../../pn/navigation/navigator";
+import { isGestureEnabled } from "../../../utils/navigation";
 import PN_ROUTES from "../../pn/navigation/routes";
+import { MessageAttachmentScreen as PnMessageAttachmentScreen } from "../../pn/screens/MessageAttachmentScreen";
+import { MessageDetailsScreen as PnMessageDetailsScreen } from "../../pn/screens/MessageDetailsScreen";
+import { PaidPaymentScreen } from "../../pn/screens/PaidPaymentScreen";
 import { MessageAttachmentScreen } from "../screens/MessageAttachmentScreen";
 import { MessageCalendarScreen } from "../screens/MessageCalendarScreen";
 import { MessageDetailsScreen } from "../screens/MessageDetailsScreen";
-import { MessageGreenPassScreen } from "../screens/MessageGreenPassScreen";
-import { MessageRouterScreen } from "../screens/MessageRouterScreen";
 import { MessagesParamsList } from "./params";
 import { MESSAGES_ROUTES } from "./routes";
 
@@ -14,18 +15,12 @@ const Stack = createStackNavigator<MessagesParamsList>();
 
 export const MessagesStackNavigator = () => (
   <Stack.Navigator
-    initialRouteName={MESSAGES_ROUTES.MESSAGE_ROUTER}
     screenOptions={{
-      gestureEnabled: false,
+      gestureEnabled: isGestureEnabled,
       headerMode: "screen"
     }}
   >
     <Stack.Group>
-      <Stack.Screen
-        component={MessageRouterScreen}
-        name={MESSAGES_ROUTES.MESSAGE_ROUTER}
-      />
-
       <Stack.Screen
         component={MessageDetailsScreen}
         name={MESSAGES_ROUTES.MESSAGE_DETAIL}
@@ -37,20 +32,18 @@ export const MessagesStackNavigator = () => (
       />
 
       <Stack.Screen
-        component={MessageGreenPassScreen}
-        name={MESSAGES_ROUTES.MESSAGE_GREEN_PASS}
-        options={{
-          animation: "none"
-        }}
+        component={PnMessageDetailsScreen}
+        name={PN_ROUTES.MESSAGE_DETAILS}
       />
 
       <Stack.Screen
-        component={PnStackNavigator}
-        name={PN_ROUTES.MAIN}
-        options={{
-          gestureEnabled: false,
-          headerShown: false
-        }}
+        component={PnMessageAttachmentScreen}
+        name={PN_ROUTES.MESSAGE_ATTACHMENT}
+      />
+
+      <Stack.Screen
+        component={PaidPaymentScreen}
+        name={PN_ROUTES.CANCELLED_MESSAGE_PAID_PAYMENT}
       />
     </Stack.Group>
 

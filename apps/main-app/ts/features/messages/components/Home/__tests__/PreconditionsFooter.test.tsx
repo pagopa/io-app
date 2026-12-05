@@ -11,7 +11,10 @@ import * as urlUtils from "../../../../../utils/url";
 import * as analytics from "../../../analytics";
 import { MESSAGES_ROUTES } from "../../../navigation/routes";
 import * as messagePrecondition from "../../../store/reducers/messagePrecondition";
-import { PreconditionsFooter } from "../PreconditionsFooter";
+import {
+  PreconditionsFooter,
+  PreconditionsFooterProps
+} from "../PreconditionsFooter";
 
 describe("PreconditionsFooter", () => {
   afterEach(() => {
@@ -112,14 +115,17 @@ describe("PreconditionsFooter", () => {
       analytics.trackUxConversion(categoryTag)
     );
     expect(mockNavigation.mock.calls.length).toBe(1);
-    expect(mockNavigation.mock.calls[0][0]).toBe(messageId);
+    expect(mockNavigation.mock.calls[0]).toStrictEqual([
+      messageId,
+      categoryTag
+    ]);
     expect(mockOnDismiss.mock.calls.length).toBe(2);
   });
 });
 
 const renderComponent = (
   onDismiss: () => void = jest.fn(),
-  onNavigation: () => void = jest.fn()
+  onNavigation: PreconditionsFooterProps["onNavigation"] = jest.fn()
 ) => {
   const initialState = appReducer(undefined, applicationChangeState("active"));
   const store = createStore(appReducer, initialState as any);

@@ -1,10 +1,10 @@
 import I18n from "i18next";
 
-import { OperationResultScreenContent } from "../../../components/screens/OperationResultScreenContent";
-import { useHeaderSecondLevel } from "../../../hooks/useHeaderSecondLevel";
-import { useIONavigation } from "../../../navigation/params/AppParamsList";
+import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
+import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
+import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 
-export const MessageGreenPassScreen = () => {
+export const MessageGreenPassContent = () => {
   const navigation = useIONavigation();
 
   useHeaderSecondLevel({

@@ -2,7 +2,14 @@ import { ServiceId } from "@io-app/api-types/generated/definitions/services/Serv
 import { HeaderSecondLevel } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
-import { RefObject, useCallback, useEffect, useMemo, useRef } from "react";
+import {
+  RefObject,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef
+} from "react";
 
 import { OperationResultScreenContent } from "../../../components/screens/OperationResultScreenContent";
 import { useHardwareBackButtonWhenFocused } from "../../../hooks/useHardwareBackButton";
@@ -14,6 +21,8 @@ import {
 } from "../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector, useIOStore } from "../../../store/hooks";
 import { useOnFirstRender } from "../../../utils/hooks/useOnFirstRender";
+import { MessageLoader } from "../../messages/components/MessageDetail/MessageLoader";
+import { MessagesParamsList } from "../../messages/navigation/params";
 import {
   cancelPreviousAttachmentDownload,
   cancelQueuedPaymentUpdates,
@@ -34,6 +43,7 @@ import { sendAarFlowStates } from "../aar/utils/stateUtils";
 import { trackPNUxSuccess } from "../analytics";
 import { MessageDetails } from "../components/MessageDetails";
 import { PnParamsList } from "../navigation/params";
+import PN_ROUTES from "../navigation/routes";
 import {
   cancelPNPaymentStatusTracking,
   startPNPaymentStatusTracking
@@ -49,25 +59,33 @@ import {
   paymentsFromSendMessage
 } from "../utils";
 
-export type MessageDetailsScreenRouteParams = {
+// This screen handles the display of message details for both AAR and inbox SEND messages,
+// thus making double route params and props necessary
+export type AarMessageDetailsParams = {
   firstTimeOpening: boolean | undefined;
   messageId: string;
+  sendOpeningSource: Extract<SendOpeningSource, "aar">;
+  sendUserType: Extract<SendUserType, "mandatory" | "recipient">;
   serviceId: ServiceId;
-} & (
-  | {
-      sendOpeningSource: Extract<SendOpeningSource, "aar">;
-      sendUserType: Extract<SendUserType, "mandatory" | "recipient">;
-    }
-  | {
-      sendOpeningSource: Extract<SendOpeningSource, "message">;
-      sendUserType: Extract<SendUserType, "not_set">;
-    }
-);
+};
 
-type MessageDetailsRouteProps = IOStackNavigationRouteProps<
-  PnParamsList,
-  "PN_ROUTES_MESSAGE_DETAILS"
->;
+export type InboxMessageDetailsParams = {
+  messageId: string;
+  sendOpeningSource: Extract<SendOpeningSource, "message">;
+  sendUserType: Extract<SendUserType, "not_set">;
+};
+
+type MessageDetailsContentProps =
+  | AarMessageDetailsParams
+  | (InboxMessageDetailsParams &
+      Pick<AarMessageDetailsParams, "firstTimeOpening" | "serviceId">);
+
+type MessageDetailsRouteProps =
+  | IOStackNavigationRouteProps<
+      MessagesParamsList,
+      typeof PN_ROUTES.MESSAGE_DETAILS
+    >
+  | IOStackNavigationRouteProps<PnParamsList, typeof PN_ROUTES.MESSAGE_DETAILS>;
 
 const useCorrectHeader = (
   isAAr: boolean,
@@ -77,44 +95,53 @@ const useCorrectHeader = (
   const { setOptions, goBack } = useIONavigation();
   const startSupportRequest = useOfflineToastGuard(useStartSupportRequest());
 
-  const aarAction: HeaderSecondLevel = {
-    title: "",
-    type: "singleAction",
-    firstAction: {
-      icon: "closeLarge",
-      onPress: () => {
-        trackSendAarNotificationClosure(userType);
-        aarBottomSheetRef.current?.();
+  // A layout effect replaces the header of the loading message before the
+  // first frame of the message is drawn
+  useLayoutEffect(() => {
+    const aarAction: HeaderSecondLevel = {
+      title: "",
+      type: "singleAction",
+      firstAction: {
+        icon: "closeLarge",
+        onPress: () => {
+          trackSendAarNotificationClosure(userType);
+          aarBottomSheetRef.current?.();
+        },
+        accessibilityLabel: I18n.t("global.buttons.close"),
+        testID: "AAR_close_button"
+      }
+    };
+    const supportRequestAction: HeaderSecondLevel = {
+      type: "singleAction",
+      title: "",
+      firstAction: {
+        icon: "help",
+        onPress: startSupportRequest,
+        accessibilityLabel: I18n.t(
+          "global.accessibility.contextualHelp.open.label"
+        ),
+        testID: "support_close_button"
       },
-      accessibilityLabel: I18n.t("global.buttons.close"),
-      testID: "AAR_close_button"
-    }
-  };
-  const supportRequestAction: HeaderSecondLevel = {
-    type: "singleAction",
-    title: "",
-    firstAction: {
-      icon: "help",
-      onPress: startSupportRequest,
-      accessibilityLabel: I18n.t(
-        "global.accessibility.contextualHelp.open.label"
-      ),
-      testID: "support_close_button"
-    },
-    goBack,
-    backAccessibilityLabel: I18n.t("global.buttons.back")
-  };
-  useOnFirstRender(() => {
+      goBack,
+      backAccessibilityLabel: I18n.t("global.buttons.back")
+    };
     setOptions({
       header: () => (
         <HeaderSecondLevel {...(isAAr ? aarAction : supportRequestAction)} />
       ),
       headerShown: true
     });
-  });
+  }, [
+    aarBottomSheetRef,
+    goBack,
+    isAAr,
+    setOptions,
+    startSupportRequest,
+    userType
+  ]);
 };
 
-export const MessageDetailsScreen = ({ route }: MessageDetailsRouteProps) => {
+const MessageDetailsContent = (props: MessageDetailsContentProps) => {
   const dispatch = useIODispatch();
   // Be aware that when this screen displays an AAR message, messageId and IUN have
   // the same value. When displaying SEND's notifications via IO Messages, messageId
@@ -125,7 +152,7 @@ export const MessageDetailsScreen = ({ route }: MessageDetailsRouteProps) => {
     firstTimeOpening,
     sendOpeningSource,
     sendUserType
-  } = route.params;
+  } = props;
   const aarBottomSheetRef = useRef<() => void>(undefined);
 
   const currentFiscalCode = useIOSelector(profileFiscalCodeSelector);
@@ -251,5 +278,23 @@ export const MessageDetailsScreen = ({ route }: MessageDetailsRouteProps) => {
         />
       )}
     </>
+  );
+};
+
+export const MessageDetailsScreen = ({ route }: MessageDetailsRouteProps) => {
+  const { params } = route;
+  if (params.sendOpeningSource === "aar") {
+    return <MessageDetailsContent {...params} />;
+  }
+  return (
+    <MessageLoader fromNotification={false} messageId={params.messageId}>
+      {({ firstTimeOpening, serviceId }) => (
+        <MessageDetailsContent
+          {...params}
+          firstTimeOpening={firstTimeOpening}
+          serviceId={serviceId}
+        />
+      )}
+    </MessageLoader>
   );
 };

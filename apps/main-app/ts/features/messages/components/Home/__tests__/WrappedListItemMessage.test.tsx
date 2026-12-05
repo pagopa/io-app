@@ -105,7 +105,7 @@ describe("WrappedListItemMessage", () => {
       )
     )
   );
-  it("should trigger navigation to Message Routing when the component is pressed and the message has no preconditions", () => {
+  it("should open the message when the component is pressed and the message has no preconditions", () => {
     const message = generateMessage(
       { tag: "GENERIC" } as MessageCategory,
       false,
@@ -117,7 +117,7 @@ describe("WrappedListItemMessage", () => {
     fireEvent.press(pressable);
     expect(mockNavigate.mock.calls.length).toBe(1);
     expect(mockNavigate.mock.calls[0][1]).toStrictEqual({
-      screen: MESSAGES_ROUTES.MESSAGE_ROUTER,
+      screen: MESSAGES_ROUTES.MESSAGE_DETAIL,
       params: {
         messageId: message.id,
         fromNotification: false
