@@ -1,3 +1,21 @@
+## 3.45.0-rc.5 (2026-12-04)
+
+### Features
+
+- **IT-Wallet:** [[SIW-5600](https://pagopa.atlassian.net/browse/SIW-5600)] Add FAQ link to invalid status failure ([#8979](https://github.com/pagopa/io-app/pull/8979))
+- **IT-Wallet:** [[SIW-5187](https://pagopa.atlassian.net/browse/SIW-5187)] Consent management screen disalignment ([#8925](https://github.com/pagopa/io-app/pull/8925))
+
+### Chores
+
+- [[IOPLT-2336](https://pagopa.atlassian.net/browse/IOPLT-2336)] Upgrade `eslint-plugin-react-native` to `5.x` ([#8982](https://github.com/pagopa/io-app/pull/8982))
+- [[IOPLT-2331](https://pagopa.atlassian.net/browse/IOPLT-2331)] Replace `@pagopa/eslint-config` with `@pagopa/oxlint-config` ([#8973](https://github.com/pagopa/io-app/pull/8973))
+
+### ❤️ Thank You
+
+- Damiano Plebani
+- MonicaRungi-EY
+- Riccardo Sacco @riccardosacco99
+
 ## 3.45.0-rc.4 (2026-12-03)
 
 ### Features
