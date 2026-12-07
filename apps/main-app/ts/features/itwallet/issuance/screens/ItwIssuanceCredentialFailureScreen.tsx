@@ -30,6 +30,10 @@ import { useCredentialIssuanceStatusMessage } from "../hooks/useCredentialIssuan
 const ASSERTION_FAILED_FAQ_URL =
   "https://assistenza.ioapp.it/hc/it/articles/43824826487953-Provo-ad-aggiungere-un-documento-al-Portafoglio-ma-ricevo-un-errore-dal-mio-dispositivo-Apple";
 
+// Help center article for invalid status failures without a custom issuer message
+const INVALID_STATUS_FAQ_URL =
+  "https://assistenza.ioapp.it/hc/it/articles/52751106293137-Non-riesco-ad-aggiungere-un-documento-al-portafoglio-IT-Wallet-su-IO#h_01M6RHRVVW5JWG68YJMD76GWR8";
+
 // Errors that allow a user to send a support request to Zendesk
 const zendeskAssistanceErrors = [
   CredentialIssuanceFailureType.UNEXPECTED,
@@ -89,6 +93,12 @@ const ContentView = ({ failure }: ContentViewProps) => {
     });
   };
 
+  const isInvalidStatusWithoutCustomMessage =
+    (failure.type ===
+      CredentialIssuanceFailureType.INVALID_STATUS_BY_ASSERTION ||
+      failure.type === CredentialIssuanceFailureType.INVALID_STATUS_BY_TSL) &&
+    invalidStatusDetails.message === undefined;
+
   useDebugInfo({
     failure: serializeFailureReason(failure)
   });
@@ -97,7 +107,10 @@ const ContentView = ({ failure }: ContentViewProps) => {
     credentialType,
     supportChatEnabled: zendeskAssistanceErrors.includes(failure.type),
     zendeskSubcategory: ZendeskSubcategoryValue.IT_WALLET_AGGIUNTA_DOCUMENTI,
-    supportLink: failureLinkMapper[failure.type]
+    supportLink: failureLinkMapper[failure.type],
+    faqLink: isInvalidStatusWithoutCustomMessage
+      ? INVALID_STATUS_FAQ_URL
+      : undefined
   });
 
   const supportModalAction = {
@@ -141,7 +154,8 @@ const ContentView = ({ failure }: ContentViewProps) => {
               invalidStatusDetails.message?.description ??
               defaultInvalidStatusMessage.description,
             pictogram: "accessDenied",
-            ...(supportModal.hasContactMethods
+            ...(supportModal.hasContactMethods &&
+            !isInvalidStatusWithoutCustomMessage
               ? { action: supportModalAction, secondaryAction: closeAction }
               : { action: closeAction, secondaryAction: supportModalAction })
           };

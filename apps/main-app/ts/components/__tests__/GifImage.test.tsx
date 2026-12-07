@@ -124,6 +124,22 @@ describe("GifImage", () => {
     ).toBeTruthy();
   });
 
+  it("keeps playing when maxDurationMs is Infinity", () => {
+    const { UNSAFE_getByType } = render(
+      <GifImage
+        maxDurationMs={Infinity}
+        pauseAccessibilityLabel="Stop animation"
+        playAccessibilityLabel="Play animation"
+        source={animatedSource}
+        staticSource={staticSource}
+      />
+    );
+
+    act(() => jest.advanceTimersByTime(60_000));
+
+    expect(UNSAFE_getByType(Image).props.source).toEqual(animatedSource);
+  });
+
   it("unmounts the image while the screen is not focused", () => {
     mockUseIsFocused.mockReturnValue(false);
 

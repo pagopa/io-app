@@ -11,3 +11,9 @@ export const WAIT_TIMEOUT_NAVIGATION_ACCESSIBILITY = 5000 as Millisecond;
  */
 export const WEBVIEW_ERROR_CODE_PREFIX = "CIEID_WEBVIEW_ERROR";
 export const WEBVIEW_HTTP_ERROR_CODE_PREFIX = "CIEID_WEBVIEW_HTTP_ERROR";
+
+/**
+ * Error code reported when the URL returned by the CieID app does not belong to
+ * one of the allowed CIE identity server origins.
+ */
+export const CIEID_NOT_ALLOWED_URL_ERROR = "CIEID_NOT_ALLOWED_URL";
