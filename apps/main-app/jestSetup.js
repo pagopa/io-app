@@ -152,6 +152,10 @@ jest.mock("@io-app/expo-nfc-antenna-info", () => ({
   isHceSupported: jest.fn()
 }));
 
+jest.mock("../../libs/design-system/src/native/switchAccess", () => ({
+  isSwitchAccessEnabled: () => Promise.resolve(false)
+}));
+
 jest.mock("@io-app/login-utils", () => ({
   getRedirects: jest.fn()
 }));
