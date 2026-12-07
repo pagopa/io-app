@@ -129,7 +129,7 @@ PODS:
     - ExpoModulesCore
   - ExpoStoreReview (55.0.18):
     - ExpoModulesCore
-  - ExpoSwitchAccess (1.0.0):
+  - ExpoSwitchAccess (10.0.1):
     - ExpoModulesCore
   - ExpoTaskManager (55.0.16):
     - ExpoModulesCore
@@ -3815,7 +3815,7 @@ DEPENDENCIES:
   - ExpoScreenCapture (from `../../../node_modules/expo-screen-capture/ios`)
   - ExpoSharing (from `../../../node_modules/expo-sharing/ios`)
   - ExpoStoreReview (from `../../../node_modules/expo-store-review/ios`)
-  - ExpoSwitchAccess (from `../../../libs/expo-switch-access/ios`)
+  - ExpoSwitchAccess (from `../../../libs/design-system/ios`)
   - ExpoTaskManager (from `../../../node_modules/expo-task-manager/ios`)
   - "ExpoUI (from `../../../node_modules/@expo/ui/ios`)"
   - ExpoWebBrowser (from `../../../node_modules/expo-web-browser/ios`)
@@ -4027,7 +4027,7 @@ EXTERNAL SOURCES:
   ExpoStoreReview:
     :path: "../../../node_modules/expo-store-review/ios"
   ExpoSwitchAccess:
-    :path: "../../../libs/expo-switch-access/ios"
+    :path: "../../../libs/design-system/ios"
   ExpoTaskManager:
     :path: "../../../node_modules/expo-task-manager/ios"
   ExpoUI:
@@ -4302,7 +4302,7 @@ SPEC CHECKSUMS:
   ExpoScreenCapture: aefcd749919380ee0b4d59bb60c1a150aac201c6
   ExpoSharing: 40cd8fd65209bc35adc710ff7e42dd35913d2a0f
   ExpoStoreReview: 660b3f001bc09d41a3f3c277b1e0f10337bf9ea8
-  ExpoSwitchAccess: a6de797b1cfcafd0bf15c8d927007b3afd30d1f2
+  ExpoSwitchAccess: e80705d02a45bcacf58e76d185d7cf3d8b458983
   ExpoTaskManager: a288a5a5eab33009b1fb7a413ba47ef7eac23fba
   ExpoUI: 3d10642147c44f94a4557f1defe2efd3244349af
   ExpoWebBrowser: 93992534927ba810f67e3171f6acf862c7098674
