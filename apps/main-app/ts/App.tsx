@@ -1,11 +1,5 @@
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
-import {
-  IODSExperimentalContextProvider,
-  IONewTypefaceContextProvider,
-  IOSwitchAccessContextProvider,
-  IOThemeContextProvider,
-  ToastProvider
-} from "@io-app/design-system";
+import { IODSProvider } from "@io-app/design-system";
 import { BottomSheetProvider } from "@swmansion/react-native-bottom-sheet";
 import { JSX } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -33,40 +27,32 @@ const App = (): JSX.Element => (
   <GestureHandlerRootView style={{ flex: 1 }}>
     <KeyboardProvider>
       <SafeAreaProvider>
-        <IODSExperimentalContextProvider>
-          <IOSwitchAccessContextProvider>
-            <IONewTypefaceContextProvider>
-              <IOThemeContextProvider theme={"light"}>
-                <ToastProvider>
-                  <Provider store={store}>
-                    <PersistGate loading={undefined} persistor={persistor}>
-                      <TourProvider>
-                        <IOAlertVisibleContextProvider>
-                          <BottomSheetModalProvider>
-                            <LightModalProvider>
-                              <AppFeedbackProvider>
-                                <StatusMessages>
-                                  {/*
-                                    Software Mansion bottom-sheet portal host.
-                                    Mounted above the navigators so modal sheets
-                                    overlay the navigation header.
-                                  */}
-                                  <BottomSheetProvider>
-                                    <RootContainer store={store} />
-                                  </BottomSheetProvider>
-                                </StatusMessages>
-                              </AppFeedbackProvider>
-                            </LightModalProvider>
-                          </BottomSheetModalProvider>
-                        </IOAlertVisibleContextProvider>
-                      </TourProvider>
-                    </PersistGate>
-                  </Provider>
-                </ToastProvider>
-              </IOThemeContextProvider>
-            </IONewTypefaceContextProvider>
-          </IOSwitchAccessContextProvider>
-        </IODSExperimentalContextProvider>
+        <IODSProvider theme="light">
+          <Provider store={store}>
+            <PersistGate loading={undefined} persistor={persistor}>
+              <TourProvider>
+                <IOAlertVisibleContextProvider>
+                  <BottomSheetModalProvider>
+                    <LightModalProvider>
+                      <AppFeedbackProvider>
+                        <StatusMessages>
+                          {/*
+                            Software Mansion bottom-sheet portal host.
+                            Mounted above the navigators so modal sheets
+                            overlay the navigation header.
+                          */}
+                          <BottomSheetProvider>
+                            <RootContainer store={store} />
+                          </BottomSheetProvider>
+                        </StatusMessages>
+                      </AppFeedbackProvider>
+                    </LightModalProvider>
+                  </BottomSheetModalProvider>
+                </IOAlertVisibleContextProvider>
+              </TourProvider>
+            </PersistGate>
+          </Provider>
+        </IODSProvider>
       </SafeAreaProvider>
     </KeyboardProvider>
   </GestureHandlerRootView>
