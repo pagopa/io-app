@@ -1305,7 +1305,7 @@
             "notDetected": {
               "status": "Carta non rilevata",
               "subtitle": "Assicurati che la carta si trovi su una superficie stabile. Rimuovi eventuali cover dal telefono.",
-              "title": "Non riesco a rilevare la carta"
+              "title": "Non è possibile rilevare la carta"
             },
             "tagLost": {
               "subtitle": "Riprova e tieni fermo il telefono per la lettura.",
@@ -1389,7 +1389,7 @@
                   "top": "Riavvicina il telefono alla carta. Spostalo in corrispondenza dell’area superiore finché non senti un suono o una vibrazione.",
                   "unknown": "Riavvicina il telefono alla carta. Spostalo lentamente finché non senti un suono o una vibrazione."
                 },
-                "title": "Non rilevo più la carta"
+                "title": "La lettura della carta si è interrotta"
               },
               "reposition": {
                 "subtitle": {
@@ -1410,7 +1410,7 @@
               },
               "wait": {
                 "subtitle": "Attendi ancora qualche secondo. Mantieni il telefono a contatto con la carta.",
-                "title": "Sto cercando la carta..."
+                "title": "Ricerca della carta..."
               }
             },
             "ios": {
@@ -1425,7 +1425,7 @@
                 "lost": "La lettura si è interrotta.\nProva a spostare il telefono finché non senti un suono o una vibrazione.",
                 "reposition": "Sposta lentamente il telefono finché non senti un suono o una vibrazione.",
                 "title": "Mantieni il contatto con la carta nell’area superiore del telefono",
-                "wait": "Sto cercando la carta. Attendi ancora qualche secondo."
+                "wait": "Ricerca della carta in corso. Attendi ancora qualche secondo."
               }
             }
           },
@@ -1648,7 +1648,7 @@
         "eidResult": {
           "success": {
             "itw": {
-              "title": "Il tuo portafoglio IT-Wallet è pronto!",
+              "title": "Hai attivato IT-Wallet!",
               "withDocuments": {
                 "primaryAction": "Aggiungi documento",
                 "subtitle": "Ora puoi aggiungere i nuovi documenti disponibili!",
@@ -1729,9 +1729,9 @@
         },
         "upgrade": {
           "banner": {
-            "action": "Ho capito",
-            "content": "Grazie per aver attivato IT-Wallet! Premi su un documento per aggiornarlo alle nuove funzionalità.",
-            "title": "Ora puoi aggiornare i tuoi documenti"
+            "action": "Vai al Portafoglio",
+            "content": "Vai al Portafoglio e premi su un documento per aggiornarlo alle nuove funzionalità IT-Wallet.",
+            "title": "Hai dei documenti da aggiornare"
           },
           "failure": {
             "primaryAction": "Esplora IT-Wallet",
@@ -4171,7 +4171,7 @@
       "downloadFailed": "L'allegato non è al momento disponibile. Riprova o contatta l'ente mittente",
       "failing": {
         "aarTtlError": "È passato troppo tempo, inquadra di nuovo il codice QR",
-        "details": "Non sono riuscito a scaricare l’allegato. Riprova o apri una segnalazione"
+        "details": "Non è stato possibile scaricare l’allegato. Riprova tra un po'."
       },
       "loading": "Caricamento del documento..."
     },
@@ -4509,13 +4509,13 @@
     },
     "data": {
       "list": {
+        "accessibility": {
+          "email": "Modifica indirizzo email",
+          "fiscalCode": "Mostra codice fiscale"
+        },
         "email": "Indirizzo email",
         "fiscalCode": "Codice Fiscale",
-        "nameSurname": "Nome e cognome",
-        "accessibility": {
-          "fiscalCode": "Mostra codice fiscale",
-          "email": "Modifica indirizzo email"
-        }
+        "nameSurname": "Nome e cognome"
       },
       "subtitle": "Qui trovi i tuoi dati anagrafici e di contatto utilizzati dall'app IO",
       "title": "I tuoi dati"
