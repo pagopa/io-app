@@ -87,16 +87,16 @@ export const availableTranslations: ReadonlyArray<Locales> = Object.keys(
   resources
 ).map(k => k as Locales);
 
-export type Namespace = keyof (typeof resources)[Locales];
+type Namespace = keyof (typeof resources)[Locales];
 
-export const namespaces = Object.keys(resources.it) as ReadonlyArray<Namespace>;
+const namespaces = Object.keys(resources.it) as ReadonlyArray<Namespace>;
 
 /**
  * Namespaces whose bundled values can be overridden by the copy published on
  * the content repository. `index` stays static: texts meant to be updated
  * remotely go into the `remote` namespace.
  */
-export const remoteNamespaces: ReadonlyArray<Namespace> = ["remote"];
+const remoteNamespaces: ReadonlyArray<Namespace> = ["remote"];
 
 // Upper bound for a remote fetch: past it the bundled values are used
 const REMOTE_LOCALES_TIMEOUT_MS = 1500;
