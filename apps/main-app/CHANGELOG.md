@@ -1,3 +1,28 @@
+## 3.45.0-rc.6 (2026-12-07)
+
+### Features
+
+- **IT-Wallet:** [[SIW-5606](https://pagopa.atlassian.net/browse/SIW-5606)] Add PID reissuing flow credentials tracking ([#8987](https://github.com/pagopa/io-app/pull/8987))
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-0000](https://pagopa.atlassian.net/browse/SIW-0000)] Unblock activation after leaving SPID login ([#8991](https://github.com/pagopa/io-app/pull/8991))
+
+### Refactors
+
+- [[IOPLT-2343](https://pagopa.atlassian.net/browse/IOPLT-2343)] Move `expo-switch-access` into DS side ([#8992](https://github.com/pagopa/io-app/pull/8992))
+
+### Chores
+
+- Update translations from Lokalise ([#8988](https://github.com/pagopa/io-app/pull/8988))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- DavideOnano @DavideOnano
+- Emanuele Dall'Ara @LeleDallas
+- Federico Mastrini @mastro993
+
 ## 3.45.0-rc.5 (2026-12-04)
 
 ### Features
