@@ -22,7 +22,7 @@ export const useAnimationPlayback = ({
   }, [reduceMotion]);
 
   useEffect(() => {
-    if (!isPlaying) {
+    if (!isPlaying || !Number.isFinite(maxDurationMs)) {
       return;
     }
 
