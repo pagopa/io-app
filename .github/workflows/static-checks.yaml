@@ -17,6 +17,7 @@ jobs:
       deployment: false
     permissions:
       contents: read
+      packages: read
     steps:
       - id: checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -30,10 +31,10 @@ jobs:
         run: pnpm format:check
       - id: run-affected-checks
         if: github.event_name == 'pull_request'
-        run: pnpm nx affected --targets=lint,tsc-noemit --configuration=ci --nx-bail
+        run: pnpm nx affected --targets=lint,oxlint,tsc-noemit --configuration=ci --nx-bail
       - id: run-all-checks
         if: github.event_name != 'pull_request'
-        run: pnpm nx run-many --targets=lint,tsc-noemit --configuration=ci
+        run: pnpm nx run-many --targets=lint,oxlint,tsc-noemit --configuration=ci
 
       - id: knip
         name: Check unused files and/or references
@@ -86,6 +87,7 @@ jobs:
       deployment: false
     permissions:
       contents: read
+      packages: read
     strategy:
       fail-fast: true
       matrix:
@@ -104,7 +106,7 @@ jobs:
         # affected graph down to main-app so this job only ever runs the one
         # sharded jest invocation it's meant for.
         if: github.event_name == 'pull_request'
-        run: pnpm nx affected --targets=test --configuration=ci --exclude=io-app-design-system,api-types,dev-api-server -- --shard=${{ matrix.shard }}/4
+        run: pnpm nx affected --targets=test --configuration=ci --exclude='*,!main-app' -- --shard=${{ matrix.shard }}/4
       - id: run-all-tests
         if: github.event_name != 'pull_request'
         run: pnpm nx run main-app:test --configuration=ci -- --shard=${{ matrix.shard }}/4
@@ -122,6 +124,7 @@ jobs:
     environment: dev
     permissions:
       contents: read
+      packages: read
     steps:
       - id: checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2

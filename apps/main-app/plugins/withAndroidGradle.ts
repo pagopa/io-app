@@ -34,6 +34,14 @@ const BUNDLE_SPLITS = `    // The Android App Bundle reads this section to creat
     }
 `;
 
+// `reactNativeArchitectures` comes from gradle.properties and can be overridden with -P
+const NDK_ABI_FILTERS = `        // Keep prebuilt native libs of dependencies aligned with the ABIs we compile,
+        // so the bundle never ships ABIs missing our own native code
+        ndk {
+            abiFilters(*findProperty("reactNativeArchitectures").split(",")*.trim())
+        }
+`;
+
 const EXTRA_DEPENDENCIES = `    implementation("com.squareup.okhttp3:okhttp:\${rootProject.ext.okhttpVersion}")
     implementation("com.squareup.okhttp3:logging-interceptor:\${rootProject.ext.okhttpVersion}")
     implementation "org.jetbrains.kotlin:kotlin-reflect:1.3.41"
@@ -81,6 +89,14 @@ const withAppGradleCustomizations: ConfigPlugin = config =>
           "see https://reactnative.dev/docs/signed-apk-android.\n            signingConfig signingConfigs.release",
           fileName
         ),
+      contents =>
+        insertOnce(contents, {
+          anchor: /buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL".*\n/,
+          marker: "abiFilters(",
+          position: "after",
+          snippet: NDK_ABI_FILTERS,
+          fileName
+        }),
       contents =>
         insertOnce(contents, {
           anchor: "    androidResources {\n",
@@ -153,8 +169,8 @@ const withCustomGradleProperties: ConfigPlugin = config =>
 
 /**
  * Restores the Gradle customizations of the former committed android project:
- * release signing from the IO_APP_RELEASE_* env, App Bundle splits, extra
- * dependencies, bouncycastle resolution and Gradle JVM settings.
+ * release signing from the IO_APP_RELEASE_* env, ABI filters, App Bundle
+ * splits, extra dependencies, bouncycastle resolution and Gradle JVM settings.
  */
 const withAndroidGradle: ConfigPlugin = config =>
   withCustomGradleProperties(

@@ -3,7 +3,6 @@ import { fixupConfigRules, fixupPluginRules } from "@eslint/compat";
 import { FlatCompat } from "@eslint/eslintrc";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
-import pagopaConfig from "@pagopa/eslint-config/jest";
 import tseslint from "typescript-eslint";
 import importPlugin from "eslint-plugin-import";
 import functional from "eslint-plugin-functional";
@@ -30,10 +29,10 @@ const reactNativeConfig = fixupConfigRules(
   compat.extends("@react-native/eslint-config")
 );
 
-// @typescript-eslint and jest are already registered by pagopaConfig (via
-// typescript-eslint and @pagopa/eslint-config/jest, the latter scoping jest to
-// test files). Strip the plugins — and jest's now-orphaned rules, which the RN
-// config applies globally — to avoid "Cannot redefine plugin" errors.
+// @typescript-eslint is registered by typescript-eslint below, and jest rules
+// run in oxlint (@pagopa/oxlint-config). Strip both plugins — and jest's
+// now-orphaned rules, which the RN config applies globally — to avoid
+// "Cannot redefine plugin" errors.
 const reactNativeSanitizedConfig = reactNativeConfig.map(config => {
   if (!config.plugins?.["@typescript-eslint"] && !config.plugins?.jest) {
     return config;
@@ -59,20 +58,17 @@ export default defineConfig([
     "locales/locales.ts",
     "ts/utils/__tests__/xss.test.ts",
     "definitions/*",
-    "**/*.typegen.ts"
+    "**/*.typegen.ts",
+    "**/generated/*",
+    "**/dist/**",
+    "**/bin/**"
   ]),
-
-  // Pagopa base config: @eslint/js recommended, typescript-eslint strict+stylistic,
-  // eslint-config-prettier, perfectionist.
-  ...pagopaConfig,
 
   {
     files: ["**/*.ts", "**/*.tsx"],
     extends: [
       js.configs.recommended,
-      // Only include rules from tseslint, not the plugin registration,
-      // because @react-native/eslint-config/flat already registers @typescript-eslint
-      ...tseslint.configs.recommended.filter(c => !c.plugins),
+      ...tseslint.configs.recommended,
       ...reactNativeSanitizedConfig,
       ...fixupConfigRules(compat.extends("plugin:react-native-a11y/all"))
     ],
@@ -109,18 +105,6 @@ export default defineConfig([
     },
 
     rules: {
-      // START: OVERWRITTEN RULES FROM PAGOPA/ESLINT-CONFIG
-      //
-      // Converting `type = {}` to `interface {}` breaks assignability to
-      // `Record<string, unknown>` — TypeScript requires an explicit index
-      // signature on interfaces, whereas type aliases satisfy it structurally.
-      // This affects analytics helpers, navigation param lists, and any other
-      // type used as a generic record argument throughout the codebase.
-      "@typescript-eslint/consistent-type-definitions": "off",
-
-      // Auto-fix corrupts multi-line property values (see comment below)
-      "perfectionist/sort-objects": "off",
-
       // Allow `_`-prefixed throwaways and rest-sibling destructuring omits
       // (`const { key, ...rest } = obj`), matching tsc's own noUnusedLocals.
       "@typescript-eslint/no-unused-vars": [
@@ -132,32 +116,8 @@ export default defineConfig([
         }
       ],
 
-      // Rules from tseslint.strict / pagopa config that require widespread
-      // refactoring incompatible with the current codebase
-      "max-lines-per-function": "off",
+      // Requires widespread refactoring incompatible with the current codebase
       "@typescript-eslint/no-explicit-any": "off",
-
-      // Incorrectly fires on mapped types (`[P in ...]`) — only meant for
-      // plain index signatures (`[key: string]: V`) which should use Record<K,V>
-      "@typescript-eslint/consistent-indexed-object-style": "off",
-
-      // Most violations are `typesafe-actions` empty payloads
-      // (`createStandardAction("X")<void>()`, `createAsyncAction(...)<void, S, F>()`).
-      // `void` here is load-bearing: it makes the action creator callable with no
-      // argument while keeping a `payload` slot. Re-enabling requires a deliberate
-      // action-shape refactor, not a mechanical fix.
-      "@typescript-eslint/no-invalid-void-type": "off",
-
-      // Widespread, deliberate test patterns from pagopa's jest config that
-      // would require refactoring the whole test suite to satisfy:
-      // - narrowing fp-ts Either/Option before asserting inside the guard
-      "jest/no-conditional-expect": "off",
-      // - importing shared fixtures directly from __mocks__ directories
-      "jest/no-mocks-import": "off",
-      // - asserting a mock was called without pinning its exact arguments
-      "jest/prefer-called-with": "off",
-
-      // END: OVERWRITTEN RULES FROM PAGOPA/ESLINT-CONFIG
 
       // CODE STYLE
       curly: "error",
@@ -421,10 +381,8 @@ export default defineConfig([
     files: ["**/*.test.{ts,tsx}", "**/{__tests__,__mocks__}/**/*.{ts,tsx}"],
 
     rules: {
-      "@typescript-eslint/no-non-null-assertion": "off",
       "@typescript-eslint/no-shadow": "off",
       "@typescript-eslint/no-require-imports": "off",
-      "@typescript-eslint/no-empty-function": "off",
       "i18next/no-literal-string": "off",
       "no-restricted-imports": "off",
       "react/jsx-no-constructed-context-values": "off",
@@ -436,7 +394,6 @@ export default defineConfig([
     files: [
       "**/src/components/{icons,pictograms}/svg/**/*.tsx",
       "**/src/components/logos/**/*.tsx",
-      "**/src/core/IOColorsLegacy.ts",
       "**/src/core/tokens/colors/palette.ts"
     ],
 
@@ -445,37 +402,13 @@ export default defineConfig([
     }
   },
   {
-    // Data-driven tests here derive titles dynamically (loop variables,
-    // `fn.name`, ternaries). Allow non-string titles while keeping the
-    // empty/whitespace/duplicate-prefix checks active.
-    files: ["**/*.test.{ts,tsx}", "**/__tests__/**/*.{ts,tsx}"],
+    // Browser helpers speaking the Expo dev tools protocol.
+    files: ["libs/expo-xstate-inspector/web/src/**/*.{ts,tsx}"],
 
     rules: {
-      "jest/valid-title": [
-        "error",
-        {
-          ignoreTypeOfDescribeName: true,
-          ignoreTypeOfTestName: true
-        }
-      ],
-      // Saga tests assert through redux-saga-test-plan's chainable APIs
-      // (`testSaga(...).next()`, `expectSaga(...).run()`) rather than a bare
-      // `expect`, so teach the rule to treat those as assertion helpers.
-      // The trailing entries are local helpers that hold the assertions for a
-      // parameterised suite; inlining them would duplicate the body per case.
-      "jest/expect-expect": [
-        "warn",
-        {
-          assertFunctionNames: [
-            "expect",
-            "expectSaga",
-            "testSaga",
-            "commonAccessibilityTestCode",
-            "testIsAppSupportedSelector",
-            "testRootModal"
-          ]
-        }
-      ]
+      "functional/immutable-data": "off",
+      "i18next/no-literal-string": "off",
+      "no-underscore-dangle": "off"
     }
   },
   {

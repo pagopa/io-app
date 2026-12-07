@@ -17,6 +17,7 @@ on:
           - build
 permissions:
   contents: write
+  packages: read
   actions: read
 jobs:
   run-static-checks:

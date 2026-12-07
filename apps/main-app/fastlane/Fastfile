@@ -207,20 +207,22 @@ platform :android do
   end
 
   desc "Build the App in release mode"
-  lane :build_release do
+  lane :build_release do |options|
     # Ensure that your git status is not dirty
     #ensure_git_status_clean
 
     gradle(
       task: "bundle",
       build_type: "Release",
-      project_dir: ANDROID_PROJECT_DIR
+      project_dir: ANDROID_PROJECT_DIR,
+      properties: options[:properties] || {}
     )
   end
 
   desc "Build the App in release mode for Canary (requires a prebuild with APP_VARIANT=canary)"
   lane :build_canary_release do
-    build_release
+    # Canary is built only for ARM ABIs to speed up the build; production keeps all of them
+    build_release(properties: { "reactNativeArchitectures" => "armeabi-v7a,arm64-v8a" })
   end
 
   desc "Build the App in release mode and deploy a new alpha version to the Google Play Store"

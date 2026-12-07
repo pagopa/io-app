@@ -8,10 +8,11 @@ import { handleDownloadDocument } from "../handleDownloadDocument";
 
 const savePath = "/tmp/example.pdf";
 
+// `config` is not a pre-existing property on the mocked module, so
+// jest.spyOn() cannot be used here, assign the mock directly instead.
+/* oxlint-disable jest/prefer-spy-on */
 const ReactNativeBlobUtilMock = (status: number, body = "") =>
-  // `config` is not a pre-existing property on the mocked module, so
-  // jest.spyOn() cannot be used here, assign the mock directly instead.
-  // eslint-disable-next-line functional/immutable-data, jest/prefer-spy-on
+  // eslint-disable-next-line functional/immutable-data
   ((ReactNativeBlobUtil as any).config = jest.fn(() => ({
     fetch: jest.fn().mockReturnValue({
       info: jest.fn().mockReturnValue({ status }),
@@ -19,6 +20,7 @@ const ReactNativeBlobUtilMock = (status: number, body = "") =>
       text: jest.fn().mockResolvedValue(body)
     })
   })));
+/* oxlint-enable jest/prefer-spy-on */
 
 describe("Test handleDownloadDocument", () => {
   describe("given an url", () => {

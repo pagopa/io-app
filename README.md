@@ -76,6 +76,7 @@ Each project contains its own `README.md` with project-specific instructions:
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Node.js**        | Version pinned in [`.node-version`](.node-version); use [nodenv](https://github.com/nodenv/nodenv) or [nvm](https://github.com/nvm-sh/nvm) |
 | **pnpm**           | Managed via [Corepack](https://nodejs.org/api/corepack.html); version pinned in `package.json`                                             |
+| **GitHub CLI**     | [`gh`](https://cli.github.com), used to authenticate to GitHub Packages                                                                    |
 | **Ruby**           | Version pinned in `apps/main-app/.ruby-version`; use [rbenv](https://github.com/rbenv/rbenv)                                               |
 | **Xcode**          | Required for iOS builds (macOS only)                                                                                                       |
 | **Android Studio** | Required for Android builds                                                                                                                |
@@ -95,13 +96,19 @@ cd io-app
 corepack enable
 corepack prepare --activate
 
-# 3. Install Ruby gems (from apps/main-app)
+# 3. Authenticate to GitHub Packages, which hosts @pagopa/oxlint-config:
+#    pnpm asks the GitHub CLI for the token on demand (one-time, per machine)
+gh auth login -h github.com -s read:packages      # first time using gh
+gh auth refresh -h github.com -s read:packages    # or, if already logged in
+pnpm config set '//npm.pkg.github.com/:tokenHelper' 'gh auth token'
+
+# 4. Install Ruby gems (from apps/main-app)
 cd apps/main-app
 gem install bundler
 bundle install
 cd ../..
 
-# 4. Full project bootstrap (installs JS deps, pods, and generates code)
+# 5. Full project bootstrap (installs JS deps, pods, and generates code)
 pnpm nx run main-app:sync
 ```
 

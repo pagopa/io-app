@@ -1,14 +1,14 @@
 name: Publish the Design System to npm registry
 on:
-  release:
-    types: [created]
+  workflow_dispatch:
 jobs:
   npm-release:
     runs-on: ubuntu-latest
     permissions:
       contents: write
       id-token: write # Required for OIDC
-    if: startsWith(github.event.release.tag_name, 'design-system-v')
+      packages: read
+    if: startsWith(github.ref_name, 'design-system-v')
     environment: prod-libs
     steps:
       - name: Checkout
@@ -19,7 +19,7 @@ jobs:
       - name: Set the GitHub release title
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.ref_name }}
         run: |
           VERSION=$(node -p "require('./libs/design-system/package.json').version")
           gh release edit "$RELEASE_TAG" --title "Design System: v$VERSION"
@@ -37,7 +37,7 @@ jobs:
         working-directory: libs/design-system
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          if [[[ "$VERSION" == *-* ]]; then
+          if [[ "$VERSION" == *-* ]]; then
             npm publish --tag next
           else
             npm publish

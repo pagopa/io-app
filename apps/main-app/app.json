@@ -2,14 +2,14 @@
   "name": "IO",
   "displayName": "IO",
   "slug": "io-app",
-  "version": "3.44.0",
+  "version": "3.45.0",
   "locales": {
     "en": "./app-config/locales/en.json",
     "it": "./app-config/locales/it.json",
     "de": "./app-config/locales/de.json"
   },
   "ios": {
-    "buildNumber": "3",
+    "buildNumber": "5",
     "appleTeamId": "M2X5YQ4BJ7",
     "supportsTablet": false,
     "userInterfaceStyle": "automatic",
@@ -244,8 +244,8 @@
     }
   },
   "android": {
-    "version": "3.44.0.3",
-    "versionCode": 100155331,
+    "version": "3.45.0.5",
+    "versionCode": 100155348,
     "allowBackup": false,
     "predictiveBackGestureEnabled": false,
     "permissions": [

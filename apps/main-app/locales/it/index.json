@@ -1103,8 +1103,8 @@
                 "title": "Facile, sicuro, ufficiale"
               },
               "2": {
-                "content": "Potrai aggiungere all’app IO nuovi documenti ufficiali.",
-                "title": "Nuovi documenti in arrivo"
+                "content": "La tua Patente digitale è ora valida anche come documento di riconoscimento e hai nuovi documenti e funzionalità disponibili.",
+                "title": "Nuovi documenti e funzionalità"
               },
               "3": {
                 "content": "Mostri il codice QR della tua Patente digitale: chi verifica non dovrà tenere in mano il tuo dispositivo.",
@@ -1126,7 +1126,7 @@
               "title": "Vuoi rinunciare ai vantaggi di IT-Wallet?"
             },
             "features": {
-              "1": "Nuovi documenti digitali ufficiali, solo sull’app IO",
+              "1": "Nuovi documenti per te: attestato di residenza, titoli di studio e altri",
               "2": "La tua Patente su IO è valida come documento di riconoscimento",
               "3": "Ti basta il tuo telefono per dimostrare la tua identità",
               "4": "Potrai presto accedere in pochi tocchi a servizi digitali pubblici e privati",
@@ -1150,9 +1150,9 @@
       },
       "engagementBanner": {
         "activation": {
-          "action": "Inizia",
-          "description": "Con piena validità ufficiale, digitali e sempre a portata di mano!",
-          "title": "Porta su IO i tuoi documenti"
+          "action": "Attiva IT-Wallet",
+          "description": "Attiva ora IT-Wallet per aggiungere Patente, Tessera sanitaria, attestato di residenza e altri documenti in arrivo.",
+          "title": "Aggiungi i nuovi documenti digitali"
         },
         "l2_banner": {
           "cta": "Aggiungi documento",
@@ -1165,14 +1165,14 @@
           "title": "Riattiva i tuoi documenti digitali su IO"
         },
         "upgrade": {
-          "action": "Inizia",
-          "description": "Il tuo portafoglio digitale pubblico: semplice, sicuro, tuo. Scopri i nuovi documenti ora disponibili!",
-          "title": "IO dà il benvenuto a IT-Wallet"
+          "action": "Passa a IT-Wallet",
+          "description": "Semplice, sicuro, tuo. Scopri le funzionalità evolute e i nuovi documenti digitali che puoi aggiungere!",
+          "title": "Novità: passa al nuovo portafoglio IT-Wallet"
         },
         "upgrade_empty": {
-          "action": "Inizia",
-          "description": "Attivalo ora e scopri le funzionalità evolute dei tuoi documenti digitali su IO.",
-          "title": "Il tuo Portafoglio è ora parte di IT-Wallet"
+          "action": "Attiva IT-Wallet",
+          "description": "Attiva ora IT-Wallet per aggiungere Patente, Tessera sanitaria, attestato di residenza e altri documenti in arrivo.",
+          "title": "Scopri i nuovi documenti digitali"
         },
         "upgrade_from_expired": {
           "action": "Inizia",
@@ -1180,8 +1180,8 @@
           "title": "Attiva IT-Wallet per non perdere i tuoi documenti"
         },
         "upgrade_with_mdl": {
-          "action": "Inizia",
-          "description": "Usa la tua Patente digitale anche come documento di riconoscimento, in modo facile e sicuro!",
+          "action": "Attiva IT-Wallet",
+          "description": "Attiva ora il nuovo portafoglio IT-Wallet per usare la tua patente digitale come documento di riconoscimento.",
           "title": "Dimostra chi sei col tuo dispositivo"
         }
       },
@@ -1302,6 +1302,11 @@
               "subtitle": "Il PIN della tua CIE è stato bloccato. Per sbloccarlo e impostarne un nuovo, dovrai inserire il codice PUK nell’app CieID.",
               "title": "Hai inserito un PIN errato per troppe volte"
             },
+            "notDetected": {
+              "status": "Carta non rilevata",
+              "subtitle": "Assicurati che la carta si trovi su una superficie stabile. Rimuovi eventuali cover dal telefono.",
+              "title": "Non è possibile rilevare la carta"
+            },
             "tagLost": {
               "subtitle": "Riprova e tieni fermo il telefono per la lettura.",
               "title": "Hai rimosso il telefono troppo presto!"
@@ -1351,8 +1356,15 @@
             "nfc": {
               "buttonLink": "Come funziona?",
               "cta": "Inizia lettura CIE",
-              "description": "Dovrai poggiare il retro del telefono sulla carta e tenerlo fermo per la lettura.",
-              "title": "Posiziona la tua CIE su una superficie stabile per la lettura"
+              "placing": {
+                "description": {
+                  "bottom": "Posiziona la CIE su una superficie stabile e avvicina **l’area inferiore** del telefono come in figura. Se usi una cover spessa, rimuovila.",
+                  "center": "Posiziona la CIE su una superficie stabile e avvicina **l’area centrale** del telefono come in figura. Se usi una cover spessa, rimuovila.",
+                  "top": "Posiziona la CIE su una superficie stabile e avvicina **l’area superiore** del telefono come in figura. Se usi una cover spessa, rimuovila.",
+                  "unknown": "Posiziona il retro del telefono sulla CIE, su una superficie stabile. Se usi una cover spessa, rimuovila."
+                },
+                "title": "Poggia il retro del telefono sulla carta"
+              }
             },
             "pin": {
               "buttonLink": "Dove trovo il PIN della CIE?",
@@ -1366,27 +1378,54 @@
               "completed": {
                 "title": "Lettura completata!"
               },
-              "idle": {
-                "title": "Poggia il retro del telefono sulla CIE."
+              "inProgress": {
+                "subtitle": "Ci siamo quasi, non muovere il telefono o la carta.",
+                "title": "Lettura in corso"
               },
-              "reading": {
-                "subtitle": "Non muovere il telefono.",
-                "title": "La lettura è in corso..."
+              "lost": {
+                "subtitle": {
+                  "bottom": "Riavvicina il telefono alla carta. Spostalo in corrispondenza dell’area inferiore finché non senti un suono o una vibrazione.",
+                  "center": "Riavvicina il telefono alla carta. Spostalo in corrispondenza dell’area centrale finché non senti un suono o una vibrazione.",
+                  "top": "Riavvicina il telefono alla carta. Spostalo in corrispondenza dell’area superiore finché non senti un suono o una vibrazione.",
+                  "unknown": "Riavvicina il telefono alla carta. Spostalo lentamente finché non senti un suono o una vibrazione."
+                },
+                "title": "La lettura della carta si è interrotta"
+              },
+              "reposition": {
+                "subtitle": {
+                  "bottom": "Usa l’area inferiore del telefono. Il suono o la vibrazione indicano che la carta è stata rilevata.",
+                  "center": "Usa l’area centrale del telefono. Il suono o la vibrazione indicano che la carta è stata rilevata.",
+                  "top": "Usa l’area superiore del telefono. Il suono o la vibrazione indicano che la carta è stata rilevata.",
+                  "unknown": "Il suono o la vibrazione indicano che la carta è stata rilevata."
+                },
+                "title": "Sposta il telefono finché senti un suono o una vibrazione"
+              },
+              "searching": {
+                "subtitle": {
+                  "bottom": "Mantieni il contatto con la carta nell’area inferiore del telefono, senza muoverlo.",
+                  "center": "Mantieni il contatto con la carta nell’area centrale del telefono, senza muoverlo.",
+                  "top": "Mantieni il contatto con la carta nell’area superiore del telefono, senza muoverlo."
+                },
+                "title": "Avvio della lettura..."
+              },
+              "wait": {
+                "subtitle": "Attendi ancora qualche secondo. Mantieni il telefono a contatto con la carta.",
+                "title": "Ricerca della carta..."
               }
             },
             "ios": {
               "completed": {
-                "status": "🔵🔵🔵🔵🔵🔵🔵🔵\nFatto!",
+                "alert": "Fatto!",
                 "title": "Lettura completata!"
               },
-              "idle": {
-                "status": "⚪⚪⚪⚪⚪⚪⚪⚪\nPosiziona il telefono sulla CIE per iniziare la lettura.",
-                "title": "Poggia il retro del telefono sulla CIE."
+              "inProgress": {
+                "title": "La lettura è in corso. Non muovere il telefono o la carta."
               },
-              "reading": {
-                "status": "Non muovere il telefono.",
-                "subtitle": "Non muovere la carta.",
-                "title": "Lettura in corso..."
+              "searching": {
+                "lost": "La lettura si è interrotta.\nProva a spostare il telefono finché non senti un suono o una vibrazione.",
+                "reposition": "Sposta lentamente il telefono finché non senti un suono o una vibrazione.",
+                "title": "Mantieni il contatto con la carta nell’area superiore del telefono",
+                "wait": "Ricerca della carta in corso. Attendi ancora qualche secondo."
               }
             }
           },
@@ -1425,7 +1464,7 @@
           "description": {
             "l2-issuance": "È un passaggio necessario per garantire la sicurezza dei tuoi dati.",
             "l2-reissuance": "È un passaggio necessario per continuare ad usare Documenti su IO senza limitazioni.",
-            "l3-issuance": "È un passaggio di sicurezza necessario per associare i documenti digitali alla tua identità.",
+            "l3-issuance": "È un passaggio di sicurezza necessario per associare i documenti digitali alla tua identità. Tieni la CIE a portata di mano.",
             "l3-reissuance": "È un passaggio necessario per continuare ad usare IT-Wallet senza limitazioni."
           },
           "frequency": {
@@ -1609,14 +1648,14 @@
         "eidResult": {
           "success": {
             "itw": {
-              "title": "Il tuo portafoglio IT-Wallet è pronto!",
+              "title": "Hai attivato IT-Wallet!",
               "withDocuments": {
                 "primaryAction": "Aggiungi documento",
-                "subtitle": "Scopri i nuovi documenti e aggiungili al tuo Portafoglio."
+                "subtitle": "Ora puoi aggiungere i nuovi documenti disponibili!",
+                "title": "Hai attivato IT-Wallet e aggiornato i tuoi documenti"
               },
               "withoutDocuments": {
-                "primaryAction": "Esplora IT-Wallet",
-                "subtitle": "Ora hai accesso ai vantaggi del nuovo portafoglio digitale."
+                "subtitle": "Ora puoi aggiungere il tuo primo documento digitale su IO!"
               }
             },
             "primaryAction": "Aggiungi primo documento",
@@ -1632,9 +1671,9 @@
         },
         "emptyWallet": {
           "readyBanner": {
-            "action": "Aggiungi documento",
-            "content": "Ti bastano pochi secondi per avere i tuoi documenti personali sempre a portata di mano!",
-            "title": "Aggiungi il tuo primo documento"
+            "action": "Completa il portafoglio",
+            "content": "Arricchiscilo con i nuovi documenti disponibili per averli sempre a portata di mano!",
+            "title": "Ottieni il massimo dal tuo portafoglio IT-Wallet"
           },
           "readyBannerL2": {
             "content": "Ora puoi aggiungere il primo documento al Portafoglio di IO.",
@@ -1689,6 +1728,11 @@
           "title": "Documento in arrivo"
         },
         "upgrade": {
+          "banner": {
+            "action": "Vai al Portafoglio",
+            "content": "Vai al Portafoglio e premi su un documento per aggiornarlo alle nuove funzionalità IT-Wallet.",
+            "title": "Hai dei documenti da aggiornare"
+          },
           "failure": {
             "primaryAction": "Esplora IT-Wallet",
             "subtitle": "Il tuo IT-Wallet è pronto ma un errore tecnico sui sistemi dell’ente che emette la versione digitale dei documenti ne ha impedito l’aggiornamento. Prova ad aggiungere di nuovo i documenti.",
@@ -1715,7 +1759,7 @@
       },
       "loginEngagement": {
         "action": "Attiva IT-Wallet",
-        "description": "L’app IO è ora parte del sistema nazionale di portafogli digitali IT-Wallet: più documenti, con funzionalità evolute, sempre a portata di mano.",
+        "description": "Nuovi documenti su IO (attestato di residenza, titoli di studio e altri), funzionalità evolute e la tua Patente digitale è valida anche come documento di riconoscimento.",
         "secondaryAction": "Non attivare",
         "title": "È disponibile per te il nuovo portafoglio IT-Wallet"
       },
@@ -2005,8 +2049,8 @@
           "mdl": {
             "walletUpgradeBanner": {
               "action": "Attiva IT-Wallet",
-              "content": "Attiva IT-Wallet per usare la tua Patente anche come documento d'identità!",
-              "title": "Novità IT-Wallet"
+              "content": "Attiva il nuovo portafoglio IT-Wallet per usarla anche come documento di riconoscimento.",
+              "title": "Ottieni il massimo dalla tua Patente digitale su IO"
             }
           },
           "newCredentialValidityAlert": {
@@ -2058,6 +2102,12 @@
               "message": "Eliminerai i documenti che hai aggiunto al Portafoglio.\nSe cambi idea, potrai riattivare IT-Wallet in futuro.",
               "title": "Vuoi davvero disattivare IT-Wallet?"
             }
+          },
+          "expirationDateInfo": {
+            "accessibilityLabel": "Informazioni sulla data di scadenza",
+            "content": "È la data di scadenza del portafoglio IT-Wallet e dipende dal metodo di attivazione che hai scelto. In prossimità di questa data riceverai istruzioni in app per confermare la tua identità e mantenere la funzionalità attiva.",
+            "primaryAction": "Ho capito",
+            "title": "Cosa significa?"
           },
           "listItemHeader": "Dati del tuo IT-Wallet ID",
           "listItemHeaderHideValues": "Nascondi dati del tuo IT-⁠Wallet ID",
@@ -2394,7 +2444,7 @@
           "requiredClaims": "Dati necessari",
           "subtitle": "Saranno condivisi con **{{relyingParty}}** solo per il tempo necessario all'accesso ai servizi richiesti.",
           "title": "Consenti la verifica di questi dati per continuare",
-          "tos": "I tuoi dati saranno trattati in sicurezza. Se prosegui, dichiari di aver letto e compreso l'[Informativa Privacy e i Termini e Condizioni d'uso]({{privacyUrl}})."
+          "tos": "I tuoi dati saranno trattati in sicurezza. Se prosegui, dichiari di aver letto e compreso l'**[Informativa Privacy e i Termini e Condizioni d'uso]({{privacyUrl}})**."
         },
         "statusAssertionUnknown": {
           "content": "Riprova. Se il problema persiste, dovrai aggiornare il documento digitale.",
@@ -2439,6 +2489,11 @@
         "chat": "Chiedi aiuto in chat",
         "email": "Scrivi una mail",
         "errorCode": "Codice errore",
+        "faq": {
+          "action": "Vai alle domande frequenti",
+          "description": "Prendi nota del codice di errore, potrebbe servirti per richiedere assistenza.",
+          "detailsTitle": "Dettagli"
+        },
         "landline": "Da telefono fisso",
         "phone": "Chiama {{phoneNumber}}",
         "supportTitle": "Contatta l'assistenza",
@@ -2502,6 +2557,12 @@
           },
           "releasedBy": "Emissione versione digitale",
           "releasedByPid": "Emissione IT-Wallet ID"
+        }
+      },
+      "wallet": {
+        "addCredentialButton": {
+          "accessibilityLabel": "Aggiungi un documento",
+          "label": "Aggiungi"
         }
       },
       "walletInstanceRevoked": {
@@ -3785,8 +3846,8 @@
         "title": "Per continuare dobbiamo verificare questi dati"
       },
       "beforeContinue": {
-        "requestBonus": "Richiedi il bonus",
-        "adviseText": "Premendo \"{{ctaText}}\" dichiari di aver letto, compreso e accettato l'[Informativa Privacy]({{privacyUrl}}) e i [Termini e Condizioni d'uso]({{tosUrl}})."
+        "adviseText": "Premendo \"{{ctaText}}\" dichiari di aver letto, compreso e accettato l'[Informativa Privacy]({{privacyUrl}}) e i [Termini e Condizioni d'uso]({{tosUrl}}).",
+        "requestBonus": "Richiedi il bonus"
       },
       "boolPrerequisites": {
         "emptyValueError": "Seleziona un’opzione per continuare",
@@ -4110,7 +4171,7 @@
       "downloadFailed": "L'allegato non è al momento disponibile. Riprova o contatta l'ente mittente",
       "failing": {
         "aarTtlError": "È passato troppo tempo, inquadra di nuovo il codice QR",
-        "details": "Non sono riuscito a scaricare l’allegato. Riprova o apri una segnalazione"
+        "details": "Non è stato possibile scaricare l’allegato. Riprova tra un po'."
       },
       "loading": "Caricamento del documento..."
     },
@@ -4189,10 +4250,12 @@
       "message": {
         "archive": "archiviare",
         "description": "{{newMessage}} {{selected}}, ricevuto da {{organizationName}}, {{serviceName}}. {{subject}}. {{receivedAt}}. {{instructions}}",
+        "deselectAction": "Deseleziona messaggio",
         "deselectInstructions": "Tieni premuto per deselezionare",
         "read": "Messaggio",
         "received_at": "ricevuto alle ore",
         "received_on": "ricevuto il",
+        "selectAction": "Seleziona messaggio",
         "selectInstructions": "Tieni premuto per selezionare e in seguito",
         "selected": "selezionato",
         "unarchive": "disarchiviare",
@@ -4256,6 +4319,9 @@
         "failure": "L'operazione non è andata a buon fine",
         "success": "Operazione riuscita!"
       }
+    },
+    "preconditions": {
+      "continue": "Continua"
     },
     "search": {
       "emptyState": {
@@ -4443,6 +4509,10 @@
     },
     "data": {
       "list": {
+        "accessibility": {
+          "email": "Modifica indirizzo email",
+          "fiscalCode": "Mostra codice fiscale"
+        },
         "email": "Indirizzo email",
         "fiscalCode": "Codice Fiscale",
         "nameSurname": "Nome e cognome"

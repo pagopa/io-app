@@ -89,6 +89,7 @@ import PictogramMessage from "./svg/PictogramMessage";
 import PictogramMeterLimit from "./svg/PictogramMeterLimit";
 import PictogramMoneyCheck from "./svg/PictogramMoneyCheck";
 import PictogramNFCScanAndroid from "./svg/PictogramNFCScanAndroid";
+import PictogramNFCScanErrorAndroid from "./svg/PictogramNFCScanErrorAndroid";
 import PictogramNFCScanGreyAndroid from "./svg/PictogramNFCScanGreyAndroid";
 import PictogramNFCScaniOS from "./svg/PictogramNFCScaniOS";
 import PictogramNotification from "./svg/PictogramNotification";
@@ -165,6 +166,7 @@ export const IOPictograms = {
   reactivate: PictogramReactivate,
   activate: PictogramActivate,
   nfcScanAndroid: PictogramNFCScanAndroid,
+  nfcScanErrorAndroid: PictogramNFCScanErrorAndroid,
   nfcScanGreyAndroid: PictogramNFCScanGreyAndroid,
   nfcScaniOS: PictogramNFCScaniOS,
   attachment: PictogramAttachment,
