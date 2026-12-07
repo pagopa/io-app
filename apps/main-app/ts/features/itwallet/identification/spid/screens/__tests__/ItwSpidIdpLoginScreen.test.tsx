@@ -30,8 +30,13 @@ describe("ItwSpidIdpLoginScreen", () => {
       );
 
     const navigateToIdpSelectionScreen = jest.fn();
+    const navigateToIdentificationScreen = jest.fn();
     const logic = itwEidIssuanceMachine.provide({
-      actions: { onInit: jest.fn(), navigateToIdpSelectionScreen }
+      actions: {
+        onInit: jest.fn(),
+        navigateToIdpSelectionScreen,
+        navigateToIdentificationScreen
+      }
     });
     const initialSnapshot = createActor(logic, {
       input: { deps: testEidIssuanceDeps() }
@@ -65,5 +70,6 @@ describe("ItwSpidIdpLoginScreen", () => {
     fireEvent.press(getByLabelText(I18n.t("global.buttons.back")));
 
     expect(navigateToIdpSelectionScreen).toHaveBeenCalledTimes(1);
+    expect(navigateToIdentificationScreen).not.toHaveBeenCalled();
   });
 });
