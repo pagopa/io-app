@@ -66,6 +66,7 @@ describe("itwCredentialUpgradeMachine", () => {
     const actor = createActor(machine, {
       input: {
         credentials: [],
+        issuanceLevel: "l3",
         issuanceMode: "upgrade",
         itwVersion: "1.4.6",
         deps: T_DEPS
@@ -114,6 +115,7 @@ describe("itwCredentialUpgradeMachine", () => {
     const actor = createActor(machine, {
       input: {
         credentials,
+        issuanceLevel: "l3",
         issuanceMode: "upgrade",
         itwVersion: "1.4.6",
         deps: T_DEPS
@@ -164,6 +166,7 @@ describe("itwCredentialUpgradeMachine", () => {
     const actor = createActor(machine, {
       input: {
         credentials,
+        issuanceLevel: "l3",
         issuanceMode: "upgrade",
         itwVersion: "1.4.6",
         deps: T_DEPS
@@ -220,6 +223,7 @@ describe("itwCredentialUpgradeMachine", () => {
     const actor = createActor(machine, {
       input: {
         credentials,
+        issuanceLevel: "l3",
         issuanceMode: "upgrade",
         itwVersion: "1.4.6",
         deps: T_DEPS

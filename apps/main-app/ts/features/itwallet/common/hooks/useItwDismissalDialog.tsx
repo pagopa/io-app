@@ -106,6 +106,9 @@ export const useItwDismissalDialog = ({
 
   useEffect(() => {
     if (isDismissing) {
+      // Reset first: `handleDismiss` is often an inline callback, so the effect
+      // would otherwise run it again on every re-render it triggers.
+      setIsDismissing(false);
       (handleDismiss || navigation.popToTop)();
     }
   }, [isDismissing, handleDismiss, navigation]);
