@@ -12,6 +12,11 @@ import { useIOSelector } from "../../../../../store/hooks";
 import { appReducer } from "../../../../../store/reducers";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
 import { MESSAGES_ROUTES } from "../../../../messages/navigation/routes";
+import {
+  startProcessingMessageArchivingAction,
+  toggleScheduledMessageArchivingAction
+} from "../../../../messages/store/actions/archiving";
+import { isArchivingDisabledSelector } from "../../../../messages/store/reducers/archiving";
 import { itwIsBannerVisibleSelector } from "../../store/selectors/banners";
 import { ItwUpgradeCredentialsBanner } from "../ItwUpgradeCredentialsBanner";
 
@@ -81,7 +86,14 @@ describe("ItwUpgradeCredentialsBanner", () => {
     expect(mixpanelTrack).toHaveBeenCalledTimes(3);
   });
 
-  it("tracks the CTA tap and opens Wallet", () => {
+  test.each([
+    { name: "opens Wallet when archiving is disabled", status: "disabled" },
+    {
+      name: "clears message selection before opening Wallet",
+      status: "enabled"
+    },
+    { name: "blocks Wallet during bulk archiving", status: "processing" }
+  ])("$name", ({ status }) => {
     const navigate = jest.fn();
     const useNavigation = appParamsList.useIONavigation;
     jest
@@ -90,6 +102,24 @@ describe("ItwUpgradeCredentialsBanner", () => {
         return { ...useNavigation(), navigate };
       });
     const { screen, store } = renderBanner();
+    navigate.mockImplementation(() => {
+      expect(isArchivingDisabledSelector(store.getState())).toBe(true);
+    });
+
+    act(() => {
+      if (status !== "disabled") {
+        store.dispatch(
+          toggleScheduledMessageArchivingAction({
+            fromInboxToArchive: true,
+            messageId: "message-id"
+          })
+        );
+      }
+      if (status === "processing") {
+        store.dispatch(startProcessingMessageArchivingAction());
+      }
+    });
+    const archivingBeforeTap = store.getState().entities.messages.archiving;
 
     fireEvent.press(
       screen.getByRole("button", {
@@ -97,16 +127,25 @@ describe("ItwUpgradeCredentialsBanner", () => {
       })
     );
 
-    expect(navigate).toHaveBeenCalledWith(ROUTES.MAIN, {
-      screen: ROUTES.WALLET_HOME,
-      params: {}
-    });
     expect(mixpanelTrack).toHaveBeenCalledTimes(2);
     expect(mixpanelTrack).toHaveBeenLastCalledWith("TAP_BANNER", {
       ...bannerProperties,
       event_type: "action"
     });
     expect(isUpgradeBannerVisible(store.getState())).toBe(true);
+
+    if (status === "processing") {
+      expect(navigate).not.toHaveBeenCalled();
+      expect(store.getState().entities.messages.archiving).toBe(
+        archivingBeforeTap
+      );
+      return;
+    }
+
+    expect(navigate).toHaveBeenCalledWith(ROUTES.MAIN, {
+      screen: ROUTES.WALLET_HOME,
+      params: {}
+    });
   });
 
   it("tracks and persists dismissal and notifies the picker", () => {

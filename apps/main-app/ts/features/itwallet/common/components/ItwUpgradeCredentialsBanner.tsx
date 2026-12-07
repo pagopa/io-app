@@ -6,8 +6,13 @@ import { StyleSheet, View } from "react-native";
 
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import ROUTES from "../../../../navigation/routes";
-import { useIODispatch } from "../../../../store/hooks";
+import { useIODispatch, useIOStore } from "../../../../store/hooks";
 import { MESSAGES_ROUTES } from "../../../messages/navigation/routes";
+import { resetMessageArchivingAction } from "../../../messages/store/actions/archiving";
+import {
+  isArchivingInProcessingModeSelector,
+  isArchivingInSchedulingModeSelector
+} from "../../../messages/store/reducers/archiving";
 import {
   trackItwBannerClosure,
   trackItwBannerTap,
@@ -21,6 +26,7 @@ type Props = {
 
 export const ItwUpgradeCredentialsBanner = ({ onDismiss }: Props) => {
   const dispatch = useIODispatch();
+  const store = useIOStore();
   const navigation = useIONavigation();
   const title = I18n.t("features.itWallet.issuance.upgrade.banner.title");
   const bannerProperties = useMemo(
@@ -41,6 +47,14 @@ export const ItwUpgradeCredentialsBanner = ({ onDismiss }: Props) => {
 
   const onPress = () => {
     trackItwBannerTap(bannerProperties);
+    const state = store.getState();
+    if (isArchivingInProcessingModeSelector(state)) {
+      return;
+    }
+    if (isArchivingInSchedulingModeSelector(state)) {
+      dispatch(resetMessageArchivingAction(undefined));
+    }
+
     navigation.navigate(ROUTES.MAIN, {
       screen: bannerProperties.banner_landing,
       params: {}
