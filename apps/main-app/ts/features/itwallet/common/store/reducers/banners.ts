@@ -35,6 +35,8 @@ export type ItwBannerId =
   | "discovery_messages_inbox" // Discovery banner for IT Wallet placed in the messages inbox screen
   | "discovery_wallet" // Discovery banner for IT Wallet placed in the wallet screen
   | "itw_pid_info" // IT-Wallet informational banner within PID details screen
+  | "itwAddCredential" // IT-Wallet banner inviting users with no documents to add their first one (excluding IT-Wallet ID)
+  | "itwCompleteWallet" // IT-Wallet banner inviting users with one document to add another (excluding IT-Wallet ID)
   | "mdlDetailsInfo" // Informational banner within MDL details screen
   | "proximity_qr_code_info" // Info banner shown on the proximity QR code screen
   | "tsDetailsInfo" // Informational banner within TS (Tessera Sanitaria) details screen
