@@ -1,4 +1,3 @@
-import { isSwitchAccessEnabled } from "@io-app/expo-switch-access";
 import {
   createContext,
   PropsWithChildren,
@@ -7,6 +6,8 @@ import {
   useState
 } from "react";
 import { AppState } from "react-native";
+
+import { isSwitchAccessEnabled } from "../native/switchAccess";
 
 const SwitchAccessContext = createContext(false);
 

@@ -45,7 +45,7 @@ global.AbortController = AbortController;
 // eslint-disable-next-line functional/immutable-data, no-underscore-dangle
 global.__reanimatedWorkletInit = jest.fn();
 
-jest.mock("@io-app/expo-switch-access", () => ({
+jest.mock("./src/native/switchAccess", () => ({
   isSwitchAccessEnabled: jest.fn().mockResolvedValue(false)
 }));
 
