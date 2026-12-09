@@ -23,10 +23,23 @@ const reactNativeConfig = fixupConfigRules(
   compat.extends("@react-native/eslint-config")
 );
 
+// Preset rules already covered by oxlint or tsc
+const redundantReactNativeRules = new Set([
+  // Deprecated alias of `no-unsafe-negation`, which oxlint runs
+  "no-negated-in-lhs",
+  // Only feeds ESLint's `no-unused-vars`, which oxlint runs
+  "react/jsx-uses-vars",
+  // Enabled without options, so it never reports
+  "no-restricted-modules",
+  // tsc already rejects octal escapes
+  "no-octal-escape"
+]);
+
 // @typescript-eslint is registered by typescript-eslint below, and jest rules
 // run in oxlint (@pagopa/oxlint-config). Strip both plugins — and jest's
 // now-orphaned rules, which the RN config applies globally — to avoid
-// "Cannot redefine plugin" errors.
+// "Cannot redefine plugin" errors. The redundant rules above sit in the same
+// entry and are stripped with them.
 const reactNativeSanitizedConfig = reactNativeConfig.map(config => {
   if (!config.plugins?.["@typescript-eslint"] && !config.plugins?.jest) {
     return config;
@@ -38,7 +51,8 @@ const reactNativeSanitizedConfig = reactNativeConfig.map(config => {
   } = config.plugins;
   const rules = Object.fromEntries(
     Object.entries(config.rules ?? {}).filter(
-      ([rule]) => !rule.startsWith("jest/")
+      ([rule]) =>
+        !rule.startsWith("jest/") && !redundantReactNativeRules.has(rule)
     )
   );
   return { ...config, plugins, rules };
@@ -321,7 +335,9 @@ export default defineConfig([
       "no-new-require": "off",
       "no-path-concat": "off",
       "react/no-did-update-set-state": "off",
-      "@react-native/no-deep-imports": "off"
+      "@react-native/no-deep-imports": "off",
+      // tsc already rejects octal literals; also enabled by `js.configs.recommended`
+      "no-octal": "off"
     },
 
     settings: {
