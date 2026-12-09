@@ -127,7 +127,8 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
                 onPress: () => {
                   trackWalletAdd("secondary_cta");
                   navigation.navigate(ITW_ROUTES.MAIN, {
-                    screen: ITW_ROUTES.L3_ONBOARDING
+                    screen: ITW_ROUTES.L3_ONBOARDING,
+                    params: { entryPoint: currentScreenName }
                   });
                 },
                 testID: "walletCardsCategoryItwAddButtonTestID"
@@ -174,6 +175,7 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
       />
     );
   }, [
+    currentScreenName,
     hasCards,
     eidInfoBottomSheet.present,
     iconColor,

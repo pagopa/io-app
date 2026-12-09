@@ -14,7 +14,7 @@ import {
   useIOColors,
   VStack
 } from "@io-app/design-system";
-import { useFocusEffect } from "@react-navigation/native";
+import { RouteProp, useFocusEffect, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 import { clamp, partition } from "lodash";
 import { useCallback, useMemo, useState } from "react";
@@ -68,6 +68,7 @@ import {
 import { ITW_ROUTES } from "../../navigation/routes.ts";
 import { AsyncCredentialsCatalogue } from "../components/AsyncCredentialsCatalogueWrapper.tsx";
 import { ItwOnboardingModuleCredentialsList } from "../components/ItwOnboardingModuleCredentialsList.tsx";
+import { ItwCredentialsCatalogueParams } from "../types/index.ts";
 
 const MAX_INDEX = 1;
 
@@ -80,9 +81,10 @@ const fallbackBannerTrackingProperties = {
 const NFC_NOT_SUPPORTED_FAQ_URL =
   "https://assistenza.ioapp.it/hc/it/articles/35541811236113-Cosa-serve-per-usare-IT-Wallet";
 
-export type ItwCardOnboardingL3NavigationParams = {
-  page?: number;
-};
+export type ItwCardOnboardingL3NavigationParams =
+  ItwCredentialsCatalogueParams & {
+    page?: number;
+  };
 
 type Props = IOStackNavigationRouteProps<
   ItwParamsList,
@@ -137,6 +139,8 @@ const ItwCardOnboardingL3Screen = ({ route }: Props) => {
 const ItwCredentialOnboardingSection = () => {
   const colors = useIOColors();
   const navigation = useItwNavigation();
+  const { params } =
+    useRoute<RouteProp<ItwParamsList, typeof ITW_ROUTES.L3_ONBOARDING>>();
 
   const env = useIOSelector(selectItwEnv);
   const isWalletEnabled = useIOSelector(itwLifecycleIsValidSelector);
@@ -258,7 +262,11 @@ const ItwCredentialOnboardingSection = () => {
               )}
               label={I18n.t("features.wallet.onboarding.cta.addRestricted")}
               numberOfLines={2}
-              onPress={() => navigation.replace(ITW_ROUTES.L2_ONBOARDING)}
+              onPress={() =>
+                navigation.replace(ITW_ROUTES.L2_ONBOARDING, {
+                  entryPoint: params?.entryPoint
+                })
+              }
               testID={"restricted-action-testID"}
               variant="link"
             />
