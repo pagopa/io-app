@@ -2,15 +2,20 @@ import { MessageCategory } from "@io-app/api-types/generated/definitions/communi
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { act, fireEvent, within } from "@testing-library/react-native";
+import I18n from "i18next";
 import { ReactElement } from "react";
-import { RefreshControlProps, View } from "react-native";
+import { Platform, RefreshControlProps, View } from "react-native";
 import { createStore } from "redux";
 
 import { pageSize } from "../../../../../config";
 import { applicationChangeState } from "../../../../../store/actions/application";
+import { backendStatusLoadSuccess } from "../../../../../store/actions/backendStatus";
 import { appReducer } from "../../../../../store/reducers";
+import { baseRawBackendStatus } from "../../../../../store/reducers/__mock__/backendStatus";
 import { mockAccessibilityInfo } from "../../../../../utils/testAccessibility";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
+import { itwShouldRenderUpgradeCredentialsBannerSelector } from "../../../../itwallet/common/store/selectors/upgrade";
+import { LandingScreenBannerId } from "../../../../landingScreenMultiBanner/utils/landingScreenBannerMap";
 import { MESSAGES_ROUTES } from "../../../navigation/routes";
 import {
   loadNextPageMessages,
@@ -24,6 +29,15 @@ import * as homeUtils from "../homeUtils";
 import { MessageList } from "../MessageList";
 
 const mockDispatch = jest.fn();
+const upgradeBannerId = "ITW_UPGRADE_CREDENTIALS";
+
+jest.mock("../../../../itwallet/common/store/selectors/upgrade", () => ({
+  ...jest.requireActual<
+    typeof import("../../../../itwallet/common/store/selectors/upgrade")
+  >("../../../../itwallet/common/store/selectors/upgrade"),
+  itwShouldRenderUpgradeCredentialsBannerSelector: jest.fn()
+}));
+
 jest.mock("react-redux", () => ({
   ...jest.requireActual<typeof import("react-redux")>("react-redux"),
   useDispatch: () => mockDispatch
@@ -41,6 +55,74 @@ describe("MessageList", () => {
     jest.restoreAllMocks();
     mockAccessibilityInfo(false);
   });
+  test.each<{
+    category: MessageListCategory;
+    eligible: boolean;
+    name: string;
+    priorityOrder: Array<LandingScreenBannerId>;
+    visible: boolean;
+  }>([
+    {
+      name: "eligible inbox",
+      category: "INBOX",
+      eligible: true,
+      priorityOrder: [upgradeBannerId],
+      visible: true
+    },
+    {
+      name: "ineligible inbox",
+      category: "INBOX",
+      eligible: false,
+      priorityOrder: [upgradeBannerId],
+      visible: false
+    },
+    {
+      name: "eligible archive",
+      category: "ARCHIVE",
+      eligible: true,
+      priorityOrder: [upgradeBannerId],
+      visible: false
+    },
+    {
+      name: "eligible inbox without the upgrade banner in the remote order",
+      category: "INBOX",
+      eligible: true,
+      priorityOrder: [],
+      visible: false
+    },
+    {
+      name: "eligible inbox with a higher-priority banner",
+      category: "INBOX",
+      eligible: true,
+      priorityOrder: ["OS_DISMISSION_REMINDER", upgradeBannerId],
+      visible: false
+    }
+  ])(
+    "sets the upgrade banner visibility for the $name",
+    ({ category, eligible, priorityOrder, visible }) => {
+      jest
+        .mocked(itwShouldRenderUpgradeCredentialsBannerSelector)
+        .mockReturnValue(eligible);
+      jest.spyOn(Platform, "Version", "get").mockReturnValue("26.0");
+
+      const component = renderComponent(
+        category,
+        undefined,
+        undefined,
+        priorityOrder
+      );
+      const bannerAction = component.queryByRole("button", {
+        name: I18n.t("features.itWallet.issuance.upgrade.banner.action")
+      });
+
+      expect(!!bannerAction).toBe(visible);
+      if (priorityOrder[0] === "OS_DISMISSION_REMINDER") {
+        expect(
+          component.getByTestId("osDismissionBannerContainer")
+        ).toBeTruthy();
+      }
+    }
+  );
   test.each<MessageListCategory>(["INBOX", "ARCHIVE"])(
     "renders section tabs inside the scrollable %s list header",
     category => {
@@ -242,7 +324,8 @@ describe("MessageList", () => {
 const renderComponent = (
   category: MessageListCategory,
   header?: ReactElement,
-  messages?: Array<UIMessage>
+  messages?: Array<UIMessage>,
+  priorityOrder?: Array<LandingScreenBannerId>
 ) => {
   const initialState = appReducer(undefined, applicationChangeState("active"));
   const collectionKey = category === "INBOX" ? "inbox" : "archive";
@@ -267,6 +350,18 @@ const renderComponent = (
     }
   };
   const store = createStore(appReducer, state as any);
+  if (priorityOrder) {
+    store.dispatch(
+      backendStatusLoadSuccess({
+        ...baseRawBackendStatus,
+        config: {
+          ...baseRawBackendStatus.config,
+          landing_banners: { priority_order: priorityOrder },
+          min_supported_os: { ios: "999", android: "999" }
+        }
+      })
+    );
+  }
 
   return {
     ...renderScreenWithNavigationStoreContext(
