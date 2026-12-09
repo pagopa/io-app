@@ -153,7 +153,8 @@ describe("ItwWalletReadyBanner", () => {
       event_type: "action"
     });
     expect(mockNavigate).toHaveBeenLastCalledWith(ITW_ROUTES.MAIN, {
-      screen: ITW_ROUTES.L3_ONBOARDING
+      screen: ITW_ROUTES.L3_ONBOARDING,
+      params: { entryPoint: ROUTES.WALLET_HOME }
     });
     fireEvent.press(component.getByLabelText(I18n.t("global.buttons.close")));
     expect(mixpanelTrack).toHaveBeenLastCalledWith("CLOSE_BANNER", {
