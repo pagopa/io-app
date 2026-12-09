@@ -5,7 +5,7 @@ import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
 import { useItwCredentialUpgradeBottomSheet } from "../../common/hooks/useItwCredentialUpgradeBottomSheet";
 import {
-  itwCredentialTypesToUpgradeSelector,
+  itwCredentialToUpgradeTypesSelector,
   itwIsL3EnabledSelector
 } from "../../common/store/selectors";
 import {
@@ -54,7 +54,7 @@ export const ItwOnboardingModuleCredentialsList = ({
   const isItWalletValid = useIOSelector(itwLifecycleIsITWalletValidSelector);
   const isL2WalletValid = useIOSelector(itwLifecycleIsValidSelector);
   const credentialTypesToUpgrade = useIOSelector(
-    itwCredentialTypesToUpgradeSelector
+    itwCredentialToUpgradeTypesSelector
   );
   const {
     present: presentUpgradeBottomSheet,

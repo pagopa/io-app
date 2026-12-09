@@ -45,7 +45,7 @@ import { ITW_SCREENVIEW_EVENTS } from "../../analytics/enum";
 import { PoweredByItWalletText } from "../../common/components/PoweredByItWalletText.tsx";
 import { selectItwEnv } from "../../common/store/selectors/environment.ts";
 import {
-  itwCredentialTypesToUpgradeSelector,
+  itwCredentialToUpgradeTypesSelector,
   itwIsL2FallbackSelector,
   itwIsL3EnabledSelector
 } from "../../common/store/selectors/index.ts";
@@ -150,7 +150,7 @@ const ItwCredentialOnboardingSection = () => {
     itwAvailableCredentialsListSelector
   );
   const credentialTypesToUpgrade = useIOSelector(
-    itwCredentialTypesToUpgradeSelector
+    itwCredentialToUpgradeTypesSelector
   );
   const shouldRenderUpgradeBanner = isL2Fallback && canUpgradeToL3;
 

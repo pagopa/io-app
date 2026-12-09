@@ -137,7 +137,7 @@ export const itwShouldUpgradeCredentialSelector =
  * Returns the types of the stored credentials (eID excluded) that should be
  * upgraded in IT Wallet.
  */
-export const itwCredentialTypesToUpgradeSelector = createSelector(
+export const itwCredentialToUpgradeTypesSelector = createSelector(
   itwCredentialsSelector,
   itwLifecycleIsITWalletValidSelector,
   itwCredentialsEidIssuedAtSelector,

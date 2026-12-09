@@ -17,7 +17,6 @@ type Props = {
   isRequested?: boolean;
   isSelectedCredential?: boolean;
   isUpcoming?: boolean;
-  /** Whether an obtained credential must be upgraded to IT-Wallet */
   needsUpgrade?: boolean;
   onPress: (type: string) => void;
   showIcon?: boolean;

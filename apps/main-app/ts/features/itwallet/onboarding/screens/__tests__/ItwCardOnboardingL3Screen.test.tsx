@@ -303,7 +303,7 @@ describe("ItwCardOnboardingL3Screen", () => {
         .spyOn(credentialsSelectors, "itwCredentialsTypesSelector")
         .mockReturnValue([mdl, ts]);
       jest
-        .spyOn(commonSelectors, "itwCredentialTypesToUpgradeSelector")
+        .spyOn(commonSelectors, "itwCredentialToUpgradeTypesSelector")
         .mockReturnValue(typesToUpgrade);
     };
 

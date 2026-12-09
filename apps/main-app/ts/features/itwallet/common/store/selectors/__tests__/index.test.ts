@@ -1130,7 +1130,7 @@ describe("itwShouldRenderNewItWalletSelector", () => {
   );
 });
 
-describe("itwCredentialTypesToUpgradeSelector", () => {
+describe("itwCredentialToUpgradeTypesSelector", () => {
   const pidIssuedAt = "2026-06-01T00:00:00Z";
   const mdl = CredentialType.DRIVING_LICENSE;
   const ts = CredentialType.EUROPEAN_HEALTH_INSURANCE_CARD;
@@ -1171,7 +1171,7 @@ describe("itwCredentialTypesToUpgradeSelector", () => {
     }
   ])("$name", ({ isItwPid, failures, expected }) => {
     expect(
-      commonSelectors.itwCredentialTypesToUpgradeSelector.resultFunc(
+      commonSelectors.itwCredentialToUpgradeTypesSelector.resultFunc(
         credentials,
         isItwPid,
         pidIssuedAt,
