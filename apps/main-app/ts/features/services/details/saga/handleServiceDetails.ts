@@ -1,5 +1,4 @@
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import * as E from "fp-ts/lib/Either";
 import { call, put } from "typed-redux-saga/macro";
 import { ActionType } from "typesafe-actions";
 
@@ -39,7 +38,7 @@ export function* handleServiceDetails(
       action
     )) as unknown as SagaCallReturnType<typeof getServiceById>;
 
-    if (E.isRight(response)) {
+    if (response._tag === "Right") {
       if (response.right.status === 401) {
         return;
       }
