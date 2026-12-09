@@ -1299,3 +1299,47 @@ describe("itwShouldRenderNewItWalletSelector", () => {
     }
   );
 });
+
+describe("itwCredentialToUpgradeTypesSelector", () => {
+  const pidIssuedAt = "2026-06-01T00:00:00Z";
+  const mdl = CredentialType.DRIVING_LICENSE;
+  const ts = CredentialType.EUROPEAN_HEALTH_INSURANCE_CARD;
+  const credentials = {
+    [mdl]: { credentialType: mdl, jwt: { issuedAt: "2026-01-01T00:00:00Z" } },
+    [ts]: { credentialType: ts, jwt: { issuedAt: "2026-07-01T00:00:00Z" } }
+  } as unknown as Record<string, CredentialMetadata>;
+
+  test.each<{
+    expected: ReadonlyArray<string>;
+    isItwPid: boolean;
+    name: string;
+    pidIssuedAt?: string;
+  }>([
+    {
+      name: "returns the credentials issued before the IT-Wallet PID",
+      isItwPid: true,
+      pidIssuedAt,
+      expected: [mdl]
+    },
+    {
+      name: "returns nothing for a Documenti su IO wallet",
+      isItwPid: false,
+      pidIssuedAt,
+      expected: []
+    },
+    {
+      name: "returns nothing without the PID issue date",
+      isItwPid: true,
+      pidIssuedAt: undefined,
+      expected: []
+    }
+  ])("$name", ({ isItwPid, pidIssuedAt: eidIssuedAt, expected }) => {
+    expect(
+      commonSelectors.itwCredentialToUpgradeTypesSelector.resultFunc(
+        credentials,
+        isItwPid,
+        eidIssuedAt
+      )
+    ).toEqual(expected);
+  });
+});
