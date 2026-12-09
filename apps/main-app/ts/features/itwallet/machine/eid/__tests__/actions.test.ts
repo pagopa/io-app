@@ -12,7 +12,10 @@ import { applicationChangeState } from "../../../../../store/actions/application
 import { appReducer } from "../../../../../store/reducers";
 import { GlobalState } from "../../../../../store/reducers/types";
 import { itwShowBanner } from "../../../common/store/actions/banners";
-import { itwSetL2Fallback } from "../../../common/store/actions/preferences";
+import {
+  itwSetL2Fallback,
+  itwSetWalletActivationFeedbackBannerData
+} from "../../../common/store/actions/preferences";
 import { itwSetActivationExitSurvey } from "../../../common/store/actions/ui";
 import { ITW_ROUTES } from "../../../navigation/routes";
 import { testEidIssuanceDeps, testMachineStore } from "../../utils/testDeps";
@@ -222,7 +225,8 @@ describe("storeWalletActivationFeedbackBannerDataAction", () => {
       level: "l2-fallback"
     },
     { name: "Documenti su IO", mode: "issuance", level: "l2" },
-    { name: "Documenti su IO reissuance", mode: "reissuance", level: "l2" }
+    { name: "Documenti su IO reissuance", mode: "reissuance", level: "l2" },
+    { name: "IT-Wallet reissuance", mode: "reissuance", level: "l3" }
   ])(
     "does not show the IT-Wallet activation banner for $name",
     ({ mode, level }) => {
@@ -233,6 +237,45 @@ describe("storeWalletActivationFeedbackBannerDataAction", () => {
       });
       storeWalletActivationFeedbackBannerDataAction(args);
       expect(dispatch).not.toHaveBeenCalledWith(
+        itwShowBanner("activationSuccessFeedback")
+      );
+    }
+  );
+
+  test.each<{
+    credentialType?: string;
+    docStatus: "active" | "not_active";
+    mode: EidIssuanceMode;
+    name: string;
+  }>([
+    {
+      name: "standard activation",
+      mode: "issuance",
+      docStatus: "not_active"
+    },
+    {
+      name: "activation from a credential",
+      mode: "issuance",
+      credentialType: "mDL",
+      docStatus: "not_active"
+    },
+    { name: "upgrade", mode: "upgrade", docStatus: "active" }
+  ])(
+    "shows the IT-Wallet activation banner for $name",
+    ({ mode, credentialType, docStatus }) => {
+      const { args, dispatch } = buildArgs({
+        mode,
+        level: "l3",
+        credentialType
+      });
+      storeWalletActivationFeedbackBannerDataAction(args);
+      expect(dispatch).toHaveBeenCalledWith(
+        itwSetWalletActivationFeedbackBannerData({
+          docStatus,
+          authMethod: ""
+        })
+      );
+      expect(dispatch).toHaveBeenCalledWith(
         itwShowBanner("activationSuccessFeedback")
       );
     }
