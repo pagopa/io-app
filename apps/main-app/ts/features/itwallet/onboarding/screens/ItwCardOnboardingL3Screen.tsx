@@ -16,7 +16,7 @@ import {
 } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
-import { clamp } from "lodash";
+import { clamp, partition } from "lodash";
 import { useCallback, useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
@@ -45,6 +45,7 @@ import { ITW_SCREENVIEW_EVENTS } from "../../analytics/enum";
 import { PoweredByItWalletText } from "../../common/components/PoweredByItWalletText.tsx";
 import { selectItwEnv } from "../../common/store/selectors/environment.ts";
 import {
+  itwCredentialToUpgradeTypesSelector,
   itwIsL2FallbackSelector,
   itwIsL3EnabledSelector
 } from "../../common/store/selectors/index.ts";
@@ -148,6 +149,9 @@ const ItwCredentialOnboardingSection = () => {
   const catalogueCredentials = useIOSelector(
     itwAvailableCredentialsListSelector
   );
+  const credentialTypesToUpgrade = useIOSelector(
+    itwCredentialToUpgradeTypesSelector
+  );
   const shouldRenderUpgradeBanner = isL2Fallback && canUpgradeToL3;
 
   useFocusEffect(
@@ -185,8 +189,15 @@ const ItwCredentialOnboardingSection = () => {
     return catalogueCredentials.filter(c => !isUpcomingCredential(c.type));
   }, [catalogueCredentials, shouldShowUpcoming, shouldShowL2Credentials]);
 
-  const { notObtained } = useIOSelector(
+  const { obtained, notObtained } = useIOSelector(
     makeItwCredentialsByPresenceSelector(credentialsToDisplay)
+  );
+
+  // Obtained credentials still to upgrade are listed first among the available
+  // ones, to prompt the user to complete the upgrade
+  const [obtainedToUpgrade, obtainedUpToDate] = useMemo(
+    () => partition(obtained, c => credentialTypesToUpgrade.includes(c.type)),
+    [obtained, credentialTypesToUpgrade]
   );
 
   return (
@@ -201,10 +212,33 @@ const ItwCredentialOnboardingSection = () => {
         {/* Available credentials for issuance */}
         <AsyncCredentialsCatalogue>
           <ItwOnboardingModuleCredentialsList
-            credentialsToDisplay={notObtained}
+            credentialsToDisplay={
+              isITWalletEnabled
+                ? [...obtainedToUpgrade, ...notObtained]
+                : notObtained
+            }
             isL2Credential={shouldShowL2Credentials}
+            withObtainedCredentialsActions={isITWalletEnabled}
           />
         </AsyncCredentialsCatalogue>
+
+        {/* Obtained credentials are listed only to IT-Wallet users */}
+        {isITWalletEnabled && obtainedUpToDate.length > 0 && (
+          <View>
+            <View style={styles.header}>
+              <H6 color={colors.text.content.tertiary} role="heading">
+                {I18n.t("features.wallet.onboarding.l3-sections.added")}
+              </H6>
+            </View>
+            <VStack space={8}>
+              <ItwOnboardingModuleCredentialsList
+                credentialsToDisplay={obtainedUpToDate}
+                isL2Credential={shouldShowL2Credentials}
+                withObtainedCredentialsActions
+              />
+            </VStack>
+          </View>
+        )}
 
         {isItWalletActivationDisabled && (
           <Alert
