@@ -398,13 +398,13 @@ describe("ItwCardOnboardingL3Screen", () => {
         name: "up to date credential",
         upgrade: [],
         type: ts,
-        expected: { wallet_item: "ITW_TS_V2", credential_status: "valid" }
+        expected: { wallet_item: "ITW_TS_V3", credential_status: "valid" }
       },
       {
         name: "credential to upgrade",
         upgrade: [mdl],
         type: mdl,
-        expected: { wallet_item: "ITW_PG_V2", credential_status: "not_valid" }
+        expected: { wallet_item: "ITW_PG_V3", credential_status: "not_valid" }
       }
     ])("tracks the selection of a $name", ({ upgrade, type, expected }) => {
       const trackSpy = jest
