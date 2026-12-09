@@ -27,16 +27,29 @@ export const ItwWalletReadyBanner = () => {
   const shouldRender = useIOSelector(itwShouldRenderWalletReadyBannerSelector);
   const isItWallet = useIOSelector(itwShouldRenderNewItWalletSelector);
   const isItWalletValid = useIOSelector(itwLifecycleIsITWalletValidSelector);
-  const walletBannerId = useIOSelector(itwWalletReadyBannerIdSelector);
-  const bannerId = isItWallet ? walletBannerId : "itwAddCredential";
-  const isCompleteWalletBanner = isItWallet && bannerId === "itwCompleteWallet";
-  const title = I18n.t(
-    !isItWallet
-      ? "features.itWallet.issuance.emptyWallet.readyBannerL2.title"
-      : isCompleteWalletBanner
-        ? "features.itWallet.issuance.emptyWallet.completeBanner.title"
-        : "features.itWallet.issuance.emptyWallet.readyBanner.title"
-  );
+  const bannerId = useIOSelector(itwWalletReadyBannerIdSelector);
+  const isCompleteWalletBanner = bannerId === "itwCompleteWallet";
+
+  const [title, content] = useMemo(() => {
+    if (!isItWallet) {
+      return [
+        I18n.t("features.itWallet.issuance.emptyWallet.readyBannerL2.title"),
+        I18n.t("features.itWallet.issuance.emptyWallet.readyBannerL2.content")
+      ];
+    }
+
+    if (isCompleteWalletBanner) {
+      return [
+        I18n.t("features.itWallet.issuance.emptyWallet.completeBanner.title"),
+        I18n.t("features.itWallet.issuance.emptyWallet.completeBanner.content")
+      ];
+    }
+
+    return [
+      I18n.t("features.itWallet.issuance.emptyWallet.readyBanner.title"),
+      I18n.t("features.itWallet.issuance.emptyWallet.readyBanner.content")
+    ];
+  }, [isItWallet, isCompleteWalletBanner]);
 
   const landingScreen = isItWalletValid
     ? ITW_ROUTES.L3_ONBOARDING
@@ -71,6 +84,11 @@ export const ItwWalletReadyBanner = () => {
     });
   };
 
+  const handleOnClose = () => {
+    trackItwBannerClosure(trackBannerProperties);
+    dispatch(itwCloseBanner(bannerId));
+  };
+
   return (
     <View style={isItWallet ? styles.containerItw : styles.container}>
       <Banner
@@ -78,22 +96,9 @@ export const ItwWalletReadyBanner = () => {
           "features.itWallet.issuance.emptyWallet.readyBanner.action"
         )}
         color="turquoise"
-        content={I18n.t(
-          !isItWallet
-            ? "features.itWallet.issuance.emptyWallet.readyBannerL2.content"
-            : isCompleteWalletBanner
-              ? "features.itWallet.issuance.emptyWallet.completeBanner.content"
-              : "features.itWallet.issuance.emptyWallet.readyBanner.content"
-        )}
+        content={content}
         labelClose={isItWallet ? I18n.t("global.buttons.close") : undefined}
-        onClose={
-          isItWallet
-            ? () => {
-                trackItwBannerClosure(trackBannerProperties);
-                dispatch(itwCloseBanner(bannerId));
-              }
-            : undefined
-        }
+        onClose={isItWallet ? handleOnClose : undefined}
         onPress={handleOnPress}
         pictogramName="itWallet"
         testID="itwWalletReadyBannerTestID"
