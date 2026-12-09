@@ -51,7 +51,9 @@ const ItwSpidIdpLoginScreen = () => {
   const machineRef = ItwEidIssuanceMachineContext.useActorRef();
   const [isWebViewLoading, setWebViewLoading] = useState(true);
 
-  const dismissalDialog = useItwDismissalDialog();
+  const dismissalDialog = useItwDismissalDialog({
+    handleDismiss: () => machineRef.send({ type: "back" })
+  });
 
   const onLoadEnd = useCallback(() => {
     setWebViewLoading(false);
