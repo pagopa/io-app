@@ -2476,6 +2476,11 @@
         "chat": "Ask for help in the chat",
         "email": "Write an email",
         "errorCode": "Error code",
+        "faq": {
+          "action": "Go to the FAQs",
+          "description": "Make a note of the error code; you may need it to request assistance.",
+          "detailsTitle": "Details"
+        },
         "landline": "From a landline",
         "phone": "Call {{phoneNumber}}",
         "supportTitle": "Contact support",
@@ -4303,7 +4308,7 @@
       }
     },
     "preconditions": {
-      "continue": "Continue"
+      "continue": "Read the message"
     },
     "search": {
       "emptyState": {
