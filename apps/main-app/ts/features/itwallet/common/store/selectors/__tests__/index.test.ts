@@ -1141,41 +1141,34 @@ describe("itwCredentialToUpgradeTypesSelector", () => {
 
   test.each<{
     expected: ReadonlyArray<string>;
-    failures: ReadonlyArray<string>;
     isItwPid: boolean;
     name: string;
+    pidIssuedAt?: string;
   }>([
     {
-      name: "credential issued before the IT-Wallet PID",
+      name: "returns the credentials issued before the IT-Wallet PID",
       isItwPid: true,
-      failures: [],
+      pidIssuedAt,
       expected: [mdl]
     },
     {
-      name: "Documenti su IO PID",
+      name: "returns nothing for a Documenti su IO wallet",
       isItwPid: false,
-      failures: [],
+      pidIssuedAt,
       expected: []
     },
     {
-      name: "failed upgrade",
-      isItwPid: false,
-      failures: [ts],
-      expected: [ts]
-    },
-    {
-      name: "failed upgrade of a removed credential",
-      isItwPid: false,
-      failures: [CredentialType.EDUCATION_DEGREE],
+      name: "returns nothing without the PID issue date",
+      isItwPid: true,
+      pidIssuedAt: undefined,
       expected: []
     }
-  ])("$name", ({ isItwPid, failures, expected }) => {
+  ])("$name", ({ isItwPid, pidIssuedAt: eidIssuedAt, expected }) => {
     expect(
       commonSelectors.itwCredentialToUpgradeTypesSelector.resultFunc(
         credentials,
         isItwPid,
-        pidIssuedAt,
-        failures
+        eidIssuedAt
       )
     ).toEqual(expected);
   });

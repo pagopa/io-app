@@ -307,6 +307,29 @@ describe("ItwCardOnboardingL3Screen", () => {
         .mockReturnValue(typesToUpgrade);
     };
 
+    beforeEach(() => {
+      // Obtained credentials are listed only to IT-Wallet users
+      jest
+        .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
+        .mockReturnValue(true);
+    });
+
+    it("hides the obtained credentials from a Documenti su IO wallet", () => {
+      jest
+        .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
+        .mockReturnValue(false);
+      mockObtained([mdl]);
+      const { getAllByTestId, queryByText } = renderComponent({ page: 0 });
+
+      expect(moduleTestIDs(getAllByTestId)).toEqual([`${degree}ModuleTestID`]);
+      expect(
+        queryByText(I18n.t("features.wallet.onboarding.l3-sections.added"))
+      ).toBeNull();
+      expect(
+        queryByText(I18n.t("features.itWallet.card.status.upgradePending"))
+      ).toBeNull();
+    });
+
     const moduleTestIDs = (getAllByTestId: (id: RegExp) => Array<any>) =>
       getAllByTestId(/ModuleTestID$/).map(element => element.props.testID);
 

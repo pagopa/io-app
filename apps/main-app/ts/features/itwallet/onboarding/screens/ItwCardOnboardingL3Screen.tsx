@@ -212,13 +212,18 @@ const ItwCredentialOnboardingSection = () => {
         {/* Available credentials for issuance */}
         <AsyncCredentialsCatalogue>
           <ItwOnboardingModuleCredentialsList
-            credentialsToDisplay={[...obtainedToUpgrade, ...notObtained]}
+            credentialsToDisplay={
+              isITWalletEnabled
+                ? [...obtainedToUpgrade, ...notObtained]
+                : notObtained
+            }
             isL2Credential={shouldShowL2Credentials}
-            withObtainedCredentialsActions
+            withObtainedCredentialsActions={isITWalletEnabled}
           />
         </AsyncCredentialsCatalogue>
 
-        {obtainedUpToDate.length > 0 && (
+        {/* Obtained credentials are listed only to IT-Wallet users */}
+        {isITWalletEnabled && obtainedUpToDate.length > 0 && (
           <View>
             <View style={styles.header}>
               <H6 color={colors.text.content.tertiary} role="heading">

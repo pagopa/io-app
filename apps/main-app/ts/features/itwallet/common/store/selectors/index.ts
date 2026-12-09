@@ -135,21 +135,21 @@ export const itwShouldUpgradeCredentialSelector =
 
 /**
  * Returns the types of the stored credentials (eID excluded) that should be
- * upgraded in IT Wallet.
+ * upgraded in IT Wallet: those issued before the IT-Wallet PID, failed upgrades
+ * included. Empty without an IT-Wallet PID.
  */
 export const itwCredentialToUpgradeTypesSelector = createSelector(
   itwCredentialsSelector,
   itwLifecycleIsITWalletValidSelector,
   itwCredentialsEidIssuedAtSelector,
-  itwCredentialUpgradeFailedSelector,
-  (credentials, isItwPid, pidIssuedAt, upgradeFailures) =>
-    Object.values(credentials)
-      .filter(
-        ({ credentialType, jwt }) =>
-          upgradeFailures.includes(credentialType) ||
-          (isItwPid && isCredentialIssuedBeforePid(jwt.issuedAt, pidIssuedAt))
-      )
-      .map(({ credentialType }) => credentialType)
+  (credentials, isItwPid, pidIssuedAt) =>
+    isItwPid
+      ? Object.values(credentials)
+          .filter(({ jwt }) =>
+            isCredentialIssuedBeforePid(jwt.issuedAt, pidIssuedAt)
+          )
+          .map(({ credentialType }) => credentialType)
+      : []
 );
 
 /**
