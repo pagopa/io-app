@@ -365,15 +365,10 @@ export const storeL2FallbackAction = ({ context }: EidActionArgs) => {
 export const storeWalletActivationFeedbackBannerDataAction = ({
   context
 }: EidActionArgs) => {
-  // Store banner data only for:
-  // - credential-triggered activation (credentialType set): user skips success page
-  // - upgrade flow (mode === "upgrade")
-  // Regular issuance does not show this survey: its success page has no banner.
-  // This survey is reserved to IT-Wallet (L3): "Documenti su IO" (L2/l2-fallback) must never trigger it.
-  if (
-    context.level !== "l3" ||
-    (!context.credentialType && context.mode !== "upgrade")
-  ) {
+  // The activation survey lives in the wallet, not on the success page, so it
+  // is stored for every IT-Wallet (L3) activation. Reissuance is not an
+  // activation, and "Documenti su IO" (L2/l2-fallback) must never trigger it.
+  if (context.level !== "l3" || context.mode === "reissuance") {
     return;
   }
   const docStatus = context.mode === "upgrade" ? "active" : "not_active";
