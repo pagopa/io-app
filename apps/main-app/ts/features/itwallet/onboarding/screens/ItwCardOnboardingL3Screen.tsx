@@ -14,7 +14,7 @@ import {
   useIOColors,
   VStack
 } from "@io-app/design-system";
-import { useFocusEffect } from "@react-navigation/native";
+import { RouteProp, useFocusEffect, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 import { clamp, partition } from "lodash";
 import { useCallback, useMemo, useState } from "react";
@@ -129,20 +129,18 @@ const ItwCardOnboardingL3Screen = ({ route }: Props) => {
         </TabNavigation>
       </View>
       <ContentWrapper>
-        {page === 0 && (
-          <ItwCredentialOnboardingSection entryPoint={params?.entryPoint} />
-        )}
+        {page === 0 && <ItwCredentialOnboardingSection />}
         {page === 1 && <OtherCardsOnboardingSection />}
       </ContentWrapper>
     </IOScrollViewWithLargeHeader>
   );
 };
 
-const ItwCredentialOnboardingSection = ({
-  entryPoint
-}: ItwCredentialsCatalogueParams) => {
+const ItwCredentialOnboardingSection = () => {
   const colors = useIOColors();
   const navigation = useItwNavigation();
+  const { params } =
+    useRoute<RouteProp<ItwParamsList, typeof ITW_ROUTES.L3_ONBOARDING>>();
 
   const env = useIOSelector(selectItwEnv);
   const isWalletEnabled = useIOSelector(itwLifecycleIsValidSelector);
@@ -266,7 +264,7 @@ const ItwCredentialOnboardingSection = ({
               numberOfLines={2}
               onPress={() =>
                 navigation.replace(ITW_ROUTES.L2_ONBOARDING, {
-                  entryPoint
+                  entryPoint: params?.entryPoint
                 })
               }
               testID={"restricted-action-testID"}
