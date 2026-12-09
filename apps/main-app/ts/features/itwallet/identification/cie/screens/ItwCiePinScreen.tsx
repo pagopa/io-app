@@ -97,8 +97,7 @@ export const ItwCiePinScreen = () => {
     machineRef.send({ type: "cie-pin-entered", pin: value });
   };
 
-  // Screen reader users confirm the PIN explicitly with a button instead of
-  // being moved to the next screen on the last digit (a11y: no change on input).
+  // a11y: no change on input
   const onPinChanged = (value: string) => {
     setPin(value);
 

@@ -83,8 +83,7 @@ export const ItwCieCanScreen = () => {
     machineRef.send({ type: "cie-can-entered", can: value });
   };
 
-  // Screen reader users confirm the CAN explicitly with a button instead of
-  // being moved to the next screen on the last digit (a11y: no change on input).
+  // a11y: no change on input
   const onCanChanged = (value: string) => {
     setCan(value);
 
