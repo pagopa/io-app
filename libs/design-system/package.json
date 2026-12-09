@@ -1,6 +1,6 @@
 {
   "name": "@pagopa/io-app-design-system",
-  "version": "10.0.0",
+  "version": "10.1.0",
   "description": "The library defining the core components of the design system of @pagopa/io-app",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
@@ -14,6 +14,7 @@
     "ios",
     "cpp",
     "*.podspec",
+    "expo-module.config.json",
     "!lib/typescript/example",
     "!ios/build",
     "!android/build",
@@ -60,6 +61,7 @@
     "@types/jest": "catalog:",
     "@types/markdown-it": "^14.1.2",
     "@types/react": "catalog:",
+    "expo-modules-core": "^55.0.25",
     "babel-jest": "^29.7.0",
     "babel-plugin-module-resolver": "^5.0.2",
     "commitlint": "^17.0.2",
@@ -83,6 +85,7 @@
   },
   "peerDependencies": {
     "react": "^19.0.0",
+    "expo-modules-core": "*",
     "react-native": "*",
     "react-native-easing-gradient": "*",
     "react-native-gesture-handler": "*",
@@ -119,14 +122,14 @@
       [
         "typescript",
         {
-          "project": "tsconfig.build.json"
+          "project": "tsconfig.build.json",
+          "tsc": "../../node_modules/.bin/tsc"
         }
       ]
     ]
   },
   "dependencies": {
     "markdown-it": "^14.1.0",
-    "@io-app/expo-switch-access": "workspace:*",
     "expo-linear-gradient": "catalog:",
     "react-native-easing-gradient": "catalog:",
     "react-native-gesture-handler": "catalog:",

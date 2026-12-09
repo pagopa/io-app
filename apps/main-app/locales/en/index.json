@@ -1302,6 +1302,11 @@
               "subtitle": "Your CIE PIN has been blocked. To unblock it and set a new one, you'll need to enter the PUK code in the CieID app.",
               "title": "You have entered the wrong PIN too many times"
             },
+            "notDetected": {
+              "status": "Card not detected",
+              "subtitle": "Make sure the card is on a stable surface. Remove any covers from the phone.",
+              "title": "The card cannot be detected"
+            },
             "tagLost": {
               "subtitle": "Please try again and hold the phone steady while it scans.",
               "title": "You removed your phone too soon!"
@@ -1351,8 +1356,15 @@
             "nfc": {
               "buttonLink": "How does it work?",
               "cta": "Start reading CIE",
-              "description": "You'll need to place the back of your phone on the card and hold it still so it can be scanned.",
-              "title": "Place your CIE on a stable surface for scanning"
+              "placing": {
+                "description": {
+                  "bottom": "Place the CIE on a stable surface and position **the bottom of** the phone as shown in the figure. If you're using a thick case, remove it.",
+                  "center": "Place the CIE on a stable surface and position **the center of the phone** as shown in the figure. If you're using a thick case, remove it.",
+                  "top": "Place the CIE on a stable surface and position **the top of** the phone as shown in the figure. If you're using a thick case, remove it.",
+                  "unknown": "Place the back of the phone on the CIE, on a stable surface. If you're using a thick case, remove it."
+                },
+                "title": "Place the back of the phone on the paper"
+              }
             },
             "pin": {
               "buttonLink": "Where can I find my CIE PIN?",
@@ -1366,27 +1378,54 @@
               "completed": {
                 "title": "Reading completed!"
               },
-              "idle": {
-                "title": "Place the back of the phone on the CIE."
+              "inProgress": {
+                "subtitle": "We're almost there: don't move your phone or the card.",
+                "title": "Currently reading"
               },
-              "reading": {
-                "subtitle": "Do not move the phone.",
-                "title": "Reading..."
+              "lost": {
+                "subtitle": {
+                  "bottom": "Move the phone closer to the card. Move it over the lower area until you hear a sound or feel a vibration.",
+                  "center": "Move the phone closer to the card. Position it over the center of the card until you hear a sound or feel a vibration.",
+                  "top": "Move the phone closer to the card. Move it over the top area until you hear a sound or feel a vibration.",
+                  "unknown": "Move the phone closer to the card. Move it slowly until you hear a sound or feel a vibration."
+                },
+                "title": "The card reading has been interrupted"
+              },
+              "reposition": {
+                "subtitle": {
+                  "bottom": "Use the bottom part of the phone. A sound or vibration will indicate that the card has been detected.",
+                  "center": "Use the center of the phone. A sound or vibration will indicate that the card has been detected.",
+                  "top": "Use the top part of the phone. A sound or vibration will indicate that the card has been detected.",
+                  "unknown": "A sound or vibration indicates that the card has been detected."
+                },
+                "title": "Move the phone until you hear a sound or feel it vibrate"
+              },
+              "searching": {
+                "subtitle": {
+                  "bottom": "Keep the card in contact with the bottom of the phone without moving it.",
+                  "center": "Keep the card in contact with the center of the phone without moving it.",
+                  "top": "Keep the card in contact with the top of the phone without moving it."
+                },
+                "title": "Starting to read..."
+              },
+              "wait": {
+                "subtitle": "Please wait a few more seconds. Keep your phone in contact with the card.",
+                "title": "Searching for the card..."
               }
             },
             "ios": {
               "completed": {
-                "status": "🔵🔵🔵🔵🔵🔵🔵🔵\nDone!",
+                "alert": "Done!",
                 "title": "Reading completed!"
               },
-              "idle": {
-                "status": "⚪⚪⚪⚪⚪⚪⚪⚪\nPlace your phone on the CIE to start reading.",
-                "title": "Place the back of the phone on the CIE."
+              "inProgress": {
+                "title": "The reading is in progress. Do not move your phone or the card."
               },
-              "reading": {
-                "status": "Do not move the phone.",
-                "subtitle": "Do not move the card.",
-                "title": "Reading..."
+              "searching": {
+                "lost": "The reading has stopped.\nTry moving your phone until you hear a sound or feel a vibration.",
+                "reposition": "Slowly move the phone until you hear a sound or feel it vibrate.",
+                "title": "Keep the card in contact with the top part of the phone",
+                "wait": "Searching for the card. Please wait a few more seconds."
               }
             }
           },
@@ -1609,13 +1648,13 @@
         "eidResult": {
           "success": {
             "itw": {
-              "title": "Your IT-Wallet is ready!",
+              "title": "You have activated IT-Wallet!",
               "withDocuments": {
                 "primaryAction": "Add document",
-                "subtitle": "Now you can add the new documents that are available!"
+                "subtitle": "Now you can add the new documents that are available!",
+                "title": "You have activated IT-Wallet and updated your documents"
               },
               "withoutDocuments": {
-                "primaryAction": "Explore IT-Wallet",
                 "subtitle": "Now you can add your first digital document to IO!"
               }
             },
@@ -1690,9 +1729,9 @@
         },
         "upgrade": {
           "banner": {
-            "action": "Got it",
-            "content": "Thank you for activating IT-Wallet! Tap on a document to update it with the new features.",
-            "title": "You can now update your documents"
+            "action": "Go to the Wallet",
+            "content": "Go to the Wallet and tap a document to update it with the new IT-Wallet features.",
+            "title": "You have documents that need to be updated"
           },
           "failure": {
             "primaryAction": "Explore IT-Wallet",
@@ -2204,7 +2243,7 @@
             "banner": {
               "action": "Learn more",
               "content": "It allows you to have the digital documents you've added to your Wallet verified.",
-              "title": "How the verification works?"
+              "title": "How does verification work?"
             },
             "instruction": "Those who verify in person will use an official app.",
             "invalidBanner": {
@@ -2513,6 +2552,12 @@
           },
           "releasedBy": "Digital release",
           "releasedByPid": "Issuance of IT-Wallet ID"
+        }
+      },
+      "wallet": {
+        "addCredentialButton": {
+          "accessibilityLabel": "Add a document",
+          "label": "Add"
         }
       },
       "walletInstanceRevoked": {
@@ -4121,7 +4166,7 @@
       "downloadFailed": "The attachment is currently unavailable. Please try again or contact the sender.",
       "failing": {
         "aarTtlError": "It's been too long; scan the QR code again.",
-        "details": "I wasn't able to download the attachment. Please try again or submit a request."
+        "details": "We were unable to download the attachment. Please try again later."
       },
       "loading": "Loading the document..."
     },
@@ -4200,10 +4245,12 @@
       "message": {
         "archive": "archive",
         "description": "{{newMessage}} {{selected}}, received from {{organizationName}}, {{serviceName}}, {{subject}}, {{receivedAt}}. {{instructions}}",
+        "deselectAction": "Deselect message",
         "deselectInstructions": "Press and hold to deselect",
         "read": "Message",
         "received_at": "Received at",
         "received_on": "Received on",
+        "selectAction": "Select message",
         "selectInstructions": "Press and hold to select, and then",
         "selected": "selected",
         "unarchive": "unarchive",
@@ -4267,6 +4314,9 @@
         "failure": "The operation was unsuccessful",
         "success": "Done!"
       }
+    },
+    "preconditions": {
+      "continue": "Continue"
     },
     "search": {
       "emptyState": {
@@ -4454,6 +4504,10 @@
     },
     "data": {
       "list": {
+        "accessibility": {
+          "email": "Change Email Address",
+          "fiscalCode": "Show Tax ID Number"
+        },
         "email": "Email address",
         "fiscalCode": "fiscal code",
         "nameSurname": "First and last name"

@@ -275,7 +275,9 @@ const ProfileMainScreenFC = () => {
             icon="message"
             label={feedbackLabel}
             onPress={() => {
-              void openAuthSessionAsync(surveyUrl);
+              void openAuthSessionAsync(surveyUrl, undefined, {
+                preferEphemeralSession: true
+              });
             }}
             testID="feedbackButton"
             variant="primary"

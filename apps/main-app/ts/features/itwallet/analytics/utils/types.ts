@@ -50,6 +50,11 @@ export type MixPanelCredential = (typeof mixPanelCredentials)[number];
 
 export type NewCredential = MixPanelCredential | OtherMixPanelCredential;
 
+export type WalletAddEntryPoint =
+  | "header_button"
+  | "main_cta"
+  | "secondary_cta";
+
 type OtherMixPanelCredential = "CGN" | "payment_method" | "welfare";
 
 /**
@@ -182,8 +187,12 @@ export type ItwDismissalAction = {
   user_action: string;
 };
 
-// TODO: Add reissuing_PID when the L3 PID reissuance flow is ready
-export type ItwFlow = "L2" | "L3" | "not_available" | "reissuing_eID";
+export type ItwFlow =
+  | "L2"
+  | "L3"
+  | "not_available"
+  | "reissuing_eID"
+  | "reissuing_PID";
 
 export type ItwScreenFlowContext = {
   itw_flow: ItwFlow;

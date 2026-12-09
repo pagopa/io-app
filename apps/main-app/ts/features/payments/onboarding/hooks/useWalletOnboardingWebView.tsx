@@ -120,7 +120,10 @@ export const useWalletOnboardingWebView = ({
           Platform.OS === "ios"
             ? await openAuthSessionAsync(
                 url,
-                `${ONBOARDING_CALLBACK_URL_SCHEMA}://`
+                `${ONBOARDING_CALLBACK_URL_SCHEMA}://`,
+                {
+                  preferEphemeralSession: true
+                }
               )
             : await startWebviewContextualOnboardingSession(url);
         if (typeof result === "string") {

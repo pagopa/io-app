@@ -1,3 +1,34 @@
+## 10.1.0 (2026-12-07)
+
+### Features
+
+- **IT-Wallet:** [SIW-5586] Guide CIE NFC reading by antenna position ([#8952](https://github.com/pagopa/io-app/pull/8952))
+
+### Refactors
+
+- [IOPLT-2343] Move `expo-switch-access` into DS side ([#8992](https://github.com/pagopa/io-app/pull/8992))
+
+### Chores
+
+- [IOPLT-2338] Add missing `tsc` ref at DS build time ([#8986](https://github.com/pagopa/io-app/pull/8986))
+- [IOPLT-2331] Replace `@pagopa/eslint-config` with `@pagopa/oxlint-config` ([#8973](https://github.com/pagopa/io-app/pull/8973))
+
+### ❤️ Thank You
+
+- Damiano Plebani
+- Emanuele Dall'Ara @LeleDallas
+- Federico Mastrini @mastro993
+
+## 10.0.1 (2026-12-02)
+
+### Bug Fixes
+
+- [IOPLT-2329] Publish the Design System after the version bump ([#8958](https://github.com/pagopa/io-app/pull/8958))
+
+### ❤️ Thank You
+
+- Damiano Plebani
+
 # 10.0.0 (2026-12-02)
 
 ### Features
