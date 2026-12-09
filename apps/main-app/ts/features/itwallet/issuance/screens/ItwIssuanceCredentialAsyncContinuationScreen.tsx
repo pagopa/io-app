@@ -1,6 +1,7 @@
 import I18n from "i18next";
 
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
+import { useCurrentRouteName } from "../../../../navigation/NavigationService";
 import { useIOSelector } from "../../../../store/hooks";
 import { getCredentialStatus } from "../../common/utils/itwCredentialStatusUtils";
 import { CredentialType } from "../../common/utils/itwMocksUtils";
@@ -15,6 +16,7 @@ import { ITW_ROUTES } from "../../navigation/routes";
 export const ItwIssuanceCredentialAsyncContinuationScreen = () => {
   const credentialType = CredentialType.DRIVING_LICENSE;
   const navigation = useItwNavigation();
+  const currentRouteName = useCurrentRouteName();
   const credential = useIOSelector(itwCredentialSelector(credentialType));
 
   const isCredentialValid =
@@ -55,7 +57,7 @@ export const ItwIssuanceCredentialAsyncContinuationScreen = () => {
         ),
         onPress: () =>
           navigation.replace(ITW_ROUTES.ONBOARDING, {
-            entryPoint: ITW_ROUTES.LANDING.CREDENTIAL_ASYNC_FLOW_CONTINUATION
+            entryPoint: currentRouteName
           })
       }}
       pictogram="ended"

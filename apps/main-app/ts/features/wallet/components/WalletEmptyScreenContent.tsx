@@ -5,8 +5,8 @@ import { useCallback } from "react";
 import { StyleSheet, View } from "react-native";
 
 import ItwDeckImage from "../../../../img/features/itWallet/brand/itw_deck_wallet.svg";
+import { useCurrentRouteName } from "../../../navigation/NavigationService";
 import { useIONavigation } from "../../../navigation/params/AppParamsList";
-import ROUTES from "../../../navigation/routes";
 import { useIOSelector } from "../../../store/hooks";
 import {
   trackItwDiscoveryNewUser,
@@ -18,6 +18,7 @@ import { ITW_ROUTES } from "../../itwallet/navigation/routes";
 
 const WalletEmptyScreenContent = () => {
   const navigation = useIONavigation();
+  const currentRouteName = useCurrentRouteName();
   const isItWalletEnabled = useIOSelector(itwIsL3EnabledSelector);
 
   useFocusEffect(
@@ -39,7 +40,7 @@ const WalletEmptyScreenContent = () => {
     }
     navigation.navigate(ITW_ROUTES.MAIN, {
       screen: ITW_ROUTES.ONBOARDING,
-      params: { entryPoint: ROUTES.WALLET_HOME }
+      params: { entryPoint: currentRouteName }
     });
   };
 

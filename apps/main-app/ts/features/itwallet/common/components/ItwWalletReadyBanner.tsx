@@ -4,6 +4,7 @@ import I18n from "i18next";
 import { useCallback, useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 
+import { useCurrentRouteName } from "../../../../navigation/NavigationService";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import ROUTES from "../../../../navigation/routes";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
@@ -23,6 +24,7 @@ import {
 
 export const ItwWalletReadyBanner = () => {
   const navigation = useIONavigation();
+  const currentRouteName = useCurrentRouteName();
   const dispatch = useIODispatch();
   const shouldRender = useIOSelector(itwShouldRenderWalletReadyBannerSelector);
   const isItWallet = useIOSelector(itwShouldRenderNewItWalletSelector);
@@ -81,7 +83,7 @@ export const ItwWalletReadyBanner = () => {
     trackItwBannerTap(trackBannerProperties);
     navigation.navigate(ITW_ROUTES.MAIN, {
       screen: landingScreen,
-      params: { entryPoint: ROUTES.WALLET_HOME }
+      params: { entryPoint: currentRouteName }
     });
   };
 

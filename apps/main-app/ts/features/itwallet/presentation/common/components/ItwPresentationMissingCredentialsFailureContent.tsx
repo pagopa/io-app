@@ -5,7 +5,6 @@ import {
   ListItemInfo,
   VSpacer
 } from "@io-app/design-system";
-import { useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 import { Fragment } from "react";
 
@@ -13,6 +12,7 @@ import {
   OperationResultScreenContent,
   OperationResultScreenContentProps
 } from "../../../../../components/screens/OperationResultScreenContent.tsx";
+import { useCurrentRouteName } from "../../../../../navigation/NavigationService";
 import { useIONavigation } from "../../../../../navigation/params/AppParamsList.ts";
 import { useIOSelector } from "../../../../../store/hooks.ts";
 import { useIOBottomSheetModal } from "../../../../../utils/hooks/bottomSheet.tsx";
@@ -31,7 +31,7 @@ export const ItwPresentationMissingCredentialsFailureContent = ({
   onClose
 }: Props) => {
   const navigation = useIONavigation();
-  const { name: routeName } = useRoute();
+  const currentRouteName = useCurrentRouteName();
   const resolveCredentialName = useIOSelector(
     itwCredentialNameResolverSelector
   );
@@ -71,7 +71,7 @@ export const ItwPresentationMissingCredentialsFailureContent = ({
             dismiss();
             navigation.replace(ITW_ROUTES.MAIN, {
               screen: ITW_ROUTES.L3_ONBOARDING,
-              params: { entryPoint: routeName }
+              params: { entryPoint: currentRouteName }
             });
           }}
         />

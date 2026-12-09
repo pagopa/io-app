@@ -4,6 +4,7 @@ import { createStore } from "redux";
 import configureMockStore from "redux-mock-store";
 
 import { mixpanelTrack } from "../../../../../mixpanel";
+import * as NavigationService from "../../../../../navigation/NavigationService";
 import ROUTES from "../../../../../navigation/routes";
 import { applicationChangeState } from "../../../../../store/actions/application";
 import { appReducer } from "../../../../../store/reducers";
@@ -35,6 +36,9 @@ describe("ItwWalletReadyBanner", () => {
   beforeEach(() => {
     jest.restoreAllMocks();
     jest.clearAllMocks();
+    jest
+      .spyOn(NavigationService, "useCurrentRouteName")
+      .mockReturnValue(ROUTES.WALLET_HOME);
     jest
       .spyOn(selectors, "itwWalletReadyBannerIdSelector")
       .mockReturnValue("itwAddCredential");

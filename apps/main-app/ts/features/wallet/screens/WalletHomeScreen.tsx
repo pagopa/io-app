@@ -11,6 +11,7 @@ import {
 import { useHeaderFirstLevel } from "../../../hooks/useHeaderFirstLevel";
 import { useOfflineToastGuard } from "../../../hooks/useOfflineToastGuard";
 import { useTabItemPressWhenScreenActive } from "../../../hooks/useTabItemPressWhenScreenActive";
+import { useCurrentRouteName } from "../../../navigation/NavigationService";
 import {
   IOStackNavigationRouteProps,
   useIONavigation
@@ -58,6 +59,7 @@ type ScreenProps = IOStackNavigationRouteProps<
 
 const WalletHomeScreen = ({ route }: ScreenProps) => {
   const navigation = useIONavigation();
+  const currentRouteName = useCurrentRouteName();
   const dispatch = useIODispatch();
   const isRefreshingContent = useIOSelector(isWalletScreenRefreshingSelector);
   const mixPanelCredentialDetails = useIOSelector(
@@ -94,9 +96,9 @@ const WalletHomeScreen = ({ route }: ScreenProps) => {
       screen: isItWalletEnabled
         ? ITW_ROUTES.L3_ONBOARDING
         : ITW_ROUTES.ONBOARDING,
-      params: { entryPoint: ROUTES.WALLET_HOME }
+      params: { entryPoint: currentRouteName }
     });
-  }, [navigation, isItWalletEnabled]);
+  }, [navigation, isItWalletEnabled, currentRouteName]);
   const guardedHandleAddToWalletButtonPress = useOfflineToastGuard(
     handleAddToWalletButtonPress
   );

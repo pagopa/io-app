@@ -1,6 +1,7 @@
 import { fireEvent } from "@testing-library/react-native";
 import configureMockStore from "redux-mock-store";
 
+import * as NavigationService from "../../../../../navigation/NavigationService";
 import ROUTES from "../../../../../navigation/routes";
 import { applicationChangeState } from "../../../../../store/actions/application";
 import { appReducer } from "../../../../../store/reducers";
@@ -27,6 +28,9 @@ jest.mock("@react-navigation/native", () => ({
 describe("DocSuIOEngagementBanner", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    jest
+      .spyOn(NavigationService, "useCurrentRouteName")
+      .mockReturnValue(ROUTES.WALLET_HOME);
     jest.spyOn(itwAnalytics, "trackWalletAdd").mockImplementation(jest.fn());
     jest
       .spyOn(connectivitySelectors, "isConnectedSelector")

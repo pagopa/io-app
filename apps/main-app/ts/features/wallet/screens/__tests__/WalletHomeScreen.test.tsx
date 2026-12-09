@@ -2,6 +2,7 @@ import I18n from "i18next";
 import configureMockStore from "redux-mock-store";
 
 import * as headerFirstLevelHooks from "../../../../hooks/useHeaderFirstLevel";
+import * as NavigationService from "../../../../navigation/NavigationService";
 import * as appParamsList from "../../../../navigation/params/AppParamsList";
 import ROUTES from "../../../../navigation/routes";
 import { applicationChangeState } from "../../../../store/actions/application";
@@ -35,6 +36,12 @@ jest.mock("@io-app/design-system", () => ({
 describe("WalletHomeScreen", () => {
   jest.useFakeTimers();
   jest.runAllTimers();
+
+  beforeEach(() => {
+    jest
+      .spyOn(NavigationService, "useCurrentRouteName")
+      .mockReturnValue(ROUTES.WALLET_HOME);
+  });
 
   afterEach(() => {
     jest.clearAllMocks();
