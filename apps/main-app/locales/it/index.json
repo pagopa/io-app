@@ -1670,6 +1670,10 @@
           }
         },
         "emptyWallet": {
+          "completeBanner": {
+            "content": "Continua con gli altri disponibili: li avrai sempre a portata di mano sul tuo telefono",
+            "title": "Hai aggiunto il tuo primo documento!"
+          },
           "readyBanner": {
             "action": "Completa il portafoglio",
             "content": "Arricchiscilo con i nuovi documenti disponibili per averli sempre a portata di mano!",
