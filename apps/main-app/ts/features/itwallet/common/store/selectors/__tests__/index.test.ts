@@ -634,6 +634,18 @@ describe("wallet completion banner lifecycle", () => {
       commonSelectors.itwShouldRenderWalletReadyBannerSelector(state)
     ).toBe(true);
   });
+
+  it("always returns itwAddCredential as banner id for the legacy wallet", () => {
+    jest
+      .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
+      .mockReturnValue(false);
+    expect(commonSelectors.itwWalletReadyBannerIdSelector(getState(1))).toBe(
+      "itwAddCredential"
+    );
+    expect(commonSelectors.itwWalletReadyBannerIdSelector(getState(2))).toBe(
+      "itwAddCredential"
+    );
+  });
 });
 
 describe("itwShouldRenderWalletUpgradeMDLDetailsBannerSelector", () => {

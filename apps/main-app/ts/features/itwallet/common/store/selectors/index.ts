@@ -18,6 +18,7 @@ import {
   itwIsWalletInstanceStatusFailureSelector
 } from "../../../walletInstance/store/selectors";
 import { isCredentialIssuedBeforePid } from "../../utils/itwCredentialUtils";
+import { ItwBannerId } from "../reducers/banners";
 import {
   itwIsAgeVerificationUsageDetailsBannerVisibleSelector,
   itwIsBannerVisibleSelector,
@@ -87,16 +88,16 @@ export const isDocSuIOPersistedDiscoveryBannerRenderableSelector = (
   isDocSuIODiscoveryBannerRenderableSelector(state);
 
 /**
- * Returns the wallet completion banner identifier for the current document
+ * Returns the wallet ready banner identifier: the legacy wallet always uses
+ * `itwAddCredential`, the new IT-Wallet picks it from the current document
  * count.
  */
-export const itwWalletReadyBannerIdSelector = (state: GlobalState) =>
-  itwIsWalletEmptySelector(state) ? "itwAddCredential" : "itwCompleteWallet";
-
-const walletReadyBannerVisibilitySelectors = {
-  itwAddCredential: itwIsBannerVisibleSelector("itwAddCredential"),
-  itwCompleteWallet: itwIsBannerVisibleSelector("itwCompleteWallet")
-};
+export const itwWalletReadyBannerIdSelector = (
+  state: GlobalState
+): Extract<ItwBannerId, "itwAddCredential" | "itwCompleteWallet"> =>
+  !itwShouldRenderNewItWalletSelector(state) || itwIsWalletEmptySelector(state)
+    ? "itwAddCredential"
+    : "itwCompleteWallet";
 
 /**
  * Returns if the new IT-Wallet banner can be shown: the wallet has fewer than
@@ -105,9 +106,7 @@ const walletReadyBannerVisibilitySelectors = {
  */
 const itwIsNewWalletBannerEligibleSelector = (state: GlobalState) =>
   !itwHasWalletAtLeastTwoCredentialsSelector(state) &&
-  walletReadyBannerVisibilitySelectors[itwWalletReadyBannerIdSelector(state)](
-    state
-  );
+  itwIsBannerVisibleSelector(itwWalletReadyBannerIdSelector(state))(state);
 
 /**
  * Returns if the wallet ready banner should be visible. The banner is visible
