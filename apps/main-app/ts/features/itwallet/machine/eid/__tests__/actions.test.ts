@@ -12,11 +12,11 @@ import { applicationChangeState } from "../../../../../store/actions/application
 import { appReducer } from "../../../../../store/reducers";
 import { GlobalState } from "../../../../../store/reducers/types";
 import { itwShowBanner } from "../../../common/store/actions/banners";
-import { itwSetL2Fallback } from "../../../common/store/actions/preferences";
 import {
-  itwSetActivationExitSurvey,
-  itwSetFeedbackBottomSheetVisible
-} from "../../../common/store/actions/ui";
+  itwSetL2Fallback,
+  itwSetWalletActivationFeedbackBannerData
+} from "../../../common/store/actions/preferences";
+import { itwSetActivationExitSurvey } from "../../../common/store/actions/ui";
 import { ITW_ROUTES } from "../../../navigation/routes";
 import { testEidIssuanceDeps, testMachineStore } from "../../utils/testDeps";
 import {
@@ -43,21 +43,15 @@ const buildArgs = ({
   mode,
   level,
   event = { type: "close" },
-  isSurveyHidden = false,
   credentialType
 }: {
   credentialType?: string;
   event?: EidIssuanceEvents;
-  isSurveyHidden?: boolean;
   level: EidIssuanceLevel;
   mode: EidIssuanceMode;
 }) => {
   const dispatch = jest.fn();
-  const state: GlobalState = _.set(
-    _.cloneDeep(baseState),
-    "features.itWallet.preferences.isPidReissuingSurveyHidden",
-    isSurveyHidden
-  );
+  const state: GlobalState = _.cloneDeep(baseState);
   const deps = testEidIssuanceDeps({
     store: testMachineStore({ dispatch, getState: () => state })
   });
@@ -180,40 +174,18 @@ describe("storeL2FallbackAction", () => {
 });
 
 describe("closeIssuanceAction", () => {
-  // SIW-5129: the reissuance survey is reserved to Documenti su IO (L2) reissuance
-  it("shows the reissuance survey on Documenti su IO (L2) reissuance exit", () => {
-    const { args, dispatch } = buildArgs({ mode: "reissuance", level: "l2" });
-    closeIssuanceAction(args);
-    expect(dispatch).toHaveBeenCalledWith(
-      itwSetFeedbackBottomSheetVisible(true)
-    );
-  });
-
-  it("does not show any survey on IT-Wallet (L3) reissuance exit", () => {
+  // SIW-5526: the eID reissuance surveys have been removed
+  test.each<{ level: EidIssuanceLevel; name: string }>([
+    { name: "Documenti su IO (L2)", level: "l2" },
+    { name: "IT-Wallet (L3)", level: "l3" }
+  ])("does not show any survey on $name reissuance exit", ({ level }) => {
     const { args, dispatch } = buildArgs({
       mode: "reissuance",
-      level: "l3",
+      level,
       event: { type: "close", surveyStep: "select_method" }
     });
     closeIssuanceAction(args);
-    expect(dispatch).not.toHaveBeenCalledWith(
-      itwSetFeedbackBottomSheetVisible(true)
-    );
-    expect(dispatch).not.toHaveBeenCalledWith(
-      itwSetActivationExitSurvey({ step: "select_method" })
-    );
-  });
-
-  it("does not show the reissuance survey when the user already answered it", () => {
-    const { args, dispatch } = buildArgs({
-      mode: "reissuance",
-      level: "l2",
-      isSurveyHidden: true
-    });
-    closeIssuanceAction(args);
-    expect(dispatch).not.toHaveBeenCalledWith(
-      itwSetFeedbackBottomSheetVisible(true)
-    );
+    expect(dispatch).not.toHaveBeenCalled();
   });
 
   // SIW-4993: the IT-Wallet activation exit survey must never leak into Documenti su IO flows
@@ -227,9 +199,6 @@ describe("closeIssuanceAction", () => {
       event: { type: "close", surveyStep: "select_method" }
     });
     closeIssuanceAction(args);
-    expect(dispatch).not.toHaveBeenCalledWith(
-      itwSetFeedbackBottomSheetVisible(true)
-    );
     expect(dispatch).not.toHaveBeenCalledWith(
       itwSetActivationExitSurvey({ step: "select_method" })
     );
@@ -256,7 +225,8 @@ describe("storeWalletActivationFeedbackBannerDataAction", () => {
       level: "l2-fallback"
     },
     { name: "Documenti su IO", mode: "issuance", level: "l2" },
-    { name: "Documenti su IO reissuance", mode: "reissuance", level: "l2" }
+    { name: "Documenti su IO reissuance", mode: "reissuance", level: "l2" },
+    { name: "IT-Wallet reissuance", mode: "reissuance", level: "l3" }
   ])(
     "does not show the IT-Wallet activation banner for $name",
     ({ mode, level }) => {
@@ -267,6 +237,45 @@ describe("storeWalletActivationFeedbackBannerDataAction", () => {
       });
       storeWalletActivationFeedbackBannerDataAction(args);
       expect(dispatch).not.toHaveBeenCalledWith(
+        itwShowBanner("activationSuccessFeedback")
+      );
+    }
+  );
+
+  test.each<{
+    credentialType?: string;
+    docStatus: "active" | "not_active";
+    mode: EidIssuanceMode;
+    name: string;
+  }>([
+    {
+      name: "standard activation",
+      mode: "issuance",
+      docStatus: "not_active"
+    },
+    {
+      name: "activation from a credential",
+      mode: "issuance",
+      credentialType: "mDL",
+      docStatus: "not_active"
+    },
+    { name: "upgrade", mode: "upgrade", docStatus: "active" }
+  ])(
+    "shows the IT-Wallet activation banner for $name",
+    ({ mode, credentialType, docStatus }) => {
+      const { args, dispatch } = buildArgs({
+        mode,
+        level: "l3",
+        credentialType
+      });
+      storeWalletActivationFeedbackBannerDataAction(args);
+      expect(dispatch).toHaveBeenCalledWith(
+        itwSetWalletActivationFeedbackBannerData({
+          docStatus,
+          authMethod: ""
+        })
+      );
+      expect(dispatch).toHaveBeenCalledWith(
         itwShowBanner("activationSuccessFeedback")
       );
     }

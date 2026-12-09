@@ -6,9 +6,11 @@ import { createActor } from "xstate";
 import { applicationChangeState } from "../../../../../store/actions/application";
 import { appReducer } from "../../../../../store/reducers";
 import { GlobalState } from "../../../../../store/reducers/types";
+import * as bottomSheet from "../../../../../utils/hooks/bottomSheet";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
 import * as connectivitySelectors from "../../../../connectivity/store/selectors";
 import { itwSetL2Fallback } from "../../../common/store/actions/preferences";
+import * as commonSelectors from "../../../common/store/selectors";
 import * as envSelectors from "../../../common/store/selectors/environment";
 import * as preferencesSelectors from "../../../common/store/selectors/preferences";
 import * as remoteConfigSelectors from "../../../common/store/selectors/remoteConfig";
@@ -17,6 +19,7 @@ import {
   CredentialType,
   ItwCredentialsCatalogueMock
 } from "../../../common/utils/itwMocksUtils";
+import * as credentialsSelectors from "../../../credentials/store/selectors";
 import { itwFetchCredentialsCatalogue } from "../../../credentialsCatalogue/store/actions";
 import * as catalogueSelectors from "../../../credentialsCatalogue/store/selectors";
 import * as lifecycleSelectors from "../../../lifecycle/store/selectors";
@@ -277,6 +280,135 @@ describe("ItwCardOnboardingL3Screen", () => {
       mode: "issuance"
     });
     expect(mockNavigate).not.toHaveBeenCalled();
+  });
+
+  describe("obtained credentials", () => {
+    const mdl = CredentialType.DRIVING_LICENSE;
+    const ts = CredentialType.EUROPEAN_HEALTH_INSURANCE_CARD;
+    const degree = CredentialType.EDUCATION_DEGREE;
+
+    const mockObtained = (typesToUpgrade: Array<string>) => {
+      jest
+        .spyOn(catalogueSelectors, "itwAvailableCredentialsListSelector")
+        .mockReturnValue([degree, mdl, ts].map(type => ({ type, name: type })));
+      jest
+        .spyOn(credentialsSelectors, "makeItwCredentialsByPresenceSelector")
+        .mockReturnValue((() => ({
+          obtained: [mdl, ts].map(type => ({ type, name: type })),
+          notObtained: [{ type: degree, name: degree }]
+        })) as unknown as ReturnType<
+          typeof credentialsSelectors.makeItwCredentialsByPresenceSelector
+        >);
+      jest
+        .spyOn(credentialsSelectors, "itwCredentialsTypesSelector")
+        .mockReturnValue([mdl, ts]);
+      jest
+        .spyOn(commonSelectors, "itwCredentialToUpgradeTypesSelector")
+        .mockReturnValue(typesToUpgrade);
+    };
+
+    beforeEach(() => {
+      // Obtained credentials are listed only to IT-Wallet users
+      jest
+        .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
+        .mockReturnValue(true);
+    });
+
+    it("hides the obtained credentials from a Documenti su IO wallet", () => {
+      jest
+        .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
+        .mockReturnValue(false);
+      mockObtained([mdl]);
+      const { getAllByTestId, queryByText } = renderComponent({ page: 0 });
+
+      expect(moduleTestIDs(getAllByTestId)).toEqual([`${degree}ModuleTestID`]);
+      expect(
+        queryByText(I18n.t("features.wallet.onboarding.l3-sections.added"))
+      ).toBeNull();
+      expect(
+        queryByText(I18n.t("features.itWallet.card.status.upgradePending"))
+      ).toBeNull();
+    });
+
+    const moduleTestIDs = (getAllByTestId: (id: RegExp) => Array<any>) =>
+      getAllByTestId(/ModuleTestID$/).map(element => element.props.testID);
+
+    it("lists the up to date credentials after the available ones", () => {
+      mockObtained([]);
+      const { getAllByTestId, getByText, getAllByText } = renderComponent({
+        page: 0
+      });
+
+      expect(moduleTestIDs(getAllByTestId)).toEqual(
+        [degree, mdl, ts].map(type => `${type}ModuleTestID`)
+      );
+      expect(
+        getByText(I18n.t("features.wallet.onboarding.l3-sections.added"))
+      ).toBeTruthy();
+      expect(
+        getAllByText(I18n.t("features.wallet.onboarding.badge.valid"))
+      ).toHaveLength(2);
+    });
+
+    it("lists the credentials to upgrade first among the available ones", () => {
+      mockObtained([mdl]);
+      const { getAllByTestId, getByText } = renderComponent({ page: 0 });
+
+      expect(moduleTestIDs(getAllByTestId)).toEqual(
+        [mdl, degree, ts].map(type => `${type}ModuleTestID`)
+      );
+      expect(
+        getByText(I18n.t("features.itWallet.card.status.upgradePending"))
+      ).toBeTruthy();
+    });
+
+    it("hides the added section when every obtained credential must be upgraded", () => {
+      mockObtained([mdl, ts]);
+      const { queryByText } = renderComponent({ page: 0 });
+
+      expect(
+        queryByText(I18n.t("features.wallet.onboarding.l3-sections.added"))
+      ).toBeNull();
+    });
+
+    it("opens the detail of an up to date credential", () => {
+      mockObtained([]);
+      const { getByTestId } = renderComponent({ page: 0 });
+
+      fireEvent.press(getByTestId(`${ts}ModuleTestID`));
+
+      expect(mockNavigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
+        screen: ITW_ROUTES.PRESENTATION.CREDENTIAL_DETAIL,
+        params: { credentialType: ts }
+      });
+    });
+
+    it("upgrades a credential from the upgrade bottom sheet", () => {
+      const present = jest.fn();
+      jest
+        .spyOn(bottomSheet, "useIOBottomSheetModal")
+        .mockImplementation(({ component }) => ({
+          present,
+          dismiss: jest.fn(),
+          bottomSheet: <>{component}</>
+        }));
+      mockObtained([mdl]);
+      const { getByTestId, getByText } = renderComponent({ page: 0 });
+
+      fireEvent.press(getByTestId(`${mdl}ModuleTestID`));
+      expect(present).toHaveBeenCalled();
+      expect(mockNavigate).not.toHaveBeenCalled();
+
+      fireEvent.press(
+        getByText(
+          I18n.t("features.itWallet.modal.credentialUpgrade.primaryButton")
+        )
+      );
+      expect(mockNavigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
+        screen: ITW_ROUTES.ISSUANCE.CREDENTIAL_TRUST_ISSUER,
+        params: { credentialType: mdl, isUpgrade: true }
+      });
+    });
   });
 
   test.each([
