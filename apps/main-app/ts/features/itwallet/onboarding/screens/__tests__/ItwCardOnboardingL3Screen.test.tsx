@@ -155,18 +155,23 @@ describe("ItwCardOnboardingL3Screen", () => {
     ).toBeNull();
   });
 
-  it("should navigate to restricted mode onboarding when action button is pressed", () => {
+  it("should navigate to restricted mode onboarding keeping the entry point when action button is pressed", () => {
     jest
       .spyOn(lifecycleSelectors, "itwLifecycleIsValidSelector")
       .mockReturnValue(true);
 
-    const { getByTestId } = renderComponent({ page: 0 });
+    const { getByTestId } = renderComponent({
+      page: 0,
+      entryPoint: ITW_ROUTES.ISSUANCE.EID_RESULT
+    });
 
     const button = getByTestId("restricted-action-testID");
 
     fireEvent.press(button);
 
-    expect(mockReplace).toHaveBeenCalledWith(ITW_ROUTES.L2_ONBOARDING);
+    expect(mockReplace).toHaveBeenCalledWith(ITW_ROUTES.L2_ONBOARDING, {
+      entryPoint: ITW_ROUTES.ISSUANCE.EID_RESULT
+    });
   });
 
   it("shows the upgrade banner after the three L2 documents for a missing CIE/PIN fallback", () => {

@@ -6,6 +6,7 @@ import { StyleSheet, View } from "react-native";
 
 import ItwDeckImage from "../../../../img/features/itWallet/brand/itw_deck_wallet.svg";
 import { useIONavigation } from "../../../navigation/params/AppParamsList";
+import ROUTES from "../../../navigation/routes";
 import { useIOSelector } from "../../../store/hooks";
 import {
   trackItwDiscoveryNewUser,
@@ -37,7 +38,8 @@ const WalletEmptyScreenContent = () => {
       return;
     }
     navigation.navigate(ITW_ROUTES.MAIN, {
-      screen: ITW_ROUTES.ONBOARDING
+      screen: ITW_ROUTES.ONBOARDING,
+      params: { entryPoint: ROUTES.WALLET_HOME }
     });
   };
 

@@ -29,7 +29,7 @@ import {
   selectIsLoading
 } from "../../machine/credential/selectors";
 import { ITW_ROUTES } from "../../navigation/routes";
-import { getPreviousRouteName, ItwCredentialsCatalogueParams } from "../utils";
+import { ItwCredentialsCatalogueParams } from "../types";
 import { ItwOnboardingModuleCredential } from "./ItwOnboardingModuleCredential";
 
 type Props = {
@@ -162,8 +162,7 @@ export const ItwOnboardingModuleCredentialsList = ({
     trackItwWalletSelectItem({
       wallet_item: getMixPanelCredential(type, isItWalletValid),
       credential_status: credentialStatus,
-      add_entry_point:
-        params?.entryPoint ?? getPreviousRouteName(navigation) ?? "UNKNOWN"
+      add_entry_point: params?.entryPoint ?? "UNKNOWN"
     });
   };
 

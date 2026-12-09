@@ -74,7 +74,8 @@ describe("DocSuIOEngagementBanner", () => {
       fireEvent.press(getByTestId("itwWalletL2BannerTestID"));
 
       expect(mockNavigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
-        screen: expected
+        screen: expected,
+        params: { entryPoint: ROUTES.WALLET_HOME }
       });
       expect(itwAnalytics.trackWalletAdd).toHaveBeenCalledWith("main_cta");
     }

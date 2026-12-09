@@ -93,7 +93,8 @@ describe("ItwWalletReadyBanner", () => {
         flow: undefined
       });
       expect(mockNavigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
-        screen: expectedBannerProperties.banner_landing
+        screen: expectedBannerProperties.banner_landing,
+        params: { entryPoint: ROUTES.WALLET_HOME }
       });
     }
   );

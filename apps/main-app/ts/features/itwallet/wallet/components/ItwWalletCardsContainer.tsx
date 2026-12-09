@@ -7,6 +7,7 @@ import { shallowEqual } from "react-redux";
 
 import { useDebugInfo } from "../../../../hooks/useDebugInfo";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
+import ROUTES from "../../../../navigation/routes";
 import { useIOSelector } from "../../../../store/hooks";
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
 import { GuidedTour } from "../../../tour/components/GuidedTour.tsx";
@@ -127,7 +128,8 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
                 onPress: () => {
                   trackWalletAdd("secondary_cta");
                   navigation.navigate(ITW_ROUTES.MAIN, {
-                    screen: ITW_ROUTES.L3_ONBOARDING
+                    screen: ITW_ROUTES.L3_ONBOARDING,
+                    params: { entryPoint: ROUTES.WALLET_HOME }
                   });
                 },
                 testID: "walletCardsCategoryItwAddButtonTestID"

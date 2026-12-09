@@ -131,7 +131,8 @@ describe("WalletHomeScreen", () => {
       action?.onPress(undefined as never);
 
       expect(navigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
-        screen: expectedScreen
+        screen: expectedScreen,
+        params: { entryPoint: ROUTES.WALLET_HOME }
       });
     }
   );

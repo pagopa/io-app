@@ -80,7 +80,8 @@ export const ItwWalletReadyBanner = () => {
   const handleOnPress = () => {
     trackItwBannerTap(trackBannerProperties);
     navigation.navigate(ITW_ROUTES.MAIN, {
-      screen: landingScreen
+      screen: landingScreen,
+      params: { entryPoint: ROUTES.WALLET_HOME }
     });
   };
 

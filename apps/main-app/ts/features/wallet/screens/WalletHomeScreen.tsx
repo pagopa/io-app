@@ -93,7 +93,8 @@ const WalletHomeScreen = ({ route }: ScreenProps) => {
     navigation.navigate(ITW_ROUTES.MAIN, {
       screen: isItWalletEnabled
         ? ITW_ROUTES.L3_ONBOARDING
-        : ITW_ROUTES.ONBOARDING
+        : ITW_ROUTES.ONBOARDING,
+      params: { entryPoint: ROUTES.WALLET_HOME }
     });
   }, [navigation, isItWalletEnabled]);
   const guardedHandleAddToWalletButtonPress = useOfflineToastGuard(

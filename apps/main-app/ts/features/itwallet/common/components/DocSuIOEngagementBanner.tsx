@@ -3,6 +3,7 @@ import I18n from "i18next";
 
 import { useOfflineToastGuard } from "../../../../hooks/useOfflineToastGuard";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
+import ROUTES from "../../../../navigation/routes";
 import { useIOSelector } from "../../../../store/hooks";
 import { trackWalletAdd } from "../../analytics";
 import { itwIsWalletEmptySelector } from "../../credentials/store/selectors";
@@ -15,7 +16,8 @@ export const DocSuIOEngagementBanner = () => {
   const handleOnPress = () => {
     trackWalletAdd("main_cta");
     navigation.navigate(ITW_ROUTES.MAIN, {
-      screen: ITW_ROUTES.L3_ONBOARDING
+      screen: ITW_ROUTES.L3_ONBOARDING,
+      params: { entryPoint: ROUTES.WALLET_HOME }
     });
   };
   const guardedHandleOnPress = useOfflineToastGuard(handleOnPress);

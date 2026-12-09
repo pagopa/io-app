@@ -5,6 +5,7 @@ import {
   ListItemInfo,
   VSpacer
 } from "@io-app/design-system";
+import { useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 import { Fragment } from "react";
 
@@ -30,6 +31,7 @@ export const ItwPresentationMissingCredentialsFailureContent = ({
   onClose
 }: Props) => {
   const navigation = useIONavigation();
+  const { name: routeName } = useRoute();
   const resolveCredentialName = useIOSelector(
     itwCredentialNameResolverSelector
   );
@@ -68,7 +70,8 @@ export const ItwPresentationMissingCredentialsFailureContent = ({
           onPress={() => {
             dismiss();
             navigation.replace(ITW_ROUTES.MAIN, {
-              screen: ITW_ROUTES.L3_ONBOARDING
+              screen: ITW_ROUTES.L3_ONBOARDING,
+              params: { entryPoint: routeName }
             });
           }}
         />

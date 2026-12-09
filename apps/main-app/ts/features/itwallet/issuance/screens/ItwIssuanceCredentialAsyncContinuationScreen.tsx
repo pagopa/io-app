@@ -53,7 +53,10 @@ export const ItwIssuanceCredentialAsyncContinuationScreen = () => {
         label: I18n.t(
           "features.itWallet.issuance.mdlMessageExpired.primaryAction"
         ),
-        onPress: () => navigation.replace(ITW_ROUTES.ONBOARDING)
+        onPress: () =>
+          navigation.replace(ITW_ROUTES.ONBOARDING, {
+            entryPoint: ITW_ROUTES.LANDING.CREDENTIAL_ASYNC_FLOW_CONTINUATION
+          })
       }}
       pictogram="ended"
       secondaryAction={{

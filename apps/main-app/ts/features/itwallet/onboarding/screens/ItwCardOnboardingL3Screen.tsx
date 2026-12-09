@@ -68,7 +68,7 @@ import {
 import { ITW_ROUTES } from "../../navigation/routes.ts";
 import { AsyncCredentialsCatalogue } from "../components/AsyncCredentialsCatalogueWrapper.tsx";
 import { ItwOnboardingModuleCredentialsList } from "../components/ItwOnboardingModuleCredentialsList.tsx";
-import { ItwCredentialsCatalogueParams } from "../utils/index.ts";
+import { ItwCredentialsCatalogueParams } from "../types/index.ts";
 
 const MAX_INDEX = 1;
 
@@ -129,14 +129,18 @@ const ItwCardOnboardingL3Screen = ({ route }: Props) => {
         </TabNavigation>
       </View>
       <ContentWrapper>
-        {page === 0 && <ItwCredentialOnboardingSection />}
+        {page === 0 && (
+          <ItwCredentialOnboardingSection entryPoint={params?.entryPoint} />
+        )}
         {page === 1 && <OtherCardsOnboardingSection />}
       </ContentWrapper>
     </IOScrollViewWithLargeHeader>
   );
 };
 
-const ItwCredentialOnboardingSection = () => {
+const ItwCredentialOnboardingSection = ({
+  entryPoint
+}: ItwCredentialsCatalogueParams) => {
   const colors = useIOColors();
   const navigation = useItwNavigation();
 
@@ -260,7 +264,11 @@ const ItwCredentialOnboardingSection = () => {
               )}
               label={I18n.t("features.wallet.onboarding.cta.addRestricted")}
               numberOfLines={2}
-              onPress={() => navigation.replace(ITW_ROUTES.L2_ONBOARDING)}
+              onPress={() =>
+                navigation.replace(ITW_ROUTES.L2_ONBOARDING, {
+                  entryPoint
+                })
+              }
               testID={"restricted-action-testID"}
               variant="link"
             />
