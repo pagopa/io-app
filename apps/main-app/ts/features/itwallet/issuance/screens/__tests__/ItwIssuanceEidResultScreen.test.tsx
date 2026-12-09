@@ -3,6 +3,7 @@ import I18n from "i18next";
 import { createStore } from "redux";
 import { createActor } from "xstate";
 
+import { LoadingScreenContent } from "../../../../../components/screens/LoadingScreenContent";
 import { applicationChangeState } from "../../../../../store/actions/application";
 import { appReducer } from "../../../../../store/reducers";
 import { GlobalState } from "../../../../../store/reducers/types";
@@ -12,12 +13,13 @@ import * as credentialsSelectors from "../../../credentials/store/selectors";
 import { Context, EidIssuanceLevel } from "../../../machine/eid/context";
 import { itwEidIssuanceMachine } from "../../../machine/eid/machine";
 import { ItwEidIssuanceMachineContext } from "../../../machine/eid/provider";
+import * as eidSelectors from "../../../machine/eid/selectors";
 import {
   testEidIssuanceDeps,
   testMachineStore
 } from "../../../machine/utils/testDeps";
 import { ITW_ROUTES } from "../../../navigation/routes";
-import { trackBackToWallet } from "../../analytics";
+import { trackAddFirstCredential, trackBackToWallet } from "../../analytics";
 import { ItwIssuanceEidResultScreen } from "../ItwIssuanceEidResultScreen";
 
 const mockSend = jest.fn();
@@ -47,7 +49,7 @@ jest.mock("../../analytics", () => ({
 
 jest.mock("../../../../../components/screens/LoadingScreenContent", () => ({
   __esModule: true,
-  LoadingScreenContent: () => null
+  LoadingScreenContent: jest.fn(() => null)
 }));
 
 jest.mock("../../../machine/eid/provider", () => {
@@ -87,36 +89,59 @@ describe("ItwIssuanceEidResultScreen", () => {
     );
   });
 
-  describe("IT-Wallet (L3) flow", () => {
-    describe("when the wallet has no digital documents", () => {
-      beforeEach(() => {
-        jest
-          .spyOn(credentialsSelectors, "itwIsWalletEmptySelector")
-          .mockReturnValue(true);
-      });
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
 
-      it("renders the 'explore IT-Wallet' TYP without secondary action", () => {
-        const { getByText, queryByText } = renderComponent("l3");
+  describe("IT-Wallet (L3) success confirmations", () => {
+    test.each([
+      {
+        name: "new activation with an empty wallet",
+        contextOverrides: {},
+        expectedTitle: "features.itWallet.issuance.eidResult.success.itw.title",
+        expectedSubtitle:
+          "features.itWallet.issuance.eidResult.success.itw.withoutDocuments.subtitle",
+        expectedAction:
+          "features.itWallet.issuance.eidResult.success.itw.withDocuments.primaryAction"
+      },
+      {
+        name: "upgrade without documents to update, regardless of wallet contents",
+        contextOverrides: { mode: "upgrade" as const },
+        expectedTitle: "features.itWallet.issuance.eidResult.success.itw.title",
+        expectedSubtitle:
+          "features.itWallet.issuance.eidResult.success.itw.withoutDocuments.subtitle",
+        expectedAction:
+          "features.itWallet.issuance.eidResult.success.itw.withDocuments.primaryAction"
+      },
+      {
+        name: "successful document upgrade while the wallet store is empty",
+        contextOverrides: {
+          mode: "upgrade" as const,
+          credentialsToUpgrade: [{} as CredentialMetadata],
+          failedCredentials: []
+        },
+        expectedTitle:
+          "features.itWallet.issuance.eidResult.success.itw.withDocuments.title",
+        expectedSubtitle:
+          "features.itWallet.issuance.eidResult.success.itw.withDocuments.subtitle",
+        expectedAction:
+          "features.itWallet.issuance.eidResult.success.itw.withDocuments.primaryAction"
+      }
+    ] as const)(
+      "renders the correct confirmation and opens the catalogue for $name",
+      ({
+        contextOverrides,
+        expectedTitle,
+        expectedSubtitle,
+        expectedAction
+      }) => {
+        const { getByText, getAllByRole, queryByText, queryByTestId } =
+          renderComponent("l3", contextOverrides);
+        const primaryAction = I18n.t(expectedAction);
 
-        expect(
-          getByText(
-            I18n.t("features.itWallet.issuance.eidResult.success.itw.title")
-          )
-        ).toBeTruthy();
-        expect(
-          getByText(
-            I18n.t(
-              "features.itWallet.issuance.eidResult.success.itw.withoutDocuments.subtitle"
-            )
-          )
-        ).toBeTruthy();
-        expect(
-          getByText(
-            I18n.t(
-              "features.itWallet.issuance.eidResult.success.itw.withoutDocuments.primaryAction"
-            )
-          )
-        ).toBeTruthy();
+        expect(getByText(I18n.t(expectedTitle))).toBeTruthy();
+        expect(getByText(I18n.t(expectedSubtitle))).toBeTruthy();
+        expect(getAllByRole("button", { name: primaryAction })).toHaveLength(1);
         expect(
           queryByText(
             I18n.t(
@@ -124,151 +149,109 @@ describe("ItwIssuanceEidResultScreen", () => {
             )
           )
         ).toBeNull();
-      });
-
-      it("navigates back to the wallet when the primary action is pressed", () => {
-        const { getByText } = renderComponent("l3");
-
-        fireEvent.press(
-          getByText(
-            I18n.t(
-              "features.itWallet.issuance.eidResult.success.itw.withoutDocuments.primaryAction"
-            )
-          )
-        );
-
-        expect(mockSend).toHaveBeenCalledWith({ type: "go-to-wallet" });
-      });
-    });
-
-    describe("when the wallet already has at least one digital document", () => {
-      beforeEach(() => {
-        jest
-          .spyOn(credentialsSelectors, "itwIsWalletEmptySelector")
-          .mockReturnValue(false);
-      });
-
-      it("renders the 'add document' TYP with the secondary action", () => {
-        const { getByText } = renderComponent("l3");
-
         expect(
-          getByText(
-            I18n.t("features.itWallet.issuance.eidResult.success.itw.title")
-          )
-        ).toBeTruthy();
-        expect(
-          getByText(
-            I18n.t(
-              "features.itWallet.issuance.eidResult.success.itw.withDocuments.subtitle"
-            )
-          )
-        ).toBeTruthy();
-        expect(
-          getByText(
-            I18n.t(
-              "features.itWallet.issuance.eidResult.success.itw.withDocuments.primaryAction"
-            )
-          )
-        ).toBeTruthy();
-        expect(
-          getByText(
-            I18n.t(
-              "features.itWallet.issuance.eidResult.success.secondaryAction"
-            )
-          )
-        ).toBeTruthy();
-      });
+          queryByTestId("itwActivationSuccessFeedbackBannerTestID")
+        ).toBeNull();
 
-      it("adds a new credential when the primary action is pressed", () => {
-        const { getByText } = renderComponent("l3");
+        fireEvent.press(getByText(primaryAction));
 
-        fireEvent.press(
-          getByText(
-            I18n.t(
-              "features.itWallet.issuance.eidResult.success.itw.withDocuments.primaryAction"
-            )
-          )
-        );
-
+        expect(mockSend).toHaveBeenCalledTimes(1);
         expect(mockSend).toHaveBeenCalledWith({ type: "add-new-credential" });
-      });
-
-      it("navigates back to the wallet when the secondary action is pressed", () => {
-        const { getByText } = renderComponent("l3");
-
-        fireEvent.press(
-          getByText(
-            I18n.t(
-              "features.itWallet.issuance.eidResult.success.secondaryAction"
-            )
-          )
-        );
-
-        expect(mockSend).toHaveBeenCalledWith({ type: "go-to-wallet" });
-        expect(trackBackToWallet).toHaveBeenCalledWith({
-          credential: "ITW_PID",
-          exit_page: ITW_ROUTES.ISSUANCE.EID_RESULT
-        });
-        expect(trackBackToWallet).toHaveBeenCalledTimes(1);
-      });
-    });
+        expect(trackAddFirstCredential).toHaveBeenCalledTimes(1);
+        expect(trackBackToWallet).not.toHaveBeenCalled();
+      }
+    );
   });
 
-  describe("IT-Wallet upgrade flow (Documenti su IO → IT-Wallet)", () => {
-    it("renders the 'add document' TYP when the upgraded wallet has documents", () => {
-      const { getByText } = renderComponent("l3", {
+  describe("IT-Wallet upgrade failures", () => {
+    test.each([
+      {
+        name: "a failed document",
+        credentialsToUpgrade: [{} as CredentialMetadata],
+        failedCredentials: [{ credentialType: "EuropeanHealthInsuranceCard" }]
+      },
+      {
+        name: "a partial document upgrade",
+        credentialsToUpgrade: [
+          {} as CredentialMetadata,
+          {} as CredentialMetadata
+        ],
+        failedCredentials: [{ credentialType: "EuropeanHealthInsuranceCard" }]
+      },
+      {
+        name: "multiple failed documents",
+        credentialsToUpgrade: [
+          {} as CredentialMetadata,
+          {} as CredentialMetadata
+        ],
+        failedCredentials: [
+          { credentialType: "EuropeanHealthInsuranceCard" },
+          { credentialType: "MDL" }
+        ]
+      }
+    ])(
+      "keeps the existing result and wallet action for $name",
+      ({ credentialsToUpgrade, failedCredentials }) => {
+        const { getByText, queryByText } = renderComponent("l3", {
+          mode: "upgrade",
+          credentialsToUpgrade,
+          failedCredentials: failedCredentials as Array<CredentialMetadata>
+        });
+
+        expect(
+          getByText(
+            I18n.t("features.itWallet.issuance.upgrade.failure.subtitle")
+          )
+        ).toBeTruthy();
+        expect(
+          queryByText(
+            I18n.t(
+              "features.itWallet.issuance.eidResult.success.itw.withDocuments.title"
+            )
+          )
+        ).toBeNull();
+        expect(
+          queryByText(
+            I18n.t("features.itWallet.issuance.eidResult.success.itw.title")
+          )
+        ).toBeNull();
+
+        fireEvent.press(
+          getByText(
+            I18n.t("features.itWallet.issuance.upgrade.failure.primaryAction")
+          )
+        );
+
+        expect(mockSend).toHaveBeenCalledWith({ type: "go-to-wallet" });
+        expect(trackAddFirstCredential).not.toHaveBeenCalled();
+      }
+    );
+
+    it("keeps the loading screen until document upgrades finish", () => {
+      jest.spyOn(eidSelectors, "selectIsLoading").mockReturnValue(true);
+
+      const { queryByText } = renderComponent("l3", {
         mode: "upgrade",
         credentialsToUpgrade: [{} as CredentialMetadata]
       });
 
-      expect(
-        getByText(
-          I18n.t("features.itWallet.issuance.eidResult.success.itw.title")
-        )
-      ).toBeTruthy();
-      expect(
-        getByText(
-          I18n.t(
-            "features.itWallet.issuance.eidResult.success.itw.withDocuments.primaryAction"
+      expect(LoadingScreenContent).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: I18n.t("features.itWallet.issuance.upgrade.loading.title"),
+          subtitle: I18n.t(
+            "features.itWallet.issuance.upgrade.loading.subtitle"
           )
-        )
-      ).toBeTruthy();
-      expect(
-        getByText(
-          I18n.t("features.itWallet.issuance.eidResult.success.secondaryAction")
-        )
-      ).toBeTruthy();
-
-      fireEvent.press(
-        getByText(
-          I18n.t("features.itWallet.issuance.eidResult.success.secondaryAction")
-        )
+        }),
+        undefined
       );
-
-      expect(trackBackToWallet).toHaveBeenCalledWith({
-        credential: "ITW_PID",
-        exit_page: ITW_ROUTES.ISSUANCE.EID_RESULT
-      });
-      expect(trackBackToWallet).toHaveBeenCalledTimes(1);
-    });
-
-    it("renders the 'explore IT-Wallet' TYP when the upgraded wallet has no documents", () => {
-      const { getByText, queryByText } = renderComponent("l3", {
-        mode: "upgrade"
-      });
-
-      expect(
-        getByText(
-          I18n.t(
-            "features.itWallet.issuance.eidResult.success.itw.withoutDocuments.primaryAction"
-          )
-        )
-      ).toBeTruthy();
       expect(
         queryByText(
-          I18n.t("features.itWallet.issuance.eidResult.success.secondaryAction")
+          I18n.t(
+            "features.itWallet.issuance.eidResult.success.itw.withDocuments.title"
+          )
         )
       ).toBeNull();
+      expect(mockSend).not.toHaveBeenCalled();
     });
   });
 
@@ -322,17 +305,13 @@ describe("ItwIssuanceEidResultScreen", () => {
     });
   });
 
-  // SIW-5129: the reissuance survey is reserved to Documenti su IO (L2) reissuance
-  describe("reissuance flow", () => {
-    it("renders the reissuance survey banner for Documenti su IO (L2)", () => {
-      const { getByTestId } = renderComponent("l2", { mode: "reissuance" });
-      expect(getByTestId("itwFeedbackBannerTestID")).toBeTruthy();
-    });
-
-    it("does not render the reissuance survey banner for IT-Wallet (L3)", () => {
-      const { queryByTestId } = renderComponent("l3", { mode: "reissuance" });
-      expect(queryByTestId("itwFeedbackBannerTestID")).toBeNull();
-    });
+  // SIW-5526: the eID reissuance survey banner has been removed
+  test.each<{ level: EidIssuanceLevel; name: string }>([
+    { name: "Documenti su IO (L2)", level: "l2" },
+    { name: "IT-Wallet (L3)", level: "l3" }
+  ])("does not render the survey banner on $name reissuance", ({ level }) => {
+    const { queryByTestId } = renderComponent(level, { mode: "reissuance" });
+    expect(queryByTestId("itwFeedbackBannerTestID")).toBeNull();
   });
 
   // SIW-4993: IT-Wallet surveys must never leak into the Documenti su IO fallback flow
@@ -340,7 +319,6 @@ describe("ItwIssuanceEidResultScreen", () => {
     const { queryByTestId } = renderComponent("l2-fallback", {
       mode: "issuance"
     });
-    expect(queryByTestId("itwFeedbackBannerTestID")).toBeNull();
     expect(
       queryByTestId("itwActivationSuccessFeedbackBannerTestID")
     ).toBeNull();

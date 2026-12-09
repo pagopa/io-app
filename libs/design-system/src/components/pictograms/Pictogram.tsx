@@ -22,6 +22,7 @@ import PictogramBleedCardIssue from "./svg/PictogramBleedCardIssue";
 import PictogramBleedCardQuestion from "./svg/PictogramBleedCardQuestion";
 import PictogramBleedCharity from "./svg/PictogramBleedCharity";
 import PictogramBleedCie from "./svg/PictogramBleedCie";
+import PictogramBleedCredentialUpgrade from "./svg/PictogramBleedCredentialUpgrade";
 import PictogramBleedDoc from "./svg/PictogramBleedDoc";
 import PictogramBleedEmailDotNotif from "./svg/PictogramBleedEmailDotNotif";
 import PictogramBleedEmpty from "./svg/PictogramBleedEmpty";
@@ -89,6 +90,7 @@ import PictogramMessage from "./svg/PictogramMessage";
 import PictogramMeterLimit from "./svg/PictogramMeterLimit";
 import PictogramMoneyCheck from "./svg/PictogramMoneyCheck";
 import PictogramNFCScanAndroid from "./svg/PictogramNFCScanAndroid";
+import PictogramNFCScanErrorAndroid from "./svg/PictogramNFCScanErrorAndroid";
 import PictogramNFCScanGreyAndroid from "./svg/PictogramNFCScanGreyAndroid";
 import PictogramNFCScaniOS from "./svg/PictogramNFCScaniOS";
 import PictogramNotification from "./svg/PictogramNotification";
@@ -165,6 +167,7 @@ export const IOPictograms = {
   reactivate: PictogramReactivate,
   activate: PictogramActivate,
   nfcScanAndroid: PictogramNFCScanAndroid,
+  nfcScanErrorAndroid: PictogramNFCScanErrorAndroid,
   nfcScanGreyAndroid: PictogramNFCScanGreyAndroid,
   nfcScaniOS: PictogramNFCScaniOS,
   attachment: PictogramAttachment,
@@ -185,6 +188,7 @@ export const IOPictograms = {
   sendAccess: PictogramSendAccess,
   pinSecurity: PictogramPinSecurity,
   premiumCredentials: PictogramPremiumCredentials,
+  credentialUpgrade: PictogramBleedCredentialUpgrade,
   // Start Objects Pictogram
   ibanCard: PictogramObjIbanCard,
   followMessage: PictogramObjFollowMessage,
@@ -269,6 +273,7 @@ export type IOPictogramsBleed = Extract<
   | "cardQuestion"
   | "charity"
   | "cie"
+  | "credentialUpgrade"
   | "doc"
   | "emailDotNotif"
   | "empty"
@@ -337,6 +342,7 @@ export const IOPictogramsBleed: {
   time: PictogramBleedTime,
   pending: PictogramBleedPending,
   premiumCredentials: PictogramBleedPremiumCredentials,
+  credentialUpgrade: PictogramBleedCredentialUpgrade,
   ended: PictogramBleedEnded,
   timing: PictogramBleedTiming,
   searchLens: PictogramBleedSearch,

@@ -3,7 +3,11 @@ import { useCallback } from "react";
 import { useOfflineToastGuard } from "../../../../hooks/useOfflineToastGuard";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
-import { itwIsL3EnabledSelector } from "../../common/store/selectors";
+import { useItwCredentialUpgradeBottomSheet } from "../../common/hooks/useItwCredentialUpgradeBottomSheet";
+import {
+  itwCredentialToUpgradeTypesSelector,
+  itwIsL3EnabledSelector
+} from "../../common/store/selectors";
 import {
   itwDisabledCredentialsSelector,
   itwNewCredentialsSelector
@@ -26,11 +30,17 @@ import { ItwOnboardingModuleCredential } from "./ItwOnboardingModuleCredential";
 type Props = {
   credentialsToDisplay: ReadonlyArray<CredentialsListEntry>;
   isL2Credential?: boolean;
+  /**
+   * Makes obtained credentials pressable: those to upgrade open the upgrade
+   * bottom sheet, the others open the credential detail
+   */
+  withObtainedCredentialsActions?: boolean;
 };
 
 export const ItwOnboardingModuleCredentialsList = ({
   credentialsToDisplay,
-  isL2Credential
+  isL2Credential,
+  withObtainedCredentialsActions = false
 }: Props) => {
   const machineRef = ItwCredentialIssuanceMachineContext.useActorRef();
   const navigation = useIONavigation();
@@ -43,6 +53,13 @@ export const ItwOnboardingModuleCredentialsList = ({
   const isL3Enabled = useIOSelector(itwIsL3EnabledSelector);
   const isItWalletValid = useIOSelector(itwLifecycleIsITWalletValidSelector);
   const isL2WalletValid = useIOSelector(itwLifecycleIsValidSelector);
+  const credentialTypesToUpgrade = useIOSelector(
+    itwCredentialToUpgradeTypesSelector
+  );
+  const {
+    present: presentUpgradeBottomSheet,
+    bottomSheet: upgradeBottomSheet
+  } = useItwCredentialUpgradeBottomSheet();
 
   const isCredentialIssuancePending =
     ItwCredentialIssuanceMachineContext.useSelector(selectIsLoading);
@@ -111,19 +128,53 @@ export const ItwOnboardingModuleCredentialsList = ({
     )
   );
 
-  return credentialsToDisplay.map(({ type, name }) => (
-    <ItwOnboardingModuleCredential
-      credentialName={name}
-      isActive={itwCredentialsTypes.includes(type)}
-      isCredentialIssuancePending={isCredentialIssuancePending}
-      isDisabled={remotelyDisabledCredentials.includes(type)}
-      isNew={newCredentials.includes(type)}
-      isSelectedCredential={selectedCredential === type}
-      isUpcoming={isUpcomingCredential(type)}
-      key={`itw_credential_${type}`}
-      onPress={beginCredentialIssuance}
-      showIcon={!isL3Enabled}
-      type={type}
-    />
-  ));
+  const openObtainedCredential = useCallback(
+    (type: string) => {
+      if (credentialTypesToUpgrade.includes(type)) {
+        presentUpgradeBottomSheet(type);
+      } else {
+        navigation.navigate(ITW_ROUTES.MAIN, {
+          screen: ITW_ROUTES.PRESENTATION.CREDENTIAL_DETAIL,
+          params: { credentialType: type }
+        });
+      }
+    },
+    [credentialTypesToUpgrade, presentUpgradeBottomSheet, navigation]
+  );
+
+  const hasCredentialsToUpgrade =
+    withObtainedCredentialsActions &&
+    credentialsToDisplay.some(({ type }) =>
+      credentialTypesToUpgrade.includes(type)
+    );
+
+  return (
+    <>
+      {credentialsToDisplay.map(({ type, name }) => {
+        const isActive = itwCredentialsTypes.includes(type);
+        const hasActions = withObtainedCredentialsActions && isActive;
+
+        return (
+          <ItwOnboardingModuleCredential
+            credentialName={name}
+            isActive={isActive}
+            isActivePressable={hasActions}
+            isCredentialIssuancePending={isCredentialIssuancePending}
+            isDisabled={remotelyDisabledCredentials.includes(type)}
+            isNew={newCredentials.includes(type)}
+            isSelectedCredential={selectedCredential === type}
+            isUpcoming={isUpcomingCredential(type)}
+            key={`itw_credential_${type}`}
+            needsUpgrade={hasActions && credentialTypesToUpgrade.includes(type)}
+            onPress={
+              hasActions ? openObtainedCredential : beginCredentialIssuance
+            }
+            showIcon={!isL3Enabled}
+            type={type}
+          />
+        );
+      })}
+      {hasCredentialsToUpgrade && upgradeBottomSheet}
+    </>
+  );
 };

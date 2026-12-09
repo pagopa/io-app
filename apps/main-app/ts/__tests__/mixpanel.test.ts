@@ -22,6 +22,7 @@ jest.mock("mixpanel-react-native", () => {
     reset: jest.fn(),
     flush: jest.fn(),
     registerSuperProperties: jest.fn(),
+    unregisterSuperProperty: jest.fn(),
     getPeople: jest.fn().mockReturnValue(mockPeople)
   };
 
@@ -74,6 +75,18 @@ describe("Mixpanel module", () => {
         mixpanelUrl
       );
       expect(mockMixpanelInstance.optInTracking).toHaveBeenCalled();
+      expect(
+        jest
+          .mocked(mockMixpanelInstance.unregisterSuperProperty)
+          .mock.calls.map(([key]) => key)
+          .sort()
+      ).toEqual([
+        "NFC_ANTENNA_HAS_DEVICE_INFO",
+        "NFC_ANTENNA_READ_FAILURE",
+        "NFC_AVAILABLE_ANTENNAS",
+        "NFC_HAS_HCE_SUPPORT",
+        "NFC_HCE_READ_FAILURE"
+      ]);
       expect(
         mockMixpanelInstance.setUseIpAddressForGeolocation
       ).toHaveBeenCalledWith(false);
