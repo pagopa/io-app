@@ -1,5 +1,5 @@
 import { Divider, IOButton, IODimensions, VStack } from "@io-app/design-system";
-import { useFocusEffect } from "@react-navigation/native";
+import { RouteProp, useFocusEffect, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 import { StyleSheet, View } from "react-native";
 
@@ -9,7 +9,10 @@ import { trackShowCredentialsList } from "../../analytics";
 import { isL2Credential } from "../../common/utils/itwCredentialUtils.ts";
 import { makeItwCredentialsByPresenceSelector } from "../../credentials/store/selectors/index.ts";
 import { itwAvailableCredentialsListSelector } from "../../credentialsCatalogue/store/selectors/index.ts";
-import { useItwNavigation } from "../../navigation/ItwParamsList.ts";
+import {
+  ItwParamsList,
+  useItwNavigation
+} from "../../navigation/ItwParamsList.ts";
 import { ITW_ROUTES } from "../../navigation/routes.ts";
 import { AsyncCredentialsCatalogue } from "../components/AsyncCredentialsCatalogueWrapper.tsx";
 import { ItwOnboardingModuleCredentialsList } from "../components/ItwOnboardingModuleCredentialsList.tsx";
@@ -36,6 +39,8 @@ const ItwCardOnboardingL2Screen = () => {
 
 const ItwL2CredentialOnboardingSection = () => {
   const navigation = useItwNavigation();
+  const { params } =
+    useRoute<RouteProp<ItwParamsList, typeof ITW_ROUTES.L2_ONBOARDING>>();
 
   const catalogueCredentials = useIOSelector(
     itwAvailableCredentialsListSelector
@@ -63,7 +68,10 @@ const ItwL2CredentialOnboardingSection = () => {
           label={I18n.t("features.wallet.onboarding.cta.addBonus")}
           numberOfLines={2}
           onPress={() => {
-            navigation.replace(ITW_ROUTES.L3_ONBOARDING, { page: 1 });
+            navigation.replace(ITW_ROUTES.L3_ONBOARDING, {
+              page: 1,
+              entryPoint: params?.entryPoint
+            });
           }}
           testID="add-bonus-action-testID"
           variant="link"
