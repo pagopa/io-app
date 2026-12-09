@@ -1,3 +1,32 @@
+## 3.45.0-rc.7 (2026-12-09)
+
+### Features
+
+- **IT-Wallet:** [[SIW-5607](https://pagopa.atlassian.net/browse/SIW-5607)] Track credential selection in credentials catalogue ([#8977](https://github.com/pagopa/io-app/pull/8977))
+- **IT-Wallet:** [[SIW-5595](https://pagopa.atlassian.net/browse/SIW-5595)] Keep banner to add documents ([#8965](https://github.com/pagopa/io-app/pull/8965))
+- **IT-Wallet:** [[SIW-5594](https://pagopa.atlassian.net/browse/SIW-5594)] Restore added documents in credentials catalogue ([#8975](https://github.com/pagopa/io-app/pull/8975))
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-000](https://pagopa.atlassian.net/browse/SIW-000)] remove incognito mode from CieID webview ([#9002](https://github.com/pagopa/io-app/pull/9002))
+- **IT-Wallet:** [[SIW-5684](https://pagopa.atlassian.net/browse/SIW-5684)] Show activation survey banner after standard activation ([#9000](https://github.com/pagopa/io-app/pull/9000))
+
+### Chores
+
+- [[IOPLT-2339](https://pagopa.atlassian.net/browse/IOPLT-2339)] Common Nx release setup, add `@pagopa/expo-crypto` ([#8809](https://github.com/pagopa/io-app/pull/8809))
+- Update translations from Lokalise ([#8999](https://github.com/pagopa/io-app/pull/8999))
+- **IT-Wallet:** [[SIW-5596](https://pagopa.atlassian.net/browse/SIW-5596)] Upgrade credential banner reposition ([#8984](https://github.com/pagopa/io-app/pull/8984))
+- **IT-Wallet:** [[SIW-5526](https://pagopa.atlassian.net/browse/SIW-5526)] Remove Documenti su IO renewal surveys ([#8898](https://github.com/pagopa/io-app/pull/8898))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- DavideOnano @DavideOnano
+- Emanuele Dall'Ara @LeleDallas
+- LazyAfternoons @LazyAfternoons
+- MonicaRungi-EY
+- Riccardo Sacco @riccardosacco99
+
 ## 3.45.0-rc.6 (2026-12-07)
 
 ### Features
