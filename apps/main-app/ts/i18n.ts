@@ -1,6 +1,6 @@
 import { BackendStatusMessage } from "@io-app/api-types/generated/definitions/content/BackendStatusMessage";
 import { PreferredLanguageEnum } from "@io-app/api-types/generated/definitions/session_manager/PreferredLanguage";
-// eslint-disable-next-line no-restricted-syntax -- setup module: `I18n.use(plugin)` would be flagged as a React hook
+// oxlint-disable-next-line @io-app/i18n-import-name -- setup module: `I18n.use(plugin)` would be flagged as a React hook
 import i18next, { PostProcessorModule } from "i18next";
 // import i18next, {
 //   BackendModule,
