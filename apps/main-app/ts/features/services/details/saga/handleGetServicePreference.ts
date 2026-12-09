@@ -41,7 +41,7 @@ export function* handleGetServicePreference(
         action
       )) as unknown as SagaCallReturnType<typeof getServicePreference>;
 
-    if ("right" in response) {
+    if (response._tag === "Right") {
       if (response.right.status === 401) {
         return;
       }
