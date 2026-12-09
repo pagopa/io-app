@@ -6,7 +6,6 @@ import { StyleSheet, View } from "react-native";
 import { shallowEqual } from "react-redux";
 
 import { useDebugInfo } from "../../../../hooks/useDebugInfo";
-import { useCurrentRouteName } from "../../../../navigation/NavigationService";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
@@ -56,7 +55,6 @@ const LIFECYCLE_STATUS: Array<ItwEidStatus> = [
 
 export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
   const navigation = useIONavigation();
-  const currentRouteName = useCurrentRouteName();
   const { name: currentScreenName } = useRoute();
   const isNewItwRenderable = useIOSelector(itwShouldRenderNewItWalletSelector);
   const shouldHideEidAlert = useIOSelector(itwShouldHideEidLifecycleAlert);
@@ -130,7 +128,7 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
                   trackWalletAdd("secondary_cta");
                   navigation.navigate(ITW_ROUTES.MAIN, {
                     screen: ITW_ROUTES.L3_ONBOARDING,
-                    params: { entryPoint: currentRouteName }
+                    params: { entryPoint: currentScreenName }
                   });
                 },
                 testID: "walletCardsCategoryItwAddButtonTestID"
@@ -177,7 +175,7 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
       />
     );
   }, [
-    currentRouteName,
+    currentScreenName,
     hasCards,
     eidInfoBottomSheet.present,
     iconColor,

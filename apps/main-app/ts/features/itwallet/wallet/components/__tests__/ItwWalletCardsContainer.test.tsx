@@ -1,7 +1,6 @@
 import { act, fireEvent } from "@testing-library/react-native";
 import { createStore } from "redux";
 
-import * as NavigationService from "../../../../../navigation/NavigationService";
 import ROUTES from "../../../../../navigation/routes";
 import { applicationChangeState } from "../../../../../store/actions/application";
 import { appReducer } from "../../../../../store/reducers";
@@ -38,12 +37,6 @@ const renderContainer = () => {
 };
 
 describe("ItwWalletCardsContainer", () => {
-  beforeEach(() => {
-    jest
-      .spyOn(NavigationService, "useCurrentRouteName")
-      .mockReturnValue(ROUTES.WALLET_HOME);
-  });
-
   afterEach(() => {
     jest.restoreAllMocks();
   });
