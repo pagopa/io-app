@@ -1,8 +1,8 @@
-import { isSwitchAccessEnabled } from "@io-app/expo-switch-access";
 import { fireEvent, render, waitFor } from "@testing-library/react-native";
 import { Alert, Image, View } from "react-native";
 
 import { IOSwitchAccessContextProvider } from "../../../context";
+import { isSwitchAccessEnabled } from "../../../native/switchAccess";
 import { renderWithExperimentalEnabledContextProvider } from "../../../utils/testing";
 import { ListItemAction } from "../ListItemAction";
 import { ListItemInfo } from "../ListItemInfo";
