@@ -17,6 +17,7 @@ import { itwCredentialIssuanceMachine } from "../../../machine/credential/machin
 import { ItwCredentialIssuanceMachineContext } from "../../../machine/credential/provider";
 import { testCredentialIssuanceDeps } from "../../../machine/utils/testDeps";
 import { ITW_ROUTES } from "../../../navigation/routes";
+import { ItwCredentialsCatalogueParams } from "../../types";
 import { ItwCardOnboardingL2Screen } from "../ItwCardOnboardingL2Screen";
 
 // The list of obtainable credentials is built from the catalogue
@@ -106,20 +107,26 @@ describe("ItwCardOnboardingL2Screen", () => {
     ).toBeNull();
   });
 
-  it("should navigate to L3 onboarding page=1 when add bonus button is pressed", () => {
-    const { getByTestId } = renderComponent();
+  it("should navigate to L3 onboarding page=1 keeping the entry point when add bonus button is pressed", () => {
+    const { getByTestId } = renderComponent(initialState, {
+      entryPoint: ITW_ROUTES.ISSUANCE.EID_RESULT
+    });
 
     act(() => {
       fireEvent.press(getByTestId("add-bonus-action-testID"));
     });
 
     expect(mockReplace).toHaveBeenCalledWith(ITW_ROUTES.L3_ONBOARDING, {
-      page: 1
+      page: 1,
+      entryPoint: ITW_ROUTES.ISSUANCE.EID_RESULT
     });
   });
 });
 
-const renderComponent = (globalState = initialState) => {
+const renderComponent = (
+  globalState = initialState,
+  params: ItwCredentialsCatalogueParams = {}
+) => {
   const mockStore = configureMockStore<GlobalState>();
   const store: ReturnType<typeof mockStore> = mockStore(globalState);
 
@@ -139,7 +146,7 @@ const renderComponent = (globalState = initialState) => {
       </ItwCredentialIssuanceMachineContext.Provider>
     ),
     ITW_ROUTES.L2_ONBOARDING,
-    {},
+    params,
     store
   );
 };

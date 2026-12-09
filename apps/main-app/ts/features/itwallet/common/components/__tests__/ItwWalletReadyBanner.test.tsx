@@ -4,6 +4,7 @@ import { createStore } from "redux";
 import configureMockStore from "redux-mock-store";
 
 import { mixpanelTrack } from "../../../../../mixpanel";
+import * as NavigationService from "../../../../../navigation/NavigationService";
 import ROUTES from "../../../../../navigation/routes";
 import { applicationChangeState } from "../../../../../store/actions/application";
 import { appReducer } from "../../../../../store/reducers";
@@ -35,6 +36,9 @@ describe("ItwWalletReadyBanner", () => {
   beforeEach(() => {
     jest.restoreAllMocks();
     jest.clearAllMocks();
+    jest
+      .spyOn(NavigationService, "useCurrentRouteName")
+      .mockReturnValue(ROUTES.WALLET_HOME);
     jest
       .spyOn(selectors, "itwWalletReadyBannerIdSelector")
       .mockReturnValue("itwAddCredential");
@@ -93,7 +97,8 @@ describe("ItwWalletReadyBanner", () => {
         flow: undefined
       });
       expect(mockNavigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
-        screen: expectedBannerProperties.banner_landing
+        screen: expectedBannerProperties.banner_landing,
+        params: { entryPoint: ROUTES.WALLET_HOME }
       });
     }
   );
@@ -152,7 +157,8 @@ describe("ItwWalletReadyBanner", () => {
       event_type: "action"
     });
     expect(mockNavigate).toHaveBeenLastCalledWith(ITW_ROUTES.MAIN, {
-      screen: ITW_ROUTES.L3_ONBOARDING
+      screen: ITW_ROUTES.L3_ONBOARDING,
+      params: { entryPoint: ROUTES.WALLET_HOME }
     });
     fireEvent.press(component.getByLabelText(I18n.t("global.buttons.close")));
     expect(mixpanelTrack).toHaveBeenLastCalledWith("CLOSE_BANNER", {

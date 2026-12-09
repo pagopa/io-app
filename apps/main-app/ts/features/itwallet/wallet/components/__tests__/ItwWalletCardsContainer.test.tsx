@@ -97,7 +97,8 @@ describe("ItwWalletCardsContainer", () => {
     expect(trackWalletAddSpy).toHaveBeenCalledTimes(1);
     expect(trackWalletAddSpy).toHaveBeenCalledWith("secondary_cta");
     expect(mockNavigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
-      screen: ITW_ROUTES.L3_ONBOARDING
+      screen: ITW_ROUTES.L3_ONBOARDING,
+      params: { entryPoint: ROUTES.WALLET_HOME }
     });
   });
 
