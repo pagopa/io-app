@@ -5,6 +5,7 @@
   "main": "app.js",
   "scripts": {
     "dev": "nodemon",
+    "dev:cdc": "CDC_WORKSHOP=1 pnpm dev",
     "test": "jest",
     "test-watch": "jest --watch",
     "test:ci": "jest --ci --maxWorkers=2 --silent",

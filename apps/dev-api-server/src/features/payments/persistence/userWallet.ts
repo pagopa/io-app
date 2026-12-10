@@ -17,6 +17,7 @@ import * as E from "fp-ts/lib/Either";
 import _ from "lodash";
 
 import { uuidv4 } from "../../../utils/strings";
+import { isCdcWorkshopActive } from "../../cdc/persistence";
 import { generateWalletDetailsByPaymentMethod } from "./paymentMethods";
 
 const userWallets = new Map<WalletInfo["walletId"], WalletInfo>();
@@ -24,7 +25,8 @@ const userWallets = new Map<WalletInfo["walletId"], WalletInfo>();
 // eslint-disable-next-line functional/no-let
 let recentUsedPaymentMethod: undefined | UserLastPaymentMethodResponse;
 
-const getUserWallets = () => Array.from(userWallets.values());
+const getUserWallets = () =>
+  isCdcWorkshopActive() ? [] : Array.from(userWallets.values());
 
 const getUserWalletInfo = (walletId: WalletInfo["walletId"]) =>
   userWallets.get(walletId);

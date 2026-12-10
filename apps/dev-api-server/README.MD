@@ -100,7 +100,7 @@ $ pnpm nx run @io-app/main-app:run-ios (or pnpm nx run @io-app/main-app:dev-run-
 ## Carta della Cultura (CdC) workshop
 
 Follow the [app setup instructions](../../README.md) to target the local server.
-Start `pnpm nx run @io-app/dev-api-server:start` from the repository root.
+Start `pnpm --filter @io-app/dev-api-server dev:cdc` from the repository root.
 Use one server per group: the scenario is shared by all clients on that server.
 Keep `features.bonus.cdc.enabled` and `services.specialServices.cdc` enabled
 in the mock configuration and `CDC_ENABLED=YES` in the local app build.
@@ -113,6 +113,12 @@ Change the scenario without restarting either process or clearing the app data:
 curl -fsS -X PUT http://localhost:3000/mock/cdc/scenario/tomorrow
 curl -i http://localhost:3000/api/cdc-support/v1/status
 ```
+
+Workshop scenarios hide payment cards, IDPay initiatives and CGN from the wallet
+without deleting them. Pull down to refresh **Portafoglio** after switching:
+the CdC card is no longer stacked, so its expiry is visible. In `dev:cdc` mode
+the other cards stay hidden even at startup and after selecting `default`. To
+restore the regular wallet, restart with `pnpm --filter @io-app/dev-api-server dev`.
 
 Replace `tomorrow` in the first command with any row below. For each row,
 open **Portafoglio**, then look up **Carta Della Cultura** in **Servizi**.

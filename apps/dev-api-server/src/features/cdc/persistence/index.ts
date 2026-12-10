@@ -25,6 +25,8 @@ export const setCdcScenario = (value: CdcScenario) => {
 };
 
 export const isCdcClosed = () => scenario === "closed";
+export const isCdcWorkshopActive = () =>
+  process.env.CDC_WORKSHOP === "1" || scenario !== "default";
 
 const dayOffset = { yesterday: -1, today: 0, tomorrow: 1 };
 

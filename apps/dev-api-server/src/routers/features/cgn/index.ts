@@ -23,6 +23,7 @@ import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 
 import { ioDevServerConfig } from "../../../config";
+import { isCdcWorkshopActive } from "../../../features/cdc/persistence";
 import { genRandomOtpCode } from "../../../features/cgn/utils";
 import { cgnServiceId } from "../../../features/services/persistence/services/special/cgn-service";
 import ServicesDB from "../../../features/services/persistence/servicesDatabase";
@@ -151,7 +152,7 @@ addHandler(cgnRouter, "get", addPrefix("/activation"), (_, res) =>
 // 200 -> CGN current Status
 // 404 -> no CGN found
 addHandler(cgnRouter, "get", addPrefix("/status"), (_, res) => {
-  if (isCgnActivated()) {
+  if (!isCdcWorkshopActive() && isCgnActivated()) {
     currentCGN = {
       status: ActivatedStatusEnum.ACTIVATED,
       activation_date: new Date(firstCgnActivationRequestTime),

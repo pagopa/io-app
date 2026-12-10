@@ -62,11 +62,45 @@ it("distinguishes a missing card from closure and restores both responses", asyn
   await getMetadata().expect(200, original.body);
 });
 
+it("isolates the CdC card during the workshop without deleting other cards", async () => {
+  const methods = "/io-payment-wallet/v1/wallets";
+  const bonuses = "/idpay-itn/wallet/";
+  const originalMethods = await request.get(methods).expect(200);
+  const originalBonuses = await request.get(bonuses).expect(200);
+
+  await selectScenario("yesterday").expect(200);
+  await request.get(methods).expect(200, { wallets: [] });
+  await request.get(bonuses).expect(200, { initiativeList: [] });
+  await request.get("/api/cgn-card/v1/status").expect(404);
+  expect((await getStatus()).body.number_of_cards).toBe(1);
+
+  await selectScenario("default").expect(200);
+  await request.get(methods).expect(200, originalMethods.body);
+  await request.get(bonuses).expect(200, originalBonuses.body);
+});
+
 it("rejects unknown scenarios without changing the selected one", async () => {
   await selectScenario("not-found").expect(200);
   const invalid = await selectScenario("typo").expect(400);
   expect(invalid.body.allowed).toContain("not-found");
   expect((await getStatus()).status).toBe(404);
+});
+
+it("keeps other cards hidden from startup through a scenario reset in workshop mode", async () => {
+  jest.replaceProperty(process, "env", { ...process.env, CDC_WORKSHOP: "1" });
+  const checkOtherCards = async () => {
+    await request
+      .get("/io-payment-wallet/v1/wallets")
+      .expect(200, { wallets: [] });
+    await request.get("/idpay-itn/wallet/").expect(200, { initiativeList: [] });
+    await request.get("/api/cgn-card/v1/status").expect(404);
+  };
+  await checkOtherCards();
+  await selectScenario("closed").expect(200);
+  await getStatus().expect(404);
+  await selectScenario("default").expect(200);
+  await checkOtherCards();
+  expect((await getStatus()).status).toBe(200);
 });
 
 it("respects disabled CdC eligibility even with a date scenario selected", async () => {
