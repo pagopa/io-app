@@ -22,6 +22,7 @@ import PictogramBleedCardIssue from "./svg/PictogramBleedCardIssue";
 import PictogramBleedCardQuestion from "./svg/PictogramBleedCardQuestion";
 import PictogramBleedCharity from "./svg/PictogramBleedCharity";
 import PictogramBleedCie from "./svg/PictogramBleedCie";
+import PictogramBleedCredentialUpgrade from "./svg/PictogramBleedCredentialUpgrade";
 import PictogramBleedDoc from "./svg/PictogramBleedDoc";
 import PictogramBleedEmailDotNotif from "./svg/PictogramBleedEmailDotNotif";
 import PictogramBleedEmpty from "./svg/PictogramBleedEmpty";
@@ -187,6 +188,7 @@ export const IOPictograms = {
   sendAccess: PictogramSendAccess,
   pinSecurity: PictogramPinSecurity,
   premiumCredentials: PictogramPremiumCredentials,
+  credentialUpgrade: PictogramBleedCredentialUpgrade,
   // Start Objects Pictogram
   ibanCard: PictogramObjIbanCard,
   followMessage: PictogramObjFollowMessage,
@@ -271,6 +273,7 @@ export type IOPictogramsBleed = Extract<
   | "cardQuestion"
   | "charity"
   | "cie"
+  | "credentialUpgrade"
   | "doc"
   | "emailDotNotif"
   | "empty"
@@ -339,6 +342,7 @@ export const IOPictogramsBleed: {
   time: PictogramBleedTime,
   pending: PictogramBleedPending,
   premiumCredentials: PictogramBleedPremiumCredentials,
+  credentialUpgrade: PictogramBleedCredentialUpgrade,
   ended: PictogramBleedEnded,
   timing: PictogramBleedTiming,
   searchLens: PictogramBleedSearch,

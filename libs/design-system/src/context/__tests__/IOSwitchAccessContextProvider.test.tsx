@@ -1,7 +1,7 @@
-import { isSwitchAccessEnabled } from "@io-app/expo-switch-access";
 import { act, render } from "@testing-library/react-native";
 import { AppState, AppStateStatus, Text } from "react-native";
 
+import { isSwitchAccessEnabled } from "../../native/switchAccess";
 import {
   IOSwitchAccessContextProvider,
   useSwitchAccessEnabled

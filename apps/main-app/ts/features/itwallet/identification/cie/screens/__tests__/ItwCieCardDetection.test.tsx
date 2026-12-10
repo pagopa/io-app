@@ -118,9 +118,9 @@ describe("CIE card detection", () => {
     expect(getByText("Avvio della lettura...")).toBeTruthy();
 
     advance(1);
-    expect(getByText("Sto cercando la carta...")).toBeTruthy();
+    expect(getByText("Ricerca della carta...")).toBeTruthy();
     advance(7999);
-    expect(getByText("Sto cercando la carta...")).toBeTruthy();
+    expect(getByText("Ricerca della carta...")).toBeTruthy();
 
     advance(1);
     expect(
@@ -134,11 +134,11 @@ describe("CIE card detection", () => {
     const { getByText, getByRole, queryByText } = renderReader();
     await act(() => Promise.resolve());
     advance(29999);
-    expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
+    expect(queryByText("Non è possibile rilevare la carta")).toBeNull();
     expect(CieManager.stopReading).not.toHaveBeenCalled();
 
     advance(1);
-    expect(getByText("Non riesco a rilevare la carta")).toBeTruthy();
+    expect(getByText("Non è possibile rilevare la carta")).toBeTruthy();
     expect(CieManager.stopReading).toHaveBeenCalledTimes(1);
     fireEvent.press(getByRole("button", { name: "Riprova" }));
     expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenCalledTimes(2);
@@ -151,11 +151,11 @@ describe("CIE card detection", () => {
     advance(4999);
     expect(getByText("Avvio della lettura...")).toBeTruthy();
     advance(1);
-    expect(getByText("Sto cercando la carta...")).toBeTruthy();
+    expect(getByText("Ricerca della carta...")).toBeTruthy();
     advance(24999);
-    expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
+    expect(queryByText("Non è possibile rilevare la carta")).toBeNull();
     advance(1);
-    expect(getByText("Non riesco a rilevare la carta")).toBeTruthy();
+    expect(getByText("Non è possibile rilevare la carta")).toBeTruthy();
   });
 
   const renderIosReader = () => {
@@ -178,7 +178,7 @@ describe("CIE card detection", () => {
 
     advance(5000);
     expect(CieManager.setCurrentAlertMessage).toHaveBeenLastCalledWith(
-      "Sto cercando la carta. Attendi ancora qualche secondo."
+      "Ricerca della carta in corso. Attendi ancora qualche secondo."
     );
     advance(8000);
     expect(CieManager.setCurrentAlertMessage).toHaveBeenLastCalledWith(
@@ -189,11 +189,11 @@ describe("CIE card detection", () => {
       "Carta non rilevata"
     );
     expect(CieManager.stopReading).not.toHaveBeenCalled();
-    expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
+    expect(queryByText("Non è possibile rilevare la carta")).toBeNull();
     act(() =>
       DeviceEventEmitter.emit("onError", { name: "CANCELLED_BY_USER" })
     );
-    expect(getByText("Non riesco a rilevare la carta")).toBeTruthy();
+    expect(getByText("Non è possibile rilevare la carta")).toBeTruthy();
     fireEvent.press(getByRole("button", { name: "Riprova" }));
     expect(CieManager.startReading).toHaveBeenCalledTimes(2);
     expect(CieManager.startReading).toHaveBeenLastCalledWith("12345678", url);
@@ -212,7 +212,7 @@ describe("CIE card detection", () => {
       getByText("La lettura è in corso. Non muovere il telefono o la carta.")
     ).toBeTruthy();
     act(() => DeviceEventEmitter.emit("onError", { name: "TAG_LOST" }));
-    expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
+    expect(queryByText("Non è possibile rilevare la carta")).toBeNull();
   });
 
   it("briefly confirms the position and keeps reading when the card is found just before timeout", async () => {
@@ -299,7 +299,7 @@ describe("CIE card detection", () => {
       emitCardLost();
       await act(() => Promise.resolve());
 
-      expect(getByText("Non rilevo più la carta")).toBeTruthy();
+      expect(getByText("La lettura della carta si è interrotta")).toBeTruthy();
       expect(
         getByText(/Spostalo in corrispondenza dell’area centrale/)
       ).toBeTruthy();
@@ -310,7 +310,7 @@ describe("CIE card detection", () => {
 
       emitTagDiscovered();
       advance(999);
-      expect(getByText("Non rilevo più la carta")).toBeTruthy();
+      expect(getByText("La lettura della carta si è interrotta")).toBeTruthy();
       advance(1);
       expect(getByText("Lettura in corso")).toBeTruthy();
     });
@@ -322,8 +322,8 @@ describe("CIE card detection", () => {
       await loseCard();
 
       advance(60000);
-      expect(getByText("Non rilevo più la carta")).toBeTruthy();
-      expect(queryByText("Non riesco a rilevare la carta")).toBeNull();
+      expect(getByText("La lettura della carta si è interrotta")).toBeTruthy();
+      expect(queryByText("Non è possibile rilevare la carta")).toBeNull();
       expect(CieManager.startInternalAuthAndMRTDReading).toHaveBeenCalledTimes(
         2
       );
