@@ -1,0 +1,43 @@
+{
+  "features": {
+    "itWallet": {
+      "engagementBanner": {
+        "activation": {
+          "action": "Activate IT-Wallet",
+          "description": "Activate IT-Wallet now to add your driver's license, health insurance card, proof of residence, and other documents coming soon.",
+          "title": "Add the new digital documents"
+        },
+        "l2_banner": {
+          "cta": "Add document",
+          "description": "At this time, you can only add a few documents, with limited functionality.",
+          "title": "Your digital documents will appear here"
+        },
+        "reactivation": {
+          "confirm": "Get started",
+          "description": "For security reasons, if you switch devices or uninstall the app, you'll need to add your documents to the Wallet again.",
+          "title": "Reactivate your digital documents on IO"
+        },
+        "upgrade": {
+          "action": "Switch to IT-Wallet",
+          "description": "Simple, secure, and all yours. Discover the advanced features and new digital documents you can add!",
+          "title": "New: Switch to the new IT-Wallet"
+        },
+        "upgrade_empty": {
+          "action": "Activate IT-Wallet",
+          "description": "Activate IT-Wallet now to add your driver's license, health insurance card, proof of residence, and other documents coming soon.",
+          "title": "Discover the new digital documents"
+        },
+        "upgrade_from_expired": {
+          "action": "Start",
+          "description": "Continue using your documents on IO and add new ones, with more advanced features.",
+          "title": "Activate IT-Wallet so you don't lose access to your documents"
+        },
+        "upgrade_with_mdl": {
+          "action": "Activate IT-Wallet",
+          "description": "Activate the new IT-Wallet now to use your digital driver's license as a form of identification.",
+          "title": "Show who you are with your device"
+        }
+      }
+    }
+  }
+}

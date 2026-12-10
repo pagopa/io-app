@@ -6,7 +6,8 @@ import i18next, {
   BackendModule,
   PostProcessorModule,
   ReadCallback,
-  ResourceKey
+  ResourceKey,
+  Services
 } from "i18next";
 import { initReactI18next } from "react-i18next";
 
@@ -37,8 +38,9 @@ export type Locales = keyof typeof resources;
 
 export type LocalizedMessageKeys = keyof BackendStatusMessage;
 
-// Keys of the `remote` namespace, used as `remote:<key>`
-export type RemoteTranslationKeys = `remote:${ExtractKeys<typeof itRemote>}`;
+// A key requested from `remote` can fall back to the bundled `index` namespace.
+export type RemoteTranslationKeys =
+  `remote:${Extract<ExtractKeys<typeof itRemote> | TranslationKeys, number | string>}`;
 
 export type TranslationKeys = ExtractKeys<typeof it>;
 
@@ -139,23 +141,48 @@ const mergeValue = (local: unknown, remote: unknown): unknown => {
   return isRecord(local) ? mergeRemoteOverrides(local, remote) : local;
 };
 
+const getRemoteAddition = (
+  value: unknown
+): string | Translations | undefined => {
+  if (typeof value === "string") {
+    return value.length > 0 && !value.includes("{{") && !value.includes("$t(")
+      ? value
+      : undefined;
+  }
+  if (isRecord(value)) {
+    const additions = mergeRemoteOverrides({}, value);
+    return Object.keys(additions).length > 0 ? additions : undefined;
+  }
+  return undefined;
+};
+
 /**
- * Overrides the bundled values with the remote ones, key by key. A remote value
- * is applied only if its key already exists in the bundle and it keeps the same
- * placeholders, so the build never renders keys or values it can't handle. Any
- * other remote content is ignored.
+ * Adds new plain-text keys and overrides bundled strings only when their
+ * placeholders are unchanged. New keys have no bundled placeholder contract.
  */
 export const mergeRemoteOverrides = (
   bundled: Translations,
   remote: unknown
 ): Translations =>
   isRecord(remote)
-    ? Object.fromEntries(
-        Object.entries(bundled).map(([key, local]) => [
+    ? Object.fromEntries([
+        ...Object.entries(bundled).map(([key, local]) => [
           key,
           mergeValue(local, remote[key])
-        ])
-      )
+        ]),
+        ...Object.entries(remote).flatMap(([key, value]) => {
+          if (
+            Object.prototype.hasOwnProperty.call(bundled, key) ||
+            key === "__proto__" ||
+            key === "constructor" ||
+            key === "prototype"
+          ) {
+            return [];
+          }
+          const addition = getRemoteAddition(value);
+          return addition === undefined ? [] : [[key, addition]];
+        })
+      ])
     : bundled;
 
 const getBundledNamespace = (
@@ -180,9 +207,11 @@ export class SmartI18nextBackend implements BackendModule<SmartBackendOptions> {
   static type = "backend" as const;
   options: SmartBackendOptions = DEFAULT_SMART_BACKEND_OPTIONS;
   type = "backend" as const;
+  private store?: Services["resourceStore"];
 
-  init(_: unknown, options?: Partial<SmartBackendOptions>) {
+  init(services?: Services, options?: Partial<SmartBackendOptions>) {
     this.options = { ...DEFAULT_SMART_BACKEND_OPTIONS, ...options };
+    this.store = services?.resourceStore;
   }
 
   read(language: string, namespace: string, callback: ReadCallback) {
@@ -202,6 +231,11 @@ export class SmartI18nextBackend implements BackendModule<SmartBackendOptions> {
       }
       state.settled = true;
       clearTimeout(timeout);
+      // i18next shallow-merges the result; clear stale remote-only keys first.
+      const current = this.store?.data[language];
+      if (current) {
+        current[namespace] = {};
+      }
       callback(null, data);
     };
     const timeout = setTimeout(() => {
@@ -237,15 +271,21 @@ void i18next
     // `it` rather than silently rendering nothing.
     returnEmptyString: false,
     supportedLngs: availableTranslations,
-    initAsync: false,
+    initAsync: true,
     ns: [...namespaces],
     defaultNS: "index",
+    fallbackNS: "index",
     react: {
       useSuspense: true
     },
     // Every namespace is bundled, so init never reaches the backend: the remote
     // copy is loaded only through `loadRemoteLocales`
-    resources,
+    resources: Object.fromEntries(
+      Object.entries(resources).map(([locale, bundles]) => [
+        locale,
+        { ...bundles }
+      ])
+    ),
     partialBundledLanguages: true,
     postProcess: [itwBrandNoBreak.name],
     backend: DEFAULT_SMART_BACKEND_OPTIONS,

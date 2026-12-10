@@ -46,8 +46,34 @@ describe("mergeRemoteOverrides", () => {
       expected: { ...bundledNamespace, nested: { body: "Leggi $t(title)" } }
     },
     {
-      name: "a key missing from the bundle",
+      name: "new keys at the root and inside a bundled object",
       remote: { unknown: "Valore", nested: { unknown: "Valore" } },
+      expected: {
+        ...bundledNamespace,
+        unknown: "Valore",
+        nested: { ...bundledNamespace.nested, unknown: "Valore" }
+      }
+    },
+    {
+      name: "a new nested object containing both valid and invalid values",
+      remote: {
+        messages: {
+          tab: { archive: "Pippo", empty: "", list: ["x"], count: 1 },
+          greeting: "Ciao {{name}}",
+          nesting: "$t(title)",
+          emptyObject: { invalid: null }
+        }
+      },
+      expected: {
+        ...bundledNamespace,
+        messages: { tab: { archive: "Pippo" } }
+      }
+    },
+    {
+      name: "reserved property names",
+      remote: JSON.parse(
+        '{"__proto__":{"title":"Bad"},"nested":{"constructor":"Bad","prototype":"Bad"}}'
+      ),
       expected: bundledNamespace
     },
     {
@@ -129,6 +155,32 @@ describe("SmartI18nextBackend", () => {
     expect(fetchMock).toHaveBeenCalledWith("https://cdn/it/index", {
       signal: expect.any(AbortSignal)
     });
+  });
+
+  it("should fall back to index when a remote-only key is removed on reload", async () => {
+    const i18n = I18n.createInstance();
+    const index = { messages: { tab: { archive: "Archivio" } } };
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({ messages: { tab: { archive: "Pippo" } } })
+    );
+    fetchMock.mockResolvedValueOnce(jsonResponse({}));
+
+    await i18n.use(SmartI18nextBackend).init({
+      lng: "it",
+      fallbackLng: "it",
+      ns: ["index", "remote"],
+      defaultNS: "index",
+      fallbackNS: "index",
+      partialBundledLanguages: true,
+      resources: { it: { index, remote: {} } }
+    });
+
+    await i18n.reloadResources(["it"], ["remote"]);
+    expect(i18n.t("remote:messages.tab.archive")).toBe("Pippo");
+    expect(i18n.t("messages.tab.archive")).toBe("Archivio");
+
+    await i18n.reloadResources(["it"], ["remote"]);
+    expect(i18n.t("remote:messages.tab.archive")).toBe("Archivio");
   });
 
   it.each([

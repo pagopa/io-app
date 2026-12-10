@@ -71,6 +71,6 @@ Each language has two namespaces:
 
 Missing keys fall back to `it`, so its `remote.json` is reloaded from the CDN too.
 
-Use a remote key with the namespace prefix, e.g. `I18n.t("remote:some.key")`. A remote value is applied only if its key already exists in the bundled `remote.json` and it keeps the same placeholders (`{{name}}`, `$t(key)`): new keys always need a release.
+Use a remote key with the namespace prefix, e.g. `I18n.t("remote:some.key")`. Overrides of bundled remote values must keep the same placeholders (`{{name}}`, `$t(key)`). Keys not bundled in `remote.json` can be served by the CDN if their values are non-empty text without placeholders. Use a bundled `index` key as their fallback.
 
-`remote.json` files can't be edited by hand, keys included: add and change their keys on Lokalise. CI rejects any change to them outside the Lokalise `lok_*` PRs, except adding an empty file (`{}`) for a new language.
+You may add a `remote.json` file with initial translations if it doesn't exist on the base branch. After that, only Lokalise `lok_*` PRs may modify or delete it, including adding or removing keys.
