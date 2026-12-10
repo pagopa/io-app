@@ -1,3 +1,14 @@
+## 3.45.0-rc.8 (2026-12-10)
+
+### Refactors
+
+- [[IOCOM-3416](https://pagopa.atlassian.net/browse/IOCOM-3416)] remove fp ts from handleGetServicePreference saga ([#8967](https://github.com/pagopa/io-app/pull/8967))
+- [[IOCOM-3418](https://pagopa.atlassian.net/browse/IOCOM-3418)] remove fp ts from handleServiceDetails saga ([#9001](https://github.com/pagopa/io-app/pull/9001))
+
+### ❤️ Thank You
+
+- Simone Bartolini @s-bartolini
+
 ## 3.45.0-rc.7 (2026-12-09)
 
 ### Features
