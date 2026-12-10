@@ -97,6 +97,44 @@ $ cp .env.local .env
 $ pnpm nx run @io-app/main-app:run-ios (or pnpm nx run @io-app/main-app:dev-run-android)
 ```
 
+## Carta della Cultura (CdC) workshop
+
+Follow the [app setup instructions](../../README.md) to target the local server.
+Start `pnpm nx run @io-app/dev-api-server:start` from the repository root.
+Use one server per group: the scenario is shared by all clients on that server.
+Keep `features.bonus.cdc.enabled` and `services.specialServices.cdc` enabled
+in the mock configuration and `CDC_ENABLED=YES` in the local app build.
+Set the server and simulator to the same time zone
+(e.g. `Europe/Rome`) and date. Sign in once with the mock user.
+
+Change the scenario without restarting either process or clearing the app data:
+
+```sh
+curl -fsS -X PUT http://localhost:3000/mock/cdc/scenario/tomorrow
+curl -i http://localhost:3000/api/cdc-support/v1/status
+```
+
+Replace `tomorrow` in the first command with any row below. For each row,
+open **Portafoglio**, then look up **Carta Della Cultura** in **Servizi**.
+Record the displayed date, card visibility, service button and tap destination.
+Compare them with the agreed design, not just with the HTTP response.
+
+| Scenario | What the mock serves | What to check in IO |
+| --- | --- | --- |
+| `tomorrow` | `200`, one card expiring tomorrow at local noon | Check the date and try both entry points. |
+| `today` | `200`, one card expiring today at local noon | Check the last day of validity, including whether the actions still work. |
+| `yesterday` | `200`, one card with a past expiry | Check whether IO still displays the card and offers access. This is **not** a `404`. |
+| `not-found` | Status `404`, remote flags unchanged | Check the wallet independently of the service button. |
+| `closed` | Status `404`, CdC remote access disabled for current app versions, service still in the catalogue | Switch directly from `tomorrow`, return to IO, then cold-start with the same account. Check for a stale card or service button after metadata refresh. |
+| `default` | Original random card count and future date, original flags | Restore the starting state; restarting the server also resets the scenario. |
+
+Use the server log to check when IO actually fetches `/api/cdc-support/v1/status`
+and `/static_contents/status/backend.json`. After closure the app may skip the
+status request once it has fetched the new flags. Record what you see before
+and after refresh separately. The `closed` combination is a workshop hypothesis,
+not the production shutdown contract. The local FIMS landing page can confirm
+navigation, not the content or availability of the real service.
+
 ## Lollipop
 Server is able to verify lollipop header's signatures on incoming requests, provided a previously valid login that set both public key and public assertion (`GET /login` endpoint).
 

@@ -15,6 +15,7 @@ import * as E from "fp-ts/lib/Either";
 import { pipe } from "fp-ts/lib/function";
 
 import { assetsFolder, staticContentRootPath } from "../config";
+import { isCdcClosed } from "../features/cdc/persistence";
 import { sendServiceId } from "../features/pn/services/dataService";
 import { cgnServiceId } from "../features/services/persistence/services/special/cgn-service";
 import { backendStatus } from "../payloads/backend";
@@ -63,7 +64,27 @@ addHandler(
   servicesMetadataRouter,
   "get",
   addRoutePrefix("/status/backend.json"),
-  (_, res) => res.json(backendStatus)
+  (_, res) => {
+    if (!isCdcClosed()) {
+      res.json(backendStatus);
+      return;
+    }
+    // Keep the service in the catalogue so its detail screen remains testable.
+    const unsupportedVersion = { ios: "999.0.0.0", android: "999.0.0.0" };
+    const { config } = backendStatus;
+    res.json({
+      ...backendStatus,
+      config: {
+        ...config,
+        cdc: { enabled: false },
+        cdcV2: {
+          ...config.cdcV2,
+          min_app_version: unsupportedVersion,
+          walletVisibility: undefined
+        }
+      }
+    } satisfies typeof backendStatus);
+  }
 );
 
 // Metadata related to the app version

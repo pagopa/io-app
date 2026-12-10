@@ -4,14 +4,19 @@ import { Either, left, right } from "fp-ts/lib/Either";
 import { ioDevServerConfig } from "../../../config";
 import { getProblemJson } from "../../../payloads/error";
 import { ExpressFailure } from "../../../utils/expressDTO";
-import { CDC_CURRENT_STATUS } from "../persistence";
+import { getCdcFixture } from "../persistence";
 
 export const getCdcStatus = (): Either<ExpressFailure, CitizenStatus> => {
-  if (ioDevServerConfig.features.bonus.cdc.enabled) {
-    return right(CDC_CURRENT_STATUS);
+  const status = getCdcFixture();
+  if (ioDevServerConfig.features.bonus.cdc.enabled && status) {
+    return right(status);
   }
   return left({
     httpStatusCode: 404,
-    reason: getProblemJson(404, "Not found", "CDC is not enabled")
+    reason: getProblemJson(
+      404,
+      "Not found",
+      status ? "CDC is not enabled" : "No CDC status for this scenario"
+    )
   });
 };
