@@ -72,7 +72,7 @@ type Props = {
   theme?: ColorSchemeName;
 };
 
-export const IODSProvider = ({
+export const IoDsProvider = ({
   children,
   isExperimentalEnabled,
   isNewTypefaceEnabled,

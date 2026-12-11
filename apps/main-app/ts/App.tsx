@@ -1,5 +1,5 @@
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
-import { IODSProvider } from "@io-app/design-system";
+import { IoDsProvider } from "@io-app/design-system";
 import { BottomSheetProvider } from "@swmansion/react-native-bottom-sheet";
 import { JSX } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -27,7 +27,7 @@ const App = (): JSX.Element => (
   <GestureHandlerRootView style={{ flex: 1 }}>
     <KeyboardProvider>
       <SafeAreaProvider>
-        <IODSProvider theme="light">
+        <IoDsProvider theme="light">
           <Provider store={store}>
             <PersistGate loading={undefined} persistor={persistor}>
               <TourProvider>
@@ -52,7 +52,7 @@ const App = (): JSX.Element => (
               </TourProvider>
             </PersistGate>
           </Provider>
-        </IODSProvider>
+        </IoDsProvider>
       </SafeAreaProvider>
     </KeyboardProvider>
   </GestureHandlerRootView>

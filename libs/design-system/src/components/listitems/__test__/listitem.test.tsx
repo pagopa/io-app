@@ -2,7 +2,7 @@ import { isSwitchAccessEnabled } from "@io-app/expo-switch-access";
 import { fireEvent, render, waitFor } from "@testing-library/react-native";
 import { Alert, Image, View } from "react-native";
 
-import { IODSProvider } from "../../../IODSProvider";
+import { IoDsProvider } from "../../../IoDsProvider";
 import { renderWithExperimentalEnabledContextProvider } from "../../../utils/testing";
 import { ListItemAction } from "../ListItemAction";
 import { ListItemInfo } from "../ListItemInfo";
@@ -129,9 +129,9 @@ describe("Test List Item Components", () => {
     jest.mocked(isSwitchAccessEnabled).mockResolvedValueOnce(true);
 
     const { queryByLabelText } = render(
-      <IODSProvider>
+      <IoDsProvider>
         <ListItemInfo accessibilityLabel="Information" value="Value" />
-      </IODSProvider>
+      </IoDsProvider>
     );
 
     await waitFor(() => {
