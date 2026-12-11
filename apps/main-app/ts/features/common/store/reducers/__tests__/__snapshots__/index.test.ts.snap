@@ -194,6 +194,7 @@ exports[`featuresPersistor should match snapshot 1`] = `
     "CGN_ENGAGEMENT_BANNER": true,
     "FSE_ENGAGEMENT_BANNER": true,
     "ITW_DISCOVERY": true,
+    "ITW_UPGRADE_CREDENTIALS": true,
     "IT_WALLET_DISCOVERY": true,
     "LV_EXPIRATION_REMINDER": true,
     "OS_DISMISSION_REMINDER": true,

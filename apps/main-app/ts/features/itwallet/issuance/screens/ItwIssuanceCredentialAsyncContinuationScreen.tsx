@@ -1,6 +1,7 @@
 import I18n from "i18next";
 
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
+import { useCurrentRouteName } from "../../../../navigation/NavigationService";
 import { useIOSelector } from "../../../../store/hooks";
 import { getCredentialStatus } from "../../common/utils/itwCredentialStatusUtils";
 import { CredentialType } from "../../common/utils/itwMocksUtils";
@@ -15,6 +16,7 @@ import { ITW_ROUTES } from "../../navigation/routes";
 export const ItwIssuanceCredentialAsyncContinuationScreen = () => {
   const credentialType = CredentialType.DRIVING_LICENSE;
   const navigation = useItwNavigation();
+  const currentRouteName = useCurrentRouteName();
   const credential = useIOSelector(itwCredentialSelector(credentialType));
 
   const isCredentialValid =
@@ -53,7 +55,10 @@ export const ItwIssuanceCredentialAsyncContinuationScreen = () => {
         label: I18n.t(
           "features.itWallet.issuance.mdlMessageExpired.primaryAction"
         ),
-        onPress: () => navigation.replace(ITW_ROUTES.ONBOARDING)
+        onPress: () =>
+          navigation.replace(ITW_ROUTES.ONBOARDING, {
+            entryPoint: currentRouteName
+          })
       }}
       pictogram="ended"
       secondaryAction={{
