@@ -5,10 +5,15 @@ import { ThirdPartyMessageWithContent } from "@io-app/api-types/generated/defini
 import { ServiceDetails } from "@io-app/api-types/generated/definitions/services/ServiceDetails";
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
 import * as pot from "@pagopa/ts-commons/lib/pot";
-import { testSaga } from "redux-saga-test-plan";
+import { expectSaga, testSaga } from "redux-saga-test-plan";
 import { Effect } from "redux-saga/effects";
 import { call, take } from "typed-redux-saga/macro";
 
+import { applicationChangeState } from "../../../../store/actions/application";
+import { backendStatusLoadSuccess } from "../../../../store/actions/backendStatus";
+import { appReducer } from "../../../../store/reducers";
+import { baseRawBackendStatus } from "../../../../store/reducers/__mock__/backendStatus";
+import * as appVersion from "../../../../utils/appVersion";
 import { getServiceDetails } from "../../../services/common/saga/getServiceDetails";
 import * as analytics from "../../analytics";
 import { trackMessageDataLoadFailure } from "../../analytics";
@@ -23,6 +28,7 @@ import {
 import { isLoadingOrUpdatingInbox } from "../../store/reducers/allPaginated";
 import { messageDetailsByIdSelector } from "../../store/reducers/detailsById";
 import { MessageGetStatusFailurePhaseType } from "../../store/reducers/messageGetStatus";
+import { messageRequiresAppUpdateSelector } from "../../store/reducers/messagePrecondition";
 import { getPaginatedMessageById } from "../../store/reducers/paginatedById";
 import { thirdPartyFromIdSelector } from "../../store/reducers/thirdPartyById";
 import { UIMessage, UIMessageDetails } from "../../types";
@@ -869,7 +875,11 @@ describe("loadMessageData", () => {
     const serviceDetails = {
       id: serviceId
     } as ServiceDetails;
-    const paginatedMessage = { id: messageId, serviceId } as UIMessage;
+    const paginatedMessage = {
+      id: messageId,
+      serviceId,
+      category: { tag: "GENERIC" }
+    } as UIMessage;
     testSaga(testable!.loadMessageData, {
       messageId,
       fromPushNotification: false
@@ -883,6 +893,8 @@ describe("loadMessageData", () => {
       .next(false)
       .call(testable!.getPaginatedMessage, messageId)
       .next(paginatedMessage)
+      .select(messageRequiresAppUpdateSelector, paginatedMessage.category.tag)
+      .next(false)
       .call(getServiceDetails, serviceId)
       .next(serviceDetails)
       .call(testable!.getMessageDetails, messageId)
@@ -916,6 +928,8 @@ describe("loadMessageData", () => {
       .next(false)
       .call(testable!.getPaginatedMessage, messageId)
       .next(paginatedMessage)
+      .select(messageRequiresAppUpdateSelector, paginatedMessage.category.tag)
+      .next(false)
       .call(getServiceDetails, serviceId)
       .next(serviceDetails)
       .call(testable!.getMessageDetails, messageId)
@@ -950,6 +964,8 @@ describe("loadMessageData", () => {
       .next(false)
       .call(testable!.getPaginatedMessage, messageId)
       .next(paginatedMessage)
+      .select(messageRequiresAppUpdateSelector, paginatedMessage.category.tag)
+      .next(false)
       .call(getServiceDetails, serviceId)
       .next(serviceDetails)
       .call(testable!.getMessageDetails, messageId)
@@ -985,6 +1001,8 @@ describe("loadMessageData", () => {
       .next(false)
       .call(testable!.getPaginatedMessage, messageId)
       .next(paginatedMessage)
+      .select(messageRequiresAppUpdateSelector, paginatedMessage.category.tag)
+      .next(false)
       .call(getServiceDetails, serviceId)
       .next(serviceDetails)
       .call(testable!.getMessageDetails, messageId)
@@ -1029,6 +1047,8 @@ describe("loadMessageData", () => {
       .next(false)
       .call(testable!.getPaginatedMessage, messageId)
       .next(paginatedMessage)
+      .select(messageRequiresAppUpdateSelector, paginatedMessage.category.tag)
+      .next(false)
       .call(getServiceDetails, serviceId)
       .next(serviceDetails)
       .call(testable!.getMessageDetails, messageId)
@@ -1073,6 +1093,8 @@ describe("loadMessageData", () => {
       .next(false)
       .call(testable!.getPaginatedMessage, messageId)
       .next(paginatedMessage)
+      .select(messageRequiresAppUpdateSelector, paginatedMessage.category.tag)
+      .next(false)
       .call(getServiceDetails, serviceId)
       .next(serviceDetails)
       .call(testable!.getMessageDetails, messageId)
@@ -1111,6 +1133,8 @@ describe("loadMessageData", () => {
       .next(false)
       .call(testable!.getPaginatedMessage, messageId)
       .next(paginatedMessage)
+      .select(messageRequiresAppUpdateSelector, paginatedMessage.category.tag)
+      .next(false)
       .call(getServiceDetails, serviceId)
       .next(serviceDetails)
       .call(testable!.getMessageDetails, messageId)
@@ -1162,6 +1186,8 @@ describe("loadMessageData", () => {
       .next(false)
       .call(testable!.getPaginatedMessage, messageId)
       .next(paginatedMessage)
+      .select(messageRequiresAppUpdateSelector, paginatedMessage.category.tag)
+      .next(false)
       .call(getServiceDetails, serviceId)
       .next(serviceDetails)
       .call(testable!.getMessageDetails, messageId)
@@ -1211,6 +1237,8 @@ describe("loadMessageData", () => {
       .next(false)
       .call(testable!.getPaginatedMessage, messageId)
       .next(paginatedMessage)
+      .select(messageRequiresAppUpdateSelector, paginatedMessage.category.tag)
+      .next(false)
       .call(getServiceDetails, serviceId)
       .next(serviceDetails)
       .call(testable!.getMessageDetails, messageId)
@@ -1237,7 +1265,8 @@ describe("commonFailureHandling", () => {
       "messageDetails",
       "preconditions",
       "thirdPartyMessageDetails",
-      "readStatusUpdate"
+      "readStatusUpdate",
+      "updateRequired"
     ] as ReadonlyArray<MessageGetStatusFailurePhaseType>
   ).forEach(phase =>
     [false, true].forEach(startedFromPushNotification =>
@@ -1410,6 +1439,79 @@ describe("computeHasFIMSCTA", () => {
     );
 
     expect(hasFIMSCTA).toBe(false);
+  });
+});
+
+describe("message details minimum app version", () => {
+  const message: UIMessage = {
+    id: "01HGP8EMP365Y7ANBNK8AJ87WD",
+    category: { tag: "GENERIC" } as UIMessage["category"],
+    createdAt: new Date("2026-01-01"),
+    hasPrecondition: false,
+    isArchived: false,
+    isRead: false,
+    organizationFiscalCode: "00000000000",
+    organizationName: "Organization",
+    serviceId: "01J5WS3X839BXX6R1CMM51AB8R" as ServiceId,
+    serviceName: "Service",
+    title: "Message"
+  };
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  test.each([
+    {
+      name: "blocks a push tap without scheduling an update prompt",
+      fromPushNotification: true,
+      expectedPrecondition: { state: "idle" }
+    },
+    {
+      name: "schedules an update prompt when an in-app open reaches the router",
+      fromPushNotification: false,
+      expectedPrecondition: {
+        state: "scheduled",
+        messageId: message.id,
+        categoryTag: message.category.tag
+      }
+    }
+  ])("$name", async ({ fromPushNotification, expectedPrecondition }) => {
+    jest.spyOn(appVersion, "getAppVersion").mockReturnValue("1.0.0.0");
+    const configuredState = appReducer(
+      appReducer(undefined, applicationChangeState("active")),
+      backendStatusLoadSuccess({
+        ...baseRawBackendStatus,
+        config: {
+          ...baseRawBackendStatus.config,
+          messageDetails: {
+            min_app_version: { ios: "2.0.0.0", android: "2.0.0.0" }
+          }
+        }
+      })
+    );
+    const state = appReducer(configuredState, loadMessageById.success(message));
+
+    const { storeState } = await expectSaga(
+      handleLoadMessageData,
+      getMessageDataAction.request({
+        messageId: message.id,
+        fromPushNotification
+      })
+    )
+      .withReducer(appReducer, state)
+      .put(
+        getMessageDataAction.failure({
+          blockedFromPushNotificationOpt: true,
+          phase: "updateRequired"
+        })
+      )
+      .not.call.fn(getServiceDetails)
+      .run();
+
+    expect(storeState.entities.messages.precondition).toEqual(
+      expectedPrecondition
+    );
   });
 });
 

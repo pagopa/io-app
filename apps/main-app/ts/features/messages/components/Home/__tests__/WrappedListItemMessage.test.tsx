@@ -1,13 +1,16 @@
 import { MessageCategory } from "@io-app/api-types/generated/definitions/communication/MessageCategory";
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import { fireEvent } from "@testing-library/react-native";
+import { act, fireEvent } from "@testing-library/react-native";
 import { AccessibilityInfo } from "react-native";
 import { createStore } from "redux";
 
 import { applicationChangeState } from "../../../../../store/actions/application";
+import { backendStatusLoadSuccess } from "../../../../../store/actions/backendStatus";
 import { appReducer } from "../../../../../store/reducers";
+import { baseRawBackendStatus } from "../../../../../store/reducers/__mock__/backendStatus";
 import { PaidReason } from "../../../../../store/reducers/entities/payments";
 import { GlobalState } from "../../../../../store/reducers/types";
+import * as appVersion from "../../../../../utils/appVersion";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
 import { MESSAGES_ROUTES } from "../../../navigation/routes";
 import { toggleScheduledMessageArchivingAction } from "../../../store/actions/archiving";
@@ -101,25 +104,21 @@ describe("WrappedListItemMessage", () => {
       )
     )
   );
-  it("should trigger navigation to Message Routing when the component is pressed and the message has no preconditions", () => {
-    const message = generateMessage(
-      { tag: "GENERIC" } as MessageCategory,
-      false,
-      true
-    );
+  it("opens the message router when there is no minimum version or disclaimer", () => {
+    const message = {
+      ...generateMessage({ tag: "GENERIC" } as MessageCategory, false, true),
+      id: "01J1PVGMXAZ2SGCQ4H3341MARC"
+    };
     const component = renderComponent(0, message, false, "INBOX");
-    const pressable = component.getByTestId("wrapped_message_list_item_0");
-    expect(pressable).toBeDefined();
-    fireEvent.press(pressable);
-    expect(mockNavigate.mock.calls.length).toBe(1);
-    expect(mockNavigate.mock.calls[0][1]).toStrictEqual({
-      screen: MESSAGES_ROUTES.MESSAGE_ROUTER,
-      params: {
-        messageId: message.id,
-        fromNotification: false
+    fireEvent.press(component.getByTestId("wrapped_message_list_item_0"));
+    expect(mockNavigate).toHaveBeenCalledWith(
+      MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
+      {
+        screen: MESSAGES_ROUTES.MESSAGE_ROUTER,
+        params: { messageId: message.id, fromNotification: false }
       }
-    });
-    expect(mockDispatch.mock.calls.length).toBe(0);
+    );
+    expect(mockDispatch).not.toHaveBeenCalled();
   });
   it("should dispatch 'scheduledPreconditionStatusAction' when the message has preconditions", () => {
     const message = generateMessage(
@@ -134,6 +133,36 @@ describe("WrappedListItemMessage", () => {
     expect(mockNavigate.mock.calls.length).toBe(0);
     expect(mockDispatch.mock.calls.length).toBe(1);
     expect(mockDispatch.mock.calls[0][0]).toStrictEqual(
+      scheduledPreconditionStatusAction(
+        toScheduledPayload(message.id, message.category.tag)
+      )
+    );
+  });
+  it("schedules the update prompt for an inbox tap below the configured minimum", () => {
+    jest.spyOn(appVersion, "getAppVersion").mockReturnValue("1.0.0.0");
+    const message = {
+      ...generateMessage({ tag: "GENERIC" } as MessageCategory, false, true),
+      id: "01J1PVGMXAZ2SGCQ4H3341MARC"
+    };
+    const component = renderComponent(0, message, false, "INBOX");
+    act(() => {
+      component.store.dispatch(
+        backendStatusLoadSuccess({
+          ...baseRawBackendStatus,
+          config: {
+            ...baseRawBackendStatus.config,
+            messageDetails: {
+              min_app_version: { ios: "2.0.0.0", android: "2.0.0.0" }
+            }
+          }
+        })
+      );
+    });
+
+    fireEvent.press(component.getByTestId("wrapped_message_list_item_0"));
+
+    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(mockDispatch).toHaveBeenCalledWith(
       scheduledPreconditionStatusAction(
         toScheduledPayload(message.id, message.category.tag)
       )
@@ -284,7 +313,7 @@ const renderComponent = (
     }
   } as GlobalState;
   const store = createStore(appReducer, stateWithPayment as any);
-  return renderScreenWithNavigationStoreContext(
+  const component = renderScreenWithNavigationStoreContext(
     () => (
       <WrappedListItemMessage index={index} message={message} source={source} />
     ),
@@ -292,4 +321,5 @@ const renderComponent = (
     {},
     store
   );
+  return { ...component, store };
 };

@@ -503,6 +503,12 @@ export const backendStatus: BackendStatus = {
     min_supported_os: {
       ios: "15.1",
       android: "26"
+    },
+    messageDetails: {
+      min_app_version: {
+        ios: "0.0.0.0",
+        android: "0.0.0.0"
+      }
     }
   },
   sections: {

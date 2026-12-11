@@ -28,9 +28,14 @@ import {
   RequestGetMessageDataActionType,
   upsertMessageStatusAttributes
 } from "../store/actions";
+import {
+  scheduledPreconditionStatusAction,
+  toScheduledPayload
+} from "../store/actions/preconditions";
 import { isLoadingOrUpdatingInbox } from "../store/reducers/allPaginated";
 import { messageDetailsByIdSelector } from "../store/reducers/detailsById";
 import { MessageGetStatusFailurePhaseType } from "../store/reducers/messageGetStatus";
+import { messageRequiresAppUpdateSelector } from "../store/reducers/messagePrecondition";
 import { getPaginatedMessageById } from "../store/reducers/paginatedById";
 import { thirdPartyFromIdSelector } from "../store/reducers/thirdPartyById";
 import { UIMessage, UIMessageDetails } from "../types";
@@ -241,6 +246,28 @@ function* loadMessageData({
       "paginatedMessage",
       fromPushNotification
     );
+    return;
+  }
+
+  const requiresAppUpdate = yield* select(
+    messageRequiresAppUpdateSelector,
+    paginatedMessage.category.tag
+  );
+  if (requiresAppUpdate) {
+    yield* call(
+      commonFailureHandling,
+      "updateRequired",
+      fromPushNotification,
+      true
+    );
+    // Like SEND preconditions, push opens return to Messages Home without a prompt.
+    if (!fromPushNotification) {
+      yield* put(
+        scheduledPreconditionStatusAction(
+          toScheduledPayload(messageId, paginatedMessage.category.tag)
+        )
+      );
+    }
     return;
   }
 

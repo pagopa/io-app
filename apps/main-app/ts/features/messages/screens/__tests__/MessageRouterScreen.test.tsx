@@ -17,14 +17,14 @@ import {
 import { MessageRouterScreen } from "../MessageRouterScreen";
 
 const mockReplace = jest.fn();
-const mockNavigate = jest.fn();
+const mockPopTo = jest.fn();
 const mockGoBack = jest.fn();
 
 jest.mock("../../components/MessageRouter/MessageRouterScreenErrorComponent");
 jest.mock("../../../../navigation/params/AppParamsList", () => ({
   useIONavigation: () => ({
     replace: mockReplace,
-    navigate: mockNavigate,
+    popTo: mockPopTo,
     goBack: mockGoBack
   })
 }));
@@ -57,7 +57,7 @@ describe("MessageRouterScreen", () => {
     const loadingComponent = getByTestId("routerScreen-loading");
     expect(loadingComponent).toBeTruthy();
     expect(mockReplace).not.toHaveBeenCalled();
-    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(mockPopTo).not.toHaveBeenCalled();
     expect(toJSON()).toMatchSnapshot();
   });
 
@@ -166,20 +166,24 @@ describe("MessageRouterScreen", () => {
       });
     });
   });
-  it("navigates to messages home on second render when shouldNavigateBackAfterPushNotificationInteraction is truthy", () => {
-    const { store } = renderScreen(MESSAGE_ID, true, "idle");
-    act(() => {
-      store.dispatch(
-        getMessageDataAction.failure({
-          blockedFromPushNotificationOpt: true,
-          phase: "preconditions"
-        })
-      );
-    });
-    expect(mockNavigate).toHaveBeenCalledWith(ROUTES.MAIN, {
-      screen: MESSAGES_ROUTES.MESSAGES_HOME
-    });
-  });
+  it.each([{ phase: "preconditions" }, { phase: "updateRequired" }] as const)(
+    "clears the blocked state and pops to Messages for a $phase notification failure",
+    ({ phase }) => {
+      const { mockedDispatch, store } = renderScreen(MESSAGE_ID, true, "idle");
+      act(() => {
+        store.dispatch(
+          getMessageDataAction.failure({
+            blockedFromPushNotificationOpt: true,
+            phase
+          })
+        );
+      });
+      expect(mockedDispatch).toHaveBeenCalledWith(resetGetMessageDataAction());
+      expect(mockPopTo).toHaveBeenCalledWith(ROUTES.MAIN, {
+        screen: MESSAGES_ROUTES.MESSAGES_HOME
+      });
+    }
+  );
 
   it("does nothing on second render when both messageSuccessDataOrUndefined and shouldNavigateBackAfterPushNotificationInteraction are falsy", () => {
     // Start with success data so that resetting it triggers a re-render
@@ -190,7 +194,7 @@ describe("MessageRouterScreen", () => {
       store.dispatch(resetGetMessageDataAction());
     });
     expect(mockReplace).not.toHaveBeenCalled();
-    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(mockPopTo).not.toHaveBeenCalled();
   });
 
   it("dispatches cancel action and navigates back when cancel is triggered", () => {

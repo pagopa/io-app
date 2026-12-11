@@ -20,6 +20,7 @@ import {
   updateRequiredPreconditionStatusAction
 } from "../../store/actions/preconditions";
 import {
+  messageRequiresAppUpdateSelector,
   preconditionsCategoryTagSelector,
   preconditionsRequireAppUpdateSelector,
   shouldPresentPreconditionsBottomSheetSelector
@@ -72,7 +73,12 @@ export const Preconditions = () => {
     if (shouldPresentBottomSheet) {
       const state = store.getState();
       const categoryTag = preconditionsCategoryTagSelector(state);
-      if (categoryTag) {
+      // The message details update request is not a disclaimer, so
+      // it should not be tracked as such
+      if (
+        categoryTag &&
+        !messageRequiresAppUpdateSelector(state, categoryTag)
+      ) {
         trackDisclaimerOpened(categoryTag);
       }
       // Preconditions shown while searching messages should dismiss the keyboard

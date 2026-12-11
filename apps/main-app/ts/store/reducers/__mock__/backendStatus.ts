@@ -298,6 +298,12 @@ export const baseRawBackendStatus: BackendStatus = {
       frontend_url: "",
       optInServiceId: ""
     },
+    messageDetails: {
+      min_app_version: {
+        android: "0.0.0.0",
+        ios: "0.0.0.0"
+      }
+    },
     payments: {},
     tos: {
       tos_url: "https://www.example.com",
@@ -405,6 +411,12 @@ export const baseBackendConfig: Config = {
     },
     frontend_url: "",
     optInServiceId: ""
+  },
+  messageDetails: {
+    min_app_version: {
+      android: "0.0.0.0",
+      ios: "0.0.0.0"
+    }
   },
   payments: {},
   absolutePortalLinks: {

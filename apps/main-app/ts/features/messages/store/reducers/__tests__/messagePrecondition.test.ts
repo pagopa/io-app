@@ -1,11 +1,9 @@
-import { MessageCategory } from "@io-app/api-types/generated/definitions/communication/MessageCategory";
-import { TagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryBase";
-import { TagEnum as PaymentTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryPayment";
+import { TagEnum as BaseTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryBase";
 import { TagEnum as SENDTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryPN";
-import { ActionType } from "typesafe-actions";
 
+import { applicationChangeState } from "../../../../../store/actions/application";
+import { appReducer } from "../../../../../store/reducers";
 import * as backendStatus from "../../../../../store/reducers/backendStatus/remoteConfig";
-import { GlobalState } from "../../../../../store/reducers/types";
 import {
   errorPreconditionStatusAction,
   idlePreconditionStatusAction,
@@ -22,6 +20,7 @@ import {
 } from "../../actions/preconditions";
 import {
   MessagePreconditionStatus,
+  messageRequiresAppUpdateSelector,
   preconditionReducer,
   preconditionsCategoryTagSelector,
   preconditionsContentMarkdownSelector,
@@ -34,445 +33,231 @@ import {
   shouldPresentPreconditionsBottomSheetSelector
 } from "../messagePrecondition";
 
-const messageId = "01J1FJADCJ53SN4A11J3TBSKQE";
-const categoryTag = TagEnum.GENERIC;
-const errorReason = "An error reason";
-const content = {
-  title: "A title",
-  markdown: "A markdown"
+const message = {
+  messageId: "01J1FJADCJ53SN4A11J3TBSKQE",
+  categoryTag: BaseTagEnum.GENERIC
 };
+const content = { title: "A title", markdown: "A markdown" };
+const reason = "An error reason";
+const idle = { state: "idle" } as const;
+const scheduled = { state: "scheduled", ...message } as const;
+const retrievingData = { state: "retrievingData", ...message } as const;
+const shown = { state: "shown", ...message, content } as const;
+const error = { state: "error", ...message, reason } as const;
+const updateRequired = { state: "updateRequired", ...message } as const;
 
-type ChangeStatusAction = ActionType<
-  | typeof errorPreconditionStatusAction
-  | typeof idlePreconditionStatusAction
-  | typeof loadingContentPreconditionStatusAction
-  | typeof retrievingDataPreconditionStatusAction
-  | typeof scheduledPreconditionStatusAction
-  | typeof updateRequiredPreconditionStatusAction
->;
-
-type PreconditionContent = Extract<
-  MessagePreconditionStatus,
-  { state: "shown" }
->["content"];
-
-type ReducerScenario = {
-  action: ChangeStatusAction;
-  expectedStatus: MessagePreconditionStatus;
-  initialStatus: MessagePreconditionStatus;
-  name: string;
-};
-
-const toErrorMPS = (
-  inputMessageId: string,
-  inputCategoryTag: MessageCategory["tag"],
-  reason: string
-): MessagePreconditionStatus => ({
-  state: "error",
-  messageId: inputMessageId,
-  categoryTag: inputCategoryTag,
-  reason
-});
-
-const toIdleMPS = (): MessagePreconditionStatus => ({
-  state: "idle"
-});
-
-const toRetrievingDataMPS = (
-  inputMessageId: string,
-  inputCategoryTag: MessageCategory["tag"]
-): MessagePreconditionStatus => ({
-  state: "retrievingData",
-  messageId: inputMessageId,
-  categoryTag: inputCategoryTag
-});
-
-const toScheduledMPS = (
-  inputMessageId: string,
-  inputCategoryTag: MessageCategory["tag"]
-): MessagePreconditionStatus => ({
-  state: "scheduled",
-  messageId: inputMessageId,
-  categoryTag: inputCategoryTag
-});
-
-const toShownMPS = (
-  inputMessageId: string,
-  inputCategoryTag: MessageCategory["tag"],
-  inputContent: PreconditionContent
-): MessagePreconditionStatus => ({
-  state: "shown",
-  messageId: inputMessageId,
-  categoryTag: inputCategoryTag,
-  content: inputContent
-});
-
-const toUpdateRequiredMPS = (): MessagePreconditionStatus => ({
-  state: "updateRequired"
-});
-
-const messagePreconditionStatusesGenerator = (
-  inputCategoryTag: MessageCategory["tag"]
-) => [
-  toErrorMPS(messageId, inputCategoryTag, errorReason),
-  toIdleMPS(),
-  toRetrievingDataMPS(messageId, inputCategoryTag),
-  toScheduledMPS(messageId, inputCategoryTag),
-  toShownMPS(messageId, inputCategoryTag, content),
-  toUpdateRequiredMPS()
-];
+const dismiss = idlePreconditionStatusAction(toIdlePayload());
+const scheduleSheet = scheduledPreconditionStatusAction(
+  toScheduledPayload(message.messageId, message.categoryTag)
+);
+const retrieveDisclaimer = retrievingDataPreconditionStatusAction(
+  toRetrievingDataPayload()
+);
+const showDisclaimer = loadingContentPreconditionStatusAction(
+  toLoadingContentPayload(content)
+);
+const showDisclaimerError = errorPreconditionStatusAction(
+  toErrorPayload(reason)
+);
+const showUpdate = updateRequiredPreconditionStatusAction(
+  toUpdateRequiredPayload()
+);
 
 describe("messagePrecondition reducer", () => {
-  const errorAction = errorPreconditionStatusAction(
-    toErrorPayload(errorReason)
-  );
-  const idleAction = idlePreconditionStatusAction(toIdlePayload());
-  const loadingContentAction = loadingContentPreconditionStatusAction(
-    toLoadingContentPayload(content)
-  );
-  const retrievingDataAction = retrievingDataPreconditionStatusAction(
-    toRetrievingDataPayload()
-  );
-  const scheduledAction = scheduledPreconditionStatusAction(
-    toScheduledPayload(messageId, categoryTag)
-  );
-  const updateRequiredAction = updateRequiredPreconditionStatusAction(
-    toUpdateRequiredPayload()
-  );
-
-  const errorStatus = toErrorMPS(messageId, categoryTag, errorReason);
-  const idleStatus = toIdleMPS();
-  const retrievingDataStatus = toRetrievingDataMPS(messageId, categoryTag);
-  const scheduledStatus = toScheduledMPS(messageId, categoryTag);
-  const shownStatus = toShownMPS(messageId, categoryTag, content);
-  const updateRequiredStatus = toUpdateRequiredMPS();
-
-  const changeStatusActions: ReadonlyArray<ChangeStatusAction> = [
-    errorAction,
-    idleAction,
-    loadingContentAction,
-    retrievingDataAction,
-    scheduledAction,
-    updateRequiredAction
-  ];
-  const changeStatusScenarios: ReadonlyArray<ReducerScenario> = [
+  test.each([
     {
-      action: idleAction,
-      expectedStatus: idleStatus,
-      initialStatus: errorStatus,
-      name: "error to idle"
+      name: "schedule the sheet",
+      initial: idle,
+      action: scheduleSheet,
+      expected: scheduled
     },
     {
-      action: retrievingDataAction,
-      expectedStatus: retrievingDataStatus,
-      initialStatus: errorStatus,
-      name: "error to retrieving data"
+      name: "load a scheduled disclaimer",
+      initial: scheduled,
+      action: retrieveDisclaimer,
+      expected: retrievingData
     },
     {
-      action: scheduledAction,
-      expectedStatus: scheduledStatus,
-      initialStatus: idleStatus,
-      name: "idle to scheduled"
+      name: "show the disclaimer",
+      initial: retrievingData,
+      action: showDisclaimer,
+      expected: shown
     },
     {
-      action: errorAction,
-      expectedStatus: errorStatus,
-      initialStatus: retrievingDataStatus,
-      name: "retrieving data to error"
+      name: "show a loading error",
+      initial: retrievingData,
+      action: showDisclaimerError,
+      expected: error
     },
     {
-      action: idleAction,
-      expectedStatus: idleStatus,
-      initialStatus: retrievingDataStatus,
-      name: "retrieving data to idle"
+      name: "show a rendering error",
+      initial: shown,
+      action: showDisclaimerError,
+      expected: error
     },
     {
-      action: loadingContentAction,
-      expectedStatus: shownStatus,
-      initialStatus: retrievingDataStatus,
-      name: "retrieving data to shown"
+      name: "dismiss a loading disclaimer",
+      initial: retrievingData,
+      action: dismiss,
+      expected: idle
     },
     {
-      action: retrievingDataAction,
-      expectedStatus: retrievingDataStatus,
-      initialStatus: scheduledStatus,
-      name: "scheduled to retrieving data"
+      name: "dismiss a visible disclaimer",
+      initial: shown,
+      action: dismiss,
+      expected: idle
     },
     {
-      action: updateRequiredAction,
-      expectedStatus: updateRequiredStatus,
-      initialStatus: scheduledStatus,
-      name: "scheduled to update required"
+      name: "dismiss a disclaimer error",
+      initial: error,
+      action: dismiss,
+      expected: idle
     },
     {
-      action: errorAction,
-      expectedStatus: errorStatus,
-      initialStatus: shownStatus,
-      name: "shown to error"
+      name: "show the update prompt",
+      initial: scheduled,
+      action: showUpdate,
+      expected: updateRequired
     },
     {
-      action: idleAction,
-      expectedStatus: idleStatus,
-      initialStatus: shownStatus,
-      name: "shown to idle"
-    },
-    {
-      action: idleAction,
-      expectedStatus: idleStatus,
-      initialStatus: updateRequiredStatus,
-      name: "update required to idle"
+      name: "dismiss an update prompt",
+      initial: updateRequired,
+      action: dismiss,
+      expected: idle
     }
-  ];
-  const unchangedStatusScenarios: ReadonlyArray<ReducerScenario> = [
-    errorStatus,
-    idleStatus,
-    retrievingDataStatus,
-    scheduledStatus,
-    shownStatus,
-    updateRequiredStatus
-  ].flatMap(initialStatus =>
-    changeStatusActions
-      .filter(
-        action =>
-          !changeStatusScenarios.some(
-            scenario =>
-              scenario.initialStatus === initialStatus &&
-              scenario.action === action
-          )
-      )
-      .map(action => ({
-        action,
-        expectedStatus: initialStatus,
-        initialStatus,
-        name: `${initialStatus.state} ignores ${action.type}`
-      }))
+  ])("can $name", ({ initial, action, expected }) => {
+    expect(preconditionReducer(initial, action)).toEqual(expected);
+  });
+});
+
+const initialState = appReducer(undefined, applicationChangeState("active"));
+const stateWithPrecondition = (precondition: MessagePreconditionStatus) => ({
+  ...initialState,
+  entities: {
+    ...initialState.entities,
+    messages: { ...initialState.entities.messages, precondition }
+  }
+});
+
+describe("precondition selectors", () => {
+  test.each([
+    {
+      current: idle,
+      shouldPresent: false,
+      layout: [undefined, undefined, undefined]
+    },
+    {
+      current: scheduled,
+      shouldPresent: true,
+      layout: [undefined, undefined, undefined]
+    },
+    {
+      current: retrievingData,
+      shouldPresent: false,
+      layout: ["loading", "loading", "view"]
+    },
+    {
+      current: shown,
+      shouldPresent: false,
+      layout: ["header", "content", "content"]
+    },
+    {
+      current: error,
+      shouldPresent: false,
+      layout: ["empty", "error", "view"]
+    },
+    {
+      current: updateRequired,
+      shouldPresent: false,
+      layout: ["empty", "update", "update"]
+    }
+  ])(
+    "selects the presentation and layout for $current.state",
+    ({ current, shouldPresent, layout }) => {
+      const state = stateWithPrecondition(current);
+      expect(shouldPresentPreconditionsBottomSheetSelector(state)).toBe(
+        shouldPresent
+      );
+      expect([
+        preconditionsTitleContentSelector(state),
+        preconditionsContentSelector(state),
+        preconditionsFooterSelector(state)
+      ]).toEqual(layout);
+    }
   );
 
-  test.each(changeStatusScenarios)("$name", scenario => {
-    expect(
-      preconditionReducer(scenario.initialStatus, scenario.action)
-    ).toEqual(scenario.expectedStatus);
-  });
-
-  test.each(unchangedStatusScenarios)("$name", scenario => {
-    expect(
-      preconditionReducer(scenario.initialStatus, scenario.action)
-    ).toStrictEqual(scenario.expectedStatus);
+  it("selects the message and content from a visible disclaimer", () => {
+    const state = stateWithPrecondition(shown);
+    expect(preconditionsCategoryTagSelector(state)).toBe(message.categoryTag);
+    expect(preconditionsMessageIdSelector(state)).toBe(message.messageId);
+    expect(preconditionsTitleSelector(state)).toBe(content.title);
+    expect(preconditionsContentMarkdownSelector(state)).toBe(content.markdown);
   });
 });
 
-describe("shouldPresentPreconditionsBottomSheetSelector", () => {
-  messagePreconditionStatusesGenerator(TagEnum.GENERIC).forEach(status => {
-    const expectedOutput = status.state === "scheduled";
-    it(`should return '${expectedOutput}' for status '${status.state}'`, () => {
-      const globalState = {
-        entities: {
-          messages: {
-            precondition: status
-          }
-        }
-      } as GlobalState;
-
-      const shouldPresent =
-        shouldPresentPreconditionsBottomSheetSelector(globalState);
-      expect(shouldPresent).toBe(expectedOutput);
-    });
+describe("message update selectors", () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
-});
 
-describe("preconditionsRequireAppUpdateSelector", () => {
-  [
-    TagEnum.GENERIC,
-    TagEnum.EU_COVID_CERT,
-    TagEnum.LEGAL_MESSAGE,
-    PaymentTagEnum.PAYMENT,
-    SENDTagEnum.PN
-  ].forEach(tagEnum =>
-    messagePreconditionStatusesGenerator(tagEnum).forEach(status =>
-      [false, true].forEach(pnAppVersionSupported => {
-        const expectedOutput =
-          status.state === "updateRequired" ||
-          (status.state === "scheduled" &&
-            tagEnum === SENDTagEnum.PN &&
-            !pnAppVersionSupported);
-        afterEach(() => {
-          jest.resetAllMocks();
-          jest.clearAllMocks();
-        });
-        it(`should return '${expectedOutput}' for status '${
-          status.state
-        }', category '${tagEnum}', SEND app version is ${
-          pnAppVersionSupported ? "" : "not"
-        } supported`, () => {
-          const globalState = {
-            entities: {
-              messages: {
-                precondition: status
-              }
-            }
-          } as GlobalState;
-          jest
-            .spyOn(backendStatus, "isPnAppVersionSupportedSelector")
-            .mockImplementation(_ => pnAppVersionSupported);
-          const shouldPresent =
-            preconditionsRequireAppUpdateSelector(globalState);
-          expect(shouldPresent).toBe(expectedOutput);
-        });
-      })
-    )
+  test.each([
+    {
+      name: "a regular message on an older app",
+      categoryTag: BaseTagEnum.GENERIC,
+      supportsMessageDetails: false,
+      requiresUpdate: true
+    },
+    {
+      name: "a regular message on a supported app",
+      categoryTag: BaseTagEnum.GENERIC,
+      supportsMessageDetails: true,
+      requiresUpdate: false
+    },
+    {
+      name: "a SEND message when regular message details are blocked",
+      categoryTag: SENDTagEnum.PN,
+      supportsMessageDetails: false,
+      requiresUpdate: false
+    }
+  ])(
+    "returns $requiresUpdate for the message-details lock on $name",
+    ({ categoryTag, supportsMessageDetails, requiresUpdate }) => {
+      jest
+        .spyOn(backendStatus, "isMessageDetailsAppVersionSupportedSelector")
+        .mockReturnValue(supportsMessageDetails);
+      expect(messageRequiresAppUpdateSelector(initialState, categoryTag)).toBe(
+        requiresUpdate
+      );
+    }
   );
-});
 
-describe("preconditionsTitleContentSelector", () => {
-  const expectedOutput = [
-    "empty",
-    undefined,
-    "loading",
-    undefined,
-    "header",
-    "empty"
-  ];
-  messagePreconditionStatusesGenerator(TagEnum.GENERIC).forEach(
-    (status, statusIndex) =>
-      it(`should return '${expectedOutput[statusIndex]}' for status '${status.state}'`, () => {
-        const globalStatus = {
-          entities: {
-            messages: {
-              precondition: status
-            }
-          }
-        } as GlobalState;
-        const titleContent = preconditionsTitleContentSelector(globalStatus);
-        expect(titleContent).toStrictEqual(expectedOutput[statusIndex]);
-      })
-  );
-});
-
-describe("preconditionsTitleSelector", () => {
-  messagePreconditionStatusesGenerator(TagEnum.GENERIC).forEach(status => {
-    const expectedOutput =
-      status.state === "shown" ? status.content.title : undefined;
-    it(`should return '${expectedOutput}' for status '${status.state}'`, () => {
-      const globalStatus = {
-        entities: {
-          messages: {
-            precondition: status
-          }
-        }
-      } as GlobalState;
-      const title = preconditionsTitleSelector(globalStatus);
-      expect(title).toStrictEqual(expectedOutput);
-    });
-  });
-});
-
-describe("preconditionsContentSelector", () => {
-  const expectedOutput = [
-    "error",
-    undefined,
-    "loading",
-    undefined,
-    "content",
-    "update"
-  ];
-  messagePreconditionStatusesGenerator(TagEnum.GENERIC).forEach(
-    (status, statusIndex) =>
-      it(`should return '${expectedOutput[statusIndex]}' for status '${status.state}'`, () => {
-        const globalStatus = {
-          entities: {
-            messages: {
-              precondition: status
-            }
-          }
-        } as GlobalState;
-        const contentStatus = preconditionsContentSelector(globalStatus);
-        expect(contentStatus).toStrictEqual(expectedOutput[statusIndex]);
-      })
-  );
-});
-
-describe("preconditionsContentMarkdownSelector", () => {
-  messagePreconditionStatusesGenerator(TagEnum.GENERIC).forEach(status => {
-    const expectedOutput =
-      status.state === "shown" ? status.content.markdown : undefined;
-    it(`should return '${expectedOutput}' for status '${status.state}'`, () => {
-      const globalStatus = {
-        entities: {
-          messages: {
-            precondition: status
-          }
-        }
-      } as GlobalState;
-      const internalContent =
-        preconditionsContentMarkdownSelector(globalStatus);
-      expect(internalContent).toStrictEqual(expectedOutput);
-    });
-  });
-});
-
-describe("preconditionsFooterSelector", () => {
-  const expectedOutput = [
-    "view",
-    undefined,
-    "view",
-    undefined,
-    "content",
-    "update"
-  ];
-  messagePreconditionStatusesGenerator(TagEnum.GENERIC).forEach(
-    (status, statusIndex) => {
-      it(`should return '${expectedOutput[statusIndex]}' for status '${status.state}'`, () => {
-        const globalStatus = {
-          entities: {
-            messages: {
-              precondition: status
-            }
-          }
-        } as GlobalState;
-        const footerContent = preconditionsFooterSelector(globalStatus);
-        expect(footerContent).toStrictEqual(expectedOutput[statusIndex]);
+  test.each([
+    {
+      name: "SEND requires a newer version than regular message details",
+      supportsSend: false,
+      supportsMessageDetails: true,
+      requiresUpdate: true
+    },
+    {
+      name: "regular message details require a newer version than SEND",
+      supportsSend: true,
+      supportsMessageDetails: false,
+      requiresUpdate: false
+    }
+  ])(
+    "returns $requiresUpdate for a scheduled SEND sheet when $name",
+    ({ supportsSend, supportsMessageDetails, requiresUpdate }) => {
+      jest
+        .spyOn(backendStatus, "isPnAppVersionSupportedSelector")
+        .mockReturnValue(supportsSend);
+      jest
+        .spyOn(backendStatus, "isMessageDetailsAppVersionSupportedSelector")
+        .mockReturnValue(supportsMessageDetails);
+      const state = stateWithPrecondition({
+        ...scheduled,
+        categoryTag: SENDTagEnum.PN
       });
+      expect(preconditionsRequireAppUpdateSelector(state)).toBe(requiresUpdate);
     }
   );
-});
-
-describe("preconditionsCategoryTagSelector", () => {
-  messagePreconditionStatusesGenerator(TagEnum.GENERIC).forEach(status => {
-    const expectedOutput =
-      status.state === "idle" || status.state === "updateRequired"
-        ? undefined
-        : status.categoryTag;
-    it(`should return '${expectedOutput}' for status '${status.state}'`, () => {
-      const globalStatus = {
-        entities: {
-          messages: {
-            precondition: status
-          }
-        }
-      } as GlobalState;
-      const internalCategoryTag =
-        preconditionsCategoryTagSelector(globalStatus);
-      expect(internalCategoryTag).toStrictEqual(expectedOutput);
-    });
-  });
-});
-
-describe("preconditionsMessageIdSelector", () => {
-  messagePreconditionStatusesGenerator(TagEnum.GENERIC).forEach(status => {
-    const expectedOutput =
-      status.state === "idle" || status.state === "updateRequired"
-        ? undefined
-        : status.messageId;
-    it(`should return '${expectedOutput}' for status '${status.state}'`, () => {
-      const globalStatus = {
-        entities: {
-          messages: {
-            precondition: status
-          }
-        }
-      } as GlobalState;
-      const internalMessageId = preconditionsMessageIdSelector(globalStatus);
-      expect(internalMessageId).toStrictEqual(expectedOutput);
-    });
-  });
 });

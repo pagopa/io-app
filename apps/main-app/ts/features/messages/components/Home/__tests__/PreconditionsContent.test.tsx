@@ -1,13 +1,23 @@
+import { TagEnum as BaseTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryBase";
+import { TagEnum as SENDTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryPN";
 import { fireEvent, screen } from "@testing-library/react-native";
 import { constUndefined } from "fp-ts/lib/function";
+import I18n from "i18next";
 import { createStore } from "redux";
 
 import { applicationChangeState } from "../../../../../store/actions/application";
+import { backendStatusLoadSuccess } from "../../../../../store/actions/backendStatus";
 import { appReducer } from "../../../../../store/reducers";
-import * as backendStatus from "../../../../../store/reducers/backendStatus/remoteConfig";
+import { baseRawBackendStatus } from "../../../../../store/reducers/__mock__/backendStatus";
 import { mockAccessibilityInfo } from "../../../../../utils/testAccessibility";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
 import { MESSAGES_ROUTES } from "../../../navigation/routes";
+import {
+  scheduledPreconditionStatusAction,
+  toScheduledPayload,
+  toUpdateRequiredPayload,
+  updateRequiredPreconditionStatusAction
+} from "../../../store/actions/preconditions";
 import * as messagePreconditions from "../../../store/reducers/messagePrecondition";
 import { PreconditionsContent } from "../PreconditionsContent";
 
@@ -22,10 +32,13 @@ jest.mock("../../../../../components/ui/AnimatedPictogram", () => ({
   IOAnimatedPictogramsAssets: {}
 }));
 
+const sendMinAppVersion = "2.0.0.0";
+const messageDetailsMinAppVersion = "3.0.0.0";
+
 describe("PreconditionsContent", () => {
   afterEach(() => {
     jest.resetAllMocks();
-    jest.clearAllMocks();
+    jest.restoreAllMocks();
     mockAccessibilityInfo(false);
   });
   it("should match snapshot when content category is 'content' but markdown is undefined", () => {
@@ -62,16 +75,30 @@ describe("PreconditionsContent", () => {
     const component = renderComponent();
     expect(component.toJSON()).toMatchSnapshot();
   });
-  it("should match snapshot when content category is 'update' and SEND min app version is '1.0.0.0'", () => {
-    jest
-      .spyOn(messagePreconditions, "preconditionsContentSelector")
-      .mockImplementation(_ => "update");
-    jest
-      .spyOn(backendStatus, "pnMinAppVersionSelector")
-      .mockImplementation(_ => "1.0.0.0");
-    const component = renderComponent();
-    expect(component.toJSON()).toMatchSnapshot();
-  });
+  test.each([
+    {
+      name: "SEND",
+      categoryTag: SENDTagEnum.PN,
+      minAppVersion: sendMinAppVersion,
+      copyKey: "features.messages.updateBottomSheet"
+    },
+    {
+      name: "message details",
+      categoryTag: BaseTagEnum.GENERIC,
+      minAppVersion: messageDetailsMinAppVersion,
+      copyKey: "features.messages.updateBottomSheet.messageDetails"
+    }
+  ] as const)(
+    "shows the $name update copy and its configured minimum version",
+    ({ categoryTag, minAppVersion, copyKey }) => {
+      renderComponent(undefined, categoryTag);
+
+      const subtitle = I18n.t(`${copyKey}.subtitle`, { value: minAppVersion });
+      expect(subtitle).toContain(minAppVersion);
+      expect(screen.getByText(I18n.t(`${copyKey}.title`))).toBeOnTheScreen();
+      expect(screen.getByText(subtitle)).toBeOnTheScreen();
+    }
+  );
   it("should match snapshot when content category is undefined", () => {
     jest
       .spyOn(messagePreconditions, "preconditionsContentSelector")
@@ -96,9 +123,43 @@ describe("PreconditionsContent", () => {
   });
 });
 
-const renderComponent = (linkTo: (path: string) => void = jest.fn()) => {
-  const initialState = appReducer(undefined, applicationChangeState("active"));
-  const store = createStore(appReducer, initialState as any);
+const renderComponent = (
+  linkTo: (path: string) => void = jest.fn(),
+  updateCategory?: BaseTagEnum | SENDTagEnum
+) => {
+  const store = createStore(appReducer);
+  store.dispatch(applicationChangeState("active"));
+  if (updateCategory) {
+    store.dispatch(
+      backendStatusLoadSuccess({
+        ...baseRawBackendStatus,
+        config: {
+          ...baseRawBackendStatus.config,
+          pn: {
+            ...baseRawBackendStatus.config.pn,
+            min_app_version: {
+              ios: sendMinAppVersion,
+              android: sendMinAppVersion
+            }
+          },
+          messageDetails: {
+            min_app_version: {
+              ios: messageDetailsMinAppVersion,
+              android: messageDetailsMinAppVersion
+            }
+          }
+        }
+      })
+    );
+    store.dispatch(
+      scheduledPreconditionStatusAction(
+        toScheduledPayload("01J1PVGMXAZ2SGCQ4H3341MARC", updateCategory)
+      )
+    );
+    store.dispatch(
+      updateRequiredPreconditionStatusAction(toUpdateRequiredPayload())
+    );
+  }
 
   return renderScreenWithNavigationStoreContext(
     () => <PreconditionsContent footerHeight={84} linkTo={linkTo} />,

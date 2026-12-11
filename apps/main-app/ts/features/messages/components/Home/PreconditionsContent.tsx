@@ -1,3 +1,4 @@
+import { TagEnum as SENDTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryPN";
 import { IOSkeleton, VStack } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback } from "react";
@@ -9,7 +10,10 @@ import {
   useIOSelector,
   useIOStore
 } from "../../../../store/hooks";
-import { pnMinAppVersionSelector } from "../../../../store/reducers/backendStatus/remoteConfig";
+import {
+  messageDetailsMinAppVersionSelector,
+  pnMinAppVersionSelector
+} from "../../../../store/reducers/backendStatus/remoteConfig";
 import { generateMessagesAndServicesRules } from "../../../common/components/IOMarkdown/customRules";
 import { trackDisclaimerLoadError } from "../../analytics";
 import {
@@ -113,14 +117,27 @@ const PreconditionsContentSkeleton = () => (
 );
 
 const PreconditionsContentUpdate = () => {
+  const categoryTag = useIOSelector(preconditionsCategoryTagSelector);
   const pnMinAppVersion = useIOSelector(pnMinAppVersionSelector);
-  return (
+  const messageDetailsMinAppVersion = useIOSelector(
+    messageDetailsMinAppVersionSelector
+  );
+  return categoryTag === SENDTagEnum.PN ? (
     <PreconditionsFeedback
       pictogram="umbrella"
       subtitle={I18n.t("features.messages.updateBottomSheet.subtitle", {
         value: pnMinAppVersion
       })}
       title={I18n.t("features.messages.updateBottomSheet.title")}
+    />
+  ) : (
+    <PreconditionsFeedback
+      pictogram="umbrella"
+      subtitle={I18n.t(
+        "features.messages.updateBottomSheet.messageDetails.subtitle",
+        { value: messageDetailsMinAppVersion }
+      )}
+      title={I18n.t("features.messages.updateBottomSheet.messageDetails.title")}
     />
   );
 };

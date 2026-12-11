@@ -19,10 +19,12 @@ import {
   isAarRemoteEnabled,
   isCGNDiscoveryBannerEnabledSelector,
   isFseDiscoveryBannerDismissableSelector,
+  isMessageDetailsAppVersionSupportedSelector,
   isPnAppVersionSupportedSelector,
   isPremiumMessagesOptInOutEnabledSelector,
   isSendLollipopPlaygroundEnabledSelector,
   landingScreenBannerOrderSelector,
+  messageDetailsMinAppVersionSelector,
   messageSurveyBannerUriSelector,
   pnAarQRCodeRegexSelector,
   pnMessagingServiceIdSelector,
@@ -163,6 +165,50 @@ describe("remoteConfig", () => {
       const output = generateDynamicUrlSelector(noneStore, "io_web", "path");
       expect(output).toBe("https://ioapp.it/path");
     });
+  });
+
+  describe("message details min app version selectors", () => {
+    const stateWithMinAppVersion = (minAppVersion: string) =>
+      ({
+        remoteConfig: O.some({
+          messageDetails: {
+            min_app_version: {
+              android: minAppVersion,
+              ios: minAppVersion
+            }
+          }
+        })
+      }) as GlobalState;
+
+    test.each([
+      { name: "the remote config is not loaded", state: noneStore },
+      {
+        name: "the messageDetails field is missing",
+        state: { remoteConfig: O.some({}) } as GlobalState
+      }
+    ])("should support the app version when $name", ({ state }) => {
+      expect(messageDetailsMinAppVersionSelector(state)).toBe("-");
+      expect(isMessageDetailsAppVersionSupportedSelector(state)).toBe(true);
+    });
+
+    test.each([
+      { minAppVersion: "2.0.0.0", expected: false },
+      { minAppVersion: "1.0.0.0", expected: true },
+      { minAppVersion: "0.5.0.0", expected: true },
+      { minAppVersion: "0", expected: true }
+    ])(
+      "should return $expected when min_app_version is $minAppVersion and the app version is 1.0.0.0",
+      ({ minAppVersion, expected }) => {
+        jest
+          .spyOn(appVersion, "getAppVersion")
+          .mockImplementation(() => "1.0.0.0");
+        const state = stateWithMinAppVersion(minAppVersion);
+        expect(messageDetailsMinAppVersionSelector(state)).toBe(minAppVersion);
+        expect(isMessageDetailsAppVersionSupportedSelector(state)).toBe(
+          expected
+        );
+      }
+    );
   });
 
   describe("isPnAppVersionSupportedSelector", () => {

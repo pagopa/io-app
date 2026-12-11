@@ -4,7 +4,10 @@ import { ThirdPartyMessagePrecondition } from "@io-app/api-types/generated/defin
 import { getType } from "typesafe-actions";
 
 import { Action } from "../../../../store/actions/types";
-import { isPnAppVersionSupportedSelector } from "../../../../store/reducers/backendStatus/remoteConfig";
+import {
+  isMessageDetailsAppVersionSupportedSelector,
+  isPnAppVersionSupportedSelector
+} from "../../../../store/reducers/backendStatus/remoteConfig";
 import { GlobalState } from "../../../../store/reducers/types";
 import {
   errorPreconditionStatusAction,
@@ -37,7 +40,7 @@ type MessagePreconditionData = {
 type MessagePreconditionState = MessagePreconditionStatus["state"];
 type MessagePreconditionStatusWithData = Exclude<
   MessagePreconditionStatus,
-  IdlePreconditionStatus | UpdateRequiredPreconditionStatus
+  IdlePreconditionStatus
 >;
 
 type PreconditionContent = "content" | "error" | "loading" | "update";
@@ -59,7 +62,7 @@ type ShownPreconditionStatus = MessagePreconditionData & {
   content: ThirdPartyMessagePrecondition;
   state: "shown";
 };
-type UpdateRequiredPreconditionStatus = {
+type UpdateRequiredPreconditionStatus = MessagePreconditionData & {
   state: "updateRequired";
 };
 
@@ -121,7 +124,11 @@ export const preconditionReducer = (
 
     case getType(updateRequiredPreconditionStatusAction):
       if (state.state === "scheduled") {
-        return { state: "updateRequired" };
+        return {
+          state: "updateRequired",
+          messageId: state.messageId,
+          categoryTag: state.categoryTag
+        };
       }
 
       break;
@@ -136,7 +143,7 @@ const hasPreconditionContent = (
 const hasPreconditionMessage = (
   precondition: MessagePreconditionStatus
 ): precondition is MessagePreconditionStatusWithData =>
-  precondition.state !== "idle" && precondition.state !== "updateRequired";
+  precondition.state !== "idle";
 
 const getMessagePrecondition = (state: GlobalState) =>
   state.entities.messages.precondition;
@@ -145,6 +152,17 @@ export const shouldPresentPreconditionsBottomSheetSelector = (
   state: GlobalState
 ) => getMessagePrecondition(state).state === "scheduled";
 
+/**
+ * SEND messages are locked by their own `pn.min_app_version`, so the message
+ * details lock only applies to the other categories.
+ */
+export const messageRequiresAppUpdateSelector = (
+  state: GlobalState,
+  categoryTag: MessageCategory["tag"]
+) =>
+  categoryTag !== SENDTagEnum.PN &&
+  !isMessageDetailsAppVersionSupportedSelector(state);
+
 export const preconditionsRequireAppUpdateSelector = (state: GlobalState) => {
   const precondition = getMessagePrecondition(state);
 
@@ -152,11 +170,16 @@ export const preconditionsRequireAppUpdateSelector = (state: GlobalState) => {
     return true;
   }
 
-  return (
-    precondition.state === "scheduled" &&
-    precondition.categoryTag === SENDTagEnum.PN &&
-    !isPnAppVersionSupportedSelector(state)
-  );
+  if (precondition.state !== "scheduled") {
+    return false;
+  }
+
+  const isVersionSupported =
+    precondition.categoryTag === SENDTagEnum.PN
+      ? isPnAppVersionSupportedSelector(state)
+      : isMessageDetailsAppVersionSupportedSelector(state);
+
+  return !isVersionSupported;
 };
 
 export const preconditionsTitleSelector = (state: GlobalState) => {

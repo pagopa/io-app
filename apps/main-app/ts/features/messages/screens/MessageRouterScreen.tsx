@@ -17,6 +17,7 @@ import { MESSAGES_ROUTES } from "../navigation/routes";
 import {
   cancelGetMessageDataAction,
   getMessageDataAction,
+  resetGetMessageDataAction,
   SuccessGetMessageDataActionType
 } from "../store/actions";
 import {
@@ -65,10 +66,12 @@ export const MessageRouterScreen = (props: NavigationProps): ReactElement => {
   }, [dispatch, navigation]);
 
   const onNavigateHomeCallback = useCallback(() => {
-    navigation.navigate(ROUTES.MAIN, {
+    // Consume the block so an immediate failure on the next open is observed.
+    dispatch(resetGetMessageDataAction());
+    navigation.popTo(ROUTES.MAIN, {
       screen: MESSAGES_ROUTES.MESSAGES_HOME
     });
-  }, [navigation]);
+  }, [dispatch, navigation]);
 
   const navigateForwardCallback = useCallback(
     (data: SuccessGetMessageDataActionType) => {

@@ -1,22 +1,25 @@
 import { TagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryBase";
+import { TagEnum as SENDTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryPN";
+import { cleanup } from "@testing-library/react-native";
 import { constUndefined } from "fp-ts/lib/function";
 import { createStore } from "redux";
 
 import { applicationChangeState } from "../../../../../store/actions/application";
+import { backendStatusLoadSuccess } from "../../../../../store/actions/backendStatus";
 import { appReducer } from "../../../../../store/reducers";
+import { baseRawBackendStatus } from "../../../../../store/reducers/__mock__/backendStatus";
+import * as appVersion from "../../../../../utils/appVersion";
 import * as bottomSheet from "../../../../../utils/hooks/bottomSheet";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
 import * as analytics from "../../../analytics";
 import { MESSAGES_ROUTES } from "../../../navigation/routes";
 import {
   idlePreconditionStatusAction,
-  retrievingDataPreconditionStatusAction,
+  scheduledPreconditionStatusAction,
   toIdlePayload,
-  toRetrievingDataPayload,
-  toUpdateRequiredPayload,
-  updateRequiredPreconditionStatusAction
+  toScheduledPayload
 } from "../../../store/actions/preconditions";
-import * as messagePrecondition from "../../../store/reducers/messagePrecondition";
+import { preconditionsContentSelector } from "../../../store/reducers/messagePrecondition";
 import { Preconditions } from "../Preconditions";
 import { PreconditionsFooterProps } from "../PreconditionsFooter";
 
@@ -40,95 +43,83 @@ jest.mock("@react-navigation/native", () => ({
 }));
 
 describe("Preconditions", () => {
+  beforeEach(() => {
+    jest.useFakeTimers({ doNotFake: ["queueMicrotask", "setImmediate"] });
+  });
+
   afterEach(() => {
+    cleanup();
+    jest.runOnlyPendingTimers();
+    jest.useRealTimers();
     jest.resetAllMocks();
-    jest.clearAllMocks();
+    jest.restoreAllMocks();
   });
   it("should match snapshot with mocked components", () => {
     const component = renderComponent();
     expect(component.toJSON()).toMatchSnapshot();
   });
-  it("should call 'trackDisclaimerOpened'+'present'+'dispatch(updateRequiredPreconditionStatusAction)' upon mounting, when 'preconditionsRequireAppUpdateSelector' returns true", () => {
-    jest
-      .spyOn(
-        messagePrecondition,
-        "shouldPresentPreconditionsBottomSheetSelector"
-      )
-      .mockImplementation(_ => true);
-    const categoryTag = TagEnum.GENERIC;
-    jest
-      .spyOn(messagePrecondition, "preconditionsCategoryTagSelector")
-      .mockImplementation(_ => categoryTag);
-    const mockTrackDislaimerOpened = jest.fn();
-    jest
-      .spyOn(analytics, "trackDisclaimerOpened")
-      .mockImplementation(mockTrackDislaimerOpened);
-    jest
-      .spyOn(messagePrecondition, "preconditionsRequireAppUpdateSelector")
-      .mockImplementation(_ => true);
-    const mockModalPresent = jest.fn();
-    jest.spyOn(bottomSheet, "useIOBottomSheetModal").mockImplementation(_ => ({
-      present: mockModalPresent,
-      dismiss: () => undefined,
-      dismissAll: () => undefined,
-      bottomSheet: <></>
-    }));
+  test.each([
+    {
+      name: "an outdated SEND app",
+      categoryTag: SENDTagEnum.PN,
+      version: "1.0.0.0",
+      content: "update",
+      tracked: true
+    },
+    {
+      name: "a regular message that requires an update",
+      categoryTag: TagEnum.GENERIC,
+      version: "2.0.0.0",
+      content: "update",
+      tracked: false
+    },
+    {
+      name: "a supported SEND app with a disclaimer",
+      categoryTag: SENDTagEnum.PN,
+      version: "2.0.0.0",
+      content: "loading",
+      tracked: true
+    }
+  ] as const)(
+    "presents $content for $name with the expected disclaimer tracking",
+    ({ categoryTag, version, content, tracked }) => {
+      jest.spyOn(appVersion, "getAppVersion").mockReturnValue(version);
+      const store = createTestStore();
+      store.dispatch(
+        backendStatusLoadSuccess({
+          ...baseRawBackendStatus,
+          config: {
+            ...baseRawBackendStatus.config,
+            pn: {
+              ...baseRawBackendStatus.config.pn,
+              min_app_version: { ios: "2.0.0.0", android: "2.0.0.0" }
+            },
+            messageDetails: {
+              min_app_version: { ios: "3.0.0.0", android: "3.0.0.0" }
+            }
+          }
+        })
+      );
+      store.dispatch(
+        scheduledPreconditionStatusAction(
+          toScheduledPayload("01J1PVGMXAZ2SGCQ4H3341MARC", categoryTag)
+        )
+      );
+      mockDispatch.mockImplementation(store.dispatch);
+      const track = jest
+        .spyOn(analytics, "trackDisclaimerOpened")
+        .mockImplementation(constUndefined);
+      const present = jest.fn();
+      mockBottomSheet(present);
 
-    renderComponent();
+      renderComponent(store);
 
-    expect(mockTrackDislaimerOpened.mock.calls.length).toBe(1);
-    expect(mockTrackDislaimerOpened.mock.calls[0][0]).toStrictEqual(
-      categoryTag
-    );
+      expect(present).toHaveBeenCalledTimes(1);
+      expect(track.mock.calls).toEqual(tracked ? [[categoryTag]] : []);
+      expect(preconditionsContentSelector(store.getState())).toBe(content);
+    }
+  );
 
-    expect(mockModalPresent.mock.calls.length).toBe(1);
-
-    expect(mockDispatch.mock.calls.length).toBe(1);
-    expect(mockDispatch.mock.calls[0][0]).toStrictEqual(
-      updateRequiredPreconditionStatusAction(toUpdateRequiredPayload())
-    );
-  });
-  it("should call 'trackDisclaimerOpened'+'present'+'dispatch(retrievingDataPreconditionStatusAction)' upon mounting, when 'preconditionsRequireAppUpdateSelector' returns false", () => {
-    jest
-      .spyOn(
-        messagePrecondition,
-        "shouldPresentPreconditionsBottomSheetSelector"
-      )
-      .mockImplementation(_ => true);
-    const categoryTag = TagEnum.GENERIC;
-    jest
-      .spyOn(messagePrecondition, "preconditionsCategoryTagSelector")
-      .mockImplementation(_ => categoryTag);
-    const mockTrackDislaimerOpened = jest.fn();
-    jest
-      .spyOn(analytics, "trackDisclaimerOpened")
-      .mockImplementation(mockTrackDislaimerOpened);
-    jest
-      .spyOn(messagePrecondition, "preconditionsRequireAppUpdateSelector")
-      .mockImplementation(_ => false);
-    const mockModalPresent = jest.fn();
-
-    jest.spyOn(bottomSheet, "useIOBottomSheetModal").mockImplementation(_ => ({
-      present: mockModalPresent,
-      dismiss: () => undefined,
-      dismissAll: () => undefined,
-      bottomSheet: <></>
-    }));
-
-    renderComponent();
-
-    expect(mockTrackDislaimerOpened.mock.calls.length).toBe(1);
-    expect(mockTrackDislaimerOpened.mock.calls[0][0]).toStrictEqual(
-      categoryTag
-    );
-
-    expect(mockModalPresent.mock.calls.length).toBe(1);
-
-    expect(mockDispatch.mock.calls.length).toBe(1);
-    expect(mockDispatch.mock.calls[0][0]).toStrictEqual(
-      retrievingDataPreconditionStatusAction(toRetrievingDataPayload())
-    );
-  });
   it("should provide 'PreconditionsFooter' with a navigation callback that navigates to the message router", () => {
     // eslint-disable-next-line functional/no-let
     let onNavigationCallback: (_messageId: string) => void = jest.fn();
@@ -219,14 +210,23 @@ describe("Preconditions", () => {
   });
 });
 
-const renderComponent = () => {
-  const initialState = appReducer(undefined, applicationChangeState("active"));
-  const store = createStore(appReducer, initialState as any);
+const mockBottomSheet = (present: () => void) =>
+  jest.spyOn(bottomSheet, "useIOBottomSheetModal").mockReturnValue({
+    present,
+    dismiss: constUndefined,
+    bottomSheet: <></>
+  });
 
-  return renderScreenWithNavigationStoreContext(
+const createTestStore = () => {
+  const store = createStore(appReducer);
+  store.dispatch(applicationChangeState("active"));
+  return store;
+};
+
+const renderComponent = (store = createTestStore()) =>
+  renderScreenWithNavigationStoreContext(
     () => <Preconditions />,
     MESSAGES_ROUTES.MESSAGES_HOME,
     {},
     store
   );
-};

@@ -27,6 +27,7 @@ import {
   isArchivingInSchedulingModeSelector,
   isMessageScheduledForArchivingSelector
 } from "../../store/reducers/archiving";
+import { messageRequiresAppUpdateSelector } from "../../store/reducers/messagePrecondition";
 import { UIMessage } from "../../types";
 import { MessageListCategory } from "../../types/messageListCategory";
 import { convertDateToWordDistance } from "../../utils/convertDateToWordDistance";
@@ -147,7 +148,10 @@ export const WrappedListItemMessage = memo(
       ) {
         toggleScheduledMessageArchivingCallback(isAndroid);
       } else if (isSearchSource(source) || isArchivingDisabledSelector(state)) {
-        if (message.hasPrecondition) {
+        if (
+          message.hasPrecondition ||
+          messageRequiresAppUpdateSelector(state, message.category.tag)
+        ) {
           dispatch(
             scheduledPreconditionStatusAction(
               toScheduledPayload(message.id, message.category.tag)
