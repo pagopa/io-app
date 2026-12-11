@@ -1,4 +1,3 @@
-import * as E from "fp-ts/lib/Either";
 import { call, put } from "typed-redux-saga/macro";
 import { ActionType } from "typesafe-actions";
 
@@ -26,7 +25,7 @@ export function* handleFindInstitutions(
       action
     )) as unknown as SagaCallReturnType<typeof findInstitutions>;
 
-    if (E.isRight(response)) {
+    if (response._tag === "Right") {
       if (response.right.status === 401) {
         return;
       }
