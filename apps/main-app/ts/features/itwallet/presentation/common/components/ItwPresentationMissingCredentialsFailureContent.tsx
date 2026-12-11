@@ -12,6 +12,7 @@ import {
   OperationResultScreenContent,
   OperationResultScreenContentProps
 } from "../../../../../components/screens/OperationResultScreenContent.tsx";
+import { useCurrentRouteName } from "../../../../../navigation/NavigationService";
 import { useIONavigation } from "../../../../../navigation/params/AppParamsList.ts";
 import { useIOSelector } from "../../../../../store/hooks.ts";
 import { useIOBottomSheetModal } from "../../../../../utils/hooks/bottomSheet.tsx";
@@ -30,6 +31,7 @@ export const ItwPresentationMissingCredentialsFailureContent = ({
   onClose
 }: Props) => {
   const navigation = useIONavigation();
+  const currentRouteName = useCurrentRouteName();
   const resolveCredentialName = useIOSelector(
     itwCredentialNameResolverSelector
   );
@@ -68,7 +70,8 @@ export const ItwPresentationMissingCredentialsFailureContent = ({
           onPress={() => {
             dismiss();
             navigation.replace(ITW_ROUTES.MAIN, {
-              screen: ITW_ROUTES.L3_ONBOARDING
+              screen: ITW_ROUTES.L3_ONBOARDING,
+              params: { entryPoint: currentRouteName }
             });
           }}
         />

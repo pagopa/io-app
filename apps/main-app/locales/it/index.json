@@ -1208,19 +1208,6 @@
             "content": "Raccontaci la tua esperienza con l’attivazione di IT-Wallet e aiutaci a migliorare.",
             "title": "Puoi dirci com’è andata?"
           }
-        },
-        "reissuance": {
-          "banner": {
-            "action": "Inizia",
-            "content": "Raccontaci la tua esperienza con la verifica e aiutaci a migliorare.",
-            "title": "Puoi dirci com’è andata?"
-          },
-          "bottomSheet": {
-            "content": "Hai deciso di non continuare: facci sapere il perché, così potremo migliorare la tua esperienza in app. Ci vorrà un minuto!",
-            "primaryAction": "Dicci la tua",
-            "secondaryAction": "Non ora",
-            "title": "Ti va di dirci perché?"
-          }
         }
       },
       "generic": {
@@ -1479,6 +1466,7 @@
                 "subtitle": "Hai bisogno di:",
                 "title": "Continua con l’app CieID"
               },
+              "loading": "Segui le istruzioni sull’app CieID per proseguire",
               "subtitle": {
                 "default": "Dovrai usare credenziali e app CieID",
                 "l3": "Ha una durata di 12 mesi"
@@ -1670,6 +1658,10 @@
           }
         },
         "emptyWallet": {
+          "completeBanner": {
+            "content": "Continua con gli altri disponibili: li avrai sempre a portata di mano sul tuo telefono",
+            "title": "Hai aggiunto il tuo primo documento!"
+          },
           "readyBanner": {
             "action": "Completa il portafoglio",
             "content": "Arricchiscilo con i nuovi documenti disponibili per averli sempre a portata di mano!",
@@ -3244,6 +3236,7 @@
           "addRestricted": "Aggiungi documenti con funzionalità ridotte"
         },
         "l3-sections": {
+          "added": "Documenti già aggiunti",
           "itw": "Documenti",
           "other": "Bonus e Altro"
         },
@@ -4321,7 +4314,7 @@
       }
     },
     "preconditions": {
-      "continue": "Continua"
+      "continue": "Leggi il messaggio"
     },
     "search": {
       "emptyState": {
