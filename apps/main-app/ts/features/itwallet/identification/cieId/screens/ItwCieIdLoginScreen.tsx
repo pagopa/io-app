@@ -177,7 +177,11 @@ const ItwCieIdLoginScreen = () => {
 
   return (
     <LoadingSpinnerOverlay
+      cancelButtonVariant="link"
       isLoading={isWebViewLoading}
+      loadingCaption={I18n.t(
+        "features.itWallet.identification.modeSelection.mode.cieId.loading"
+      )}
       loadingOpacity={1.0}
       onCancel={isAppLaunched ? dismissalDialog.show : undefined} // This should only be possible when opening CieID through the Linking module
     >
