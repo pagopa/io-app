@@ -153,7 +153,7 @@ const waitForSessionRefresh = jest.fn();
 const issuedEidMatchesAuthenticatedUser = jest.fn();
 const isSessionExpired = jest.fn();
 const hasValidWalletInstanceAttestation = jest.fn();
-const hasWalletInstanceForSpecs = jest.fn();
+const isWalletInstanceReusable = jest.fn();
 const revokeWalletInstance = jest.fn();
 const isWalletValid = jest.fn();
 
@@ -256,7 +256,7 @@ describe("itwEidIssuanceMachine", () => {
       issuedEidMatchesAuthenticatedUser,
       isSessionExpired,
       hasValidWalletInstanceAttestation,
-      hasWalletInstanceForSpecs,
+      isWalletInstanceReusable,
       isWalletValid
     }
   });
@@ -265,7 +265,7 @@ describe("itwEidIssuanceMachine", () => {
     jest.clearAllMocks();
     jest.resetAllMocks();
     jest.useFakeTimers();
-    hasWalletInstanceForSpecs.mockReturnValue(true);
+    isWalletInstanceReusable.mockReturnValue(true);
     obtainStatusList.mockResolvedValue(undefined);
     obtainEidStatusList.mockImplementation(({ input }) =>
       Promise.resolve(input.eid)
@@ -3324,13 +3324,13 @@ describe("itwEidIssuanceMachine", () => {
     expect(createWalletInstance.mock.lastCall?.[0].input.isRenewal).toBe(true);
   });
 
-  it("Should re-create the Wallet Instance without an eID when it belongs to different specs", async () => {
+  it("Should re-create the Wallet Instance when it is not reusable", async () => {
     onInit.mockImplementation(() => ({
       integrityKeyTag: T_INTEGRITY_KEY,
       walletInstanceAttestation: { jwt: T_WIA },
       credentialsToUpgrade: {}
     }));
-    hasWalletInstanceForSpecs.mockReturnValue(false);
+    isWalletInstanceReusable.mockReturnValue(false);
 
     const actor = createActor(mockedMachine, { input: { deps: T_DEPS } });
     actor.start();

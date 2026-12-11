@@ -16,6 +16,7 @@ import {
   WalletInstanceAttestations,
   WalletInstanceStatus
 } from "../../../common/utils/itwTypesUtils";
+import { itwStoreIntegrityKeyTag } from "../../../issuance/store/actions";
 import { itwLifecycleStoresReset } from "../../../lifecycle/store/actions";
 import {
   itwKeyAttestationsRemoveById,
@@ -160,6 +161,15 @@ const reducer = (
         renewalError: action.payload
       };
 
+    // A new key tag means a new wallet instance: the stored status and Status List entry refer to the previous one
+    case getType(itwStoreIntegrityKeyTag): {
+      return {
+        ...state,
+        status: pot.none,
+        statusList: undefined
+      };
+    }
+
     case getType(itwStoreWalletInstanceStatusList): {
       return {
         ...state,
@@ -191,7 +201,6 @@ const reducer = (
     case getType(itwWalletInstanceAttestationStore): {
       return {
         ...state,
-        status: pot.none,
         attestation: action.payload,
         renewalError: false
       };

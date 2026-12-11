@@ -42,6 +42,7 @@ import {
 import { itwStoreIntegrityKeyTag } from "../../issuance/store/actions";
 import { itwIntegrityKeyTagSelector } from "../../issuance/store/selectors";
 import { itwLifecycleStoresReset } from "../../lifecycle/store/actions";
+import { itwLifecycleIsValidSelector } from "../../lifecycle/store/selectors";
 import {
   getCredentialStatusFromStatusList,
   getKeysForStatusListToken
@@ -178,9 +179,13 @@ export const createWalletInstanceActor = fromPromise<
   const sessionToken = sessionTokenSelector(store.getState());
   assert(sessionToken, "sessionToken is undefined");
 
+  // A valid wallet is always renewed, regardless of the issuance mode
+  const isRenewal =
+    input.isRenewal || itwLifecycleIsValidSelector(store.getState());
+
   // Reset the wallet store to prevent having dirty state before registering a new wallet instance.
   // This is skipped for renewal otherwise the entire wallet is lost if the user abandons the flow.
-  if (!input.isRenewal) {
+  if (!isRenewal) {
     store.dispatch(itwLifecycleStoresReset());
   }
 
@@ -193,7 +198,7 @@ export const createWalletInstanceActor = fromPromise<
     input.itwVersion,
     hardwareKeyTag,
     sessionToken,
-    { isRenewal: input.isRenewal }
+    { isRenewal }
   );
 
   return hardwareKeyTag;

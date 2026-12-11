@@ -156,8 +156,16 @@ export type WalletInstanceAttestations = {
 export type WalletInstanceRevocationReason =
   WalletInstanceStatus["revocation_reason"];
 
-/** Alias for the WalletInstanceStatus type */
-export type WalletInstanceStatus = WalletInstance.WalletInstanceStatus;
+/** The Wallet Instance status returned by the Wallet Provider */
+export type WalletInstanceStatus = WalletInstance.WalletInstanceStatus & {
+  /**
+   * Whether the wallet instance has a Status List entry. The Wallet Provider
+   * issues Key Attestations only to wallet instances that have one.
+   *
+   * TODO: remove once the property is typed by `io-react-native-wallet`
+   */
+  has_status_list?: boolean;
+};
 
 /** Alias for the Verification type */
 type Verification = NonNullable<ReturnType<typeof SdJwt.getVerification>>;

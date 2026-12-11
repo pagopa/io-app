@@ -157,6 +157,8 @@ export function* getStatusListStatusOrResetWalletInstance(
       itwUpdateWalletInstanceStatus.success({
         id: integrityKeyTag,
         is_revoked: isRevoked,
+        // The status comes from the Status List itself, so the wallet instance has one
+        has_status_list: true,
         ...(isRevoked && { revocation_reason: STATUS_LIST_REVOCATION_REASON })
       })
     );

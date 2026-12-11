@@ -162,12 +162,12 @@ export const itwEidIssuanceMachine = itwEidIssuanceMachineSetup.createMachine({
           {
             // When no integrity hardware key exists or the user is upgrading to IT-Wallet
             // we need to create a new integrity key tag and a new wallet instance.
-            // Without an eID, the stored wallet instance might belong to different specs
-            // (e.g. an abandoned Documenti su IO activation), so it cannot be reused.
+            // The stored wallet instance might also not be reusable, because it has no Status List
+            // (e.g. it was created by an abandoned Documenti su IO activation).
             guard: or([
               not("hasIntegrityKeyTag"),
               "isUpgrade",
-              and([not("isWalletValid"), not("hasWalletInstanceForSpecs")])
+              not("isWalletInstanceReusable")
             ]),
             target: "WalletInstanceCreation"
           },

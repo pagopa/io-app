@@ -66,9 +66,9 @@ import { EidIssuanceEvents } from "./events";
 import { mapEventToFailure } from "./failure";
 import {
   hasValidWalletInstanceAttestationGuard,
-  hasWalletInstanceForSpecsGuard,
   isSessionExpiredGuard,
   issuedEidMatchesAuthenticatedUserGuard,
+  isWalletInstanceReusableGuard,
   isWalletValidGuard
 } from "./guards";
 import { Input } from "./input";
@@ -236,7 +236,7 @@ export const itwEidIssuanceMachineSetup = setup({
     isSessionExpired: isSessionExpiredGuard,
     hasIntegrityKeyTag: ({ context }) => context.integrityKeyTag !== undefined,
     hasValidWalletInstanceAttestation: hasValidWalletInstanceAttestationGuard,
-    hasWalletInstanceForSpecs: hasWalletInstanceForSpecsGuard,
+    isWalletInstanceReusable: isWalletInstanceReusableGuard,
     hasCredentialsToUpgrade: ({ context }) =>
       context.credentialsToUpgrade.length > 0,
     isNFCEnabled: ({ context }) => context.cieContext?.isNFCEnabled || false,

@@ -1,10 +1,26 @@
 import { CredentialStatus } from "@pagopa/io-react-native-wallet";
 import { AnyActorLogic, createActor } from "xstate";
 
+import { applicationChangeState } from "../../../../../store/actions/application";
+import { Action } from "../../../../../store/actions/types";
+import { appReducer } from "../../../../../store/reducers";
+import { sessionTokenSelector } from "../../../../authentication/common/store/selectors";
+import {
+  getIntegrityHardwareKeyTag,
+  registerWalletInstance
+} from "../../../common/utils/itwAttestationUtils";
 import { getIoWallet } from "../../../common/utils/itwIoWallet";
 import { ItwStoredCredentialsMocks } from "../../../common/utils/itwMocksUtils";
 import { CredentialBundle } from "../../../common/utils/itwTypesUtils";
-import { itwCredentialsReplaceByType } from "../../../credentials/store/actions";
+import {
+  itwCredentialsReplaceByType,
+  itwCredentialsStore
+} from "../../../credentials/store/actions";
+import {
+  itwSetIntegrityServiceStatus,
+  itwStoreIntegrityKeyTag
+} from "../../../issuance/store/actions";
+import { itwLifecycleStoresReset } from "../../../lifecycle/store/actions";
 import {
   getCredentialStatusFromStatusList,
   getKeysForStatusListToken
@@ -17,6 +33,7 @@ import {
 } from "../../../walletInstance/store/actions";
 import { testEidIssuanceDeps, testMachineStore } from "../../utils/testDeps";
 import {
+  createWalletInstanceActor,
   obtainEidStatusListActor,
   obtainStatusListActor,
   ObtainStatusListActorOutput,
@@ -26,6 +43,17 @@ import {
 
 jest.mock("../../../common/utils/itwIoWallet", () => ({
   getIoWallet: jest.fn()
+}));
+
+jest.mock("../../../common/utils/itwAttestationUtils", () => ({
+  getIntegrityHardwareKeyTag: jest.fn(),
+  getWalletInstanceAttestation: jest.fn(),
+  registerWalletInstance: jest.fn()
+}));
+
+jest.mock("../../../../authentication/common/store/selectors", () => ({
+  ...jest.requireActual("../../../../authentication/common/store/selectors"),
+  sessionTokenSelector: jest.fn()
 }));
 
 jest.mock("../../../statusList/utils", () => ({
@@ -349,5 +377,55 @@ describe("eID issuance actors", () => {
 
     await expect(runActor(storeEidCredentialActor, input)).rejects.toBe(error);
     expect(dispatch).not.toHaveBeenCalled();
+  });
+});
+
+describe("createWalletInstanceActor", () => {
+  const KEY_TAG = "7408c9b7-5f23-4ca6-8960-58305cff5b7e";
+  const NEW_KEY_TAG = "9556271b-2e1c-414d-b9a5-50ed8c2743e3";
+  const storeEid = itwCredentialsStore([ItwStoredCredentialsMocks.eid]);
+
+  it.each<{
+    actions: ReadonlyArray<Action>;
+    expectedRenewal: boolean;
+    name: string;
+  }>([
+    {
+      name: "renews a valid wallet even when not upgrading",
+      actions: [storeEid],
+      expectedRenewal: true
+    },
+    {
+      name: "resets the stores without a valid wallet",
+      actions: [],
+      expectedRenewal: false
+    }
+  ])("$name", async ({ actions, expectedRenewal }) => {
+    jest.mocked(sessionTokenSelector).mockReturnValue("session-token");
+    jest.mocked(getIntegrityHardwareKeyTag).mockResolvedValue(NEW_KEY_TAG);
+    const state = [
+      itwSetIntegrityServiceStatus("ready"),
+      itwStoreIntegrityKeyTag(KEY_TAG),
+      ...actions
+    ].reduce(
+      appReducer,
+      appReducer(undefined, applicationChangeState("active"))
+    );
+    const dispatch = jest.fn();
+
+    await runActor<string>(createWalletInstanceActor, {
+      deps: testEidIssuanceDeps({
+        store: testMachineStore({ dispatch, getState: () => state })
+      }),
+      isRenewal: false,
+      itwVersion: ITW_VERSION
+    });
+
+    expect(jest.mocked(registerWalletInstance).mock.lastCall?.[4]).toEqual({
+      isRenewal: expectedRenewal
+    });
+    expect(dispatch.mock.calls).toEqual(
+      expectedRenewal ? [] : [[itwLifecycleStoresReset()]]
+    );
   });
 });
