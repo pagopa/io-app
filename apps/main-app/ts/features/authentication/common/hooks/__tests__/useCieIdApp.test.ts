@@ -2,6 +2,7 @@ import { openCieIdApp } from "@pagopa/io-react-native-cieid";
 import { renderHook, waitFor } from "@testing-library/react-native";
 import { Linking } from "react-native";
 
+import { unknownToString } from "../../../../../utils/errors";
 import { useCieIdApp } from "../useCieIdApp";
 
 jest.mock("@pagopa/io-react-native-cieid", () => ({
@@ -94,7 +95,11 @@ describe("useCieIdApp", () => {
 
       renderHook(() => useCieIdApp({ onFailure, onSuccess }));
 
-      expect(onFailure).toHaveBeenCalledWith("generic_error");
+      expect(onFailure).toHaveBeenCalledWith({
+        kind: "cieIdApp",
+        details: { errorMessage: "generic_error" },
+        reason: "CieID app failure with message (generic_error)"
+      });
       expect(onSuccess).not.toHaveBeenCalled();
     });
 
@@ -165,20 +170,45 @@ describe("useCieIdApp", () => {
       expect(onFailure).not.toHaveBeenCalled();
     });
 
-    it("should call onFailure with the error code when openCieIdApp fails", () => {
-      mockedOpenCieIdApp.mockImplementationOnce((_url, callback) => {
-        callback({ id: "ERROR", code: "GENERIC_ERROR", userInfo: null });
-      });
+    it.each([
+      {
+        name: "with its message as the cause",
+        message: "NFC_TIMEOUT" as const,
+        expectedReason:
+          "CieID app failure with code (GENERIC_ERROR) caused by NFC_TIMEOUT"
+      },
+      {
+        name: "without a cause when it has no message",
+        message: undefined,
+        expectedReason:
+          "CieID app failure with code (GENERIC_ERROR) caused by n/a"
+      }
+    ])(
+      "should call onFailure with the error code $name when openCieIdApp fails",
+      ({ expectedReason, message }) => {
+        mockedOpenCieIdApp.mockImplementationOnce((_url, callback) => {
+          callback({
+            id: "ERROR",
+            code: "GENERIC_ERROR",
+            userInfo: null,
+            message
+          });
+        });
 
-      const { result } = renderHook(() =>
-        useCieIdApp({ onFailure, onSuccess })
-      );
+        const { result } = renderHook(() =>
+          useCieIdApp({ onFailure, onSuccess })
+        );
 
-      result.current.startCieIdApp("https://example.com/auth");
+        result.current.startCieIdApp("https://example.com/auth");
 
-      expect(onFailure).toHaveBeenCalledWith("GENERIC_ERROR");
-      expect(onSuccess).not.toHaveBeenCalled();
-    });
+        expect(onFailure).toHaveBeenCalledWith({
+          kind: "cieIdApp",
+          details: { errorCode: "GENERIC_ERROR", cause: message },
+          reason: expectedReason
+        });
+        expect(onSuccess).not.toHaveBeenCalled();
+      }
+    );
 
     it("should not call Linking.openURL", () => {
       const openURLSpy = jest.spyOn(Linking, "openURL");
@@ -215,9 +245,9 @@ describe("useCieIdApp", () => {
       });
     });
 
-    it("should call onFailure when Linking.openURL rejects", async () => {
-      const openURLError = new Error("Unable to open URL");
-      jest.spyOn(Linking, "openURL").mockRejectedValue(openURLError);
+    it("should call onFailure with the rejection as the reason when Linking.openURL rejects", async () => {
+      const rejection = new Error("Unable to open URL");
+      jest.spyOn(Linking, "openURL").mockRejectedValue(rejection);
 
       const { result } = renderHook(() =>
         useCieIdApp({ onFailure, onSuccess })
@@ -226,7 +256,13 @@ describe("useCieIdApp", () => {
       result.current.startCieIdApp("https://example.com/auth");
 
       await waitFor(() => {
-        expect(onFailure).toHaveBeenCalledWith(openURLError);
+        expect(onFailure).toHaveBeenCalledWith({
+          kind: "idpAppNotOpened",
+          details: {
+            url: "CIEID://https://example.com/auth&sourceApp=iologincie"
+          },
+          reason: unknownToString(rejection)
+        });
       });
     });
 

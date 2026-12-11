@@ -1,10 +1,12 @@
 import { PublicKey } from "@io-app/expo-crypto";
+import { WebViewNavigation } from "react-native-webview";
 
 import {
   extractLoginResult,
   getIntentFallbackUrl,
   getLoginHeaders,
-  isValidCallbackUrl
+  isValidCallbackUrl,
+  onLoginUriChanged
 } from "..";
 
 const mockApiUrlPrefix = "https://mock-api.io.pagopa.it";
@@ -135,6 +137,58 @@ describe("hook the login outcome from the url", () => {
     (_, url, expectedResult) => {
       const result = extractLoginResult(url);
       expect(result).toEqual(expectedResult);
+    }
+  );
+});
+
+describe("onLoginUriChanged", () => {
+  const errorPage = "https://somedomain.com/error.html";
+
+  test.each([
+    {
+      name: "code and message",
+      url: `${errorPage}?errorCode=1001&errorMessage=minor`,
+      details: { errorCode: "1001", errorMessage: "minor" },
+      reason:
+        "login failure with code (1001) and message (Cittadino minore di 14 anni)"
+    },
+    {
+      name: "code only",
+      url: `${errorPage}?errorCode=1001`,
+      details: { errorCode: "1001", errorMessage: undefined },
+      reason:
+        "login failure with code (1001) and message (Cittadino minore di 14 anni)"
+    },
+    {
+      name: "message only",
+      url: `${errorPage}?errorMessage=minor`,
+      details: { errorCode: undefined, errorMessage: "minor" },
+      reason: "login failure with code (N/A) and message (N/A)"
+    },
+    {
+      name: "no code or message",
+      url: errorPage,
+      details: { errorCode: undefined, errorMessage: undefined },
+      reason: "login failure with code (N/A) and message (N/A)"
+    }
+  ])(
+    "should report a loginErrorPage failure with $name in its reason",
+    ({ details, reason, url }) => {
+      const onFailure = jest.fn();
+      const onSuccess = jest.fn();
+
+      const isLoginUrlWithToken = onLoginUriChanged(
+        onFailure,
+        onSuccess
+      )({ url } as WebViewNavigation);
+
+      expect(isLoginUrlWithToken).toBe(false);
+      expect(onSuccess).not.toHaveBeenCalled();
+      expect(onFailure).toHaveBeenCalledWith({
+        kind: "loginErrorPage",
+        details,
+        reason
+      });
     }
   );
 });

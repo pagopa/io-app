@@ -31,6 +31,11 @@ import {
 } from "../../../common/utils";
 import { AUTH_ERRORS } from "../../../common/utils/authError";
 import { ReauthLoginType } from "../../../common/utils/index";
+import {
+  getLoginFailureErrorInfo,
+  getWebViewFailure,
+  LoginFailure
+} from "../../../common/utils/loginFailure";
 import { LoaderComponent } from "../../shared/components/LoaderComponent";
 import { ACS_PATH } from "../../shared/utils";
 import {
@@ -67,10 +72,10 @@ const ActiveSessionLoginCieConsentDataUsageScreen = () => {
   });
 
   const navigateToErrorScreen = useCallback(
-    (errorCodeOrMessageProp?: string) => {
+    (failure: LoginFailure) => {
       navigation.dispatch(
         StackActions.replace(AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN, {
-          errorCodeOrMessage: errorCodeOrMessageProp,
+          failure,
           authMethod: "CIE",
           authLevel: AUTH_LEVELS.L3
         })
@@ -101,17 +106,18 @@ const ActiveSessionLoginCieConsentDataUsageScreen = () => {
   );
 
   const handleLoginFailure = useCallback(
-    (code?: string, message?: string) => {
-      if (code !== AUTH_ERRORS.ERROR_1004) {
+    (failure: LoginFailure) => {
+      const { errorCode } = getLoginFailureErrorInfo(failure);
+      if (errorCode !== AUTH_ERRORS.ERROR_1004) {
         dispatch(activeSessionLoginFailure());
       }
-      if (code === "22") {
+      if (errorCode === "22") {
         trackLoginCieDataSharingError(loginType);
       }
       setHasError(true);
-      navigateToErrorScreen(code || message);
+      navigateToErrorScreen(failure);
       trackLoginFailure({
-        reason: `login CIE failure with code ${code || message || "n/a"}`,
+        reason: failure.reason,
         idp: "cie",
         flow: loginType
       });
@@ -128,10 +134,10 @@ const ActiveSessionLoginCieConsentDataUsageScreen = () => {
         if (url.includes(acsUrl)) {
           forceLogoutAndNavigateToLanding();
         } else if (statusCode !== 403) {
-          handleLoginFailure();
+          handleLoginFailure(getWebViewFailure(error));
         }
       } else {
-        handleLoginFailure();
+        handleLoginFailure(getWebViewFailure(error));
       }
     },
     [acsUrl, forceLogoutAndNavigateToLanding, handleLoginFailure]

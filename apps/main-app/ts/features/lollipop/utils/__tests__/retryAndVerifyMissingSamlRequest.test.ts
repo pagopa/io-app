@@ -17,9 +17,11 @@ jest.mock("../..", () => {
   const actualModule = jest.requireActual("../..");
   return {
     ...actualModule,
-    handleRegenerateEphemeralKey: jest
+    regenerateEphemeralKey: jest
       .fn()
-      .mockResolvedValue(jwkPublicKey as PublicKey)
+      .mockResolvedValue(
+        jest.requireActual("neverthrow").ok(jwkPublicKey as PublicKey)
+      )
   };
 });
 jest.mock("@io-app/login-utils", () => ({
@@ -31,27 +33,35 @@ describe("Lollipop regenerate key, get redirects and verification", () => {
     {
       name: "no redirects are returned",
       redirects: [],
-      expectedError: { reason: "Missing Redirects" }
+      expectedReason: "Missing Redirects",
+      expectedUrl: "loginUri"
     },
     {
       name: "the last redirect has no SAMLRequest",
       redirects: ["https://idp.example.com/sso"],
-      expectedError: {
-        reason: "Missing SAMLRequest parameter in URL",
-        url: "https://idp.example.com/sso"
-      }
+      expectedReason: "Missing SAMLRequest parameter in URL",
+      expectedUrl: "https://idp.example.com/sso"
     }
-  ])("should fail when $name", async ({ redirects, expectedError }) => {
-    jest.mocked(getRedirects).mockResolvedValue(redirects);
+  ])(
+    "should fail when $name",
+    async ({ redirects, expectedReason, expectedUrl }) => {
+      jest.mocked(getRedirects).mockResolvedValue(redirects);
 
-    const result = await regenerateKeyGetRedirectsAndVerifySaml(
-      "loginUri",
-      "keyTag",
-      false,
-      false,
-      dispatch
-    );
+      const result = await regenerateKeyGetRedirectsAndVerifySaml(
+        "loginUri",
+        "keyTag",
+        false,
+        false,
+        dispatch
+      );
 
-    expect(result).toEqual(err(expectedError));
-  });
+      expect(result).toEqual(
+        err({
+          kind: "nativeRedirects",
+          details: { url: expectedUrl },
+          reason: expectedReason
+        })
+      );
+    }
+  );
 });

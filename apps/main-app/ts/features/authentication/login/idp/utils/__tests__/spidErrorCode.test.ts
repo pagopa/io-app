@@ -1,4 +1,4 @@
-import { getSpidErrorCodeDescription } from "../spidErrorCode";
+import { getIdpErrorCodeDescription } from "../idpErrorCode";
 
 describe("getSpidErrorCodeDescription", () => {
   it.each([
@@ -11,14 +11,14 @@ describe("getSpidErrorCodeDescription", () => {
   ])(
     "Should return the correct description for error code '%s'",
     (errorCode, expectedDescription) => {
-      expect(getSpidErrorCodeDescription(errorCode)).toBe(expectedDescription);
+      expect(getIdpErrorCodeDescription(errorCode)).toBe(expectedDescription);
     }
   );
 
   it.each([["9999"], [""], ["not_a_code"]])(
     "Should return 'N/A' for unknown error code '%s'",
     errorCode => {
-      expect(getSpidErrorCodeDescription(errorCode)).toBe("N/A");
+      expect(getIdpErrorCodeDescription(errorCode)).toBe("N/A");
     }
   );
 });

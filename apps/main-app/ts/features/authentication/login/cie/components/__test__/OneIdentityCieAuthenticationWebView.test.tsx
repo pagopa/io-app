@@ -8,6 +8,7 @@ import * as useOneIdentityLoginSourceModule from "../../../../../lollipop/hooks/
 import * as analytics from "../../../../common/analytics";
 import * as remoteConfigSelectors from "../../../../common/store/selectors/remoteConfig";
 import { LOGIN_TYPES } from "../../../../common/utils";
+import { LoginFailure } from "../../../../common/utils/loginFailure";
 import { OneIdentityCieAuthenticationWebView as OneIdentityCieAuthenticationWebViewComponent } from "../OneIdentityCieAuthenticationWebView";
 
 const mockGoBack = jest.fn();
@@ -190,7 +191,14 @@ describe("OneIdentityCieAuthenticationWebView", () => {
 
     it("should render the failure screen when loginSourceState is 'failure'", () => {
       mockUseOneIdentityLoginSource({
-        loginSourceState: { status: "failure", error: "some error" }
+        loginSourceState: {
+          status: "failure",
+          failure: {
+            kind: "keyGeneration",
+            details: { description: "Key generation failed" },
+            reason: "Unable to generate ephemeral public key"
+          }
+        }
       });
 
       const { getByText, queryByTestId } = render(
@@ -356,7 +364,14 @@ describe("OneIdentityCieAuthenticationWebView", () => {
   describe("retry / cancel", () => {
     it("should reset to the authenticating state and call generateLoginSource when retry is pressed", () => {
       mockUseOneIdentityLoginSource({
-        loginSourceState: { status: "failure", error: "some error" }
+        loginSourceState: {
+          status: "failure",
+          failure: {
+            kind: "keyGeneration",
+            details: { description: "Key generation failed" },
+            reason: "Unable to generate ephemeral public key"
+          }
+        }
       });
 
       const { getByText } = render(
@@ -373,7 +388,14 @@ describe("OneIdentityCieAuthenticationWebView", () => {
 
     it("should navigate back when cancel is pressed from the failure screen", () => {
       mockUseOneIdentityLoginSource({
-        loginSourceState: { status: "failure", error: "some error" }
+        loginSourceState: {
+          status: "failure",
+          failure: {
+            kind: "keyGeneration",
+            details: { description: "Key generation failed" },
+            reason: "Unable to generate ephemeral public key"
+          }
+        }
       });
 
       const { getByText } = render(
@@ -420,9 +442,15 @@ describe("OneIdentityCieAuthenticationWebView", () => {
       expect(mockUseDebugInfo).toHaveBeenLastCalledWith({});
     });
 
-    it("should set the login source error as the failure reason", () => {
+    const loginSourceFailure: LoginFailure = {
+      kind: "reserve",
+      details: { url: "https://example.com/api/auth/v1/reserve" },
+      reason: "Unexpected HTTP status 500"
+    };
+
+    it("should set the failure of the login source", () => {
       mockUseOneIdentityLoginSource({
-        loginSourceState: { status: "failure", error: "some error" }
+        loginSourceState: { status: "failure", failure: loginSourceFailure }
       });
 
       render(
@@ -432,12 +460,11 @@ describe("OneIdentityCieAuthenticationWebView", () => {
         />
       );
 
-      expect(mockUseDebugInfo).toHaveBeenLastCalledWith({
-        reason: "some error"
-      });
+      expect(mockUseDebugInfo).toHaveBeenLastCalledWith(loginSourceFailure);
     });
 
-    it("should set the failure data of the login source failure, when there is one", () => {
+    it("should track the reason of a failure of the login source", () => {
+      jest.spyOn(utilsAnalytics, "trackLoginError").mockImplementation();
       mockUseOneIdentityLoginSource();
 
       render(
@@ -449,52 +476,109 @@ describe("OneIdentityCieAuthenticationWebView", () => {
       const { onFailure } = jest.mocked(
         useOneIdentityLoginSourceModule.useOneIdentityLoginSource
       ).mock.calls[0][0];
-      const failureData = {
-        reason: "Unexpected HTTP status 500",
-        url: "https://example.com/api/auth/v1/reserve"
-      };
 
-      act(() => onFailure(failureData));
+      act(() => onFailure(loginSourceFailure));
 
-      expect(mockUseDebugInfo).toHaveBeenLastCalledWith(failureData);
+      expect(utilsAnalytics.trackLoginError).toHaveBeenCalledTimes(1);
+      expect(utilsAnalytics.trackLoginError).toHaveBeenCalledWith(
+        "cie",
+        new Error("Unexpected HTTP status 500")
+      );
     });
 
+    it.each([
+      {
+        name: "an error page",
+        event: "onLoadEnd",
+        eventData: {
+          nativeEvent: { title: "Errore", url: "https://example.com/error" }
+        },
+        expectedFailure: {
+          kind: "cieErrorPage",
+          details: { title: "Errore", url: "https://example.com/error" }
+        },
+        expectedReason: "Errore"
+      },
+      {
+        name: "a failed login URL",
+        event: "onShouldStartLoadWithRequest",
+        eventData: {
+          url: "https://io.italia.it/error.html?errorCode=19&errorMessage=annullato"
+        },
+        expectedFailure: {
+          kind: "loginErrorPage",
+          details: { errorCode: "19", errorMessage: "annullato" }
+        },
+        expectedReason:
+          "login failure with code (19) and message (Autenticazione fallita per ripetuta sottomissione di credenziali errate (superato numero  tentativi secondo le policy adottate) )"
+      }
+    ])(
+      "should set the failure and track its reason on $name",
+      ({ event, eventData, expectedFailure, expectedReason }) => {
+        jest.spyOn(utilsAnalytics, "trackLoginError").mockImplementation();
+        mockUseOneIdentityLoginSource();
+
+        const { getByTestId } = render(
+          <OneIdentityCieAuthenticationWebView
+            flow={LOGIN_TYPES.AUTH}
+            onAuthenticationUrlReceived={onAuthenticationUrlReceived}
+          />
+        );
+
+        fireEvent(getByTestId("cie-authentication-webview"), event, eventData);
+
+        expect(mockUseDebugInfo).toHaveBeenLastCalledWith({
+          ...expectedFailure,
+          reason: expectedReason
+        });
+        expect(utilsAnalytics.trackLoginError).toHaveBeenCalledTimes(1);
+        expect(utilsAnalytics.trackLoginError).toHaveBeenCalledWith(
+          "cie",
+          new Error(expectedReason)
+        );
+      }
+    );
+
+    // Regression: a WebView failure used to send `SPID_ERROR` twice, the second
+    // time with the full URL in the reason
     it.each([
       {
         name: "a WebView error",
         event: "onError",
         nativeEvent: {
-          url: "https://example.com/error",
+          url: "https://example.com/error?token=secret",
           code: -2,
           description: "net::ERR_INTERNET_DISCONNECTED"
         },
-        expectedFailureData: {
-          description: "net::ERR_INTERNET_DISCONNECTED",
-          code: -2,
-          url: "https://example.com/error",
-          reason: "WebView error on https://example.com/error"
-        }
+        expectedFailure: {
+          kind: "webViewNative",
+          details: {
+            code: -2,
+            description: "net::ERR_INTERNET_DISCONNECTED",
+            url: "https://example.com/error?token=secret"
+          }
+        },
+        expectedReason: "WebView error -2 (domain: undefined)"
       },
       {
         name: "an HTTP error",
         event: "onHttpError",
-        nativeEvent: { url: "https://example.com/error", statusCode: 500 },
-        expectedFailureData: {
-          description: "Unexpected HTTP status 500",
-          code: 500,
-          url: "https://example.com/error",
-          reason: "HTTP error 500 on https://example.com/error"
-        }
-      },
-      {
-        name: "an error page",
-        event: "onLoadEnd",
-        nativeEvent: { title: "Errore" },
-        expectedFailureData: { reason: "Errore" }
+        nativeEvent: {
+          url: "https://example.com/error?token=secret",
+          statusCode: 500
+        },
+        expectedFailure: {
+          kind: "webViewHttp",
+          details: {
+            statusCode: 500,
+            url: "https://example.com/error?token=secret"
+          }
+        },
+        expectedReason: "WebView HTTP error 500 (description: undefined)"
       }
     ])(
-      "should set the failure data and track its reason on $name",
-      ({ event, nativeEvent, expectedFailureData }) => {
+      "should set the failure and track $name only once, without its URL",
+      ({ event, nativeEvent, expectedFailure, expectedReason }) => {
         jest.spyOn(utilsAnalytics, "trackLoginError").mockImplementation();
         mockUseOneIdentityLoginSource();
 
@@ -509,10 +593,14 @@ describe("OneIdentityCieAuthenticationWebView", () => {
           nativeEvent
         });
 
-        expect(mockUseDebugInfo).toHaveBeenLastCalledWith(expectedFailureData);
+        expect(mockUseDebugInfo).toHaveBeenLastCalledWith({
+          ...expectedFailure,
+          reason: expectedReason
+        });
+        expect(utilsAnalytics.trackLoginError).toHaveBeenCalledTimes(1);
         expect(utilsAnalytics.trackLoginError).toHaveBeenCalledWith(
           "cie",
-          new Error(expectedFailureData.reason)
+          new Error(expectedReason)
         );
       }
     );

@@ -19,9 +19,11 @@ jest.mock("../..", () => {
   const actualModule = jest.requireActual("../..");
   return {
     ...actualModule,
-    handleRegenerateEphemeralKey: jest
+    regenerateEphemeralKey: jest
       .fn()
-      .mockResolvedValue(wrongJwkPublicKey as PublicKey)
+      .mockResolvedValue(
+        jest.requireActual("neverthrow").ok(wrongJwkPublicKey as PublicKey)
+      )
   };
 });
 jest.mock("@io-app/login-utils", () => ({
@@ -39,7 +41,11 @@ describe("Lollipop regenerate key, get redirects and verification", () => {
     );
 
     expect(result).toEqual(
-      err({ reason: "Mismatch between local and remote ID parameter content" })
+      err({
+        kind: "assertionRefVerification",
+        details: { url },
+        reason: "Mismatch between local and remote ID parameter content"
+      })
     );
   });
 });

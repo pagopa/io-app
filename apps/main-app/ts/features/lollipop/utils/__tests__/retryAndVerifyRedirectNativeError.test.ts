@@ -16,9 +16,11 @@ jest.mock("../..", () => {
   const actualModule = jest.requireActual("../..");
   return {
     ...actualModule,
-    handleRegenerateEphemeralKey: jest
+    regenerateEphemeralKey: jest
       .fn()
-      .mockResolvedValue(jwkPublicKey as PublicKey)
+      .mockResolvedValue(
+        jest.requireActual("neverthrow").ok(jwkPublicKey as PublicKey)
+      )
   };
 });
 jest.mock("@io-app/login-utils", () => ({
@@ -45,19 +47,23 @@ describe("Lollipop regenerate key, get redirects and verification", () => {
       dispatch
     );
 
+    const expectedReason = JSON.stringify({
+      message: JSON.stringify({
+        userInfo: {
+          Error: "fake network error",
+          URL: "fake url",
+          StatusCode: 409,
+          Parameter: undefined
+        }
+      }),
+      code: "NativeRedirectError"
+    });
+
     expect(result).toEqual(
       err({
-        reason: JSON.stringify({
-          message: JSON.stringify({
-            userInfo: {
-              Error: "fake network error",
-              URL: "fake url",
-              StatusCode: 409,
-              Parameter: undefined
-            }
-          }),
-          code: "NativeRedirectError"
-        })
+        kind: "nativeRedirects",
+        details: { url: "loginUri" },
+        reason: expectedReason
       })
     );
   });

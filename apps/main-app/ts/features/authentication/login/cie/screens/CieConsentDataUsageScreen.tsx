@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import WebView from "react-native-webview";
 import {
+  WebViewErrorEvent,
   WebViewHttpErrorEvent,
   WebViewNavigation
 } from "react-native-webview/lib/WebViewTypes";
@@ -28,6 +29,12 @@ import {
   onLoginUriChanged,
   originSchemasWhiteList
 } from "../../../common/utils";
+import {
+  getLoginFailureErrorInfo,
+  getWebViewFailure,
+  LoginFailure,
+  LoginFailureOf
+} from "../../../common/utils/loginFailure";
 
 export type CieConsentDataUsageScreenNavigationParams = {
   cieConsentUri: string;
@@ -44,11 +51,8 @@ const CieConsentDataUsageScreen = () => {
     >();
   const { cieConsentUri } = route.params;
   const dispatch = useIODispatch();
-  const [hasError, setHasError] = useState<boolean>(false);
+  const [failure, setFailure] = useState<LoginFailure | undefined>();
   const [isLoginSuccess, setIsLoginSuccess] = useState<boolean | undefined>();
-  const [errorCodeOrMessage, setErrorCodeOrMessage] = useState<
-    string | undefined
-  >();
   const { showAlert } = useOnboardingAbortAlert();
   const navigation = useIONavigation();
   const loginSuccessDispatch = useCallback(
@@ -68,17 +72,20 @@ const CieConsentDataUsageScreen = () => {
 
   const showAbortAlert = useCallback((): boolean => {
     // if the screen is in error state, skip the confirmation alert to go back at the landing screen
-    if (hasError) {
+    if (failure) {
       navigateToLandingScreen();
       return true;
     }
     showAlert(navigateToLandingScreen);
     return true;
-  }, [hasError, navigateToLandingScreen, showAlert]);
+  }, [failure, navigateToLandingScreen, showAlert]);
 
   useHeaderSecondLevel({ title: "", goBack: showAbortAlert });
 
-  const handleWebViewError = useCallback(() => setHasError(true), []);
+  const handleWebViewError = useCallback(
+    (event: WebViewErrorEvent) => setFailure(getWebViewFailure(event)),
+    []
+  );
 
   const handleHttpError = useCallback(
     (event: WebViewHttpErrorEvent) => {
@@ -94,19 +101,16 @@ const CieConsentDataUsageScreen = () => {
   const handleLoginSuccess = useCallback(
     (token: string) => {
       setIsLoginSuccess(true);
-      setHasError(false);
+      setFailure(undefined);
       loginSuccessDispatch(token);
     },
     [loginSuccessDispatch]
   );
 
   const handleLoginFailure = useCallback(
-    (code?: string, message?: string) => {
-      setHasError(true);
-      setErrorCodeOrMessage(code);
-      loginFailureDispatch(
-        new Error(`login CIE failure with code ${code || message || "n/a"}`)
-      );
+    (failure: LoginFailureOf<"loginErrorPage">) => {
+      setFailure(failure);
+      loginFailureDispatch(new Error(failure.reason));
     },
     [loginFailureDispatch]
   );
@@ -131,27 +135,29 @@ const CieConsentDataUsageScreen = () => {
   });
 
   useEffect(() => {
-    if (hasError && errorCodeOrMessage === "22") {
+    const { errorCode } = getLoginFailureErrorInfo(failure);
+
+    if (errorCode === "22") {
       trackLoginCieDataSharingError();
     }
-  }, [errorCodeOrMessage, hasError]);
+  }, [failure]);
 
   useEffect(() => {
-    if (hasError) {
+    if (failure) {
       navigation.dispatch(
         StackActions.replace(AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN, {
-          errorCodeOrMessage,
+          failure,
           authMethod: "CIE",
           authLevel: AUTH_LEVELS.L3
         })
       );
     }
-  }, [errorCodeOrMessage, hasError, navigation]);
+  }, [failure, navigation]);
 
   if (isLoginSuccess) {
     return <LoaderComponent />;
   }
-  if (!hasError) {
+  if (!failure) {
     return (
       <SafeAreaView edges={["bottom"]} style={{ flex: 1 }}>
         <WebView
