@@ -16,9 +16,7 @@ import { SendQRScanFlowScreen } from "../aar/screen/SendQRScanFlowScreen";
 import { SendActivationErrorScreen } from "../loginEngagement/screens/SendActivationErrorScreen";
 import { SendEngagementOnFirstAppOpenScreen } from "../loginEngagement/screens/SendEngagementOnFirstAppOpenScreen";
 import { PNActivationBannerFlowScreen } from "../reminderBanner/screens/PnReminderBannerFlow";
-import { MessageAttachmentScreen } from "../screens/MessageAttachmentScreen";
 import { MessageDetailsScreen } from "../screens/MessageDetailsScreen";
-import { PaidPaymentScreen } from "../screens/PaidPaymentScreen";
 import { PnParamsList } from "./params";
 import PN_ROUTES from "./routes";
 
@@ -27,6 +25,11 @@ const hiddenHeader = {
   headerShown: false
 };
 
+/**
+ * The SEND flows and the messages opened from an AAR, none of which can be
+ * closed with a swipe. The sections of a message (attachments, paid payments)
+ * open in a Messages navigator above this one, which can be swiped away.
+ */
 export const PnStackNavigator = () => (
   <Stack.Navigator
     initialRouteName={PN_ROUTES.MESSAGE_DETAILS}
@@ -38,14 +41,6 @@ export const PnStackNavigator = () => (
       <Stack.Screen
         component={MessageDetailsScreen}
         name={PN_ROUTES.MESSAGE_DETAILS}
-      />
-      <Stack.Screen
-        component={MessageAttachmentScreen}
-        name={PN_ROUTES.MESSAGE_ATTACHMENT}
-      />
-      <Stack.Screen
-        component={PaidPaymentScreen}
-        name={PN_ROUTES.CANCELLED_MESSAGE_PAID_PAYMENT}
       />
       <Stack.Screen
         component={PNActivationBannerFlowScreen}

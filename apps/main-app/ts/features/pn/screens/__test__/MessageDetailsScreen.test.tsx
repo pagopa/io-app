@@ -1,6 +1,8 @@
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { act, fireEvent } from "@testing-library/react-native";
 import * as O from "fp-ts/lib/Option";
+import I18n from "i18next";
+import { ReactElement } from "react";
 import { Action, Store } from "redux";
 import configureMockStore from "redux-mock-store";
 import { getType } from "typesafe-actions";
@@ -12,11 +14,13 @@ import { GlobalState } from "../../../../store/reducers/types";
 import { reproduceSequence } from "../../../../utils/tests";
 import { renderScreenWithNavigationStoreContext } from "../../../../utils/testWrapper";
 import { message_1 } from "../../../messages/__mocks__/message";
+import { successGetMessageDataFor } from "../../../messages/__mocks__/messageData";
 import { service_1 } from "../../../messages/__mocks__/messages";
 import {
   loadMessageById,
   loadMessageDetails,
-  loadThirdPartyMessage
+  loadThirdPartyMessage,
+  SuccessGetMessageDataActionType
 } from "../../../messages/store/actions";
 import {
   toUIMessage,
@@ -48,6 +52,15 @@ jest.mock("react-redux", () => ({
 }));
 
 jest.mock("../../components/MessageDetails");
+
+const mockLoadedMessage = jest.fn();
+jest.mock("../../../messages/components/MessageDetail/MessageLoader", () => ({
+  MessageLoader: ({
+    children
+  }: {
+    children: (message: SuccessGetMessageDataActionType) => ReactElement;
+  }) => children(mockLoadedMessage())
+}));
 jest.mock("../../aar/components/SendAarMessageDetailBottomSheetComponent");
 
 const sendOpeningSources: ReadonlyArray<SendOpeningSource> = [
@@ -407,6 +420,7 @@ describe("MessageDetailsScreen", () => {
           ).toBe(sendUserType);
         } else {
           component.getByTestId("support_close_button");
+          component.getByLabelText(I18n.t("global.buttons.back"));
 
           expect(
             spiedOnMockedTrackSendAarNotificationClosure.mock.calls.length
@@ -443,6 +457,24 @@ describe("MessageDetailsScreen", () => {
       })
     );
   });
+
+  it.each([
+    { name: "a message opened from the inbox", source: "message", loads: true },
+    { name: "an AAR message", source: "aar", loads: false }
+  ] as const)("should load $name only if needed", ({ loads, source }) => {
+    const baseState = appReducer(undefined, applicationChangeState("active"));
+    const store: Store<GlobalState> =
+      configureMockStore<GlobalState>()(baseState);
+
+    renderComponent(
+      store,
+      false,
+      source,
+      source === "aar" ? "mandatory" : "not_set"
+    );
+
+    expect(mockLoadedMessage.mock.calls.length > 0).toBe(loads);
+  });
 });
 
 const renderComponent = (
@@ -452,6 +484,12 @@ const renderComponent = (
   sendUserType: SendUserType
 ) => {
   const { id, sender_service_id } = message_1;
+  mockLoadedMessage.mockReturnValue(
+    successGetMessageDataFor(id, {
+      firstTimeOpening,
+      serviceId: sender_service_id
+    })
+  );
 
   return {
     component: renderScreenWithNavigationStoreContext<GlobalState>(

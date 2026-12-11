@@ -7,9 +7,9 @@ import { renderScreenWithNavigationStoreContext } from "../../../../../utils/tes
 import { trackMessageNotFoundScreen } from "../../../analytics";
 import { MESSAGES_ROUTES } from "../../../navigation/routes";
 import {
-  MessageRouterScreenErrorComponent,
+  MessageLoadingErrorComponent,
   testable
-} from "../MessageRouterScreenErrorComponent";
+} from "../MessageLoadingErrorComponent";
 
 jest.mock("../../../../../components/ui/AnimatedPictogram", () => ({
   AnimatedPictogram: () => null,
@@ -23,18 +23,18 @@ jest.mock("../../../analytics", () => ({
 const mockVariantSelector = jest.fn();
 jest.mock("../../../store/reducers/messageGetStatus", () => ({
   ...jest.requireActual("../../../store/reducers/messageGetStatus"),
-  messageRouterScreenErrorVariantSelector: (...props: any) =>
+  messageLoadingErrorVariantSelector: (...props: any) =>
     mockVariantSelector(...props)
 }));
 
-const { getMessageRouterErrorMap } = testable!;
+const { getMessageLoadingErrorMap } = testable!;
 
 const TEST_MESSAGE_ID = "test-message-id";
 
 const mockOnRetry = jest.fn();
 const mockOnCancel = jest.fn();
 
-type Variant = keyof ReturnType<typeof getMessageRouterErrorMap>;
+type Variant = keyof ReturnType<typeof getMessageLoadingErrorMap>;
 
 type VariantScenario = {
   name: string;
@@ -49,31 +49,31 @@ const variantScenarios: Array<VariantScenario> = [
   {
     name: "messageNotFound",
     variant: "messageNotFound",
-    primaryTestId: "messageRouterError-close-button",
+    primaryTestId: "messageLoadingError-close-button",
     secondaryTestId: null,
     primaryIsCancel: true
   },
   {
     name: "thirdPartyError",
     variant: "thirdPartyError",
-    primaryTestId: "messageRouterError-retry-button",
-    secondaryTestId: "messageRouterError-cancel-button",
+    primaryTestId: "messageLoadingError-retry-button",
+    secondaryTestId: "messageLoadingError-cancel-button",
     primaryIsCancel: false
   },
   {
     name: "genericError",
     variant: "genericError",
-    primaryTestId: "messageRouterError-retry-button",
-    secondaryTestId: "messageRouterError-cancel-button",
+    primaryTestId: "messageLoadingError-retry-button",
+    secondaryTestId: "messageLoadingError-cancel-button",
     primaryIsCancel: false
   }
 ];
 
 // ─── Tests ───────────────────────────────────────────────────────────────────
 
-describe("getMessageRouterErrorMap", () => {
+describe("getMessageLoadingErrorMap", () => {
   it("matches snapshot", () => {
-    const errorMap = getMessageRouterErrorMap(mockOnRetry, mockOnCancel);
+    const errorMap = getMessageLoadingErrorMap(mockOnRetry, mockOnCancel);
     expect(errorMap).toMatchSnapshot();
   });
 });
@@ -88,7 +88,7 @@ variantScenarios.forEach(
         mockVariantSelector.mockReturnValue(variant);
       });
 
-      it("MessageRouterScreenErrorComponent matches snapshot", () => {
+      it("MessageLoadingError matches snapshot", () => {
         const component = renderComponent();
         expect(component.toJSON()).toMatchSnapshot();
       });
@@ -165,13 +165,13 @@ const renderComponent = () => {
   );
   return renderScreenWithNavigationStoreContext(
     () => (
-      <MessageRouterScreenErrorComponent
+      <MessageLoadingErrorComponent
         messageId={TEST_MESSAGE_ID}
         onCancel={mockOnCancel}
         onRetry={mockOnRetry}
       />
     ),
-    MESSAGES_ROUTES.MESSAGE_ROUTER,
+    MESSAGES_ROUTES.MESSAGE_DETAIL,
     {},
     store
   );

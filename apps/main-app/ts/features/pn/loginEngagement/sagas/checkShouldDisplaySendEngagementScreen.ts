@@ -15,7 +15,6 @@ import NavigationService from "../../../../navigation/NavigationService";
 import { pnMessagingServiceIdSelector as sendServiceIdSelector } from "../../../../store/reducers/backendStatus/remoteConfig";
 import { isTestEnv } from "../../../../utils/environment";
 import { setSecurityAdviceReadyToShow } from "../../../authentication/fastLogin/store/actions/securityAdviceActions";
-import { MESSAGES_ROUTES } from "../../../messages/navigation/routes";
 import { loadServicePreference } from "../../../services/details/store/actions/preference";
 import PN_ROUTES from "../../navigation/routes";
 import { isPnServiceEnabled as isSendServiceEnabledSelector } from "../../reminderBanner/reducer/bannerDismiss";
@@ -72,11 +71,8 @@ function* handleNavigateToSendEngagementScreen(
   if (!isSendEngagementScreenDismissed && !isSendServiceEnabled) {
     yield* call(
       NavigationService.dispatchNavigationAction,
-      StackActions.push(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
-        screen: PN_ROUTES.MAIN,
-        params: {
-          screen: PN_ROUTES.SEND_ENGAGEMENT_ON_FIRST_APP_OPENING
-        }
+      StackActions.push(PN_ROUTES.MAIN, {
+        screen: PN_ROUTES.SEND_ENGAGEMENT_ON_FIRST_APP_OPENING
       })
     );
   } else {

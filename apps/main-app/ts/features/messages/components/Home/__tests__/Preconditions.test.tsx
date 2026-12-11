@@ -129,9 +129,10 @@ describe("Preconditions", () => {
       retrievingDataPreconditionStatusAction(toRetrievingDataPayload())
     );
   });
-  it("should provide 'PreconditionsFooter' with a navigation callback that navigates to the message router", () => {
+  it("should provide 'PreconditionsFooter' with a navigation callback that opens the message", () => {
     // eslint-disable-next-line functional/no-let
-    let onNavigationCallback: (_messageId: string) => void = jest.fn();
+    let onNavigationCallback: PreconditionsFooterProps["onNavigation"] =
+      jest.fn();
     jest
       .spyOn(bottomSheet, "useIOBottomSheetModal")
       .mockImplementation(props => {
@@ -150,14 +151,14 @@ describe("Preconditions", () => {
     expect(onNavigationCallback).toBeTruthy();
 
     const messageId = "01J1PVGMXAZ2SGCQ4H3341MARC";
-    onNavigationCallback?.(messageId);
+    onNavigationCallback?.(messageId, TagEnum.GENERIC);
 
     expect(mockNavigate.mock.calls.length).toBe(1);
     expect(mockNavigate.mock.calls[0][0]).toStrictEqual(
       MESSAGES_ROUTES.MESSAGES_NAVIGATOR
     );
     expect(mockNavigate.mock.calls[0][1]).toStrictEqual({
-      screen: MESSAGES_ROUTES.MESSAGE_ROUTER,
+      screen: MESSAGES_ROUTES.MESSAGE_DETAIL,
       params: {
         messageId,
         fromNotification: false

@@ -6,7 +6,7 @@ import {
   IOStackNavigationRouteProps,
   useIONavigation
 } from "../../../navigation/params/AppParamsList";
-import { PnParamsList } from "../navigation/params";
+import { MessagesParamsList } from "../../messages/navigation/params";
 
 export type PaidPaymentScreenRouteParams = {
   creditorTaxId?: string;
@@ -14,7 +14,7 @@ export type PaidPaymentScreenRouteParams = {
 };
 
 type PaidPaymentScreenProps = IOStackNavigationRouteProps<
-  PnParamsList,
+  MessagesParamsList,
   "PN_CANCELLED_MESSAGE_PAID_PAYMENT"
 >;
 

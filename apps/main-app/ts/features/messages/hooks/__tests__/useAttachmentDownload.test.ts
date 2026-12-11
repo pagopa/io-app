@@ -275,13 +275,10 @@ describe("useAttachmentDownload", () => {
       expect(mockNavigate).toHaveBeenCalledWith(
         MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
         {
-          screen: PN_ROUTES.MAIN,
+          screen: PN_ROUTES.MESSAGE_ATTACHMENT,
           params: {
-            screen: PN_ROUTES.MESSAGE_ATTACHMENT,
-            params: {
-              attachmentId,
-              messageId
-            }
+            attachmentId,
+            messageId
           }
         }
       );

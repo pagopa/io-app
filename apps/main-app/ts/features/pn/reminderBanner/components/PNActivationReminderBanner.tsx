@@ -6,7 +6,6 @@ import { StyleSheet, View } from "react-native";
 
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch } from "../../../../store/hooks";
-import { MESSAGES_ROUTES } from "../../../messages/navigation/routes";
 import { sendBannerMixpanelEvents } from "../../analytics/activationReminderBanner";
 import PN_ROUTES from "../../navigation/routes";
 import { dismissPnActivationReminderBanner } from "../../store/actions";
@@ -37,11 +36,8 @@ export const PNActivationReminderBanner = ({ handleOnClose }: Props) => {
 
   const navigateToActivationFlow = () => {
     sendBannerMixpanelEvents.bannerTap();
-    navigation.navigate(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
-      screen: PN_ROUTES.MAIN,
-      params: {
-        screen: PN_ROUTES.ACTIVATION_BANNER_FLOW
-      }
+    navigation.navigate(PN_ROUTES.MAIN, {
+      screen: PN_ROUTES.ACTIVATION_BANNER_FLOW
     });
   };
   return (

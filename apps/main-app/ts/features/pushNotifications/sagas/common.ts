@@ -10,7 +10,7 @@ import { clearNotificationPendingMessage } from "../store/actions/pendingMessage
 import { areNotificationPermissionsEnabledSelector } from "../store/reducers/environment";
 import { pendingMessageStateSelector } from "../store/reducers/pendingMessage";
 import { checkNotificationPermissions } from "../utils";
-import { navigateToMessageRouterAction } from "../utils/navigation";
+import { navigateToMessageDetailsAction } from "../utils/navigation";
 
 export function* checkAndUpdateNotificationPermissionsIfNeeded(
   skipAnalyticsTracking = false
@@ -54,10 +54,9 @@ export function* handlePushNotificationIfNeeded(
       yield* put(resetMessageArchivingAction(undefined));
     }
 
-    // Navigate to message router screen
     yield* call(
       NavigationService.dispatchNavigationAction,
-      navigateToMessageRouterAction({
+      navigateToMessageDetailsAction({
         messageId,
         fromNotification: true
       })
