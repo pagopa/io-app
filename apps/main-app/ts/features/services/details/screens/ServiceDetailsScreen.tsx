@@ -27,6 +27,7 @@ import { ServiceDetailsMetadata } from "../components/ServiceDetailsMetadata";
 import { ServiceDetailsPreferences } from "../components/ServiceDetailsPreferences";
 import { ServiceDetailsScreenComponent } from "../components/ServiceDetailsScreenComponent";
 import { ServiceDetailsTosAndPrivacy } from "../components/ServiceDetailsTosAndPrivacy";
+import { ShareServiceButton } from "../components/ShareServiceButton";
 import { loadServiceDetail } from "../store/actions/details";
 import { loadServicePreference } from "../store/actions/preference";
 import {
@@ -182,6 +183,7 @@ const ServiceDetailsContent = ({
         >
           <ContentWrapper>
             <FavouriteServiceButton service={service} />
+            <ShareServiceButton ctas={ctas} service={service} />
           </ContentWrapper>
           <CardWithMarkdownContent content={description} />
         </VStack>

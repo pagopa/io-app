@@ -271,6 +271,12 @@ export const trackServiceDetailsCtaTapped = (
     buildEventProperties("UX", "action", props)
   );
 
+export const trackServiceShare = (service_id: string) =>
+  void mixpanelTrack(
+    "SERVICES_DETAIL_SHARE",
+    buildEventProperties("UX", "action", { service_id })
+  );
+
 export const trackServicesFavouritesAdd = (service_id: string) =>
   void mixpanelTrack(
     "SERVICES_FAVOURITES_ADD",

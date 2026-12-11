@@ -4882,6 +4882,11 @@
         "pushNotifications": "Inviarti notifiche push",
         "title": "Questo servizio può"
       },
+      "share": {
+        "a11y": "Condividi il servizio con i tuoi amici",
+        "label": "Condividi con i tuoi amici",
+        "message": "Ti consiglio il servizio {{serviceName}} su IO: puoi usarlo direttamente dall'app. {{url}}"
+      },
       "tosAndPrivacy": {
         "privacyLink": "Informativa sulla privacy",
         "title": "Termini e Privacy",

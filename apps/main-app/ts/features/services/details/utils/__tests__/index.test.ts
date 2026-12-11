@@ -1,6 +1,11 @@
+import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
 import { GestureResponderEvent } from "react-native";
 
-import { getServiceActionsProps } from "..";
+import {
+  getServiceActionsProps,
+  getServiceShareUrl,
+  isServiceShareable
+} from "..";
 import { IOScrollViewActions } from "../../../../../components/ui/IOScrollView";
 import { CTA, CTAS } from "../../../../../types/LocalizedCTAs";
 
@@ -95,5 +100,31 @@ describe("getServiceActionsProps", () => {
   it("returns undefined when no actions are present", () => {
     const actions = getServiceActionsProps(undefined, undefined, mockPressCta);
     expect(actions).toBeUndefined();
+  });
+});
+
+describe("isServiceShareable", () => {
+  const fimsCta: CTA = { text: "SSO", action: "iosso://https://example.com" };
+  const webCta: CTA = { text: "Web", action: "https://example.com" };
+
+  it.each([
+    { name: "no CTAs", ctas: undefined, expected: false },
+    { name: "only non SSO CTAs", ctas: { cta_1: webCta }, expected: false },
+    { name: "SSO as cta_1", ctas: { cta_1: fimsCta }, expected: true },
+    {
+      name: "SSO as cta_2",
+      ctas: { cta_1: webCta, cta_2: fimsCta },
+      expected: true
+    }
+  ])("returns $expected with $name", ({ ctas, expected }) => {
+    expect(isServiceShareable(ctas as CTAS | undefined)).toBe(expected);
+  });
+});
+
+describe("getServiceShareUrl", () => {
+  it("builds the universal link to the service detail", () => {
+    expect(getServiceShareUrl("a b" as ServiceId)).toBe(
+      "https://continua.io.pagopa.it/services/service-detail?serviceId=a%20b"
+    );
   });
 });

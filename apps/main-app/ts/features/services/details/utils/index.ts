@@ -1,6 +1,10 @@
+import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
+
 import { IOScrollViewActions } from "../../../../components/ui/IOScrollView";
 import { CTA, CTAS } from "../../../../types/LocalizedCTAs";
 import { isDefined } from "../../../../utils/guards";
+import { IO_UNIVERSAL_LINK_PREFIX } from "../../../../utils/navigation";
+import { isFIMSLink } from "../../../fims/singleSignOn/utils";
 import { CtaCategoryType } from "../../common/analytics";
 
 /**
@@ -56,3 +60,15 @@ export const getServiceActionsProps = (
       return undefined;
   }
 };
+
+/**
+ * A service can be shared only if it is accessible via SSO (FIMS), since a
+ * direct link lets the recipient land on the service detail and start the
+ * authenticated flow
+ */
+export const isServiceShareable = (ctas?: CTAS): boolean =>
+  [ctas?.cta_1, ctas?.cta_2].some(cta => !!cta && isFIMSLink(cta.action));
+
+/** Universal link that opens the service detail screen in IO */
+export const getServiceShareUrl = (serviceId: ServiceId): string =>
+  `${IO_UNIVERSAL_LINK_PREFIX}/services/service-detail?serviceId=${encodeURIComponent(serviceId)}`;
