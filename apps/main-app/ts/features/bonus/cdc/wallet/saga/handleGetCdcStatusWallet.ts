@@ -5,10 +5,15 @@ import { ActionType } from "typesafe-actions";
 import { SagaCallReturnType } from "../../../../../types/utils";
 import { getNetworkError } from "../../../../../utils/errors";
 import { withRefreshApiCall } from "../../../../authentication/fastLogin/saga/utils";
-import { walletAddCards } from "../../../../wallet/store/actions/cards";
+import {
+  walletAddCards,
+  walletRemoveCards
+} from "../../../../wallet/store/actions/cards";
 import * as analytics from "../../analytics";
 import { CdcClient } from "../../common/api/client";
 import { getCdcStatusWallet } from "../store/actions";
+
+const CDC_CARD_KEY = "cdc_card";
 
 export function* handleGetCdcStatusWallet(
   getCdcStatus: CdcClient["getStatus"],
@@ -35,7 +40,7 @@ export function* handleGetCdcStatusWallet(
           {
             type: "cdc",
             category: "bonus",
-            key: "cdc_card",
+            key: CDC_CARD_KEY,
             ...cdcInfo
           }
         ])
@@ -43,6 +48,7 @@ export function* handleGetCdcStatusWallet(
       yield* put(getCdcStatusWallet.success(cdcInfo));
       yield* call(analytics.trackCdcStatus);
     } else if (cdcStatusResponse.right.status === 404) {
+      yield* put(walletRemoveCards([CDC_CARD_KEY]));
       yield* put(getCdcStatusWallet.cancel());
     } else {
       analytics.trackCdcCardError();

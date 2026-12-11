@@ -1,4 +1,5 @@
 import { BackendStatus } from "@io-app/api-types/generated/definitions/content/BackendStatus";
+import axios from "axios";
 import supertest from "supertest";
 
 import { ioDevServerConfig } from "../../../../config";
@@ -107,4 +108,36 @@ it("respects disabled CdC eligibility even with a date scenario selected", async
   jest.replaceProperty(ioDevServerConfig.features.bonus.cdc, "enabled", false);
   await selectScenario("today").expect(200);
   expect((await getStatus()).status).toBe(404);
+});
+
+it("reads the web assignment rather than generating a workshop card in web mode", async () => {
+  jest.replaceProperty(process, "env", { ...process.env, CDC_WEB_TEST: "1" });
+  const card = {
+    number_of_cards: 1,
+    expiration_date: new Date().toISOString()
+  };
+  jest
+    .spyOn(axios, "get")
+    .mockResolvedValueOnce({ status: 404 })
+    .mockResolvedValueOnce({ status: 200, data: card })
+    .mockResolvedValueOnce({ status: 200, data: {} })
+    .mockRejectedValueOnce(new Error("connection refused"));
+  await getStatus().expect(404);
+  await getStatus().expect(200, card);
+  await getStatus().expect(502);
+  await getStatus().expect(502);
+});
+
+it("uses the local issuer state after registration, not the standalone web mock", async () => {
+  jest.replaceProperty(process, "env", {
+    ...process.env,
+    CDC_WEB_TEST: "1",
+    CDC_LOCAL_PROFILE: "/local-registration"
+  });
+  const get = jest.spyOn(axios, "get").mockResolvedValueOnce({ status: 404 });
+  await getStatus().expect(404);
+  expect(get).toHaveBeenCalledWith(
+    "http://127.0.0.1:7072/api/v1/local-wallet-status",
+    expect.anything()
+  );
 });

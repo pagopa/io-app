@@ -318,7 +318,19 @@ const defaultConfig: IoDevServerConfig = {
           redirectUri: [`${serverUrl}/fims/relyingParty/2/redirectUri`],
           registrationName: "Example Relying Party 2",
           scopes: ["openid", "profile"]
-        }
+        },
+        ...(process.env.CDC_WEB_TEST === "1"
+          ? [
+              {
+                id: "cdc",
+                isInternal: true,
+                redirectUri: [`${serverUrl}/fims/relyingParty/cdc/redirectUri`],
+                registrationName: "Carta della Cultura - Onboarding",
+                serviceId: "01JV4M365CHAZN5C0FDR62DCVD",
+                scopes: ["openid", "profile"] as const
+              }
+            ]
+          : [])
       ]
     },
     trials: {

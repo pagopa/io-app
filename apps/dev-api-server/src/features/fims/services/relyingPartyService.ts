@@ -1,5 +1,7 @@
 import { Request, Response } from "express";
 import { decodeToken, TokenVerifier } from "jsontokens";
+import { execFile } from "node:child_process";
+import { join } from "node:path";
 import { ParsedQs } from "qs";
 
 import { ioDevServerConfig } from "../../../config";
@@ -133,6 +135,32 @@ export const commonRedirectionValidation = (
     }
 
     relyingPartyCurrentRequests.delete(state);
+
+    if (relyingPartyId === "cdc" && process.env.CDC_WEB_TEST === "1") {
+      const url = new URL("http://127.0.0.1:5173/authorize");
+      const localProfile = process.env.CDC_LOCAL_PROFILE;
+      if (localProfile) {
+        execFile(
+          process.execPath,
+          [join(localProfile, "control.mjs"), "session", "auto"],
+          { timeout: 10000 },
+          (error, stdout) => {
+            if (error || !stdout.trim()) {
+              res
+                .status(502)
+                .json({ message: "Could not create a local CdC session" });
+              return;
+            }
+            url.searchParams.set("id", stdout.trim());
+            res.redirect(302, url.href);
+          }
+        );
+        return;
+      }
+      url.searchParams.set("id", state);
+      res.redirect(302, url.href);
+      return;
+    }
 
     const authenticatedUrl = tokenPayloadToUrl(
       tokenPayload,

@@ -11,6 +11,9 @@ import {
 import { serverUrl } from "../utils/server";
 import { merchantsAll } from "./features/cgn/merchants";
 
+const cdcRelyingParty = process.env.CDC_WEB_TEST === "1" ? "cdc" : "2";
+const cdcLandingPage = `${serverUrl}${baseRelyingPartyPath()}/${cdcRelyingParty}/landingPage`;
+
 export const backendInfo = {
   min_app_version: { android: "1.27.0", ios: "1.27.0" },
   min_app_version_pagopa: { android: "0.0.0", ios: "0.0.0" },
@@ -172,7 +175,7 @@ export const backendStatus: BackendStatus = {
         ios: "2.68.0.0"
       },
       cta_onboarding_config: {
-        url: `${serverUrl}${baseRelyingPartyPath()}/2/landingPage`,
+        url: cdcLandingPage,
         includeDeviceId: true
       },
       walletVisibility: {
@@ -181,7 +184,7 @@ export const backendStatus: BackendStatus = {
           android: "3.18.0.0"
         },
         configurations: {
-          url: `${serverUrl}${baseRelyingPartyPath()}/2/landingPage`,
+          url: cdcLandingPage,
           includeDeviceId: true
         }
       }

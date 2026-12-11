@@ -141,6 +141,35 @@ and after refresh separately. The `closed` combination is a workshop hypothesis,
 not the production shutdown contract. The local FIMS landing page can confirm
 navigation, not the content or availability of the real service.
 
+### Request a card through the local web app (iOS Simulator)
+
+For one mock citizen, run the following in separate terminals, from the
+indicated checkout. This mode does not contact the real CdC service.
+
+| Checkout | Command | Purpose |
+| --- | --- | --- |
+| `cdc-fase2-test-be` | `CDC_WEB_TEST=1 node server.js` (first run `npm ci`) | Local web API on IPv4 loopback, port 3001 |
+| `io-cdc` | `pnpm --filter frontend dev:cdc` | Registration UI on IPv4 loopback, port 5173 |
+| `io-app` | `pnpm --filter @io-app/dev-api-server dev:cdc-web` | IO and FIMS mock, port 3000 |
+
+Use the local app build as above. Sign in, refresh **Portafoglio** (no CdC),
+then open **Servizi > Carta Della Cultura > Vai al servizio**. Complete the
+mock FIMS consent if prompted, select **2025**, continue and tap **Chiudi**.
+Refresh **Portafoglio**: the mock immediately assigns one card after a
+successful request. `GET /api/cdc-support/v1/status` on the IO mock changes
+from `404` to `200`. A `502` means the web API could not serve the wallet status.
+Restart the web API to reset the request. Do not mix this mode with manual
+workshop scenarios. Only the `cdc-local` Vite development mode ignores the
+historical registration deadline; no system clock changes are needed.
+
+To test **registration rather than assignment**, use the sibling `io-cdc`
+checkout's backend-func README, section "Submit a registration from the web
+UI (local only)". With `CDC_LOCAL_PROFILE` pointing to the local-registration
+directory, `dev:cdc-web` creates a fresh handoff for each opening and hands
+off to the Function's test session and reads its local issuer status. It
+reports no card until `node control.mjs assign YEAR` is run for a verified
+request in the backend-func `local-registration` directory.
+
 ## Lollipop
 Server is able to verify lollipop header's signatures on incoming requests, provided a previously valid login that set both public key and public assertion (`GET /login` endpoint).
 

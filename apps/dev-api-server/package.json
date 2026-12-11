@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nodemon",
     "dev:cdc": "CDC_WORKSHOP=1 pnpm dev",
+    "dev:cdc-web": "CDC_WEB_TEST=1 pnpm dev:cdc",
     "test": "jest",
     "test-watch": "jest --watch",
     "test:ci": "jest --ci --maxWorkers=2 --silent",
