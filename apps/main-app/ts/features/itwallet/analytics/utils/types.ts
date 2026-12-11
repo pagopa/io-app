@@ -213,6 +213,13 @@ export type TrackItwDeactivation = {
   screen_name: string;
 };
 
+export type TrackItwWalletSelectItem = {
+  /** Route name of the screen the user opened the credentials list from */
+  add_entry_point: string;
+  credential_status: ItwWalletListCredential;
+  wallet_item: MixPanelCredential;
+};
+
 export type TrackQualtricsSurvey = {
   survey_id: QualtricsSurveyId;
   survey_page: string;
@@ -230,8 +237,6 @@ export type TrackStartCredentialUpgradeProperties = {
 };
 
 type QualtricsSurveyId =
-  | "confirm_eid_flow_exit"
-  | "confirm_eid_flow_success"
   | "itw_credential_exit"
   | "itw_pid_activation_exit"
   | "itw_pid_activation_success";

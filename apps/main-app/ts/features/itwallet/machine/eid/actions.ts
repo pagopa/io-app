@@ -24,12 +24,8 @@ import {
   itwSetL2Fallback,
   itwSetWalletActivationFeedbackBannerData
 } from "../../common/store/actions/preferences";
-import {
-  itwSetActivationExitSurvey,
-  itwSetFeedbackBottomSheetVisible
-} from "../../common/store/actions/ui";
+import { itwSetActivationExitSurvey } from "../../common/store/actions/ui";
 import { selectItwSpecsVersion } from "../../common/store/selectors/environment";
-import { itwIsPidReissuingSurveyHiddenSelector } from "../../common/store/selectors/preferences";
 import { itwCredentialsSelector } from "../../credentials/store/selectors";
 import { itwFetchCredentialsCatalogue } from "../../credentialsCatalogue/store/actions";
 import {
@@ -177,7 +173,9 @@ export const navigateToCredentialCatalogAction = ({
           name:
             context.level === "l2"
               ? ITW_ROUTES.ONBOARDING
-              : ITW_ROUTES.L3_ONBOARDING
+              : ITW_ROUTES.L3_ONBOARDING,
+          // The reset removes the eID result screen the catalogue is opened from
+          params: { entryPoint: ITW_ROUTES.ISSUANCE.EID_RESULT }
         }
       ]
     }
@@ -296,21 +294,13 @@ export const closeIssuanceAction = ({ context, event }: EidActionArgs) => {
     return;
   }
 
-  const isSurveyHidden = itwIsPidReissuingSurveyHiddenSelector(
-    store.getState()
-  );
   const isReissuance = context.mode === "reissuance";
   const isL3 = context.level === "l3";
 
   const surveyStep = event.type === "close" ? event.surveyStep : undefined;
 
-  // The reissuance survey is reserved to "Documenti su IO" (L2) reissuance,
-  // while the activation exit survey is reserved to IT-Wallet (L3) activation.
-  if (isReissuance) {
-    if (!isL3 && !isSurveyHidden) {
-      store.dispatch(itwSetFeedbackBottomSheetVisible(true));
-    }
-  } else if (surveyStep && isL3) {
+  // The activation exit survey is reserved to IT-Wallet (L3) activation.
+  if (!isReissuance && surveyStep && isL3) {
     store.dispatch(itwSetActivationExitSurvey({ step: surveyStep }));
   }
 
@@ -377,15 +367,10 @@ export const storeL2FallbackAction = ({ context }: EidActionArgs) => {
 export const storeWalletActivationFeedbackBannerDataAction = ({
   context
 }: EidActionArgs) => {
-  // Store banner data only for:
-  // - credential-triggered activation (credentialType set): user skips success page
-  // - upgrade flow (mode === "upgrade")
-  // Regular issuance does not show this survey: its success page has no banner.
-  // This survey is reserved to IT-Wallet (L3): "Documenti su IO" (L2/l2-fallback) must never trigger it.
-  if (
-    context.level !== "l3" ||
-    (!context.credentialType && context.mode !== "upgrade")
-  ) {
+  // The activation survey lives in the wallet, not on the success page, so it
+  // is stored for every IT-Wallet (L3) activation. Reissuance is not an
+  // activation, and "Documenti su IO" (L2/l2-fallback) must never trigger it.
+  if (context.level !== "l3" || context.mode === "reissuance") {
     return;
   }
   const docStatus = context.mode === "upgrade" ? "active" : "not_active";
