@@ -181,9 +181,7 @@ export function* trackPNPushNotificationSettings(
   );
 
   const serviceKind = serviceMetadataInfo?.serviceKind;
-  if (serviceKind !== "pn") {
-    return;
+  if (serviceKind === "pn") {
+    trackPNPushSettings(action.payload.push);
   }
-
-  trackPNPushSettings(action.payload.push);
 }
