@@ -122,18 +122,22 @@ export const ItwDiscoveryBanner = ({
     return (
       <Banner
         action={I18n.t(
-          "features.itWallet.engagementBanner.reactivation.confirm"
+          "features.itWallet.engagementBanner.reactivation.confirm",
+          { ns: "remote" }
         )}
         color="turquoise"
         content={I18n.t(
-          "features.itWallet.engagementBanner.reactivation.description"
+          "features.itWallet.engagementBanner.reactivation.description",
+          { ns: "remote" }
         )}
         labelClose={I18n.t("global.buttons.close")}
         onClose={handleOnDismiss}
         onPress={guardedNavigateToDiscoveryScreen}
         pictogramName="itWallet"
         testID="itwReactivationBannerTestID"
-        title={I18n.t("features.itWallet.engagementBanner.reactivation.title")}
+        title={I18n.t("features.itWallet.engagementBanner.reactivation.title", {
+          ns: "remote"
+        })}
       />
     );
   }
@@ -141,15 +145,20 @@ export const ItwDiscoveryBanner = ({
   if (!isWalletActive) {
     return (
       <ItwEngagementBanner
-        action={I18n.t("features.itWallet.engagementBanner.activation.action")}
+        action={I18n.t("features.itWallet.engagementBanner.activation.action", {
+          ns: "remote"
+        })}
         description={I18n.t(
-          "features.itWallet.engagementBanner.activation.description"
+          "features.itWallet.engagementBanner.activation.description",
+          { ns: "remote" }
         )}
         dismissable={true}
         onDismiss={handleOnDismiss}
         onPress={guardedNavigateToDiscoveryScreen}
         style={style}
-        title={I18n.t("features.itWallet.engagementBanner.activation.title")}
+        title={I18n.t("features.itWallet.engagementBanner.activation.title", {
+          ns: "remote"
+        })}
       />
     );
   }
@@ -158,15 +167,20 @@ export const ItwDiscoveryBanner = ({
     return (
       <ItwEngagementBanner
         action={I18n.t(
-          "features.itWallet.engagementBanner.upgrade_empty.action"
+          "features.itWallet.engagementBanner.upgrade_empty.action",
+          { ns: "remote" }
         )}
         description={I18n.t(
-          "features.itWallet.engagementBanner.upgrade_empty.description"
+          "features.itWallet.engagementBanner.upgrade_empty.description",
+          { ns: "remote" }
         )}
         onDismiss={handleOnDismiss}
         onPress={guardedNavigateToDiscoveryScreen}
         style={style}
-        title={I18n.t("features.itWallet.engagementBanner.upgrade_empty.title")}
+        title={I18n.t(
+          "features.itWallet.engagementBanner.upgrade_empty.title",
+          { ns: "remote" }
+        )}
       />
     );
   }
@@ -175,17 +189,20 @@ export const ItwDiscoveryBanner = ({
     return (
       <ItwEngagementBanner
         action={I18n.t(
-          "features.itWallet.engagementBanner.upgrade_with_mdl.action"
+          "features.itWallet.engagementBanner.upgrade_with_mdl.action",
+          { ns: "remote" }
         )}
         description={I18n.t(
-          "features.itWallet.engagementBanner.upgrade_with_mdl.description"
+          "features.itWallet.engagementBanner.upgrade_with_mdl.description",
+          { ns: "remote" }
         )}
         dismissable={true}
         onDismiss={handleOnDismiss}
         onPress={guardedNavigateToDiscoveryScreen}
         style={style}
         title={I18n.t(
-          "features.itWallet.engagementBanner.upgrade_with_mdl.title"
+          "features.itWallet.engagementBanner.upgrade_with_mdl.title",
+          { ns: "remote" }
         )}
       />
     );
@@ -193,15 +210,20 @@ export const ItwDiscoveryBanner = ({
 
   return (
     <ItwEngagementBanner
-      action={I18n.t("features.itWallet.engagementBanner.upgrade.action")}
+      action={I18n.t("features.itWallet.engagementBanner.upgrade.action", {
+        ns: "remote"
+      })}
       description={I18n.t(
-        "features.itWallet.engagementBanner.upgrade.description"
+        "features.itWallet.engagementBanner.upgrade.description",
+        { ns: "remote" }
       )}
       dismissable={true}
       onDismiss={handleOnDismiss}
       onPress={guardedNavigateToDiscoveryScreen}
       style={style}
-      title={I18n.t("features.itWallet.engagementBanner.upgrade.title")}
+      title={I18n.t("features.itWallet.engagementBanner.upgrade.title", {
+        ns: "remote"
+      })}
     />
   );
 };

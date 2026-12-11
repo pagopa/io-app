@@ -18,7 +18,7 @@ jobs:
     steps:
       - name: Checkout Repo
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-      - name: Push to Lokalise
+      - name: Push static locales to Lokalise
         uses: lokalise/lokalise-push-action@bb67ba45a739acf22e3c00f05dc50a55737fa5c8 #v5.3.1
         with:
           api_token: ${{ secrets.LOKALISE_API_TOKEN }}
@@ -26,7 +26,23 @@ jobs:
           base_lang: it
           translations_path: |
             apps/main-app/locales
-          file_ext: json
+          name_pattern: it/index.json
           additional_params: |
             cleanup_mode: true
             replace_modified: false
+      - name: Push remote locales to Lokalise
+        uses: lokalise/lokalise-push-action@bb67ba45a739acf22e3c00f05dc50a55737fa5c8 #v5.3.1
+        with:
+          api_token: ${{ secrets.LOKALISE_API_TOKEN }}
+          project_id: ${{ secrets.LOKALISE_PROJECT_ID }}
+          base_lang: it
+          translations_path: |
+            apps/main-app/locales
+          name_pattern: it/remote.json
+          additional_params: |
+            cleanup_mode: true
+            replace_modified: false
+            tags:
+              - "${{ github.ref_name }}"
+              - remote
+            tag_skipped_keys: true

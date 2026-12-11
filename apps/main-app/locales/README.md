@@ -61,3 +61,16 @@ If you want to see the result in the app you must edit the file [ts/i18n.ts](../
       }
     };
     ```
+
+## Remote namespace
+
+Each language has two namespaces:
+
+- `index.json` (default namespace): bundled with the app and updated only by a new release.
+- `remote.json`: bundled too, but at startup the app downloads `{contentRepoUrl}/locales/{lng}/remote.json` and overrides the bundled values with the remote ones, so these texts can be changed by publishing the file on the CDN. The `IngressScreen` waits for the download, which falls back to the bundled values on error or after a timeout.
+
+Missing keys fall back to `it`, so its `remote.json` is reloaded from the CDN too.
+
+Use a remote key with the namespace prefix, e.g. `I18n.t("remote:some.key")`. Overrides of bundled remote values must keep the same placeholders (`{{name}}`, `$t(key)`). Keys not bundled in `remote.json` can be served by the CDN if their values are non-empty text without placeholders. Use a bundled `index` key as their fallback.
+
+You may add a `remote.json` file with initial translations if it doesn't exist on the base branch. After that, only Lokalise `lok_*` PRs may modify or delete it, including adding or removing keys.
