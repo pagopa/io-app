@@ -73,6 +73,7 @@ platform :android do
 
     upload_to_play_store(
       track: "internal",
+      mapping_paths: ["app/build/outputs/mapping/productionRelease/mapping.txt"],
       skip_upload_screenshots: true,
       skip_upload_images: true
     )
@@ -90,6 +91,7 @@ platform :android do
     upload_to_play_store(
       track: "internal",
       package_name: "it.pagopa.io.app.canary",
+      mapping_paths: ["app/build/outputs/mapping/canaryRelease/mapping.txt"],
       skip_upload_screenshots: true,
       skip_upload_images: true
     )
