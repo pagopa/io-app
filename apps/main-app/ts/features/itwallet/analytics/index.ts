@@ -25,6 +25,7 @@ import {
   TrackITWalletIDMethodSelected,
   TrackItwBannerProperties,
   TrackItwDeactivation,
+  TrackItwWalletSelectItem,
   TrackQualtricsSurvey,
   TrackSaveCredentialSuccess,
   TrackStartCredentialUpgradeProperties,
@@ -179,6 +180,15 @@ export const trackStartAddNewCredential = (wallet_item: NewCredential) => {
       add_entry_point: "wallet_home",
       payment_home_status: "not_set"
     })
+  );
+};
+
+export const trackItwWalletSelectItem = (
+  properties: TrackItwWalletSelectItem
+) => {
+  void mixpanelTrack(
+    ITW_ACTIONS_EVENTS.ITW_WALLET_SELECT_ITEM,
+    buildEventProperties("UX", "action", properties)
   );
 };
 

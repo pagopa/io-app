@@ -421,7 +421,7 @@ exports[`PreconditionsFooter should match snapshot for 'content' footer category
                           }
                         >
                           <View
-                            accessibilityLabel="Continua"
+                            accessibilityLabel="Leggi il messaggio"
                             accessibilityRole="button"
                             accessibilityState={
                               {
@@ -631,7 +631,7 @@ exports[`PreconditionsFooter should match snapshot for 'content' footer category
                                     ]
                                   }
                                 >
-                                  Continua
+                                  Leggi il messaggio
                                 </Text>
                               </View>
                             </View>
