@@ -1,4 +1,4 @@
-/* eslint-disable @io-app/no-hardcoded-colors -- artwork gradients, see CODING_STANDARDS.md#colors */
+/* oxlint-disable @io-app/no-hardcoded-colors -- artwork gradients, see CODING_STANDARDS.md#colors */
 import {
   Caption,
   useIOThemeContext,
