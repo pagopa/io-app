@@ -1,9 +1,7 @@
 import { useFocusEffect } from "@react-navigation/native";
-import I18n from "i18next";
 import { useCallback, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { LoadingScreenContent } from "../../../../../components/screens/LoadingScreenContent";
 import { useIOSelector } from "../../../../../store/hooks";
 import { useOnFirstRender } from "../../../../../utils/hooks/useOnFirstRender";
 import { selectItwEnv } from "../../../common/store/selectors/environment";
@@ -73,15 +71,17 @@ export const ItwCieAuthenticationScreen = () => {
     [issuanceActor]
   );
 
-  if (pin === undefined || authUrl === undefined) {
-    return <LoadingScreenContent title={I18n.t("global.genericWaiting")} />;
-  }
-
   /**
    * Step 1: Display the authentication webview to fetch it the service provider
-   * url to start the CIE authentication process
+   * url to start the CIE authentication process. The auth url is fetched after
+   * navigating here, so the same component renders the loader until it arrives
+   * to avoid remounting it.
    */
-  if (serviceProviderUrl === undefined) {
+  if (
+    pin === undefined ||
+    authUrl === undefined ||
+    serviceProviderUrl === undefined
+  ) {
     return (
       <ItwCieAuthenticationWebview
         authenticationUrl={authUrl}

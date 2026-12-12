@@ -116,7 +116,7 @@ const ItwCieWebView = ({ onWebViewError, ...props }: ItwCieWebViewProps) => {
 };
 
 type ItwCieAuthenticationWebviewProps = {
-  authenticationUrl: string;
+  authenticationUrl?: string;
   onServiceProviderUrlReceived: (url: string) => void;
   onWebViewError: (error: WebViewError) => void;
 };
