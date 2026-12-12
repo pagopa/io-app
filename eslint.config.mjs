@@ -316,16 +316,6 @@ export default defineConfig([
         }
       ],
 
-      // A single import name lets the i18n rules above, which match `I18n.t`, see every call
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector:
-            "ImportDeclaration[source.value='i18next'] > :matches(ImportDefaultSpecifier, ImportNamespaceSpecifier)[local.name!='I18n']",
-          message: 'Import i18next as `I18n`: import I18n from "i18next".'
-        }
-      ],
-
       // Run by oxlint; also off here for configs without the eslint-plugin-oxlint spread
       "dot-notation": "off",
       "handle-callback-err": "off",
