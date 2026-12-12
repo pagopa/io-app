@@ -42,7 +42,6 @@ import {
   trackStartAddNewCredential
 } from "../../analytics";
 import { ITW_SCREENVIEW_EVENTS } from "../../analytics/enum";
-import { PoweredByItWalletText } from "../../common/components/PoweredByItWalletText.tsx";
 import { selectItwEnv } from "../../common/store/selectors/environment.ts";
 import {
   itwCredentialToUpgradeTypesSelector,
@@ -208,9 +207,8 @@ const ItwCredentialOnboardingSection = () => {
     <View>
       <View style={styles.header}>
         <H6 color={colors.text.content.tertiary} role="heading">
-          {I18n.t("features.wallet.onboarding.sections.itw")}
+          {I18n.t("features.wallet.onboarding.l3-sections.available")}
         </H6>
-        {!shouldShowL2Credentials && <PoweredByItWalletText />}
       </View>
       <VStack space={24}>
         {/* Available credentials for issuance */}
