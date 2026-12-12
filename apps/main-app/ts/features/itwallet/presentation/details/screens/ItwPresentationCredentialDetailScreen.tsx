@@ -344,7 +344,7 @@ export const ItwPresentationCredentialDetail = ({
         {showInlineCta && (
           <View style={{ alignSelf: "center", paddingVertical: 8 }}>
             <IOButton
-              icon="creditCard"
+              icon="fiscalCodeIndividual"
               iconPosition="start"
               label={I18n.t(
                 "features.itWallet.presentation.credentialDetails.openCardDocument"
