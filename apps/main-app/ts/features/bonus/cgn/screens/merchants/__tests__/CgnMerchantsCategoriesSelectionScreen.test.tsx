@@ -97,7 +97,7 @@ describe("CgnMerchantsCategoriesSelectionScreen", () => {
     expect(queryByTestId("CgnFeaturedOpportunitiesSkeleton")).toBeNull();
   });
 
-  it("should render the featured opportunities skeleton while they are loading", () => {
+  it("should render the featured opportunities heading and skeleton while they are loading", () => {
     jest
       .spyOn(remoteConfigSelectors, "cgnFeaturedOpportunitiesSelector")
       .mockReturnValue([
@@ -106,7 +106,7 @@ describe("CgnMerchantsCategoriesSelectionScreen", () => {
           discountId: "discount-1"
         } as CgnFeaturedOpportunity
       ]);
-    const { getByTestId, queryByTestId } = renderComponent({
+    const { getByRole, getByTestId, queryByTestId } = renderComponent({
       ...defaultState,
       bonus: {
         ...defaultState.bonus,
@@ -117,8 +117,13 @@ describe("CgnMerchantsCategoriesSelectionScreen", () => {
       }
     });
 
+    expect(
+      getByRole("header", {
+        name: I18n.t("bonus.cgn.merchantsList.featuredOpportunities.title")
+      })
+    ).toBeTruthy();
     expect(getByTestId("CgnFeaturedOpportunitiesSkeleton")).toBeTruthy();
-    expect(queryByTestId("CgnFeaturedOpportunitiesSection")).toBeNull();
+    expect(queryByTestId("CgnFeaturedOpportunities")).toBeNull();
   });
 
   it("should not render the featured opportunities skeleton when no references are configured", () => {

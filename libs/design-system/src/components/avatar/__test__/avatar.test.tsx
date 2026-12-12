@@ -1,5 +1,5 @@
 import { fireEvent, render } from "@testing-library/react-native";
-import { ImageSourcePropType } from "react-native";
+import { ImageSourcePropType, StyleSheet } from "react-native";
 
 import { renderWithExperimentalEnabledContextProvider } from "../../../utils/testing";
 import { Avatar, AvatarSearch } from "../Avatar";
@@ -8,6 +8,26 @@ describe("Test Avatar Components", () => {
   it("Avatar Snapshot", () => {
     const { toJSON } = render(<Avatar logoUri={{ uri: "" }} size={"small"} />);
     expect(toJSON()).toMatchSnapshot();
+  });
+
+  it("uses contain for logos by default", () => {
+    const { getByTestId } = render(
+      <Avatar logoUri={{ uri: "" }} size="small" />
+    );
+
+    expect(
+      StyleSheet.flatten(getByTestId("avatar_image").props.style)
+    ).toMatchObject({ resizeMode: "contain" });
+  });
+
+  it("supports cover mode for logos", () => {
+    const { getByTestId } = render(
+      <Avatar imageResizeMode="cover" logoUri={{ uri: "" }} size="small" />
+    );
+
+    expect(
+      StyleSheet.flatten(getByTestId("avatar_image").props.style)
+    ).toMatchObject({ resizeMode: "cover" });
   });
 
   it("AvatarSearch Snapshot", () => {
