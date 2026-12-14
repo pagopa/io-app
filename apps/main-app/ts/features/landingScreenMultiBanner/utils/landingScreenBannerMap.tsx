@@ -5,11 +5,13 @@ import { LoginExpirationBanner } from "../../authentication/activeSessionLogin/c
 import { showSessionExpirationBannerRenderableSelector } from "../../authentication/activeSessionLogin/store/selectors";
 import CgnDiscoveryBanner from "../../bonus/cgn/components/CgnDiscoveryBanner";
 import { isCgnEngagementBannerRenderableSelector } from "../../bonus/cgn/store/selectors/banners";
-import { ItwDiscoveryBannerLegacy } from "../../itwallet/common/components/discoveryBanner/ItwDiscoveryBanner";
+import { DocSuIODiscoveryBanner } from "../../itwallet/common/components/discoveryBanner/DocSuIODiscoveryBanner";
+import { ItwUpgradeCredentialsBanner } from "../../itwallet/common/components/ItwUpgradeCredentialsBanner";
 import {
-  isItwPersistedDiscoveryBannerRenderableSelector,
+  isDocSuIOPersistedDiscoveryBannerRenderableSelector,
   itwShouldRenderInboxDiscoveryBannerSelector
 } from "../../itwallet/common/store/selectors";
+import { itwShouldRenderUpgradeCredentialsBannerSelector } from "../../itwallet/common/store/selectors/upgrade";
 import { ItwDiscoveryBanner } from "../../itwallet/discovery/components/ItwDiscoveryBanner";
 import OsDismissionBanner from "../../osDismission/components/OsDismissionBanner";
 import { isOsDismissionBannerRenderableSelector } from "../../osDismission/store/selectors";
@@ -37,6 +39,7 @@ export const LANDING_SCREEN_BANNERS_ENABLED_MAP = {
   PUSH_NOTIFICATIONS_REMINDER: true,
   IT_WALLET_DISCOVERY: true,
   ITW_DISCOVERY: true /** Legacy Documenti su IO */,
+  ITW_UPGRADE_CREDENTIALS: true,
   LV_EXPIRATION_REMINDER: true,
   SEND_ACTIVATION_REMINDER: true,
   CGN_ENGAGEMENT_BANNER: true,
@@ -68,9 +71,15 @@ export const landingScreenBannerMap: BannerMapById = {
   },
   ITW_DISCOVERY: {
     component: closeHandler => (
-      <ItwDiscoveryBannerLegacy closable handleOnClose={closeHandler} />
+      <DocSuIODiscoveryBanner closable handleOnClose={closeHandler} />
     ),
-    isRenderableSelector: isItwPersistedDiscoveryBannerRenderableSelector
+    isRenderableSelector: isDocSuIOPersistedDiscoveryBannerRenderableSelector
+  },
+  ITW_UPGRADE_CREDENTIALS: {
+    component: closeHandler => (
+      <ItwUpgradeCredentialsBanner onDismiss={closeHandler} />
+    ),
+    isRenderableSelector: itwShouldRenderUpgradeCredentialsBannerSelector
   },
   LV_EXPIRATION_REMINDER: {
     component: closeHandler => (

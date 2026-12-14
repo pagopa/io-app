@@ -32,7 +32,9 @@ const WalletPaymentFeebackBanner = () => {
     mixpanelTrack("VOC_USER_EXIT", {
       screen_name: "PAYMENT_OUTCOMECODE_MESSAGE"
     });
-    return openAuthSessionAsync(feedbackBannerConfig.action.url);
+    return openAuthSessionAsync(feedbackBannerConfig.action.url, undefined, {
+      preferEphemeralSession: true
+    });
   };
 
   if (!isBannerEnabled || !feedbackBannerConfig) {

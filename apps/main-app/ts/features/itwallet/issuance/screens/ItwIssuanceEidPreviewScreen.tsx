@@ -6,7 +6,7 @@ import {
   HStack,
   Icon,
   IOMarkdownLite,
-  useIOTheme,
+  useIOColors,
   VStack
 } from "@io-app/design-system";
 import { useFocusEffect, useRoute } from "@react-navigation/native";
@@ -23,6 +23,7 @@ import { identificationRequest } from "../../../identification/store/actions";
 import { toItwIdMethod } from "../../analytics/utils/types";
 import { useItwDisableGestureNavigation } from "../../common/hooks/useItwDisableGestureNavigation";
 import { useItwDismissalDialog } from "../../common/hooks/useItwDismissalDialog";
+import { useItwPidExpirationDateInfo } from "../../common/hooks/useItwPidExpirationDateInfo";
 import { isItwCredential } from "../../common/utils/itwCredentialUtils";
 import { CredentialMetadata } from "../../common/utils/itwTypesUtils";
 import { ItwEidIssuanceMachineContext } from "../../machine/eid/provider";
@@ -87,7 +88,8 @@ const ContentView = ({ eid }: ContentViewProps) => {
   const isReissuance = mode === "reissuance";
   const mixPanelCredential = isL3 ? "ITW_PID" : "ITW_ID_V2";
 
-  const theme = useIOTheme();
+  const colors = useIOColors();
+  const expirationDateInfo = useItwPidExpirationDateInfo("preview");
 
   useFocusEffect(
     useCallback(() => {
@@ -196,12 +198,7 @@ const ContentView = ({ eid }: ContentViewProps) => {
         <ContentWrapper style={{ flexGrow: 1 }}>
           <VStack space={24}>
             <HStack space={8} style={{ alignItems: "center" }}>
-              {!isL3 && (
-                <Icon
-                  color={theme["interactiveElem-default"]}
-                  name="legalValue"
-                />
-              )}
+              {!isL3 && <Icon color={colors.icon.action} name="legalValue" />}
               <H2>
                 {isL3
                   ? I18n.t("features.itWallet.issuance.eidPreview.titleL3")
@@ -217,6 +214,9 @@ const ContentView = ({ eid }: ContentViewProps) => {
             />
             <ItwCredentialPreviewClaimsList
               data={eid}
+              expirationDateEndElement={
+                isL3 ? expirationDateInfo.endElement : undefined
+              }
               releaserVisible={false}
             />
             {isL3 && !isReissuance && (
@@ -227,6 +227,7 @@ const ContentView = ({ eid }: ContentViewProps) => {
           </VStack>
         </ContentWrapper>
       </ForceScrollDownView>
+      {isL3 && expirationDateInfo.bottomSheet}
     </LoadingSpinnerOverlay>
   );
 };

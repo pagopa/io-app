@@ -55,7 +55,9 @@ const WalletPaymentPspBanner = () => {
     mixpanelTrack("VOC_USER_EXIT", {
       screen_name: "PAYMENT_PICK_PSP_SCREEN"
     });
-    return openAuthSessionAsync(bannerConfig.action.url);
+    return openAuthSessionAsync(bannerConfig.action.url, undefined, {
+      preferEphemeralSession: true
+    });
   };
 
   const handleBannerClose = () => {

@@ -22,15 +22,6 @@ export const itwIsClaimValueHiddenSelector = (state: GlobalState) =>
 export const itwIsFiscalCodeWhitelisted = (state: GlobalState) =>
   !!state.features.itWallet.preferences.isFiscalCodeWhitelisted;
 
-/**
- * Selects the state that indicates whether the bottom sheet of survey is
- * visible. Returns `true` if the bottom sheet is visible, `false` if the user
- * has already checked the survey, with the state being persisted through
- * Redux.
- */
-export const itwIsPidReissuingSurveyHiddenSelector = (state: GlobalState) =>
-  state.features.itWallet.preferences.isPidReissuingSurveyHidden;
-
 /** Returns the list of credential types that failed the upgrade process. */
 export const itwCredentialUpgradeFailedSelector = (state: GlobalState) =>
   state.features.itWallet.preferences.credentialUpgradeFailed ?? [];
@@ -65,3 +56,10 @@ export const itwIsDiscoverMoreCEDLocallyEnabledSelector = (
 /** Returns whether the What's New engagement screen is locally enabled. */
 export const itwIsWhatsNewLocallyEnabledSelector = (state: GlobalState) =>
   state.features.itWallet.preferences.isWhatsNewLocallyEnabled ?? false;
+
+/** Returns whether the credential upgrade banner is locally enabled. */
+export const itwIsUpgradeCredentialsBannerLocallyEnabledSelector = (
+  state: GlobalState
+) =>
+  state.features.itWallet.preferences
+    .isUpgradeCredentialsBannerLocallyEnabled ?? false;

@@ -149,21 +149,33 @@ export const ItwIssuanceCredentialLandingScreen = ({
   }
 
   if (isEidExpiredOrExpiring) {
+    const navigateToEidReissuing = () =>
+      navigation.navigate(ITW_ROUTES.MAIN, {
+        screen: ITW_ROUTES.IDENTIFICATION.MODE_SELECTION,
+        params: {
+          eidReissuing: true,
+          credentialType,
+          level: isWhitelisted ? "l3" : "l2"
+        }
+      });
+
+    const navigateToItWalletDiscovery = () =>
+      navigation.navigate(ITW_ROUTES.MAIN, {
+        screen: ITW_ROUTES.DISCOVERY.INFO,
+        params: { level: "l3", credentialType }
+      });
+
     return (
       <OperationResultScreenContent
         action={{
           label: I18n.t(
             `features.itWallet.issuance.confirmIdentity.primaryAction`
           ),
-          onPress: () =>
-            navigation.navigate(ITW_ROUTES.MAIN, {
-              screen: ITW_ROUTES.IDENTIFICATION.MODE_SELECTION,
-              params: {
-                eidReissuing: true,
-                credentialType,
-                level: isWhitelisted ? "l3" : "l2"
-              }
-            })
+          onPress:
+            // A Documenti su IO user moving to IT-Wallet must go through the upgrade
+            isWhitelisted && !isItwL3
+              ? navigateToItWalletDiscovery
+              : navigateToEidReissuing
         }}
         pictogram="identity"
         secondaryAction={{

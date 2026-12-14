@@ -1,36 +1,78 @@
 import { Banner } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 
+import { useCurrentRouteName } from "../../../../navigation/NavigationService";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import ROUTES from "../../../../navigation/routes";
-import { useIOSelector } from "../../../../store/hooks";
-import { trackItwBannerTap, trackItwBannerVisualized } from "../../analytics";
+import { useIODispatch, useIOSelector } from "../../../../store/hooks";
+import {
+  trackItwBannerClosure,
+  trackItwBannerTap,
+  trackItwBannerVisualized
+} from "../../analytics";
+import { itwLifecycleIsITWalletValidSelector } from "../../lifecycle/store/selectors";
 import { ITW_ROUTES } from "../../navigation/routes";
+import { itwCloseBanner } from "../store/actions/banners";
 import {
   itwShouldRenderNewItWalletSelector,
-  itwShouldRenderWalletReadyBannerSelector
+  itwShouldRenderWalletReadyBannerSelector,
+  itwWalletReadyBannerIdSelector
 } from "../store/selectors";
-
-const trackBannerProperties = {
-  banner_id: "itwAddCredential",
-  banner_page: ROUTES.WALLET_HOME,
-  banner_landing: ITW_ROUTES.ONBOARDING
-};
 
 export const ItwWalletReadyBanner = () => {
   const navigation = useIONavigation();
+  const currentRouteName = useCurrentRouteName();
+  const dispatch = useIODispatch();
   const shouldRender = useIOSelector(itwShouldRenderWalletReadyBannerSelector);
   const isItWallet = useIOSelector(itwShouldRenderNewItWalletSelector);
+  const isItWalletValid = useIOSelector(itwLifecycleIsITWalletValidSelector);
+  const bannerId = useIOSelector(itwWalletReadyBannerIdSelector);
+  const isCompleteWalletBanner = bannerId === "itwCompleteWallet";
+
+  const [title, content] = useMemo(() => {
+    if (!isItWallet) {
+      return [
+        I18n.t("features.itWallet.issuance.emptyWallet.readyBannerL2.title"),
+        I18n.t("features.itWallet.issuance.emptyWallet.readyBannerL2.content")
+      ];
+    }
+
+    if (isCompleteWalletBanner) {
+      return [
+        I18n.t("features.itWallet.issuance.emptyWallet.completeBanner.title"),
+        I18n.t("features.itWallet.issuance.emptyWallet.completeBanner.content")
+      ];
+    }
+
+    return [
+      I18n.t("features.itWallet.issuance.emptyWallet.readyBanner.title"),
+      I18n.t("features.itWallet.issuance.emptyWallet.readyBanner.content")
+    ];
+  }, [isItWallet, isCompleteWalletBanner]);
+
+  const landingScreen = isItWalletValid
+    ? ITW_ROUTES.L3_ONBOARDING
+    : ITW_ROUTES.ONBOARDING;
+
+  const trackBannerProperties = useMemo(
+    () => ({
+      banner_id: bannerId,
+      banner_page: ROUTES.WALLET_HOME,
+      banner_landing: landingScreen,
+      ...(isItWallet ? { banner_campaign: title } : {})
+    }),
+    [bannerId, landingScreen, isItWallet, title]
+  );
 
   useFocusEffect(
     useCallback(() => {
       if (shouldRender) {
         trackItwBannerVisualized(trackBannerProperties);
       }
-    }, [shouldRender])
+    }, [shouldRender, trackBannerProperties])
   );
 
   if (!shouldRender) {
@@ -40,8 +82,14 @@ export const ItwWalletReadyBanner = () => {
   const handleOnPress = () => {
     trackItwBannerTap(trackBannerProperties);
     navigation.navigate(ITW_ROUTES.MAIN, {
-      screen: ITW_ROUTES.ONBOARDING
+      screen: landingScreen,
+      params: { entryPoint: currentRouteName }
     });
+  };
+
+  const handleOnClose = () => {
+    trackItwBannerClosure(trackBannerProperties);
+    dispatch(itwCloseBanner(bannerId));
   };
 
   return (
@@ -51,19 +99,13 @@ export const ItwWalletReadyBanner = () => {
           "features.itWallet.issuance.emptyWallet.readyBanner.action"
         )}
         color="turquoise"
-        content={I18n.t(
-          isItWallet
-            ? "features.itWallet.issuance.emptyWallet.readyBanner.content"
-            : "features.itWallet.issuance.emptyWallet.readyBannerL2.content"
-        )}
+        content={content}
+        labelClose={isItWallet ? I18n.t("global.buttons.close") : undefined}
+        onClose={isItWallet ? handleOnClose : undefined}
         onPress={handleOnPress}
         pictogramName="itWallet"
         testID="itwWalletReadyBannerTestID"
-        title={I18n.t(
-          isItWallet
-            ? "features.itWallet.issuance.emptyWallet.readyBanner.title"
-            : "features.itWallet.issuance.emptyWallet.readyBannerL2.title"
-        )}
+        title={title}
       />
     </View>
   );
@@ -76,6 +118,6 @@ const styles = StyleSheet.create({
   },
   containerItw: {
     marginHorizontal: 0,
-    marginTop: 16
+    marginBottom: 16
   }
 });

@@ -10,6 +10,7 @@ import { ItwIssuanceCredentialLandingScreenNavigationParams } from "../issuance/
 import { ItwIssuanceCredentialTrustIssuerNavigationParams } from "../issuance/screens/ItwIssuanceCredentialTrustIssuerScreen";
 import { ItwIssuanceCredentialOfferScreenNavigationParams } from "../offer/screens/ItwIssuanceCredentialOfferIntro.tsx";
 import { ItwCardOnboardingL3NavigationParams } from "../onboarding/screens/ItwCardOnboardingL3Screen.tsx";
+import { ItwCredentialsCatalogueParams } from "../onboarding/types/index.ts";
 import { ItwPlaygroundParamsList } from "../playgrounds/navigation/ItwPlaygroundParamsList.ts";
 import { ItwPresentationCredentialAttachmentNavigationParams } from "../presentation/details/screens/ItwPresentationCredentialAttachmentScreen";
 import { ItwPresentationCredentialCardModalNavigationParams } from "../presentation/details/screens/ItwPresentationCredentialCardModal";
@@ -66,7 +67,7 @@ export type ItwParamsList = ItwPlaygroundParamsList & {
   [ITW_ROUTES.ISSUANCE.EID_PREVIEW]: undefined;
   [ITW_ROUTES.ISSUANCE.EID_RESULT]: undefined;
   [ITW_ROUTES.ISSUANCE.UPCOMING_CREDENTIAL]: undefined;
-  [ITW_ROUTES.L2_ONBOARDING]: undefined;
+  [ITW_ROUTES.L2_ONBOARDING]: ItwCredentialsCatalogueParams | undefined;
   [ITW_ROUTES.L3_ONBOARDING]: ItwCardOnboardingL3NavigationParams | undefined;
   [ITW_ROUTES.LANDING.CREDENTIAL_ASYNC_FLOW_CONTINUATION]: undefined;
   [ITW_ROUTES.LANDING
@@ -76,7 +77,7 @@ export type ItwParamsList = ItwPlaygroundParamsList & {
   [ITW_ROUTES.LANDING.EID_REISSUANCE]: undefined;
   // OFFLINE WALLET
   [ITW_ROUTES.OFFLINE.WALLET]: undefined;
-  [ITW_ROUTES.ONBOARDING]: undefined;
+  [ITW_ROUTES.ONBOARDING]: ItwCredentialsCatalogueParams | undefined;
   // PRESENTATION
   [ITW_ROUTES.PRESENTATION
     .CONSENT_MANAGEMENT]: ItwConsentManagementScreenNavigationParams;
