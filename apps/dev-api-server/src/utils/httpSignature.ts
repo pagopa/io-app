@@ -1,11 +1,12 @@
-import { AlgorithmTypes } from "@mattrglobal/http-signatures";
 import * as crypto from "crypto";
 import * as A from "fp-ts/lib/Array";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 import * as T from "fp-ts/lib/Task";
 import * as TE from "fp-ts/TaskEither";
+import { httpbis, Verifier } from "http-message-signatures";
 import * as jose from "jose";
+import { parseDictionary, serializeDictionary } from "structured-headers";
 
 export const verifyCustomContentChallenge = (
   signatureBase: string | undefined,
@@ -135,25 +136,15 @@ export const isSignAlgorithmValid = (
   );
 
 const signatureVerifier =
-  (publicKey: JsonWebKey) =>
-  async (
-    _: { alg: AlgorithmTypes; keyid: string },
-    data: Uint8Array,
-    signature: Uint8Array
-  ): Promise<boolean> =>
+  (publicKey: JsonWebKey): Verifier =>
+  async (data, signature) =>
     await verifyCustomContentChallenge(
-      Buffer.from(data).toString("utf-8"),
-      Buffer.from(signature).toString("base64"),
+      data.toString("utf-8"),
+      signature.toString("base64"),
       publicKey as jose.JWK
     )();
 
-type VerifyFunction = (
-  signatureParams: { alg: AlgorithmTypes; keyid: string },
-  data: Uint8Array,
-  signature: Uint8Array
-) => Promise<boolean>;
-
-type VerifyFunctionWrapper = (privateKey: JsonWebKey) => VerifyFunction;
+type VerifyFunctionWrapper = (publicKey: JsonWebKey) => Verifier;
 
 export const signAlgorithmToVerifierMap: {
   [key: string]: {
@@ -165,5 +156,94 @@ export const signAlgorithmToVerifierMap: {
   },
   ["ecdsa-p256-sha256"]: {
     verify: signatureVerifier
+  }
+};
+
+export type SignatureVerificationResult = {
+  error?: string;
+  verified: boolean;
+};
+
+export type VerifySignatureHeaderOptions = {
+  httpHeaders: Record<string, Array<string> | string | undefined>;
+  method: string;
+  // label of the signature to verify (e.g. "sig1"), "sig1" when omitted
+  signatureKey?: string;
+  url: string;
+  verifier: { verify: Verifier };
+};
+
+const findHeaderName = (headers: Record<string, unknown>, name: string) =>
+  Object.keys(headers).find(key => key.toLowerCase() === name);
+
+const joinHeaderValue = (value: Array<string> | string) =>
+  Array.isArray(value) ? value.join(", ") : value;
+
+// The library verifies every signature in the message and accepts it if at least
+// one is valid: keep only the selected signature so that the label is enforced
+const keepSignature = (
+  headers: Record<string, Array<string> | string>,
+  label: string
+): Record<string, Array<string> | string> | undefined => {
+  const signatureName = findHeaderName(headers, "signature");
+  const signatureInputName = findHeaderName(headers, "signature-input");
+  if (signatureName === undefined || signatureInputName === undefined) {
+    return undefined;
+  }
+  const signatures = parseDictionary(joinHeaderValue(headers[signatureName]));
+  const signatureInputs = parseDictionary(
+    joinHeaderValue(headers[signatureInputName])
+  );
+  const signature = signatures.get(label);
+  const signatureInput = signatureInputs.get(label);
+  if (signature === undefined || signatureInput === undefined) {
+    return undefined;
+  }
+  return {
+    ...headers,
+    [signatureName]: serializeDictionary(new Map([[label, signature]])),
+    [signatureInputName]: serializeDictionary(
+      new Map([[label, signatureInput]])
+    )
+  };
+};
+
+export const verifySignatureHeader = async ({
+  verifier,
+  url,
+  method,
+  httpHeaders,
+  signatureKey = "sig1"
+}: VerifySignatureHeaderOptions): Promise<SignatureVerificationResult> => {
+  try {
+    const headers = keepSignature(
+      Object.fromEntries(
+        Object.entries(httpHeaders).filter(
+          (entry): entry is [string, Array<string> | string] =>
+            entry[1] !== undefined
+        )
+      ),
+      signatureKey
+    );
+    if (headers === undefined) {
+      return {
+        verified: false,
+        error: `Signature "${signatureKey}" not found`
+      };
+    }
+    const verified = await httpbis.verifyMessage(
+      {
+        keyLookup: async () => ({ verify: verifier.verify }),
+        // expiration is not enforced by the dev server
+        tolerance: Number.POSITIVE_INFINITY
+      },
+      { method, url, headers }
+    );
+    return { verified: verified === true };
+  } catch (e) {
+    return {
+      verified: false,
+      error: e instanceof Error ? e.message : String(e)
+    };
   }
 };
