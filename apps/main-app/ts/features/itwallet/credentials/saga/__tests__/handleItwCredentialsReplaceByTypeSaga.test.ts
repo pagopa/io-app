@@ -60,13 +60,14 @@ describe("handleItwCredentialsReplaceByTypeSaga", () => {
   beforeEach(() => jest.clearAllMocks());
 
   it("removes old credentials then stores new ones", () => {
+    const onComplete = jest.fn();
     mockRemoveAll.mockResolvedValue(undefined);
     mockStoreAll.mockResolvedValue(undefined);
     mockDeleteKey.mockResolvedValue(undefined);
 
     const action = itwCredentialsReplaceByType(
       [{ credential: "raw-jwt", metadata: newMetadata }],
-      {}
+      { onComplete }
     );
 
     return expectSaga(handleItwCredentialsReplaceByTypeSaga, action)
@@ -76,6 +77,7 @@ describe("handleItwCredentialsReplaceByTypeSaga", () => {
       .put(itwCredentialsStore([newMetadata]))
       .run()
       .then(() => {
+        expect(onComplete).toHaveBeenCalledTimes(1);
         expect(mockRemoveAll).toHaveBeenCalledWith([
           baseCredential.credentialId
         ]);
@@ -126,19 +128,26 @@ describe("handleItwCredentialsReplaceByTypeSaga", () => {
   });
 
   it("does not dispatch itwCredentialsStore when vault storeAll throws", () => {
+    const onComplete = jest.fn();
+    const onError = jest.fn();
+    const error = new Error("store failure");
     mockRemoveAll.mockResolvedValue(undefined);
-    mockStoreAll.mockRejectedValue(new Error("store failure"));
+    mockStoreAll.mockRejectedValue(error);
     mockDeleteKey.mockResolvedValue(undefined);
 
     const action = itwCredentialsReplaceByType(
       [{ credential: "raw-jwt", metadata: newMetadata }],
-      {}
+      { onComplete, onError }
     );
 
     return expectSaga(handleItwCredentialsReplaceByTypeSaga, action)
       .withState(makeState({ [baseCredential.credentialId]: baseCredential }))
       .put(itwCredentialsRemove([baseCredential]))
       .not.put.actionType(itwCredentialsStore.toString())
-      .run();
+      .run()
+      .then(() => {
+        expect(onComplete).not.toHaveBeenCalled();
+        expect(onError).toHaveBeenCalledWith(error);
+      });
   });
 });

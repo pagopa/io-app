@@ -279,6 +279,16 @@ export const trackWalletInstanceRenewalFailure = (reason: unknown) => {
 
 // Tech events
 
+export const trackItwCredentialReissuingSuccess = (
+  credential: MixPanelCredential,
+  itw_flow: Exclude<ItwFlow, "not_available">
+) => {
+  void mixpanelTrack(
+    ITW_ISSUANCE_TECH_EVENTS.ITW_CREDENTIAL_REISSUING_SUCCESS,
+    buildEventProperties("TECH", undefined, { credential, itw_flow })
+  );
+};
+
 export const trackItwRequestSuccess = (
   method?: ItwIdMethod,
   status?: ItwStatus,
