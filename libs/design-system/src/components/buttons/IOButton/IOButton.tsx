@@ -20,9 +20,9 @@ import {
   enterTransitionInnerContent,
   enterTransitionInnerContentSmall,
   exitTransitionInnerContent,
-  IODimensions,
-  IOOpacity,
-  IOTypography
+  IoDimensions,
+  IoOpacity,
+  IoTypography
 } from "../../../core";
 import { triggerHaptic } from "../../../functions";
 import { useScaleAnimation } from "../../../hooks";
@@ -30,26 +30,26 @@ import { WithTestID } from "../../../utils/types";
 import {
   AnimatedIcon,
   AnimatedIconWithColorTransition,
-  IOIcons,
-  IOIconSizeScale
+  IoIcons,
+  IoIconSizeScale
 } from "../../icons";
 import { LoadingSpinner } from "../../loadingSpinner";
 import { AnimatedIOText } from "../../typography";
 import { useButtonAnimatedStyles } from "./useButtonAnimatedStyles";
 
-export type IOButtonBlockSpecificProps = Omit<
-  ComponentProps<typeof IOButton>,
+export type IoButtonBlockSpecificProps = Omit<
+  ComponentProps<typeof IoButton>,
   "numberOfLines" | "textAlign"
 >;
-export type IOButtonColor = "contrast" | "danger" | "primary";
+export type IoButtonColor = "contrast" | "danger" | "primary";
 
-export type IOButtonLinkSpecificProps = Omit<
-  ComponentProps<typeof IOButton>,
+export type IoButtonLinkSpecificProps = Omit<
+  ComponentProps<typeof IoButton>,
   "fullWidth" | "loading"
 >;
 
-export type IOButtonProps = WithTestID<
-  IOButtonSpecificProps &
+export type IoButtonProps = WithTestID<
+  IoButtonSpecificProps &
     Pick<
       ComponentProps<typeof Pressable>,
       "accessibilityHint" | "accessibilityLabel" | "disabled"
@@ -57,10 +57,10 @@ export type IOButtonProps = WithTestID<
       /** @default button */
       accessibilityRole?: Extract<AccessibilityRole, "button" | "link">;
       /** @default primary */
-      color?: IOButtonColor;
+      color?: IoButtonColor;
       /** @default false */
       fullWidth?: boolean;
-      icon?: IOIcons;
+      icon?: IoIcons;
       /** @default start */
       iconPosition?: "end" | "start";
       label: string;
@@ -75,9 +75,9 @@ export type IOButtonProps = WithTestID<
     }
 >;
 
-export type IOButtonVariant = "link" | "outline" | "solid";
+export type IoButtonVariant = "link" | "outline" | "solid";
 
-type IOButtonSpecificProps =
+type IoButtonSpecificProps =
   | {
       fullWidth?: boolean;
       loading?: boolean;
@@ -96,29 +96,29 @@ type IOButtonSpecificProps =
 // ---------------------------------------
 // VISUAL ATTRIBUTES
 // ---------------------------------------
-const btnPadding = IODimensions.padding.button;
+const btnPadding = IoDimensions.padding.button;
 
-const btnIconSizeMap: Record<IOButtonVariant, IOIconSizeScale> = {
-  solid: IODimensions.size.icon.button.default,
-  outline: IODimensions.size.icon.button.default,
-  link: IODimensions.size.icon.button.link
+const btnIconSizeMap: Record<IoButtonVariant, IoIconSizeScale> = {
+  solid: IoDimensions.size.icon.button.default,
+  outline: IoDimensions.size.icon.button.default,
+  link: IoDimensions.size.icon.button.link
 };
 
-const btnBorderWidthMap: Record<IOButtonVariant, number> = {
+const btnBorderWidthMap: Record<IoButtonVariant, number> = {
   solid: 0,
-  outline: IODimensions.stroke.button.outline,
+  outline: IoDimensions.stroke.button.outline,
   link: 0
 };
 
 /* A radius on the link would crop its icon */
-const btnBorderRadiusMap: Record<IOButtonVariant, number> = {
-  solid: IODimensions.radius.button,
-  outline: IODimensions.radius.button,
+const btnBorderRadiusMap: Record<IoButtonVariant, number> = {
+  solid: IoDimensions.radius.button,
+  outline: IoDimensions.radius.button,
   link: 0
 };
 
 const btnPaddingHorizontalMap: Record<
-  IOButtonVariant,
+  IoButtonVariant,
   Record<keyof typeof btnPadding, number>
 > = {
   solid: btnPadding,
@@ -127,16 +127,16 @@ const btnPaddingHorizontalMap: Record<
 };
 
 /* The link has no fixed height: its label sets it */
-const btnHeightMap: Record<IOButtonVariant, number | undefined> = {
-  solid: IODimensions.height.button,
-  outline: IODimensions.height.button,
+const btnHeightMap: Record<IoButtonVariant, number | undefined> = {
+  solid: IoDimensions.height.button,
+  outline: IoDimensions.height.button,
   link: undefined
 };
 
 /* Extends the link label to the minimum touch area */
 const btnLinkHitSlopVertical =
-  (IODimensions.size.touchTarget - IOTypography.buttonText.lineHeight) / 2;
-const btnHitSlopMap: Record<IOButtonVariant, PressableProps["hitSlop"]> = {
+  (IoDimensions.size.touchTarget - IoTypography.buttonText.lineHeight) / 2;
+const btnHitSlopMap: Record<IoButtonVariant, PressableProps["hitSlop"]> = {
   solid: undefined,
   outline: undefined,
   link: {
@@ -147,7 +147,7 @@ const btnHitSlopMap: Record<IOButtonVariant, PressableProps["hitSlop"]> = {
   }
 };
 
-export const IOButton = ({
+export const IoButton = ({
   variant = "solid",
   color = "primary",
   label,
@@ -164,7 +164,7 @@ export const IOButton = ({
   accessibilityRole = "button",
   ref,
   testID
-}: IOButtonProps) => {
+}: IoButtonProps) => {
   const colors = useIOColors();
   const buttonColors = colors.component.button[variant][color];
   const { progress, onPressIn, onPressOut, scaleAnimatedStyle } =
@@ -240,7 +240,7 @@ export const IOButton = ({
           entering={isMounted.current ? enterTransitionInnerContent : undefined}
           style={[
             styles.buttonInner,
-            { columnGap: IODimensions.gap.button.icon },
+            { columnGap: IoDimensions.gap.button.icon },
             iconPosition === "end" && { flexDirection: "row-reverse" }
           ]}
         >
@@ -266,10 +266,10 @@ export const IOButton = ({
             ellipsizeMode="tail"
             importantForAccessibility="no-hide-descendants"
             lineHeight={
-              isLinkButton ? IOTypography.buttonText.lineHeight : undefined
+              isLinkButton ? IoTypography.buttonText.lineHeight : undefined
             }
             numberOfLines={numberOfLines}
-            size={IOTypography.buttonText.size}
+            size={IoTypography.buttonText.size}
             style={[
               { textAlign },
               disabled
@@ -331,7 +331,7 @@ export const IOButton = ({
           },
           disabled
             ? {
-                opacity: IOOpacity.disabled
+                opacity: IoOpacity.disabled
               }
             : {}
         ]}

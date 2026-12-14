@@ -1,6 +1,6 @@
 import { createRef, RefObject, useCallback, useMemo } from "react";
 
-import { useIODSContext } from "../../context/IODSContext";
+import { useIODSContext } from "../../context/IoDSContext";
 import { ToastOptions } from "./types";
 
 export const useIOToast = () => {
@@ -71,17 +71,17 @@ export const useIOToast = () => {
   );
 };
 
-export type IOToast = ReturnType<typeof useIOToast>;
+export type IoToast = ReturnType<typeof useIOToast>;
 
-export const IOToastRef = createRef<IOToast>() as RefObject<IOToast>;
+export const IoToastRef = createRef<IoToast>() as RefObject<IoToast>;
 
-export const IOToast: IOToast = {
+export const IoToast: IoToast = {
   show: (message: string, options: ToastOptions) =>
-    IOToastRef.current?.show(message, options),
-  error: (message: string) => IOToastRef.current?.error(message),
-  warning: (message: string) => IOToastRef.current?.warning(message),
-  success: (message: string) => IOToastRef.current?.success(message),
-  info: (message: string) => IOToastRef.current?.info(message),
-  hideAll: () => IOToastRef.current?.hideAll(),
-  hide: (id: number) => IOToastRef.current?.hide(id)
+    IoToastRef.current?.show(message, options),
+  error: (message: string) => IoToastRef.current?.error(message),
+  warning: (message: string) => IoToastRef.current?.warning(message),
+  success: (message: string) => IoToastRef.current?.success(message),
+  info: (message: string) => IoToastRef.current?.info(message),
+  hideAll: () => IoToastRef.current?.hideAll(),
+  hide: (id: number) => IoToastRef.current?.hide(id)
 };

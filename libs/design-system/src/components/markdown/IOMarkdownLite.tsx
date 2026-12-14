@@ -1,9 +1,9 @@
 import type { TextStyle } from "react-native";
 
-import { IOMarkdown } from "./IOMarkdown";
+import { IoMarkdown } from "./IoMarkdown";
 import { LITE_DISABLED_TYPES } from "./parser";
 
-export type IOMarkdownLiteProps = {
+export type IoMarkdownLiteProps = {
   /** The markdown string to render */
   content: string;
   /** Override default link press behavior. Default: Linking.openURL(url) */
@@ -20,9 +20,9 @@ export type IOMarkdownLiteProps = {
  * Lightweight markdown component supporting only paragraphs, bold, italic,
  * links, and line breaks.
  *
- * This is a thin wrapper around `IOMarkdown` with extra node types (headings,
+ * This is a thin wrapper around `IoMarkdown` with extra node types (headings,
  * lists, blockquotes, images, code, horizontal rules, and HTML) disabled.
  */
-export const IOMarkdownLite = (props: IOMarkdownLiteProps) => (
-  <IOMarkdown {...props} disabledRules={LITE_DISABLED_TYPES} />
+export const IoMarkdownLite = (props: IoMarkdownLiteProps) => (
+  <IoMarkdown {...props} disabledRules={LITE_DISABLED_TYPES} />
 );

@@ -2,20 +2,20 @@ import { useCallback, useMemo } from "react";
 import { Linking, type TextStyle, View } from "react-native";
 
 import type {
-  IOMarkdownRenderRules,
+  IoMarkdownRenderRules,
   MarkdownNode,
   MarkdownNodeType,
   RenderContext
 } from "./types";
 
 import { useIOColors } from "../../context";
-import { IOTypography } from "../../core";
+import { IoTypography } from "../../core";
 import { parse } from "./parser";
 import { DEFAULT_RULES } from "./rules";
 
-const { body, bodySmall } = IOTypography;
+const { body, bodySmall } = IoTypography;
 
-export type IOMarkdownProps = {
+export type IoMarkdownProps = {
   /** The markdown string to render */
   content: string;
   /** Node types to disable (parser will skip them entirely) */
@@ -23,7 +23,7 @@ export type IOMarkdownProps = {
   /** Override default link press behavior. Default: Linking.openURL(url) */
   onLinkPress?: (url: string) => void;
   /** Override individual render rules */
-  rules?: IOMarkdownRenderRules;
+  rules?: IoMarkdownRenderRules;
   /** Override default text size */
   small?: boolean;
   /** Test ID for the container View */
@@ -43,7 +43,7 @@ export type IOMarkdownProps = {
  *   rules, and HTML breaks. Individual node types can be disabled via
  *   `disabledRules`, and render rules can be overridden via the `rules` prop.
  */
-export const IOMarkdown = ({
+export const IoMarkdown = ({
   content,
   onLinkPress,
   textAlign,
@@ -51,7 +51,7 @@ export const IOMarkdown = ({
   testID,
   disabledRules,
   rules = {}
-}: IOMarkdownProps) => {
+}: IoMarkdownProps) => {
   const typographyColors = useIOColors().component.typography;
 
   const ast = useMemo(
@@ -82,7 +82,7 @@ export const IOMarkdown = ({
   );
 
   // Partial, since a caller can blank out a node type via `rules`
-  const mergedRules = useMemo<IOMarkdownRenderRules>(
+  const mergedRules = useMemo<IoMarkdownRenderRules>(
     () => ({ ...DEFAULT_RULES, ...rules }),
     [rules]
   );

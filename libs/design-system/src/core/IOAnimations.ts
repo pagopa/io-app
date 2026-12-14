@@ -5,14 +5,14 @@ import {
 
 /** A collection of animation styles used for interactive elements within IO App. */
 
-export const IOEasingCurves = {
+export const IoEasingCurves = {
   easeInOutSine: cubicBezier(0.37, 0, 0.63, 1),
   easeInOutCubic: cubicBezier(0.65, 0, 0.35, 1)
 } satisfies Record<string, CSSAnimationTimingFunction>;
 
-export type IOEasingCurves = keyof typeof IOEasingCurves;
+export type IoEasingCurves = keyof typeof IoEasingCurves;
 
-export const IOSpringValues = {
+export const IoSpringValues = {
   /* Used by Reanimated package */
   button: {
     damping: 20,
@@ -37,9 +37,9 @@ export const IOSpringValues = {
   }
 };
 
-export type IOSpringValues = keyof typeof IOSpringValues;
+export type IoSpringValues = keyof typeof IoSpringValues;
 
-export const IOScaleEffect = {
+export const IoScaleEffect = {
   // Slight scale effect
   slight: 0.99,
   // Medium scale effect
@@ -48,4 +48,4 @@ export const IOScaleEffect = {
   exaggerated: 0.95
 };
 
-export type IOScaleEffect = keyof typeof IOScaleEffect;
+export type IoScaleEffect = keyof typeof IoScaleEffect;

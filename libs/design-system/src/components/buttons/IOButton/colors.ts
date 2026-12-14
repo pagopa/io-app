@@ -1,8 +1,8 @@
 import type {
-  IOColorSemantics,
-  IOComponentColors
+  IoColorSemantics,
+  IoComponentColors
 } from "../../../core/tokens/colors/semantic";
-import type { IOButtonColor, IOButtonVariant } from "./IOButton";
+import type { IoButtonColor, IoButtonVariant } from "./IoButton";
 
 import { withAlpha } from "../../../core/tokens/colors/utils";
 
@@ -12,7 +12,7 @@ const transparent = {
   disabled: "transparent"
 } as const;
 
-export const buttonColors = (s: IOColorSemantics) =>
+export const buttonColors = (s: IoColorSemantics) =>
   ({
     solid: {
       primary: {
@@ -88,6 +88,6 @@ export const buttonColors = (s: IOColorSemantics) =>
       }
     }
   }) satisfies Record<
-    IOButtonVariant,
-    Record<IOButtonColor, IOComponentColors>
+    IoButtonVariant,
+    Record<IoButtonColor, IoComponentColors>
   >;

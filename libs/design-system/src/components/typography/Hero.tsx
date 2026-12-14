@@ -1,8 +1,8 @@
 import { useIOColors } from "../../context";
-import { IOTypography } from "../../core";
-import { IOText, IOTextProps, TypographicStyleProps } from "./IOText";
+import { IoTypography } from "../../core";
+import { IoText, IoTextProps, TypographicStyleProps } from "./IoText";
 
-const { hero: heroStyle } = IOTypography;
+const { hero: heroStyle } = IoTypography;
 
 /** `Hero` typographic style */
 export const Hero = ({
@@ -11,11 +11,11 @@ export const Hero = ({
 }: TypographicStyleProps) => {
   const typographyColors = useIOColors().component.typography;
 
-  const HeroProps: IOTextProps = {
+  const HeroProps: IoTextProps = {
     ...props,
     ...heroStyle,
     color: customColor ?? typographyColors.hero
   };
 
-  return <IOText {...HeroProps}>{props.children}</IOText>;
+  return <IoText {...HeroProps}>{props.children}</IoText>;
 };

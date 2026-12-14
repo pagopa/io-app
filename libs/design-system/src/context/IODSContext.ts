@@ -3,37 +3,37 @@ import { Appearance, type ColorSchemeName } from "react-native";
 
 import type { ToastContext } from "../components/toast/context";
 
-import { type IOColorMode, IOColors, type IOColorTheme } from "../core/tokens";
+import { type IoColorMode, IoColors, type IoColorTheme } from "../core/tokens";
 
-export type IODSContextType = IOExperimentalContextType &
-  IONewTypefaceContextType &
-  IOThemeContextType & {
+export type IoDSContextType = IoExperimentalContextType &
+  IoNewTypefaceContextType &
+  IoThemeContextType & {
     switchAccessEnabled: boolean;
     toast: ToastContext;
   };
 
-export type IOExperimentalContextType = {
+export type IoExperimentalContextType = {
   isExperimental: boolean;
   setExperimental: (isExperimental: boolean) => void;
 };
 
-export type IONewTypefaceContextType = {
+export type IoNewTypefaceContextType = {
   newTypefaceEnabled: boolean;
   setNewTypefaceEnabled: (newTypefaceEnabled: boolean) => void;
 };
 
-export type IOThemeContextType = {
-  colors: IOColorTheme;
+export type IoThemeContextType = {
+  colors: IoColorTheme;
   setTheme: (theme: ColorSchemeName) => void;
-  themeType: IOColorMode;
+  themeType: IoColorMode;
 };
 
 const systemColorScheme = Appearance.getColorScheme();
 const defaultThemeType = systemColorScheme === "dark" ? "dark" : "light";
 
-export const IODSContext = createContext<IODSContextType>({
+export const IoDSContext = createContext<IoDSContextType>({
   themeType: defaultThemeType,
-  colors: defaultThemeType === "dark" ? IOColors.dark : IOColors.light,
+  colors: defaultThemeType === "dark" ? IoColors.dark : IoColors.light,
   setTheme: () => void 0,
   isExperimental: false,
   setExperimental: () => void 0,
@@ -47,9 +47,9 @@ export const IODSContext = createContext<IODSContextType>({
   }
 });
 
-export const useIODSContext = () => useContext(IODSContext);
+export const useIODSContext = () => useContext(IoDSContext);
 
-export const useIOThemeContext = (): IOThemeContextType => {
+export const useIOThemeContext = (): IoThemeContextType => {
   const { colors, setTheme, themeType } = useIODSContext();
 
   return useMemo(
@@ -60,7 +60,7 @@ export const useIOThemeContext = (): IOThemeContextType => {
 
 export const useIOColors = () => useIODSContext().colors;
 
-export const useIOExperimentalDesign = (): IOExperimentalContextType => {
+export const useIOExperimentalDesign = (): IoExperimentalContextType => {
   const { isExperimental, setExperimental } = useIODSContext();
 
   return useMemo(
@@ -69,7 +69,7 @@ export const useIOExperimentalDesign = (): IOExperimentalContextType => {
   );
 };
 
-export const useIONewTypeface = (): IONewTypefaceContextType => {
+export const useIONewTypeface = (): IoNewTypefaceContextType => {
   const { newTypefaceEnabled, setNewTypefaceEnabled } = useIODSContext();
 
   return useMemo(

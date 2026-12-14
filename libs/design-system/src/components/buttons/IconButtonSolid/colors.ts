@@ -1,10 +1,10 @@
 import type {
-  IOColorSemantics,
-  IOComponentColors
+  IoColorSemantics,
+  IoComponentColors
 } from "../../../core/tokens/colors/semantic";
 import type { IconButtonSolid } from "./IconButtonSolid";
 
-export const iconButtonSolidColors = (s: IOColorSemantics) =>
+export const iconButtonSolidColors = (s: IoColorSemantics) =>
   ({
     primary: {
       background: s.surface.action.primary,
@@ -20,4 +20,4 @@ export const iconButtonSolidColors = (s: IOColorSemantics) =>
         disabled: s.foreground.onAction.inverse
       }
     }
-  }) satisfies Record<NonNullable<IconButtonSolid["color"]>, IOComponentColors>;
+  }) satisfies Record<NonNullable<IconButtonSolid["color"]>, IoComponentColors>;

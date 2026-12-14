@@ -1,1 +1,1 @@
-export * from "./IOButton";
+export * from "./IoButton";

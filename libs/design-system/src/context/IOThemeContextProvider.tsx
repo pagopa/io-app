@@ -1,21 +1,21 @@
 import { PropsWithChildren, useCallback, useMemo, useState } from "react";
 import { Appearance, ColorSchemeName } from "react-native";
 
-import { IOColors } from "../core/tokens";
+import { IoColors } from "../core/tokens";
 import {
-  IODSContext,
-  type IOThemeContextType,
+  IoDSContext,
+  type IoThemeContextType,
   useIODSContext
-} from "./IODSContext";
+} from "./IoDSContext";
 
-type IOThemeContextProviderProps = {
+type IoThemeContextProviderProps = {
   theme?: ColorSchemeName;
 };
 
-export const IOThemeContextProvider = ({
+export const IoThemeContextProvider = ({
   children,
   theme
-}: PropsWithChildren<IOThemeContextProviderProps>) => {
+}: PropsWithChildren<IoThemeContextProviderProps>) => {
   const parentValue = useIODSContext();
   const [currentTheme, setCurrentTheme] = useState<ColorSchemeName>(
     theme ?? "unspecified"
@@ -30,10 +30,10 @@ export const IOThemeContextProvider = ({
     setCurrentTheme(newTheme);
   }, []);
 
-  const themeValue = useMemo<IOThemeContextType>(
+  const themeValue = useMemo<IoThemeContextType>(
     () => ({
       themeType: resolvedTheme === "dark" ? "dark" : "light",
-      colors: resolvedTheme === "dark" ? IOColors.dark : IOColors.light,
+      colors: resolvedTheme === "dark" ? IoColors.dark : IoColors.light,
       setTheme: handleThemeChange
     }),
     [resolvedTheme, handleThemeChange]
@@ -44,5 +44,5 @@ export const IOThemeContextProvider = ({
     [parentValue, themeValue]
   );
 
-  return <IODSContext.Provider value={value}>{children}</IODSContext.Provider>;
+  return <IoDSContext.Provider value={value}>{children}</IoDSContext.Provider>;
 };

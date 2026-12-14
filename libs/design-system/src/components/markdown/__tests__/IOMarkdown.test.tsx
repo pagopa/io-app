@@ -2,17 +2,17 @@ import { fireEvent, render } from "@testing-library/react-native";
 import { ComponentProps } from "react";
 import { Linking } from "react-native";
 
-import { IOThemeContextProvider } from "../../../context";
-import { IOColors } from "../../../core";
-import { IOMarkdown } from "../IOMarkdown";
+import { IoThemeContextProvider } from "../../../context";
+import { IoColors } from "../../../core";
+import { IoMarkdown } from "../IoMarkdown";
 
-const defaultParagraphColor = IOColors.light.component.typography.body;
+const defaultParagraphColor = IoColors.light.component.typography.body;
 
-const renderComponent = (props: ComponentProps<typeof IOMarkdown>) =>
+const renderComponent = (props: ComponentProps<typeof IoMarkdown>) =>
   render(
-    <IOThemeContextProvider theme="light">
-      <IOMarkdown {...props} />
-    </IOThemeContextProvider>
+    <IoThemeContextProvider theme="light">
+      <IoMarkdown {...props} />
+    </IoThemeContextProvider>
   );
 
 const getFirstParagraphStyles = (
@@ -27,7 +27,7 @@ const getFirstParagraphStyles = (
   return [paragraph?.props?.style].flat();
 };
 
-describe("IOMarkdown", () => {
+describe("IoMarkdown", () => {
   /* ─── Headings ─── */
 
   describe("Headings", () => {

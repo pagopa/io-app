@@ -3,7 +3,7 @@ import { ColorValue, DimensionValue, ViewStyle } from "react-native";
 import Animated, { useReducedMotion } from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IOEasingCurves } from "../../core";
+import { IoEasingCurves } from "../../core";
 import { WithTestID } from "../../utils/types";
 
 const ANIMATION_DURATION = 1250;
@@ -15,13 +15,13 @@ const pulseKeyframes = {
   "50%": { opacity: OPACITY_MIN }
 };
 
-export type IOSkeleton = WithTestID<
-  (IOSkeletonRectangle | IOSkeletonSquare) & {
+export type IoSkeleton = WithTestID<
+  (IoSkeletonRectangle | IoSkeletonSquare) & {
     color?: ColorValue;
   }
 >;
 
-type IOSkeletonRectangle = {
+type IoSkeletonRectangle = {
   height: number;
   radius?: number;
   shape: "rectangle";
@@ -29,7 +29,7 @@ type IOSkeletonRectangle = {
   width: DimensionValue;
 };
 
-type IOSkeletonSquare = {
+type IoSkeletonSquare = {
   height?: never;
   radius?: number;
   shape: "square";
@@ -37,7 +37,7 @@ type IOSkeletonSquare = {
   width?: never;
 };
 
-export const IOSkeleton = ({
+export const IoSkeleton = ({
   shape,
   size,
   width,
@@ -45,7 +45,7 @@ export const IOSkeleton = ({
   radius: borderRadius,
   color,
   testID
-}: IOSkeleton) => {
+}: IoSkeleton) => {
   const reduceMotion = useReducedMotion();
   const skeletonColors = useIOColors().component.skeleton;
 
@@ -72,7 +72,7 @@ export const IOSkeleton = ({
               animationName: pulseKeyframes,
               animationDuration: `${ANIMATION_DURATION}ms`,
               animationIterationCount: "infinite",
-              animationTimingFunction: IOEasingCurves.easeInOutSine
+              animationTimingFunction: IoEasingCurves.easeInOutSine
             }
       ]}
       testID={testID}

@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { Alert, StyleSheet } from "react-native";
 import Animated from "react-native-reanimated";
 
-import { IOButton } from "../IOButton";
+import { IoButton } from "../IoButton";
 
 const onButtonPress = () => {
   Alert.alert("Alert", "Action triggered");
@@ -14,10 +14,10 @@ describe("Test Buttons Components", () => {
     { variant: "solid" as const, borderRadius: 8 },
     { variant: "outline" as const, borderRadius: 8 }
   ])(
-    "IOButton $variant has border radius $borderRadius",
+    "IoButton $variant has border radius $borderRadius",
     ({ variant, borderRadius }) => {
       const { getByTestId } = render(
-        <IOButton
+        <IoButton
           icon="inbox"
           label="label"
           onPress={onButtonPress}
@@ -33,9 +33,9 @@ describe("Test Buttons Components", () => {
     }
   );
 
-  it("IOButton Snapshot · Solid variant", () => {
+  it("IoButton Snapshot · Solid variant", () => {
     const { toJSON } = render(
-      <IOButton
+      <IoButton
         accessibilityLabel={"accessibilityLabel"}
         label={"label"}
         onPress={onButtonPress}
@@ -45,9 +45,9 @@ describe("Test Buttons Components", () => {
     expect(toJSON()).toMatchSnapshot();
   });
 
-  it("IOButton Snapshot · Link variant", () => {
+  it("IoButton Snapshot · Link variant", () => {
     const { toJSON } = render(
-      <IOButton
+      <IoButton
         accessibilityLabel={"accessibilityLabel"}
         label={"label"}
         onPress={onButtonPress}
@@ -57,9 +57,9 @@ describe("Test Buttons Components", () => {
     expect(toJSON()).toMatchSnapshot();
   });
 
-  it("IOButton Snapshot · Outline variant", () => {
+  it("IoButton Snapshot · Outline variant", () => {
     const { toJSON } = render(
-      <IOButton
+      <IoButton
         accessibilityLabel={"accessibilityLabel"}
         label={"label"}
         onPress={onButtonPress}

@@ -10,15 +10,15 @@ placeholder — can read the same attributes.
 
 import { TextProps, TextStyle } from "react-native";
 
-import { IOFontFamily, IOFontSize, IOFontWeight } from "../utils/fonts";
+import { IoFontFamily, IoFontSize, IoFontWeight } from "../utils/fonts";
 
-export type IOTypographicStyle = IOTypographicAttributes;
+export type IoTypographicStyle = IoTypographicAttributes;
 
 /**
- * Visual attributes of a typographic style. The keys mirror the `IOText` props,
+ * Visual attributes of a typographic style. The keys mirror the `IoText` props,
  * so an entry can be spread straight into the component.
  */
-type IOTypographicAttributes = {
+type IoTypographicAttributes = {
   /**
    * The iOS Dynamic Type ramp the style maps to. Absent on the styles that have
    * never declared one.
@@ -26,22 +26,22 @@ type IOTypographicAttributes = {
   dynamicTypeRamp?: TextProps["dynamicTypeRamp"];
   /**
    * Absent when the style follows the typeface currently enabled, which is
-   * resolved by `IOText` through `useIONewTypeface`.
+   * resolved by `IoText` through `useIONewTypeface`.
    */
-  font?: IOFontFamily;
+  font?: IoFontFamily;
   /** Size applied while the legacy typeface is enabled. Only `H6` declares one. */
-  legacySize?: IOFontSize;
+  legacySize?: IoFontSize;
   lineHeight?: TextStyle["lineHeight"];
-  size: IOFontSize;
+  size: IoFontSize;
   /**
    * Attributes applied on top of the font style. They are kept apart from
    * `style` so a consumer can still override the latter.
    */
   textStyle?: Pick<TextStyle, "letterSpacing" | "textTransform">;
-  weight: IOFontWeight;
+  weight: IoFontWeight;
 };
 
-export const IOTypography = {
+export const IoTypography = {
   hero: {
     lineHeight: 48,
     size: 32,
@@ -137,6 +137,6 @@ export const IOTypography = {
     size: 16,
     weight: "Semibold"
   }
-} as const satisfies Record<string, IOTypographicStyle>;
+} as const satisfies Record<string, IoTypographicStyle>;
 
-export type IOTypography = keyof typeof IOTypography;
+export type IoTypography = keyof typeof IoTypography;

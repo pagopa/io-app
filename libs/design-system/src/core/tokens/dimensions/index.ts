@@ -8,7 +8,7 @@ Values are unitless dp, as React Native expects: the DTCG
 yet: no `$value`/`$type`, `system` references are resolved, ramps are arrays.
 
 Three tiers:
-- Scales: `IODimensionScale`, every value a spacing, radius or stroke can
+- Scales: `IoDimensionScale`, every value a spacing, radius or stroke can
   take, and its per-property subsets (`gap.scale`, `padding.screen.scale`,
   `radius.scale`)
 - System: values shared across components (`radius.default`)
@@ -26,12 +26,12 @@ its `scale` array; named entries bound to that ramp sit next to it
 (`stroke`, `size.avatar`).
 */
 
-export const IODimensionScale = [
+export const IoDimensionScale = [
   0, 1, 2, 4, 6, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 72, 80, 96
 ] as const;
-export type IODimensionScale = (typeof IODimensionScale)[number];
+export type IoDimensionScale = (typeof IoDimensionScale)[number];
 
-type IODimensionSubset = ReadonlyArray<IODimensionScale>;
+type IoDimensionSubset = ReadonlyArray<IoDimensionScale>;
 type Named<T> = { [key: string]: Named<T> | T };
 
 /* SCALES */
@@ -39,20 +39,20 @@ type Named<T> = { [key: string]: Named<T> | T };
 /* Values accepted by the `<Spacer>` and `<Stack>` components */
 const gapScale = [
   0, 4, 6, 8, 12, 16, 24, 32, 40, 48
-] as const satisfies IODimensionSubset;
-export type IOSpace = (typeof gapScale)[number];
+] as const satisfies IoDimensionSubset;
+export type IoSpace = (typeof gapScale)[number];
 
 /* Horizontal screen paddings accepted by the `<ContentWrapper>` component */
-const screenPadding = [8, 16, 24, 32, 48] as const satisfies IODimensionSubset;
-export type IOScreenPadding = (typeof screenPadding)[number];
+const screenPadding = [8, 16, 24, 32, 48] as const satisfies IoDimensionSubset;
+export type IoScreenPadding = (typeof screenPadding)[number];
 
-const radiusScale = [6, 8, 12, 16, 24] as const satisfies IODimensionSubset;
-export type IORadius = (typeof radiusScale)[number];
+const radiusScale = [6, 8, 12, 16, 24] as const satisfies IoDimensionSubset;
+export type IoRadius = (typeof radiusScale)[number];
 
 const iconSize = [16, 20, 24, 32, 48] as const;
-type IOIconSize = (typeof iconSize)[number];
+type IoIconSize = (typeof iconSize)[number];
 const pictogramSize = [48, 64, 80, 120, 180] as const;
-type IOPictogramSize = (typeof pictogramSize)[number];
+type IoPictogramSize = (typeof pictogramSize)[number];
 
 /* SYSTEM */
 
@@ -110,15 +110,15 @@ const system = {
   },
   stroke: { default: 1, focused: 2 }
 } as const satisfies {
-  gap: Record<string, IOSpace>;
-  padding: { card: IODimensionScale; screen: Record<string, IOScreenPadding> };
-  radius: Record<string, IORadius>;
+  gap: Record<string, IoSpace>;
+  padding: { card: IoDimensionScale; screen: Record<string, IoScreenPadding> };
+  radius: Record<string, IoRadius>;
   size: {
-    icon: Record<string, IOIconSize>;
-    pictogram: Record<string, IOPictogramSize>;
+    icon: Record<string, IoIconSize>;
+    pictogram: Record<string, IoPictogramSize>;
     touchTarget: number;
   };
-  stroke: Record<string, IODimensionScale>;
+  stroke: Record<string, IoDimensionScale>;
 };
 
 /* COMPONENT */
@@ -174,7 +174,7 @@ const componentGap = {
   textInput: { leading: 8, trailing: system.gap.trailing },
   /* `items`: between stacked toasts */
   toast: { trailing: 16, items: 8 }
-} as const satisfies Named<IOSpace>;
+} as const satisfies Named<IoSpace>;
 
 const componentPadding = {
   accordion: 16,
@@ -207,7 +207,7 @@ const componentPadding = {
   textInput: { horizontal: 12, vertical: 8, floatingLabel: 16 },
   toast: 16,
   tooltip: 16
-} as const satisfies Named<IODimensionScale>;
+} as const satisfies Named<IoDimensionScale>;
 
 const componentRadius = {
   accordion: system.radius.default,
@@ -228,7 +228,7 @@ const componentRadius = {
   textInput: system.radius.default,
   toast: system.radius.default,
   tooltip: system.radius.default
-} as const satisfies Named<IORadius>;
+} as const satisfies Named<IoRadius>;
 
 const componentStroke = {
   button: { outline: 2 },
@@ -245,7 +245,7 @@ const componentStroke = {
     default: system.stroke.default,
     focused: system.stroke.focused
   }
-} as const satisfies Named<IODimensionScale>;
+} as const satisfies Named<IoDimensionScale>;
 
 const componentIconSize = {
   accordion: system.size.icon.leading,
@@ -261,12 +261,12 @@ const componentIconSize = {
   tag: 16,
   textInput: system.size.icon.leading,
   toast: 24
-} as const satisfies Named<IOIconSize>;
+} as const satisfies Named<IoIconSize>;
 
 const componentPictogramSize = {
   banner: 80,
   featureInfo: 48
-} as const satisfies Named<IOPictogramSize>;
+} as const satisfies Named<IoPictogramSize>;
 
 /* Component sizes, independent of every scale: values are not type-checked */
 const componentSize = {
@@ -294,14 +294,14 @@ const offset = {
   /* `floatingLabel`: how far the label rises; tune with `padding.textInput.floatingLabel` */
   textInput: { floatingLabel: 12 },
   tooltip: { close: 8 }
-} as const satisfies Named<IODimensionScale>;
+} as const satisfies Named<IoDimensionScale>;
 
 /**
  * Dimension values grouped by property. Ramps are arrays under `scale`, so
  * components keep accepting plain numbers (`<Stack space={16}>`); named entries
  * next to them carry the intent of a context or a component.
  */
-export const IODimensions = {
+export const IoDimensions = {
   gap: { scale: gapScale, ...system.gap, ...componentGap },
   padding: {
     screen: { scale: screenPadding, ...system.padding.screen },

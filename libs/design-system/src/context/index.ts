@@ -1,2 +1,2 @@
-export * from "./IODSContext";
-export { IOThemeContextProvider } from "./IOThemeContextProvider";
+export * from "./IoDSContext";
+export { IoThemeContextProvider } from "./IoThemeContextProvider";

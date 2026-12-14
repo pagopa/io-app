@@ -2,7 +2,7 @@ import { useState } from "react";
 import { View } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { Icon } from "../icons";
 import { HStack } from "../layout";
@@ -65,13 +65,13 @@ export const ListItemRadioWithAmount = ({
         </H6>
         {isSuggested && (
           <HStack
-            space={IODimensions.gap.selection.caption}
+            space={IoDimensions.gap.selection.caption}
             style={{ alignItems: "center" }}
           >
             <Icon
               color={listItemColors.foreground.featured}
               name="sparkles"
-              size={IODimensions.size.icon.caption}
+              size={IoDimensions.size.icon.caption}
             />
             <BodySmall
               color={listItemColors.foreground.featured}
@@ -86,14 +86,14 @@ export const ListItemRadioWithAmount = ({
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
         pointerEvents="none"
-        space={IODimensions.gap.selection.control}
+        space={IoDimensions.gap.selection.control}
       >
         <H6 color={listItemColors.foreground.amount}>
           {formattedAmountString}
         </H6>
         <Radio
           checked={selected ?? toggleValue}
-          size={IODimensions.size.selection.control * dynamicFontScale}
+          size={IoDimensions.size.selection.control * dynamicFontScale}
         />
       </HStack>
     </PressableListItemBase>

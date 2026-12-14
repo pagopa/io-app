@@ -26,10 +26,10 @@ import type { Toast } from "./components/toast/types";
 
 import { Dismissable } from "./components/templates";
 import { ToastNotification } from "./components/toast/ToastNotification";
-import { IOToastRef, useIOToast } from "./components/toast/useIOToast";
-import { IODSContext } from "./context/IODSContext";
-import { IODimensions } from "./core";
-import { type IOColorMode, IOColors } from "./core/tokens";
+import { IoToastRef, useIOToast } from "./components/toast/useIOToast";
+import { IoDSContext } from "./context/IoDSContext";
+import { IoDimensions } from "./core";
+import { type IoColorMode, IoColors } from "./core/tokens";
 import { triggerHaptic } from "./functions";
 import { isSwitchAccessEnabled } from "./native/switchAccess";
 import { throttle } from "./utils/throttle";
@@ -58,7 +58,7 @@ const ToastNotificationStackItem = ({
     entering={SlideInUp.springify().damping(16).mass(0.9).stiffness(90)}
     exiting={SlideOutUp.duration(700).easing(Easing.inOut(Easing.exp))}
     layout={SequencedTransition.duration(500).delay(50)}
-    style={{ paddingBottom: IODimensions.gap.toast.items }}
+    style={{ paddingBottom: IoDimensions.gap.toast.items }}
   >
     <Dismissable onDismiss={onDismiss}>
       <ToastNotification {...toast} />
@@ -97,8 +97,8 @@ export const IoDsProvider = ({
     currentTheme === "unspecified"
       ? (Appearance.getColorScheme() ?? "light")
       : currentTheme;
-  const themeType: IOColorMode = resolvedTheme === "dark" ? "dark" : "light";
-  const colors = themeType === "dark" ? IOColors.dark : IOColors.light;
+  const themeType: IoColorMode = resolvedTheme === "dark" ? "dark" : "light";
+  const colors = themeType === "dark" ? IoColors.dark : IoColors.light;
 
   const setTheme = useCallback((newTheme: ColorSchemeName) => {
     setCurrentTheme(newTheme);
@@ -188,7 +188,7 @@ export const IoDsProvider = ({
   );
 
   return (
-    <IODSContext.Provider value={value}>
+    <IoDSContext.Provider value={value}>
       <InitializeToastRef />
       <SafeAreaView
         pointerEvents="box-none"
@@ -204,7 +204,7 @@ export const IoDsProvider = ({
       >
         <View
           pointerEvents="box-none"
-          style={{ padding: IODimensions.padding.screen.default }}
+          style={{ padding: IoDimensions.padding.screen.default }}
         >
           {toasts.map(notification => (
             <ToastNotificationStackItem
@@ -216,12 +216,12 @@ export const IoDsProvider = ({
         </View>
       </SafeAreaView>
       {children}
-    </IODSContext.Provider>
+    </IoDSContext.Provider>
   );
 };
 
 const InitializeToastRef = () => {
   const toast = useIOToast();
-  IOToastRef.current = toast;
+  IoToastRef.current = toast;
   return null;
 };

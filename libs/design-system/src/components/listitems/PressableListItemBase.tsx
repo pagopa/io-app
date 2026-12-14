@@ -2,11 +2,11 @@ import { ComponentProps, PropsWithChildren, useCallback } from "react";
 import { GestureResponderEvent, Pressable } from "react-native";
 import Animated from "react-native-reanimated";
 
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { triggerHaptic } from "../../functions";
 import { useListItemAnimation } from "../../hooks";
 import { WithTestID } from "../../utils/types";
-import { IOListItemStyles } from "./styles";
+import { IoListItemStyles } from "./styles";
 
 export type PressableListItemBaseProps = WithTestID<
   Pick<
@@ -51,12 +51,12 @@ export const PressableListItemBase = ({
       {...props}
     >
       <Animated.View
-        style={[IOListItemStyles.listItem, backgroundAnimatedStyle]}
+        style={[IoListItemStyles.listItem, backgroundAnimatedStyle]}
       >
         <Animated.View
           style={[
-            IOListItemStyles.listItemInner,
-            { columnGap: IODimensions.gap.listItem.default.leading },
+            IoListItemStyles.listItemInner,
+            { columnGap: IoDimensions.gap.listItem.default.leading },
             scaleAnimatedStyle
           ]}
         >

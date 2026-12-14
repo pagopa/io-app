@@ -9,22 +9,22 @@ import {
 import Animated from "react-native-reanimated";
 
 import { useIONewTypeface } from "../../context";
-import { IOTokenColor } from "../../core";
+import { IoTokenColor } from "../../core";
 import { useBoldTextEnabled } from "../../utils/accessibility";
 import {
-  IOFontFamily,
-  IOFontWeight,
-  IOMaxFontSizeMultiplier,
+  IoFontFamily,
+  IoFontWeight,
+  IoMaxFontSizeMultiplier,
   makeFontStyleObject
 } from "../../utils/fonts";
 
-export type IOTextProps = IOTextBaseProps & IOTextExcludedProps;
+export type IoTextProps = IoTextBaseProps & IoTextExcludedProps;
 
 /**
  * We exclude all of the following props when we define a new typographic style
  * in which all of these visual attributes are already defined.
  */
-export type IOTextStyle = Omit<
+export type IoTextStyle = Omit<
   TextStyle,
   "fontFamily" | "fontSize" | "fontStyle" | "fontWeight" | "lineHeight"
 >;
@@ -38,35 +38,35 @@ export type TypographicStyleAsLinkProps =
       accessibilityRole?: Extract<AccessibilityRole, "button" | "link">;
       asLink: true;
       avoidPressable?: true;
-      color?: IOTokenColor;
+      color?: IoTokenColor;
       onPress: (event: GestureResponderEvent) => void;
     }
-  | { asLink?: false; avoidPressable?: false; color?: IOTokenColor };
+  | { asLink?: false; avoidPressable?: false; color?: IoTokenColor };
 
 export type TypographicStyleProps = Omit<
-  IOTextProps,
+  IoTextProps,
   "color" | "font" | "fontStyle" | "lineHeight" | "size" | "style" | "weight"
 > & {
-  color?: IOTextBaseProps["color"];
-} & { style?: IOTextStyle; textStyle?: IOTextStyle };
+  color?: IoTextBaseProps["color"];
+} & { style?: IoTextStyle; textStyle?: IoTextStyle };
 
 /**
  * The specific properties needed to calculate the font style using
  * {@link makeFontStyleObject} (these information cannot be included in the
  * default StyleProp<TextStyle>
  */
-type IOTextBaseProps = {
-  color?: IOTokenColor;
-  font?: IOFontFamily;
+type IoTextBaseProps = {
+  color?: IoTokenColor;
+  font?: IoFontFamily;
   fontStyle?: TextStyle["fontStyle"];
   lineHeight?: TextStyle["lineHeight"];
   size?: number;
-  style?: IOTextStyle;
-  textStyle?: IOTextStyle;
-  weight?: IOFontWeight;
+  style?: IoTextStyle;
+  textStyle?: IoTextStyle;
+  weight?: IoFontWeight;
 };
 
-type IOTextExcludedProps = Omit<ComponentPropsWithRef<typeof Text>, "style">;
+type IoTextExcludedProps = Omit<ComponentPropsWithRef<typeof Text>, "style">;
 
 /**
  * Decorate the function {@link makeFontStyleObject} with the additional color
@@ -76,7 +76,7 @@ type IOTextExcludedProps = Omit<ComponentPropsWithRef<typeof Text>, "style">;
  * @param args The args of the function {@link makeFontStyleObject}
  */
 const calculateTextStyle = (
-  color?: IOTokenColor,
+  color?: IoTokenColor,
   ...args: Parameters<typeof makeFontStyleObject>
 ) => ({
   ...makeFontStyleObject(...args),
@@ -84,15 +84,15 @@ const calculateTextStyle = (
 });
 
 /**
- * `IOText` is the core Typography component used to render a text. It accepts
+ * `IoText` is the core Typography component used to render a text. It accepts
  * all the default text style `StyleProp<TextStyle>` (excluding the ones already
- * applied) in addition with {@link IOTextBaseProps} used to calculate at
+ * applied) in addition with {@link IoTextBaseProps} used to calculate at
  * runtime the platform-dependent styles.
  *
  * @class
  * @param props
  */
-const IOTextBase = ({
+const IoTextBase = ({
   color,
   size,
   font,
@@ -106,7 +106,7 @@ const IOTextBase = ({
   maxFontSizeMultiplier,
   ref,
   ...props
-}: IOTextProps) => {
+}: IoTextProps) => {
   const boldEnabled = useBoldTextEnabled();
   const { newTypefaceEnabled } = useIONewTypeface();
 
@@ -129,7 +129,7 @@ const IOTextBase = ({
 
   /* In some cases, for example when we use color transitions with
     `reanimated` we need to manage chromatic values as `ColorValue`
-    or `string` (not `IOTokenColor`). So we keep a way to override
+    or `string` (not `IoTokenColor`). So we keep a way to override
     the the `color' attribute without giving the ability to
     override all other all other typographic attributes
     through the `style' prop. */
@@ -140,7 +140,7 @@ const IOTextBase = ({
 
   /* Some typographic styles like `H5` have certain `TextStyle` properties
      like `textTransform` or `letterSpacing` that we want to apply to the text.
-     We use the `textStyle` prop to pass these properties to the `IOText`
+     We use the `textStyle` prop to pass these properties to the `IoText`
      component and preserve the ability to define the `style` prop as well.
      The `style` prop is the last one to be applied, so we can properly
      override the `color` attribute.
@@ -152,7 +152,7 @@ const IOTextBase = ({
   /* Accessible typography based on the `fontScale` parameter */
   const accessibleFontSizeProps: ComponentProps<typeof Text> = {
     allowFontScaling,
-    maxFontSizeMultiplier: maxFontSizeMultiplier ?? IOMaxFontSizeMultiplier
+    maxFontSizeMultiplier: maxFontSizeMultiplier ?? IoMaxFontSizeMultiplier
   };
 
   return (
@@ -165,17 +165,17 @@ const IOTextBase = ({
 const getTextKey = <T,>(allowFontScaling: T, fontScale: number) =>
   allowFontScaling === false ? 1 : fontScale;
 
-export const IOText = (props: IOTextProps) => {
+export const IoText = (props: IoTextProps) => {
   const { fontScale } = useWindowDimensions();
   return (
-    <IOTextBase
+    <IoTextBase
       key={getTextKey(props.allowFontScaling, fontScale)}
       {...props}
     />
   );
 };
 
-const AnimatedIOTextBase = Animated.createAnimatedComponent(IOTextBase);
+const AnimatedIOTextBase = Animated.createAnimatedComponent(IoTextBase);
 
 export const AnimatedIOText = (
   props: Omit<ComponentProps<typeof AnimatedIOTextBase>, "key">

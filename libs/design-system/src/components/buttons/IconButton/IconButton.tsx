@@ -6,14 +6,14 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { useIOColors } from "../../../context";
-import { IOColors, IOOpacity } from "../../../core";
+import { IoColors, IoOpacity } from "../../../core";
 import { useScaleAnimation } from "../../../hooks";
 import { WithTestID } from "../../../utils/types";
 import {
   AnimatedIcon,
   AnimatedIconWithColorTransition,
-  IOIcons,
-  IOIconSizeScale
+  IoIcons,
+  IoIconSizeScale
 } from "../../icons";
 import { iconButtonStyles } from "./styles";
 
@@ -27,8 +27,8 @@ export type IconButton = WithTestID<{
    * animation's commits reset the sliding card's transform, causing a flash.
    */
   disablePressAnimation?: boolean;
-  icon: IOIcons;
-  iconSize?: IOIconSizeScale;
+  icon: IoIcons;
+  iconSize?: IoIconSizeScale;
   onPress: (event: GestureResponderEvent) => void;
   persistentColorMode?: boolean;
 }>;
@@ -52,7 +52,7 @@ export const IconButton = ({
 
   /* Legacy behavior: only `neutral` keeps the light colors */
   const iconColors = (
-    persistentColorMode && color === "neutral" ? IOColors.light : colors
+    persistentColorMode && color === "neutral" ? IoColors.light : colors
   ).component.iconButton[color].foreground;
 
   // Animate the <Icon> color prop
@@ -91,7 +91,7 @@ export const IconButton = ({
           iconButtonStyles.size,
           // TODO: split into `disabled && { opacity }` when snapshots can be updated (folded to avoid churn)
           disabled
-            ? { opacity: IOOpacity.disabled }
+            ? { opacity: IoOpacity.disabled }
             : !reducedMotion && scaleAnimatedStyle
         ]}
       >

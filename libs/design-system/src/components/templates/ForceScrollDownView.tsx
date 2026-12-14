@@ -19,7 +19,7 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN, scheduleOnUI } from "react-native-worklets";
 
-import { IODimensions, IOSpringValues } from "../../core";
+import { IoDimensions, IoSpringValues } from "../../core";
 import { IconButtonSolid } from "../buttons";
 import { FooterActions, useFooterActionsInlineMeasurements } from "../layout";
 
@@ -123,7 +123,7 @@ const ForceScrollDownView = ({
       if (crossed !== previous) {
         isButtonVisible.value = withSpring(
           crossed && scrollEnabled ? 0 : 1,
-          IOSpringValues.button
+          IoSpringValues.button
         );
         if (onThresholdCrossed) {
           scheduleOnRN(onThresholdCrossed, crossed);
@@ -158,7 +158,7 @@ const ForceScrollDownView = ({
   const handleScrollDownPress = useCallback(() => {
     scheduleOnUI(() => {
       "worklet";
-      isButtonVisible.value = withSpring(0, IOSpringValues.button);
+      isButtonVisible.value = withSpring(0, IoSpringValues.button);
       const targetY = Math.max(0, contentHeight.value - scrollViewHeight.value);
       scrollTo(scrollViewRef, 0, targetY, true);
     });
@@ -172,7 +172,7 @@ const ForceScrollDownView = ({
   const buttonTransitionStyle = useAnimatedStyle(() => {
     const androidEdgeToEdgeMargin = Platform.OS === "ios" ? 0 : insets.bottom;
     return {
-      bottom: IODimensions.offset.scrollDown.bottom + androidEdgeToEdgeMargin,
+      bottom: IoDimensions.offset.scrollDown.bottom + androidEdgeToEdgeMargin,
       opacity: isButtonVisible.value,
       transform: [
         { scale: interpolate(isButtonVisible.value, [0, 1], [0.5, 1]) }
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
   scrollDownButton: {
     position: "absolute",
     zIndex: 10,
-    right: IODimensions.offset.scrollDown.right
+    right: IoDimensions.offset.scrollDown.right
   }
 });
 

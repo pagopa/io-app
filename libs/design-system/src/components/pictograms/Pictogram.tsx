@@ -2,7 +2,7 @@ import { JSX } from "react";
 import { ColorValue } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IOColors, IODimensions } from "../../core/tokens";
+import { IoColors, IoDimensions } from "../../core/tokens";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import PictogramAccessDenied from "./svg/PictogramAccessDenied";
 import PictogramActivate from "./svg/PictogramActivate";
@@ -124,7 +124,7 @@ import PictogramUpdateOS from "./svg/PictogramUpdateOS";
 import PictogramWorkInProgress from "./svg/PictogramWorkInProgress";
 import { SVGPictogramProps } from "./types";
 
-export const IOPictograms = {
+export const IoPictograms = {
   empty: PictogramEmpty,
   feature: PictogramFeature,
   charity: PictogramCharity,
@@ -200,19 +200,19 @@ export const IOPictograms = {
   // End Objects Pictogram
 };
 
-export type IOPictograms = keyof typeof IOPictograms;
+export type IoPictograms = keyof typeof IoPictograms;
 
-export type IOPictogramSizeScale =
-  (typeof IODimensions.size.pictogram.scale)[number];
+export type IoPictogramSizeScale =
+  (typeof IoDimensions.size.pictogram.scale)[number];
 
-export type IOPictogramsProps = {
+export type IoPictogramsProps = {
   allowFontScaling?: boolean;
-  name: IOPictograms;
+  name: IoPictograms;
   /* Not too happy about the API choice,
   but at least we have the same <StatusBar …>
   component props. */
   pictogramStyle?: "dark-content" | "default" | "light-content";
-  size?: "100%" | IOPictogramSizeScale;
+  size?: "100%" | IoPictogramSizeScale;
 };
 
 export type PictogramPalette = {
@@ -227,11 +227,11 @@ export const Pictogram = ({
   size = 120,
   allowFontScaling = false,
   ...props
-}: IOPictogramsProps) => {
+}: IoPictogramsProps) => {
   const colors = useIOColors();
   const { dynamicFontScale, spacingScaleMultiplier } = useIOFontDynamicScale();
 
-  const PictogramElement = IOPictograms[name];
+  const PictogramElement = IoPictograms[name];
 
   const pictogramSize =
     allowFontScaling && typeof size === "number"
@@ -240,7 +240,7 @@ export const Pictogram = ({
 
   const colorValues: PictogramPalette =
     pictogramStyle === "dark-content"
-      ? IOColors.light.component.pictogram.default
+      ? IoColors.light.component.pictogram.default
       : colors.component.pictogram[pictogramStyle];
 
   return (
@@ -260,7 +260,7 @@ export const Pictogram = ({
     Used in the <Banner /> component
 */
 
-export type IOPictogramsBleed = Extract<
+export type IoPictogramsBleed = Extract<
   | "accessDenied"
   | "activate"
   | "attachment"
@@ -309,11 +309,11 @@ export type IOPictogramsBleed = Extract<
   | "time"
   | "timing"
   | "workInProgress",
-  IOPictograms
+  IoPictograms
 >;
 
-export const IOPictogramsBleed: {
-  [key in IOPictogramsBleed]: ({ size }: SVGPictogramProps) => JSX.Element;
+export const IoPictogramsBleed: {
+  [key in IoPictogramsBleed]: ({ size }: SVGPictogramProps) => JSX.Element;
 } = {
   empty: PictogramBleedEmpty,
   charity: PictogramBleedCharity,
@@ -369,11 +369,11 @@ export const PictogramBleed = ({
   pictogramStyle = "default",
   allowFontScaling = false,
   ...props
-}: IOPictogramsProps) => {
+}: IoPictogramsProps) => {
   const colors = useIOColors();
   const { dynamicFontScale, spacingScaleMultiplier } = useIOFontDynamicScale();
 
-  const PictogramElement = IOPictogramsBleed[name as IOPictogramsBleed];
+  const PictogramElement = IoPictogramsBleed[name as IoPictogramsBleed];
 
   const pictogramSize =
     allowFontScaling && typeof size === "number"
@@ -382,7 +382,7 @@ export const PictogramBleed = ({
 
   const colorValues: PictogramPalette =
     pictogramStyle === "dark-content"
-      ? IOColors.light.component.pictogram.default
+      ? IoColors.light.component.pictogram.default
       : colors.component.pictogram[pictogramStyle];
 
   return (
@@ -397,9 +397,9 @@ export const PictogramBleed = ({
 /* Object Pictograms */
 
 const { ibanCard, followMessage, manual, trash, clock, key, flyingMessage } =
-  IOPictograms;
+  IoPictograms;
 
-export const IOPictogramsObject = {
+export const IoPictogramsObject = {
   ibanCard,
   followMessage,
   manual,
@@ -409,4 +409,4 @@ export const IOPictogramsObject = {
   flyingMessage
 } as const;
 
-export type IOPictogramsObject = keyof typeof IOPictogramsObject;
+export type IoPictogramsObject = keyof typeof IoPictogramsObject;

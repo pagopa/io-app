@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`Test Buttons Components IOButton Snapshot · Link variant 1`] = `
+exports[`Test Buttons Components IoButton Snapshot · Link variant 1`] = `
 <View
   accessibilityLabel="accessibilityLabel"
   accessibilityRole="button"
@@ -222,7 +222,7 @@ exports[`Test Buttons Components IOButton Snapshot · Link variant 1`] = `
 </View>
 `;
 
-exports[`Test Buttons Components IOButton Snapshot · Outline variant 1`] = `
+exports[`Test Buttons Components IoButton Snapshot · Outline variant 1`] = `
 <View
   accessibilityLabel="accessibilityLabel"
   accessibilityRole="button"
@@ -442,7 +442,7 @@ exports[`Test Buttons Components IOButton Snapshot · Outline variant 1`] = `
 </View>
 `;
 
-exports[`Test Buttons Components IOButton Snapshot · Solid variant 1`] = `
+exports[`Test Buttons Components IoButton Snapshot · Solid variant 1`] = `
 <View
   accessibilityLabel="accessibilityLabel"
   accessibilityRole="button"

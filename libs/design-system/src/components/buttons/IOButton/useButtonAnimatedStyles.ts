@@ -5,15 +5,15 @@ import {
   useAnimatedStyle
 } from "react-native-reanimated";
 
-import type { IOColorTheme } from "../../../core";
-import type { IOButtonColor, IOButtonVariant } from "./IOButton";
+import type { IoColorTheme } from "../../../core";
+import type { IoButtonColor, IoButtonVariant } from "./IoButton";
 
-type IOButtonColors =
-  IOColorTheme["component"]["button"][IOButtonVariant][IOButtonColor];
+type IoButtonColors =
+  IoColorTheme["component"]["button"][IoButtonVariant][IoButtonColor];
 
 export const useButtonAnimatedStyles = (
-  variant: IOButtonVariant,
-  buttonColors: IOButtonColors,
+  variant: IoButtonVariant,
+  buttonColors: IoButtonColors,
   progress: SharedValue<number>
 ) => {
   // Interpolate animation values from `isPressed` values
