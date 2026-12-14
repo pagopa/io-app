@@ -1466,6 +1466,7 @@
                 "subtitle": "Hai bisogno di:",
                 "title": "Continua con l’app CieID"
               },
+              "loading": "Segui le istruzioni sull’app CieID per proseguire",
               "subtitle": {
                 "default": "Dovrai usare credenziali e app CieID",
                 "l3": "Ha una durata di 12 mesi"
