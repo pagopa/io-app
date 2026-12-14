@@ -1,4 +1,4 @@
-import { HSpacer, IOButton, VSpacer } from "@io-app/design-system";
+import { HSpacer, IoButton, VSpacer } from "@io-app/design-system";
 import { Fragment } from "react";
 import { View } from "react-native";
 
@@ -12,13 +12,13 @@ type Suggestion = {
   label: string;
 };
 
-const IOMarkdownSuggestions = ({ suggestions, setContent }: Props) => (
+const IoMarkdownSuggestions = ({ suggestions, setContent }: Props) => (
   <View style={{ flex: 1 }}>
     {suggestions.map(([first, second], idx) => (
       <Fragment key={`${first.label}_${second.label}_${idx}`}>
         <View style={{ flex: 1, flexDirection: "row" }}>
           <View style={{ flex: 1 }}>
-            <IOButton
+            <IoButton
               fullWidth
               label={first.label}
               onPress={() => {
@@ -29,7 +29,7 @@ const IOMarkdownSuggestions = ({ suggestions, setContent }: Props) => (
           </View>
           <HSpacer />
           <View style={{ flex: 1 }}>
-            <IOButton
+            <IoButton
               fullWidth
               label={second.label}
               onPress={() => {
@@ -44,7 +44,7 @@ const IOMarkdownSuggestions = ({ suggestions, setContent }: Props) => (
     ))}
     <View style={{ flex: 1, flexDirection: "row" }}>
       <View style={{ flex: 1 }}>
-        <IOButton
+        <IoButton
           fullWidth
           label="Clear"
           onPress={() => {
@@ -56,4 +56,4 @@ const IOMarkdownSuggestions = ({ suggestions, setContent }: Props) => (
     </View>
   </View>
 );
-export default IOMarkdownSuggestions;
+export default IoMarkdownSuggestions;

@@ -1,4 +1,4 @@
-import { IOButtonBlockSpecificProps, IOToast } from "@io-app/design-system";
+import { IoButtonBlockSpecificProps, IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { GuidedTourProps } from "../../../features/tour/components/GuidedTour";
@@ -6,7 +6,7 @@ import { openWebUrl } from "../../../utils/url";
 import { OperationResultScreenContentProps } from "../../screens/OperationResultScreenContent";
 
 export type ButtonBlockProps = Omit<
-  IOButtonBlockSpecificProps,
+  IoButtonBlockSpecificProps,
   "fullWidth" | "variant"
 >;
 
@@ -19,5 +19,5 @@ export const getInstructionsButtonConfig = (
 ): OperationResultScreenContentProps["secondaryAction"] => ({
   icon: "instruction",
   label: I18n.t("global.buttons.whatCanYouDo"),
-  onPress: () => openWebUrl(url, () => IOToast.error(I18n.t("genericError")))
+  onPress: () => openWebUrl(url, () => IoToast.error(I18n.t("genericError")))
 });

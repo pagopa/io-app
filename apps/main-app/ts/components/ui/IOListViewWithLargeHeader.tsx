@@ -3,7 +3,7 @@ import {
   Divider,
   H2,
   HeaderSecondLevel,
-  IOMarkdownLite,
+  IoMarkdownLite,
   useIOColors,
   VSpacer
 } from "@io-app/design-system";
@@ -14,21 +14,21 @@ import { LayoutChangeEvent, View } from "react-native";
 
 import { useHeaderProps } from "../../hooks/useHeaderProps";
 import { setAccessibilityFocus } from "../../utils/accessibility";
-import { IOListView } from "./IOListView";
-import { IOScrollViewWithLargeHeader } from "./IOScrollViewWithLargeHeader";
+import { IoListView } from "./IoListView";
+import { IoScrollViewWithLargeHeader } from "./IoScrollViewWithLargeHeader";
 
-type Props<T> = ComponentProps<typeof IOListView<T>> &
-  ComponentProps<typeof IOScrollViewWithLargeHeader> & {
+type Props<T> = ComponentProps<typeof IoListView<T>> &
+  ComponentProps<typeof IoScrollViewWithLargeHeader> & {
     subtitle?: string;
   };
 
 /**
- * Special `IOListView` screen with a large title that is hidden by a transition
+ * Special `IoListView` screen with a large title that is hidden by a transition
  * when the user scrolls. It also handles the contextual help and the FAQ. Use
  * of LargeHeader naming is due to similar behavior offered by the native iOS
  * API.
  */
-export const IOListViewWithLargeHeader = <T,>({
+export const IoListViewWithLargeHeader = <T,>({
   ref,
   renderItem,
   data,
@@ -88,7 +88,7 @@ export const IOListViewWithLargeHeader = <T,>({
   );
 
   return (
-    <IOListView<T>
+    <IoListView<T>
       actions={actions}
       data={data}
       excludeEndContentMargin={excludeEndContentMargin}
@@ -120,13 +120,13 @@ export const IOListViewWithLargeHeader = <T,>({
           {description && (
             <>
               <VSpacer size={16} />
-              <IOMarkdownLite content={description} />
+              <IoMarkdownLite content={description} />
             </>
           )}
           {subtitle && (
             <>
               <VSpacer size={8} />
-              <IOMarkdownLite content={subtitle} />
+              <IoMarkdownLite content={subtitle} />
             </>
           )}
           {ListHeaderComponent && (

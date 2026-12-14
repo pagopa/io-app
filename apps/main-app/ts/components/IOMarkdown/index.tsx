@@ -14,17 +14,17 @@ import {
   sanitizeMarkdownFromFormFeed
 } from "./markdownRenderer";
 import { DEFAULT_RULES } from "./renderRules";
-import { IOMarkdownRenderRules } from "./types";
+import { IoMarkdownRenderRules } from "./types";
 
-export type IOMarkdownProps = {
+export type IoMarkdownProps = {
   /** The `markdown` string to render. */
   content: string;
   onError?: (error: unknown, componentStack: string | undefined) => void;
   /** The render rules that can be used to override the `DEFAULT_RULES`. */
-  rules?: Partial<IOMarkdownRenderRules>;
+  rules?: Partial<IoMarkdownRenderRules>;
 };
 
-type UnsafeProps = Omit<IOMarkdownProps, "onError">;
+type UnsafeProps = Omit<IoMarkdownProps, "onError">;
 
 /**
  * This component parses a markdown string and render it using the `DS`
@@ -52,7 +52,7 @@ const UnsafeIOMarkdown = ({ content, rules }: UnsafeProps) => {
   return <View>{parsedContent.map(renderMarkdown)}</View>;
 };
 
-const IOMarkdownComponent = ({ content, rules, onError }: IOMarkdownProps) => (
+const IoMarkdownComponent = ({ content, rules, onError }: IoMarkdownProps) => (
   <ErrorBoundary
     fallback={
       <View>
@@ -66,8 +66,8 @@ const IOMarkdownComponent = ({ content, rules, onError }: IOMarkdownProps) => (
 );
 
 /**
- * @deprecated Use `IOMarkdown` or `IOMarkdownLite` from `@io-app/design-system` instead.
+ * @deprecated Use `IoMarkdown` or `IoMarkdownLite` from `@io-app/design-system` instead.
  * Remaining usages with custom render rules need to be tested against the DS version before migrating.
  */
-const IOMarkdown = memo(IOMarkdownComponent);
-export default IOMarkdown;
+const IoMarkdown = memo(IoMarkdownComponent);
+export default IoMarkdown;

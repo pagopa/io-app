@@ -1,7 +1,7 @@
 import {
   Body,
   Divider,
-  IOButton,
+  IoButton,
   ListItemInfo,
   VSpacer
 } from "@io-app/design-system";
@@ -61,7 +61,7 @@ export const ItwPresentationMissingCredentialsFailureContent = ({
           );
         })}
         <VSpacer size={32} />
-        <IOButton
+        <IoButton
           icon="addSmall"
           iconPosition="end"
           label={I18n.t(

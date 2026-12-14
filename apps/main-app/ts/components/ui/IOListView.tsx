@@ -1,7 +1,7 @@
 import {
-  IOColorPalette,
-  IODimensions,
-  IODimensionScale,
+  IoColorPalette,
+  IoDimensions,
+  IoDimensionScale,
   useIOColors,
   withAlpha
 } from "@io-app/design-system";
@@ -20,10 +20,10 @@ import Animated, { AnimatedRef } from "react-native-reanimated";
 
 import { useFooterActionsMargin } from "../../hooks/useFooterActionsMargin";
 import { useScrollHeaderAnimation } from "../../hooks/useScrollHeaderAnimation";
-import { IOScrollView, renderActionButtons } from "./IOScrollView";
+import { IoScrollView, renderActionButtons } from "./IoScrollView";
 
-type IOListView<T> = ComponentProps<typeof Animated.FlatList<T>> &
-  ComponentProps<typeof IOScrollView> & {
+type IoListView<T> = ComponentProps<typeof Animated.FlatList<T>> &
+  ComponentProps<typeof IoScrollView> & {
     animatedRef?: AnimatedRef<Animated.FlatList<T>>;
     data: Array<T>;
     keyExtractor: ((item: T, index: number) => string) | undefined;
@@ -33,7 +33,7 @@ type IOListView<T> = ComponentProps<typeof Animated.FlatList<T>> &
   };
 
 /* Extended gradient area above the actions */
-const gradientSafeAreaHeight: IODimensionScale = 96;
+const gradientSafeAreaHeight: IoDimensionScale = 96;
 
 const styles = StyleSheet.create({
   gradientBottomActions: {
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill
   },
   buttonContainer: {
-    paddingHorizontal: IODimensions.padding.screen.default,
+    paddingHorizontal: IoDimensions.padding.screen.default,
     width: "100%",
     flexShrink: 0
   },
@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
  *   if you need to configure a custom header from scratch. If you need the
  *   predefined configuration with default `Back (<)` and `Help (?)` buttons,
  *   use `useHeaderSecondLevel`
- * @param {IOListViewActions} [actions] Actions to be rendered at the bottom of
+ * @param {IoListViewActions} [actions] Actions to be rendered at the bottom of
  *   the `FlatList`
  * @param [animatedRef] Ref generated through `useAnimatedRef` (used by
  *   `useFlatListOffset` to get the scroll position)
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
  *   purposes. Default is `false`
  */
 // oxlint-disable-next-line complexity
-export const IOListView = <T,>({
+export const IoListView = <T,>({
   headerConfig,
   data,
   renderItem,
@@ -105,7 +105,7 @@ export const IOListView = <T,>({
   ItemSeparatorComponent,
   testID,
   loading
-}: IOListView<T>) => {
+}: IoListView<T>) => {
   /* Total height of actions */
   const [actionBlockHeight, setActionBlockHeight] =
     useState<LayoutRectangle["height"]>(0);
@@ -127,7 +127,7 @@ export const IOListView = <T,>({
        to avoid little space from iPhone bottom handle */
   const extraBottomMargin =
     actions?.secondary && needSafeAreaMargin
-      ? IODimensions.padding.footer.homeIndicator
+      ? IoDimensions.padding.footer.homeIndicator
       : 0;
 
   /* Safe background block. Cover at least 85% of the space
@@ -141,7 +141,7 @@ export const IOListView = <T,>({
   /* Height of the safe bottom area, applied to the ScrollView:
        Actions + Content end margin */
   const safeBottomAreaHeight =
-    bottomMargin + actionBlockHeight + IODimensions.padding.screen.end;
+    bottomMargin + actionBlockHeight + IoDimensions.padding.screen.end;
 
   const { colors, handleScroll, locations, opacityTransition } =
     useScrollHeaderAnimation({ snapOffset, headerConfig });
@@ -159,9 +159,9 @@ export const IOListView = <T,>({
             ? 0
             : actions
               ? safeBottomAreaHeight
-              : bottomMargin + IODimensions.padding.screen.end,
+              : bottomMargin + IoDimensions.padding.screen.end,
           paddingHorizontal: includeContentMargins
-            ? IODimensions.padding.screen.default
+            ? IoDimensions.padding.screen.default
             : 0,
           ...(contentContainerStyle || {})
         },
@@ -196,7 +196,7 @@ export const IOListView = <T,>({
                 style={[
                   styles.gradientContainer,
                   debugMode && {
-                    backgroundColor: withAlpha(IOColorPalette.red[500], 0.15)
+                    backgroundColor: withAlpha(IoColorPalette.red[500], 0.15)
                   }
                 ]}
               >
@@ -204,9 +204,9 @@ export const IOListView = <T,>({
                   style={[
                     opacityTransition,
                     debugMode && {
-                      borderTopColor: IOColorPalette.red[500],
+                      borderTopColor: IoColorPalette.red[500],
                       borderTopWidth: 1,
-                      backgroundColor: withAlpha(IOColorPalette.red[500], 0.4)
+                      backgroundColor: withAlpha(IoColorPalette.red[500], 0.4)
                     }
                   ]}
                 >

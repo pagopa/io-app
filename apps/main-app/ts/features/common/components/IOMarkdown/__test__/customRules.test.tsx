@@ -1,4 +1,4 @@
-import { Body, IOToast, MdH1, MdH2, MdH3 } from "@io-app/design-system";
+import { Body, IoToast, MdH1, MdH2, MdH3 } from "@io-app/design-system";
 import I18n from "i18next";
 import { Linking } from "react-native";
 
@@ -53,7 +53,7 @@ describe("customRules", () => {
         const spyOnMockedOpenWebUrl = jest
           .spyOn(URL, "openWebUrl")
           .mockImplementation((_url, _onError) => undefined);
-        const spyOnIOToastError = jest.spyOn(IOToast, "error");
+        const spyOnIOToastError = jest.spyOn(IoToast, "error");
         testable!.handleOpenLink(linkToMock, `${protocol}whatever`);
         expect(spyOnMockedOpenWebUrl.mock.calls.length).toBe(1);
         expect(spyOnMockedOpenWebUrl.mock.calls[0].length).toBe(2);
@@ -88,7 +88,7 @@ describe("customRules", () => {
         jest
           .spyOn(Linking, "openURL")
           .mockRejectedValue(new Error("cannot open URL"));
-        const spyOnIOToastError = jest.spyOn(IOToast, "error");
+        const spyOnIOToastError = jest.spyOn(IoToast, "error");
         testable!.handleOpenLink(linkToMock, url);
         await Promise.resolve();
         expect(spyOnIOToastError).toHaveBeenCalledWith(
@@ -119,7 +119,7 @@ describe("customRules", () => {
       "copy:"
     ].forEach(protocol => {
       it(`should display a warning toast for ${protocol} protocol`, () => {
-        const spyOnIOToastError = jest.spyOn(IOToast, "warning");
+        const spyOnIOToastError = jest.spyOn(IoToast, "warning");
         testable!.handleOpenLink(linkToMock, `${protocol}whatever`);
         expect(spyOnIOToastError).toHaveBeenCalledWith(
           I18n.t("messageDetails.markdownLinkUnsupported")

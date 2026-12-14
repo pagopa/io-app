@@ -12,7 +12,7 @@ import { parse as textLintParse } from "@textlint/markdown-to-ast";
 import { omit } from "lodash";
 
 import { isIos } from "../../utils/platform";
-import { AnyTxtNodeWithSpacer, IOMarkdownRenderRules, Renderer } from "./types";
+import { AnyTxtNodeWithSpacer, IoMarkdownRenderRules, Renderer } from "./types";
 
 /**
  * @param rules The `markdown` render rules.
@@ -20,7 +20,7 @@ import { AnyTxtNodeWithSpacer, IOMarkdownRenderRules, Renderer } from "./types";
  *   rendering rules.
  */
 export function getRenderMarkdown(
-  rules: IOMarkdownRenderRules,
+  rules: IoMarkdownRenderRules,
   screenReaderEnabled: boolean
 ): Renderer {
   return (content: AnyTxtNodeWithSpacer) =>
@@ -87,7 +87,7 @@ function integrateParent<T extends AnyTxtNode>(
 }
 
 /**
- * Converts Markdown reference-style links to inline links since IOMarkdown does
+ * Converts Markdown reference-style links to inline links since IoMarkdown does
  * not support the former.
  *
  * Reference-style links consist of two parts:

@@ -1,7 +1,7 @@
-import { IOPictograms } from "@io-app/design-system";
+import { IoPictograms } from "@io-app/design-system";
 import I18n from "i18next";
 
-import { IOAnimatedPictograms } from "../../../../components/ui/AnimatedPictogram";
+import { IoAnimatedPictograms } from "../../../../components/ui/AnimatedPictogram";
 
 export enum AUTH_ERRORS {
   CIEID_IOS_INVALID_OPERATION_MESSAGE = "Operazione_non_valida",
@@ -22,7 +22,7 @@ export enum AUTH_ERRORS {
 }
 
 export type AuthErrorDetails = {
-  pictogram: IOAnimatedPictograms | IOPictograms;
+  pictogram: IoAnimatedPictograms | IoPictograms;
   subtitle: string;
   title: string;
 };

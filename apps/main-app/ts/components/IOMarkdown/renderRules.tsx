@@ -11,11 +11,11 @@ import {
   H5,
   H6,
   HSpacer,
-  IODimensions,
-  IOPictogramsBleed,
-  IOSpace,
-  IOText,
-  IOToast,
+  IoDimensions,
+  IoPictogramsBleed,
+  IoSpace,
+  IoText,
+  IoToast,
   Nullable,
   VSpacer
 } from "@io-app/design-system";
@@ -55,7 +55,7 @@ import {
   isParagraphNodeInHierarchy,
   LinkData
 } from "./markdownRenderer";
-import { IOMarkdownRenderRules, Renderer } from "./types";
+import { IoMarkdownRenderRules, Renderer } from "./types";
 
 export type ParagraphSize = "default" | "small";
 
@@ -77,10 +77,10 @@ const STARTS_WITH_PICTOGRAM = new RegExp(
 const PICTOGRAM_REGEXP_GLOB = new RegExp(PICTOGRAM_REGEXP.source, "g");
 const HEADING_REGEXP_GLOB_MULTI = new RegExp(HEADING_REGEXP.source, "gm");
 
-export function getPictogramName(value?: Nullable<string>): IOPictogramsBleed {
+export function getPictogramName(value?: Nullable<string>): IoPictogramsBleed {
   const isValidPictogram =
-    value && Boolean(IOPictogramsBleed[value as IOPictogramsBleed]);
-  return isValidPictogram ? (value as IOPictogramsBleed) : "notification";
+    value && Boolean(IoPictogramsBleed[value as IoPictogramsBleed]);
+  return isValidPictogram ? (value as IoPictogramsBleed) : "notification";
 }
 
 export function getStrValue({ children }: TxtParentNode): string {
@@ -152,7 +152,7 @@ export const generateAccesibilityLinkViewsIfNeeded = (
 
 export const handleOpenLink = (url: string) => {
   openWebUrl(url, () => {
-    IOToast.error(I18n.t("global.jserror.title"));
+    IoToast.error(I18n.t("global.jserror.title"));
   });
 };
 
@@ -160,7 +160,7 @@ export const handleOpenLink = (url: string) => {
  * This object has as key a`TxtNodeType` and as value a render function related
  * to the `TxtNode` element to display.
  */
-export const DEFAULT_RULES: IOMarkdownRenderRules = {
+export const DEFAULT_RULES: IoMarkdownRenderRules = {
   /**
    * @param header The `Header` node.
    * @param render The renderer function.
@@ -204,13 +204,13 @@ export const DEFAULT_RULES: IOMarkdownRenderRules = {
   Emphasis(emphasis: TxtEmphasisNode, render: Renderer) {
     const isInsideStrong = emphasis.parent?.type === "Strong";
     return (
-      <IOText
+      <IoText
         fontStyle="italic"
         key={getTxtNodeKey(emphasis)}
         {...(isInsideStrong && { weight: "Semibold" })}
       >
         {emphasis.children.map(render)}
-      </IOText>
+      </IoText>
     );
   },
   /**
@@ -221,13 +221,13 @@ export const DEFAULT_RULES: IOMarkdownRenderRules = {
   Strong(strong: TxtStrongNode, render: Renderer) {
     const isInsideEmphasis = strong.parent?.type === "Emphasis";
     return (
-      <IOText
+      <IoText
         key={getTxtNodeKey(strong)}
         weight="Semibold"
         {...(isInsideEmphasis && { fontStyle: "italic" })}
       >
         {strong.children.map(render)}
-      </IOText>
+      </IoText>
     );
   },
   /**
@@ -260,7 +260,7 @@ export const DEFAULT_RULES: IOMarkdownRenderRules = {
       aspectRatio: 1
     });
     const screenWidth =
-      Dimensions.get("screen").width - IODimensions.padding.screen.default * 2;
+      Dimensions.get("screen").width - IoDimensions.padding.screen.default * 2;
 
     useLayoutEffect(() => {
       Image.getSize(image.url, (width, height) => {
@@ -450,8 +450,8 @@ export const headerNodeToReactNative = (
   onPress: (url: string) => void,
   render: Renderer,
   screenReaderEnabled: boolean,
-  marginStart: IOSpace | undefined = undefined,
-  marginEnd: IOSpace | undefined = undefined
+  marginStart: IoSpace | undefined = undefined,
+  marginEnd: IoSpace | undefined = undefined
 ) => {
   const Heading = headingsMap[header.depth];
 

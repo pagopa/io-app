@@ -1,6 +1,6 @@
 import {
   Divider,
-  IOToast,
+  IoToast,
   ListItemNav,
   triggerHaptic,
   useIOColors,
@@ -215,7 +215,7 @@ const BarcodeScanScreen = () => {
   };
 
   const handleBarcodeError = (failure: BarcodeFailure) => {
-    IOToast.error(I18n.t("barcodeScan.error"));
+    IoToast.error(I18n.t("barcodeScan.error"));
     analytics.trackBarcodeScanFailure("home", failure);
   };
 

@@ -1,11 +1,11 @@
-import { IOMarkdown, VStack } from "@io-app/design-system";
+import { IoMarkdown, VStack } from "@io-app/design-system";
 import { useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 import { useMemo } from "react";
 import { Alert, StyleSheet, View } from "react-native";
 
 import { AnimatedImage } from "../../../../../components/AnimatedImage";
-import { renderActionButtons } from "../../../../../components/ui/IOScrollView";
+import { renderActionButtons } from "../../../../../components/ui/IoScrollView";
 import { useIONavigation } from "../../../../../navigation/params/AppParamsList";
 import { useIOBottomSheetModal } from "../../../../../utils/hooks/bottomSheet";
 import { trackItwKoStateAction } from "../../../analytics";
@@ -172,7 +172,7 @@ export const useCieInfoBottomSheet = ({
     title: locales.title,
     component: (
       <VStack space={24}>
-        <IOMarkdown content={locales.content} />
+        <IoMarkdown content={locales.content} />
         <AnimatedImage source={imageSrc} style={styles.image} />
         <View>
           {renderActionButtons(

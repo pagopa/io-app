@@ -1,4 +1,4 @@
-import { ContentWrapper, IODimensions } from "@io-app/design-system";
+import { ContentWrapper, IoDimensions } from "@io-app/design-system";
 import { ReactNode } from "react";
 import { ScrollView, View } from "react-native";
 
@@ -16,7 +16,7 @@ export const DesignSystemScreen = ({ children, noMargin = false }: Props) => {
   return (
     <ScrollView
       contentContainerStyle={{
-        paddingTop: IODimensions.padding.screen.default,
+        paddingTop: IoDimensions.padding.screen.default,
         paddingBottom: screenEndMargin
       }}
     >

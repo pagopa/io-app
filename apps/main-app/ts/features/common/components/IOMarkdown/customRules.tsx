@@ -1,7 +1,7 @@
 import {
   Body,
-  IOSpace,
-  IOToast,
+  IoSpace,
+  IoToast,
   MdH1,
   MdH2,
   MdH3
@@ -21,11 +21,11 @@ import {
   htmlNodeToReactNative,
   linkNodeToReactNative,
   strNodeToReactNative
-} from "../../../../components/IOMarkdown/renderRules";
+} from "../../../../components/IoMarkdown/renderRules";
 import {
-  IOMarkdownRenderRules,
+  IoMarkdownRenderRules,
   Renderer
-} from "../../../../components/IOMarkdown/types";
+} from "../../../../components/IoMarkdown/types";
 import {
   isCustomHandledLink,
   isHttpLink,
@@ -39,8 +39,8 @@ import { handleInternalLink } from "../../../../utils/internalLink";
 import { openWebUrl } from "../../../../utils/url";
 
 type HeadingMargins = {
-  marginEnd: IOSpace;
-  marginStart: IOSpace;
+  marginEnd: IoSpace;
+  marginStart: IoSpace;
 };
 
 const HEADINGS_MAP = {
@@ -73,20 +73,20 @@ export const handleOpenLink = (linkTo: (path: string) => void, url: string) => {
   } else if (isCustomHandledLink(url)) {
     Linking.openURL(url).catch(e => {
       trackAppCaughtError("handleOpenLink", undefined, unknownToString(e));
-      IOToast.error(I18n.t("global.jserror.title"));
+      IoToast.error(I18n.t("global.jserror.title"));
     });
   } else if (isHttpsLink(url) || isHttpLink(url)) {
     openWebUrl(url, () => {
-      IOToast.error(I18n.t("global.jserror.title"));
+      IoToast.error(I18n.t("global.jserror.title"));
     });
   } else {
-    IOToast.warning(I18n.t("messageDetails.markdownLinkUnsupported"));
+    IoToast.warning(I18n.t("messageDetails.markdownLinkUnsupported"));
   }
 };
 
 export const generateMessagesAndServicesRules = (
   linkTo: (path: string) => void
-): Partial<IOMarkdownRenderRules> => ({
+): Partial<IoMarkdownRenderRules> => ({
   Header(
     header: TxtHeaderNode,
     render: Renderer,
@@ -135,7 +135,7 @@ export const testable = isTestEnv
   : undefined;
 
 export const generateAccessibleLinkRule =
-  (): Partial<IOMarkdownRenderRules> => ({
+  (): Partial<IoMarkdownRenderRules> => ({
     Link(link: TxtLinkNode, render: Renderer) {
       return accessibleLinkNodeToReactNative(
         link,

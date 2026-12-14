@@ -6,9 +6,9 @@ import Animated, {
 } from "react-native-reanimated";
 
 import {
-  IOScrollView,
-  IOScrollViewActions
-} from "../../../../../components/ui/IOScrollView.tsx";
+  IoScrollView,
+  IoScrollViewActions
+} from "../../../../../components/ui/IoScrollView.tsx";
 import { ButtonBlockProps } from "../../../../../components/ui/utils/buttons.ts";
 import { useHeaderSecondLevel } from "../../../../../hooks/useHeaderSecondLevel.tsx";
 import { useIOSelector } from "../../../../../store/hooks.ts";
@@ -23,7 +23,7 @@ import { itwLifecycleIsITWalletValidSelector } from "../../../lifecycle/store/se
 export type CredentialCtaProps = ButtonBlockProps;
 
 export type CredentialDiscoverMoreProps = Extract<
-  IOScrollViewActions,
+  IoScrollViewActions,
   { type: "TwoButtons" }
 >["secondary"];
 
@@ -78,7 +78,7 @@ const ItwPresentationDetailsScreenBase = ({
     variant
   });
 
-  const check = (): IOScrollViewActions | undefined => {
+  const check = (): IoScrollViewActions | undefined => {
     const opportunitiesProps = isEnabled ? discoverMoreProps : undefined;
 
     if (!ctaProps) {
@@ -105,16 +105,16 @@ const ItwPresentationDetailsScreenBase = ({
         };
   };
 
-  const actions: IOScrollViewActions | undefined = check();
+  const actions: IoScrollViewActions | undefined = check();
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={actions}
       animatedRef={animatedScrollViewRef}
       includeContentMargins={false}
     >
       {children}
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

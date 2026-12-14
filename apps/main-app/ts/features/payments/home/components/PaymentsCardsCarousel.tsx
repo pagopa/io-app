@@ -1,4 +1,4 @@
-import { HSpacer, IODimensions, IODimensionScale } from "@io-app/design-system";
+import { HSpacer, IoDimensions, IoDimensionScale } from "@io-app/design-system";
 import { FlatList, FlatListProps, StyleSheet } from "react-native";
 
 import { WithTestID } from "../../../../types/WithTestID";
@@ -13,7 +13,7 @@ export type PaymentCardsCarouselProps = WithTestID<{
   cards: Array<PaymentCardSmallProps>;
 }>;
 
-const PAYMENT_CARDS_SPACING: IODimensionScale = 8;
+const PAYMENT_CARDS_SPACING: IoDimensionScale = 8;
 const PAYMENT_CARD_TOTAL_WIDTH =
   PAYMENT_CARD_SMALL_WIDTH + PAYMENT_CARDS_SPACING;
 
@@ -59,8 +59,8 @@ const PaymentCardsCarouselSkeleton = ({ testID }: WithTestID<any>) => (
 
 const style = StyleSheet.create({
   list: {
-    marginHorizontal: -IODimensions.padding.screen.default,
-    paddingHorizontal: IODimensions.padding.screen.default
+    marginHorizontal: -IoDimensions.padding.screen.default,
+    paddingHorizontal: IoDimensions.padding.screen.default
   }
 });
 

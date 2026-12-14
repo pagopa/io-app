@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`IOScrollViewWithListItems Rendering renders correctly with default props 1`] = `
+exports[`IoScrollViewWithListItems Rendering renders correctly with default props 1`] = `
 <View
   style={
     {
@@ -1019,7 +1019,7 @@ exports[`IOScrollViewWithListItems Rendering renders correctly with default prop
 </View>
 `;
 
-exports[`IOScrollViewWithListItems Rendering renders correctly without optional props 1`] = `
+exports[`IoScrollViewWithListItems Rendering renders correctly without optional props 1`] = `
 <View
   style={
     {
@@ -1777,7 +1777,7 @@ exports[`IOScrollViewWithListItems Rendering renders correctly without optional 
 </View>
 `;
 
-exports[`IOScrollViewWithListItems Rendering renders subtitle with markdown correctly 1`] = `
+exports[`IoScrollViewWithListItems Rendering renders subtitle with markdown correctly 1`] = `
 <View
   style={
     {

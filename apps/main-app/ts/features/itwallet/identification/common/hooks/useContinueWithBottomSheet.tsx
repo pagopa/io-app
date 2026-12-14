@@ -4,8 +4,8 @@ import {
   BodySmall,
   HStack,
   Icon,
-  IODimensions,
-  IOIcons,
+  IoDimensions,
+  IoIcons,
   useIOColors,
   VStack
 } from "@io-app/design-system";
@@ -13,7 +13,7 @@ import I18n from "i18next";
 import { useMemo, useRef } from "react";
 import { StyleSheet, View } from "react-native";
 
-import { renderActionButtons } from "../../../../../components/ui/IOScrollView";
+import { renderActionButtons } from "../../../../../components/ui/IoScrollView";
 import { useIOBottomSheetModal } from "../../../../../utils/hooks/bottomSheet";
 import {
   trackItwIdMethodBottomsheet,
@@ -24,13 +24,13 @@ import { TrackIdMethodBottomsheetProperties } from "../../analytics/types";
 
 type ModeType = "cieId" | "ciePin" | "spid";
 
-const firstIconMap: Record<ModeType, IOIcons> = {
+const firstIconMap: Record<ModeType, IoIcons> = {
   ciePin: "fiscalCodeIndividual",
   cieId: "fiscalCodeIndividual",
   spid: "spid"
 };
 
-const secondIconMap: Record<ModeType, IOIcons> = {
+const secondIconMap: Record<ModeType, IoIcons> = {
   ciePin: "securityPad",
   cieId: "cieID",
   spid: "fiscalCodeIndividual"
@@ -164,7 +164,7 @@ export const useContinueWithBottomSheet = ({
   };
 };
 
-const ListItem = (props: { content: string; icon: IOIcons }) => {
+const ListItem = (props: { content: string; icon: IoIcons }) => {
   const colors = useIOColors();
 
   return (
@@ -173,7 +173,7 @@ const ListItem = (props: { content: string; icon: IOIcons }) => {
         allowFontScaling
         color={colors.icon.decorative}
         name={props.icon}
-        size={IODimensions.size.icon.listItem}
+        size={IoDimensions.size.icon.listItem}
       />
       <Body style={{ flex: 1, flexWrap: "wrap" }}>{props.content}</Body>
     </HStack>

@@ -1,4 +1,4 @@
-import { IODimensions, IOSkeleton, VStack } from "@io-app/design-system";
+import { IoDimensions, IoSkeleton, VStack } from "@io-app/design-system";
 import { StyleSheet, View } from "react-native";
 
 import { useFeatureColors } from "../../../hooks/useFeatureColors";
@@ -15,14 +15,14 @@ const WalletCardSkeleton = withWalletCardBaseComponent(() => {
     <View style={[styleSheet.card, { backgroundColor: cardColor }]}>
       <View style={styleSheet.wrapper}>
         <View style={styleSheet.paymentInfo}>
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
             height={24}
             radius={28}
             shape="rectangle"
             width={"60%"}
           />
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
             height={24}
             radius={28}
@@ -31,14 +31,14 @@ const WalletCardSkeleton = withWalletCardBaseComponent(() => {
           />
         </View>
         <VStack space={8}>
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
             height={18}
             radius={28}
             shape="rectangle"
             width={"55%"}
           />
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
             height={18}
             radius={28}
@@ -56,13 +56,13 @@ const borderColor = "#0000001F";
 const styleSheet = StyleSheet.create({
   card: {
     aspectRatio: 16 / 10,
-    borderRadius: IODimensions.radius.card,
-    borderWidth: IODimensions.stroke.default,
+    borderRadius: IoDimensions.radius.card,
+    borderWidth: IoDimensions.stroke.default,
     borderColor,
     paddingTop: 4
   },
   wrapper: {
-    padding: IODimensions.padding.card,
+    padding: IoDimensions.padding.card,
     flex: 1,
     justifyContent: "space-between"
   },

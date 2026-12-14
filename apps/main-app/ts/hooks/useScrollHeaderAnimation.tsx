@@ -16,18 +16,18 @@ import {
   useSharedValue
 } from "react-native-reanimated";
 
-import { useIOAlertVisible } from "../components/StatusMessages/IOAlertVisibleContext";
-import { IOListView } from "../components/ui/IOListView";
+import { useIOAlertVisible } from "../components/StatusMessages/IoAlertVisibleContext";
+import { IoListView } from "../components/ui/IoListView";
 
 const GRADIENT_OPACITY_SCROLL_TRIGGER = 0.85;
 const EXTRA_COLOR_STOPS = 20;
 
 export type ScrollAnimationHookProps = {
-  headerConfig?: ComponentProps<typeof IOListView>["headerConfig"];
+  headerConfig?: ComponentProps<typeof IoListView>["headerConfig"];
   snapOffset?: number;
 };
 
-type IOViewHeaderScrollValues = ComponentProps<
+type IoViewHeaderScrollValues = ComponentProps<
   typeof HeaderSecondLevel
 >["scrollValues"];
 
@@ -84,7 +84,7 @@ export const useScrollHeaderAnimation = ({
   }, [headerConfig?.ignoreSafeAreaMargin, isAlertVisible]);
 
   useLayoutEffect(() => {
-    const scrollValues: IOViewHeaderScrollValues = {
+    const scrollValues: IoViewHeaderScrollValues = {
       contentOffsetY: scrollPositionAbsolute,
       triggerOffset: snapOffset ?? 0
     };

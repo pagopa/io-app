@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`IOMarkdown Should match snapshot 1`] = `
+exports[`IoMarkdown Should match snapshot 1`] = `
 <View
   style={
     {

@@ -1,4 +1,4 @@
-import { IOButton } from "@io-app/design-system";
+import { IoButton } from "@io-app/design-system";
 import I18n from "i18next";
 import { createStore } from "redux";
 import { createActor } from "xstate";
@@ -33,7 +33,7 @@ describe("ItwIssuanceCredentialFailureScreen", () => {
       CredentialType.EUROPEAN_HEALTH_INSURANCE_CARD
     );
 
-    const [primary, secondary] = UNSAFE_getAllByType(IOButton);
+    const [primary, secondary] = UNSAFE_getAllByType(IoButton);
     expect(primary.props.label).toBe(
       I18n.t(
         "features.itWallet.issuance.notEntitledCredentialError.primaryAction"

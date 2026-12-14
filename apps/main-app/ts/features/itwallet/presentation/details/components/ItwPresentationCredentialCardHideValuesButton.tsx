@@ -1,4 +1,4 @@
-import { IOButton } from "@io-app/design-system";
+import { IoButton } from "@io-app/design-system";
 import I18n from "i18next";
 import { memo } from "react";
 import { StyleSheet, View } from "react-native";
@@ -17,7 +17,7 @@ const ItwPresentationCredentialCardHideValuesButton = ({
   handleOnPress
 }: ItwPresentationCredentialCardHideValuesButtonProps) => (
   <View style={styles.button}>
-    <IOButton
+    <IoButton
       icon={valuesHidden ? "eyeShow" : "eyeHide"}
       iconPosition="end"
       label={I18n.t(

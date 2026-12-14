@@ -1,7 +1,7 @@
 import {
   ContentWrapper,
   H2,
-  IOButton,
+  IoButton,
   OTPInput,
   VSpacer
 } from "@io-app/design-system";
@@ -123,7 +123,7 @@ export const ItwCiePinScreen = () => {
               {I18n.t("features.itWallet.identification.cie.inputPin.title")}
             </H2>
             <VSpacer size={8} />
-            <IOButton
+            <IoButton
               accessibilityLabel={I18n.t(
                 "features.itWallet.identification.cie.inputPin.buttonLink"
               )}
@@ -170,7 +170,7 @@ export const ItwCiePinScreen = () => {
       {isScreenReaderEnabled && (
         <KeyboardStickyView offset={{ opened: bottomInset }}>
           <ContentWrapper style={{ paddingVertical: FOOTER_VERTICAL_PADDING }}>
-            <IOButton
+            <IoButton
               disabled={pin.length < CIE_PIN_LENGTH}
               fullWidth
               label={I18n.t("global.buttons.confirm")}

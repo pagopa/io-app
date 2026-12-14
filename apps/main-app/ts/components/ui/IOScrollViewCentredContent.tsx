@@ -1,9 +1,9 @@
 import {
   H3,
-  IOButton,
-  IODimensions,
-  IOMarkdownLite,
-  IOPictograms,
+  IoButton,
+  IoDimensions,
+  IoMarkdownLite,
+  IoPictograms,
   Pictogram,
   VStack
 } from "@io-app/design-system";
@@ -11,30 +11,30 @@ import { ComponentProps } from "react";
 import { View } from "react-native";
 
 import {
-  IOScrollView,
-  IOScrollViewActions,
-  IOScrollViewProps
-} from "./IOScrollView";
+  IoScrollView,
+  IoScrollViewActions,
+  IoScrollViewProps
+} from "./IoScrollView";
 
-export type IOScrollViewCentredContentProps = Omit<
-  IOScrollViewProps,
+export type IoScrollViewCentredContentProps = Omit<
+  IoScrollViewProps,
   "actions" | "centerContent"
 > & {
-  actions: IOScrollViewActions;
+  actions: IoScrollViewActions;
   additionalLink?: Pick<
-    ComponentProps<typeof IOButton>,
+    ComponentProps<typeof IoButton>,
     "accessibilityLabel" | "label" | "onPress" | "testID"
   >;
   description?: string;
-  pictogram: IOPictograms;
+  pictogram: IoPictograms;
   title: string;
 };
 
 /**
- * Istance of `IOScrollView` where the main content is centred, and a
+ * Istance of `IoScrollView` where the main content is centred, and a
  * pictogram->title->description->link layout is provided.
  */
-export const IOScrollViewCentredContent = ({
+export const IoScrollViewCentredContent = ({
   title,
   description,
   additionalLink,
@@ -42,31 +42,31 @@ export const IOScrollViewCentredContent = ({
   actions,
   children,
   ...scrollViewProps
-}: IOScrollViewCentredContentProps) => (
-  <IOScrollView
+}: IoScrollViewCentredContentProps) => (
+  <IoScrollView
     actions={actions}
     alwaysBounceVertical={false}
     centerContent
     {...scrollViewProps}
   >
     <VStack space={16} style={{ alignItems: "center" }}>
-      <Pictogram name={pictogram} size={IODimensions.size.pictogram.screen} />
+      <Pictogram name={pictogram} size={IoDimensions.size.pictogram.screen} />
       <View style={{ paddingHorizontal: 24 }}>
         <VStack space={8} style={{ alignItems: "center" }}>
           <H3 accessibilityRole="header" style={{ textAlign: "center" }}>
             {title}
           </H3>
           {description && (
-            <IOMarkdownLite content={description} textAlign="center" />
+            <IoMarkdownLite content={description} textAlign="center" />
           )}
         </VStack>
       </View>
       {additionalLink && (
         <View style={{ alignSelf: "center" }}>
-          <IOButton variant="link" {...additionalLink} />
+          <IoButton variant="link" {...additionalLink} />
         </View>
       )}
     </VStack>
     {children}
-  </IOScrollView>
+  </IoScrollView>
 );

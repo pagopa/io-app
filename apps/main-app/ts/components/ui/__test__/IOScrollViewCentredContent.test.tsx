@@ -7,13 +7,13 @@ import { applicationChangeState } from "../../../store/actions/application";
 import { appReducer } from "../../../store/reducers";
 import { GlobalState } from "../../../store/reducers/types";
 import { renderScreenWithNavigationStoreContext } from "../../../utils/testWrapper";
-import { IOScrollViewActions } from "../IOScrollView";
+import { IoScrollViewActions } from "../IoScrollView";
 import {
-  IOScrollViewCentredContent,
-  IOScrollViewCentredContentProps
-} from "../IOScrollViewCentredContent";
+  IoScrollViewCentredContent,
+  IoScrollViewCentredContentProps
+} from "../IoScrollViewCentredContent";
 
-const actions: ReadonlyArray<IOScrollViewActions> = [
+const actions: ReadonlyArray<IoScrollViewActions> = [
   {
     type: "SingleButton",
     primary: {
@@ -50,10 +50,10 @@ const actions: ReadonlyArray<IOScrollViewActions> = [
 ];
 
 const propsFromAction = (
-  action: IOScrollViewActions,
+  action: IoScrollViewActions,
   description?: string,
-  additionalLink?: IOScrollViewCentredContentProps["additionalLink"]
-): IOScrollViewCentredContentProps => ({
+  additionalLink?: IoScrollViewCentredContentProps["additionalLink"]
+): IoScrollViewCentredContentProps => ({
   actions: action,
   additionalLink,
   description,
@@ -61,7 +61,7 @@ const propsFromAction = (
   title: "This is a title"
 });
 
-const availableProps: ReadonlyArray<IOScrollViewCentredContentProps> = [
+const availableProps: ReadonlyArray<IoScrollViewCentredContentProps> = [
   ...[...actions].map(action => propsFromAction(action)),
   ...[...actions].map(action =>
     propsFromAction(action, "This is a description")
@@ -80,7 +80,7 @@ const availableProps: ReadonlyArray<IOScrollViewCentredContentProps> = [
   )
 ];
 
-describe("IOScrollViewCentredContent", () => {
+describe("IoScrollViewCentredContent", () => {
   availableProps.forEach(availableProp =>
     it(`should match snapshot, ${
       availableProp.description ? "with    " : "without "
@@ -92,11 +92,11 @@ describe("IOScrollViewCentredContent", () => {
 });
 
 function renderComponent(
-  props: ComponentProps<typeof IOScrollViewCentredContent>
+  props: ComponentProps<typeof IoScrollViewCentredContent>
 ) {
   const globalState = appReducer(undefined, applicationChangeState("active"));
   return renderScreenWithNavigationStoreContext<GlobalState>(
-    () => <IOScrollViewCentredContent {...props} />,
+    () => <IoScrollViewCentredContent {...props} />,
     ROUTES.WALLET_HOME,
     {},
     createStore(appReducer, globalState as any)

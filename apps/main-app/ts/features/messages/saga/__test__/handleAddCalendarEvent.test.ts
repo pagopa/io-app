@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import * as Calendar from "expo-calendar";
 import I18n from "i18next";
 import { Alert, AlertButton } from "react-native";
@@ -10,7 +10,7 @@ import { addCalendarEventRequest } from "../../store/actions";
 import { handleAddCalendarEvent } from "../handleAddCalendarEvent";
 
 jest.mock("@io-app/design-system", () => ({
-  IOToast: { success: jest.fn(), error: jest.fn() }
+  IoToast: { success: jest.fn(), error: jest.fn() }
 }));
 
 jest.mock("expo-calendar", () => ({
@@ -82,8 +82,8 @@ describe("handleAddCalendarEvent", () => {
       calendar.id,
       expect.objectContaining({ title })
     );
-    expect(IOToast.success).toHaveBeenCalledTimes(1);
-    expect(IOToast.error).not.toHaveBeenCalled();
+    expect(IoToast.success).toHaveBeenCalledTimes(1);
+    expect(IoToast.error).not.toHaveBeenCalled();
   });
 
   it("should show an error toast and not store the event when the device calendar rejects the creation", async () => {
@@ -95,10 +95,10 @@ describe("handleAddCalendarEvent", () => {
       .not.put.actionType(addCalendarEvent.toString())
       .run();
 
-    expect(IOToast.error).toHaveBeenCalledWith(
+    expect(IoToast.error).toHaveBeenCalledWith(
       I18n.t("messages.cta.reminderAddFailure")
     );
-    expect(IOToast.success).not.toHaveBeenCalled();
+    expect(IoToast.success).not.toHaveBeenCalled();
   });
 
   describe("when a matching event already exists", () => {

@@ -1,10 +1,10 @@
 import { Text, View } from "react-native";
 
-import { IOMarkdownProps } from "..";
+import { IoMarkdownProps } from "..";
 
-const IOMarkdown = (props: IOMarkdownProps) => (
+const IoMarkdown = (props: IoMarkdownProps) => (
   <View>
     <Text>{props.content}</Text>
   </View>
 );
-export default IOMarkdown;
+export default IoMarkdown;

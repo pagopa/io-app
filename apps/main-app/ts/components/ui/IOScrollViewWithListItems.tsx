@@ -1,17 +1,17 @@
 import {
   Divider,
   H2,
-  IOMarkdownLite,
+  IoMarkdownLite,
   ListItemHeader,
   ListItemInfo,
   VSpacer
 } from "@io-app/design-system";
 import { View } from "react-native";
 
-import { IOScrollView, IOScrollViewActions } from "./IOScrollView";
+import { IoScrollView, IoScrollViewActions } from "./IoScrollView";
 
-export type IOScrollViewWithListItems = {
-  actions: IOScrollViewActions;
+export type IoScrollViewWithListItems = {
+  actions: IoScrollViewActions;
   isHeaderVisible?: boolean;
   listItemHeaderLabel?: string;
   renderItems: Array<ListItemInfo>;
@@ -30,19 +30,19 @@ const ItemsList = ({ items }: { items: Array<ListItemInfo> }) =>
     </View>
   ));
 
-export const IOScrollViewWithListItems = ({
+export const IoScrollViewWithListItems = ({
   title,
   subtitle,
   actions,
   renderItems,
   listItemHeaderLabel
-}: IOScrollViewWithListItems) => (
-  <IOScrollView actions={actions}>
+}: IoScrollViewWithListItems) => (
+  <IoScrollView actions={actions}>
     <H2>{title}</H2>
     {subtitle && (
       <>
         <VSpacer size={8} />
-        <IOMarkdownLite content={subtitle} />
+        <IoMarkdownLite content={subtitle} />
       </>
     )}
     {listItemHeaderLabel && (
@@ -52,5 +52,5 @@ export const IOScrollViewWithListItems = ({
       </>
     )}
     <ItemsList items={renderItems} />
-  </IOScrollView>
+  </IoScrollView>
 );

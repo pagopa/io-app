@@ -19,7 +19,7 @@ jest.mock("react-redux", () => ({
 
 jest.mock("../../../../../components/ui/AnimatedPictogram", () => ({
   AnimatedPictogram: () => null,
-  IOAnimatedPictogramsAssets: {}
+  IoAnimatedPictogramsAssets: {}
 }));
 
 describe("PreconditionsContent", () => {

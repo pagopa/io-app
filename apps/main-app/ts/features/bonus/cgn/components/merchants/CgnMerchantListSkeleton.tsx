@@ -1,4 +1,4 @@
-import { Divider, IODimensions, IOSkeleton } from "@io-app/design-system";
+import { Divider, IoDimensions, IoSkeleton } from "@io-app/design-system";
 import { View } from "react-native";
 
 type Props = {
@@ -18,10 +18,10 @@ export function CgnMerchantListSkeleton(props: Props) {
               paddingVertical: 13,
               paddingHorizontal: hasIcons
                 ? 0
-                : IODimensions.padding.screen.default
+                : IoDimensions.padding.screen.default
             }}
           >
-            <IOSkeleton
+            <IoSkeleton
               height={24}
               radius={8}
               shape="rectangle"

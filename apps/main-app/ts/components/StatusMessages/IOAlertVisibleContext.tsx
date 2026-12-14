@@ -1,21 +1,21 @@
 import React, { PropsWithChildren, useMemo, useState } from "react";
 
-type IOAlertVisibleContext = {
+type IoAlertVisibleContext = {
   isAlertVisible: boolean;
   setAlertVisible: (isAlertVisible: boolean) => void;
 };
 
 /** Experimental Context for new UI Representations */
-export const IOAlertVisibleContext = React.createContext<IOAlertVisibleContext>(
+export const IoAlertVisibleContext = React.createContext<IoAlertVisibleContext>(
   {
     isAlertVisible: false,
     setAlertVisible: () => void 0
   }
 );
 
-export const useIOAlertVisible = () => React.useContext(IOAlertVisibleContext);
+export const useIOAlertVisible = () => React.useContext(IoAlertVisibleContext);
 
-export const IOAlertVisibleContextProvider = ({
+export const IoAlertVisibleContextProvider = ({
   children
 }: PropsWithChildren) => {
   const [isAlertVisible, setAlertVisible] = useState(false);
@@ -24,8 +24,8 @@ export const IOAlertVisibleContextProvider = ({
     [isAlertVisible, setAlertVisible]
   );
   return (
-    <IOAlertVisibleContext.Provider value={contextValue}>
+    <IoAlertVisibleContext.Provider value={contextValue}>
       {children}
-    </IOAlertVisibleContext.Provider>
+    </IoAlertVisibleContext.Provider>
   );
 };

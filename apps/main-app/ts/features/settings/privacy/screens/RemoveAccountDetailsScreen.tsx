@@ -1,8 +1,8 @@
 import {
   ContentWrapper,
   H6,
-  IOButton,
-  IODimensions,
+  IoButton,
+  IoDimensions,
   RadioGroup,
   RadioItem,
   TextInput,
@@ -26,7 +26,7 @@ import {
   useSafeAreaInsets
 } from "react-native-safe-area-context";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { shufflePinPadOnPayment } from "../../../../config";
 import NavigationService from "../../../../navigation/NavigationService";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
@@ -62,12 +62,12 @@ const FooterButton = memo(
         ref={buttonRef}
         style={{
           marginBottom:
-            bottom === 0 ? IODimensions.padding.screen.default : bottom
+            bottom === 0 ? IoDimensions.padding.screen.default : bottom
         }}
       >
         <ContentWrapper>
           <VSpacer size={16} />
-          <IOButton
+          <IoButton
             color="danger"
             fullWidth
             label={I18n.t("profile.main.privacy.removeAccount.details.cta")}
@@ -245,7 +245,7 @@ const RemoveAccountDetails = () => {
 
   return (
     <KeyboardStickyView offset={{ closed: 0 }} style={{ flex: 1 }}>
-      <IOScrollViewWithLargeHeader
+      <IoScrollViewWithLargeHeader
         description={I18n.t("profile.main.privacy.removeAccount.details.body")}
         ignoreAccessibilityCheck
         title={{
@@ -289,7 +289,7 @@ const RemoveAccountDetails = () => {
             )}
           </ContentWrapper>
         </SafeAreaView>
-      </IOScrollViewWithLargeHeader>
+      </IoScrollViewWithLargeHeader>
       <FooterButton isLoading={isLoading} onPress={handleContinuePress} />
     </KeyboardStickyView>
   );

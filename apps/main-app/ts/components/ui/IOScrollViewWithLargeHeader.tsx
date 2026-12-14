@@ -3,7 +3,7 @@ import {
   ContentWrapper,
   H2,
   HeaderSecondLevel,
-  IOMarkdownLite,
+  IoMarkdownLite,
   useIOColors,
   VSpacer,
   VStack
@@ -20,8 +20,8 @@ import {
   useHeaderProps
 } from "../../hooks/useHeaderProps";
 import { WithTestID } from "../../types/WithTestID";
-import { useIOAlertVisible } from "../StatusMessages/IOAlertVisibleContext";
-import { IOScrollView } from "./IOScrollView";
+import { useIOAlertVisible } from "../StatusMessages/IoAlertVisibleContext";
+import { IoScrollView } from "./IoScrollView";
 
 type LargeHeaderTitleProps = {
   accessibilityLabel?: string;
@@ -31,13 +31,13 @@ type LargeHeaderTitleProps = {
 };
 
 type Props = WithTestID<{
-  actions?: ComponentProps<typeof IOScrollView>["actions"];
+  actions?: ComponentProps<typeof IoScrollView>["actions"];
   alwaysBounceVertical?: boolean;
   animatedRef?: AnimatedRef<Animated.ScrollView>;
   canGoback?: boolean;
   children?: ReactNode;
   contentContainerStyle?: ComponentProps<
-    typeof IOScrollView
+    typeof IoScrollView
   >["contentContainerStyle"];
   description?: string;
   excludeEndContentMargin?: boolean;
@@ -57,12 +57,12 @@ type Props = WithTestID<{
 }>;
 
 /**
- * Special `IOScrollView` screen with a large title that is hidden by a
+ * Special `IoScrollView` screen with a large title that is hidden by a
  * transition when the user scrolls. It also handles the contextual help and the
  * FAQ. Use of LargeHeader naming is due to similar behavior offered by the
  * native iOS API.
  */
-export const IOScrollViewWithLargeHeader = ({
+export const IoScrollViewWithLargeHeader = ({
   ref,
   children,
   title,
@@ -121,7 +121,7 @@ export const IOScrollViewWithLargeHeader = ({
   };
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={actions}
       alwaysBounceVertical={alwaysBounceVertical}
       animatedRef={animatedRef}
@@ -155,7 +155,7 @@ export const IOScrollViewWithLargeHeader = ({
       {description && (
         <ContentWrapper>
           <VSpacer size={16} />
-          <IOMarkdownLite
+          <IoMarkdownLite
             content={description}
             onLinkPress={onDescriptionLinkPress}
           />
@@ -171,6 +171,6 @@ export const IOScrollViewWithLargeHeader = ({
           )}
         </>
       )}
-    </IOScrollView>
+    </IoScrollView>
   );
 };

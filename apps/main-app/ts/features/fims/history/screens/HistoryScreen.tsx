@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback, useEffect, useRef } from "react";
 
@@ -56,7 +56,7 @@ export const FimsHistoryScreen = () => {
     if (shouldShowErrorToast) {
       // needed to avoid multiple state changes simultaneously
       lastErrorToastDate.current = Date.now();
-      IOToast.error(I18n.t("FIMS.history.errorStates.toast"));
+      IoToast.error(I18n.t("FIMS.history.errorStates.toast"));
     }
   }, [shouldShowErrorToast]);
 

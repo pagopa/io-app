@@ -2,8 +2,8 @@ import {
   ContentWrapper,
   HSpacer,
   IconButton,
-  IOColorPalette,
-  IODimensions,
+  IoColorPalette,
+  IoDimensions,
   ListItemSwitch,
   VSpacer
 } from "@io-app/design-system";
@@ -21,11 +21,11 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import IOMarkdown from "../../../../components/IOMarkdown";
+import IoMarkdown from "../../../../components/IoMarkdown";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
-import { generateMessagesAndServicesRules } from "../../../common/components/IOMarkdown/customRules";
-import IOMarkdownSuggestions from "./IOMarkdownSuggestions";
+import { generateMessagesAndServicesRules } from "../../../common/components/IoMarkdown/customRules";
+import IoMarkdownSuggestions from "./IoMarkdownSuggestions";
 
 const ALL = `# Lorem Ipsum
 
@@ -123,13 +123,13 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: IOColorPalette.greyscale[200],
-    backgroundColor: IOColorPalette.greyscale.white,
+    borderColor: IoColorPalette.greyscale[200],
+    backgroundColor: IoColorPalette.greyscale.white,
     maxHeight: 128
   }
 });
 
-export const IOMarkdownPlayground = () => {
+export const IoMarkdownPlayground = () => {
   const [content, setContent] = useState("");
   const [messageSpecificStyle, setMessageSpecificStyle] = useState(true);
   const { bottom } = useSafeAreaInsets();
@@ -144,7 +144,7 @@ export const IOMarkdownPlayground = () => {
           onSwitchValueChange={setMessageSpecificStyle}
           value={messageSpecificStyle}
         />
-        <IOMarkdownSuggestions
+        <IoMarkdownSuggestions
           setContent={setContent}
           suggestions={[
             [
@@ -166,18 +166,18 @@ export const IOMarkdownPlayground = () => {
   });
 
   useHeaderSecondLevel({
-    title: "IOMarkdown Playground"
+    title: "IoMarkdown Playground"
   });
 
   return (
     <View style={{ flex: 1 }}>
       <ScrollView
         contentContainerStyle={{
-          paddingHorizontal: IODimensions.padding.screen.default,
+          paddingHorizontal: IoDimensions.padding.screen.default,
           flexGrow: 1
         }}
       >
-        <IOMarkdown
+        <IoMarkdown
           content={content}
           rules={
             messageSpecificStyle
@@ -219,7 +219,7 @@ export const IOMarkdownPlayground = () => {
                 multiline
                 onChangeText={setContent}
                 placeholder="Insert here your markdown"
-                placeholderTextColor={IOColorPalette.greyscale[450]}
+                placeholderTextColor={IoColorPalette.greyscale[450]}
                 style={styles.textInput}
                 value={content}
               />

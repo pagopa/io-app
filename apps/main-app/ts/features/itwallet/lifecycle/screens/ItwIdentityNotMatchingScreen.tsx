@@ -1,14 +1,14 @@
 import {
   Banner,
   ContentWrapper,
-  IOMarkdown,
+  IoMarkdown,
   VStack
 } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
 import { Alert } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIODispatch } from "../../../../store/hooks";
 import { useAvoidHardwareBackButton } from "../../../../utils/useAvoidHardwareBackButton";
 import { logoutRequest } from "../../../authentication/common/store/actions";
@@ -53,7 +53,7 @@ export const ItwIdentityNotMatchingScreen = () => {
   };
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "TwoButtons",
         primary: {
@@ -73,7 +73,7 @@ export const ItwIdentityNotMatchingScreen = () => {
     >
       <ContentWrapper>
         <VStack space={24}>
-          <IOMarkdown
+          <IoMarkdown
             content={I18n.t(
               "features.itWallet.notMatchingIdentityScreen.message"
             )}
@@ -87,6 +87,6 @@ export const ItwIdentityNotMatchingScreen = () => {
           />
         </VStack>
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };

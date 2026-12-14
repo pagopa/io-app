@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`IOScrollViewCentredContent should match snapshot, with     description, with     additional link, SingleButton 1`] = `
+exports[`IoScrollViewCentredContent should match snapshot, with     description, with     additional link, SingleButton 1`] = `
 <View
   style={
     {
@@ -1151,7 +1151,7 @@ exports[`IOScrollViewCentredContent should match snapshot, with     description,
 </View>
 `;
 
-exports[`IOScrollViewCentredContent should match snapshot, with     description, with     additional link, ThreeButtons 1`] = `
+exports[`IoScrollViewCentredContent should match snapshot, with     description, with     additional link, ThreeButtons 1`] = `
 <View
   style={
     {
@@ -2761,7 +2761,7 @@ exports[`IOScrollViewCentredContent should match snapshot, with     description,
 </View>
 `;
 
-exports[`IOScrollViewCentredContent should match snapshot, with     description, with     additional link, TwoButtons 1`] = `
+exports[`IoScrollViewCentredContent should match snapshot, with     description, with     additional link, TwoButtons 1`] = `
 <View
   style={
     {
@@ -4147,7 +4147,7 @@ exports[`IOScrollViewCentredContent should match snapshot, with     description,
 </View>
 `;
 
-exports[`IOScrollViewCentredContent should match snapshot, with     description, without  additional link, SingleButton 1`] = `
+exports[`IoScrollViewCentredContent should match snapshot, with     description, without  additional link, SingleButton 1`] = `
 <View
   style={
     {
@@ -5071,7 +5071,7 @@ exports[`IOScrollViewCentredContent should match snapshot, with     description,
 </View>
 `;
 
-exports[`IOScrollViewCentredContent should match snapshot, with     description, without  additional link, ThreeButtons 1`] = `
+exports[`IoScrollViewCentredContent should match snapshot, with     description, without  additional link, ThreeButtons 1`] = `
 <View
   style={
     {
@@ -6454,7 +6454,7 @@ exports[`IOScrollViewCentredContent should match snapshot, with     description,
 </View>
 `;
 
-exports[`IOScrollViewCentredContent should match snapshot, with     description, without  additional link, TwoButtons 1`] = `
+exports[`IoScrollViewCentredContent should match snapshot, with     description, without  additional link, TwoButtons 1`] = `
 <View
   style={
     {
@@ -7613,7 +7613,7 @@ exports[`IOScrollViewCentredContent should match snapshot, with     description,
 </View>
 `;
 
-exports[`IOScrollViewCentredContent should match snapshot, without  description, with     additional link, SingleButton 1`] = `
+exports[`IoScrollViewCentredContent should match snapshot, without  description, with     additional link, SingleButton 1`] = `
 <View
   style={
     {
@@ -8761,7 +8761,7 @@ exports[`IOScrollViewCentredContent should match snapshot, without  description,
 </View>
 `;
 
-exports[`IOScrollViewCentredContent should match snapshot, without  description, with     additional link, ThreeButtons 1`] = `
+exports[`IoScrollViewCentredContent should match snapshot, without  description, with     additional link, ThreeButtons 1`] = `
 <View
   style={
     {
@@ -10368,7 +10368,7 @@ exports[`IOScrollViewCentredContent should match snapshot, without  description,
 </View>
 `;
 
-exports[`IOScrollViewCentredContent should match snapshot, without  description, with     additional link, TwoButtons 1`] = `
+exports[`IoScrollViewCentredContent should match snapshot, without  description, with     additional link, TwoButtons 1`] = `
 <View
   style={
     {
@@ -11751,7 +11751,7 @@ exports[`IOScrollViewCentredContent should match snapshot, without  description,
 </View>
 `;
 
-exports[`IOScrollViewCentredContent should match snapshot, without  description, without  additional link, SingleButton 1`] = `
+exports[`IoScrollViewCentredContent should match snapshot, without  description, without  additional link, SingleButton 1`] = `
 <View
   style={
     {
@@ -12672,7 +12672,7 @@ exports[`IOScrollViewCentredContent should match snapshot, without  description,
 </View>
 `;
 
-exports[`IOScrollViewCentredContent should match snapshot, without  description, without  additional link, ThreeButtons 1`] = `
+exports[`IoScrollViewCentredContent should match snapshot, without  description, without  additional link, ThreeButtons 1`] = `
 <View
   style={
     {
@@ -14052,7 +14052,7 @@ exports[`IOScrollViewCentredContent should match snapshot, without  description,
 </View>
 `;
 
-exports[`IOScrollViewCentredContent should match snapshot, without  description, without  additional link, TwoButtons 1`] = `
+exports[`IoScrollViewCentredContent should match snapshot, without  description, without  additional link, TwoButtons 1`] = `
 <View
   style={
     {

@@ -4,12 +4,12 @@ import { createStore } from "redux";
 import { applicationChangeState } from "../../../store/actions/application";
 import { appReducer } from "../../../store/reducers";
 import { renderScreenWithNavigationStoreContext } from "../../../utils/testWrapper";
-import { IOScrollViewWithListItems } from "../IOScrollViewWithListItems";
+import { IoScrollViewWithListItems } from "../IoScrollViewWithListItems";
 
-describe("IOScrollViewWithListItems", () => {
+describe("IoScrollViewWithListItems", () => {
   const mockAction = jest.fn();
 
-  const defaultProps: IOScrollViewWithListItems = {
+  const defaultProps: IoScrollViewWithListItems = {
     title: "Test Title",
     subtitle: "Test Subtitle",
     renderItems: [
@@ -52,7 +52,7 @@ describe("IOScrollViewWithListItems", () => {
     });
 
     it("renders subtitle with markdown correctly", () => {
-      const propsWithMarkdownSubtitle: IOScrollViewWithListItems = {
+      const propsWithMarkdownSubtitle: IoScrollViewWithListItems = {
         ...defaultProps,
         subtitle: "Subtitle Part 1 **Subtitle Part 2 Bold**"
       };
@@ -67,7 +67,7 @@ describe("IOScrollViewWithListItems", () => {
     });
 
     it("renders correctly without optional props", () => {
-      const propsWithoutOptional: IOScrollViewWithListItems = {
+      const propsWithoutOptional: IoScrollViewWithListItems = {
         renderItems: [],
         actions: {
           type: "SingleButton",
@@ -100,11 +100,11 @@ describe("IOScrollViewWithListItems", () => {
   });
 });
 
-const renderComponent = (props: IOScrollViewWithListItems) => {
+const renderComponent = (props: IoScrollViewWithListItems) => {
   const initialState = appReducer(undefined, applicationChangeState("active"));
   const store = createStore(appReducer, initialState as any);
   return renderScreenWithNavigationStoreContext(
-    () => <IOScrollViewWithListItems {...props} />,
+    () => <IoScrollViewWithListItems {...props} />,
     "DUMMY",
     {},
     store

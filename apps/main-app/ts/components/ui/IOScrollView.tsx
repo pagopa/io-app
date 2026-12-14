@@ -1,10 +1,10 @@
 import {
   HeaderSecondLevel,
-  IOButton,
-  IOButtonLinkSpecificProps,
-  IOColorPalette,
-  IODimensions,
-  IODimensionScale,
+  IoButton,
+  IoButtonLinkSpecificProps,
+  IoColorPalette,
+  IoDimensions,
+  IoDimensionScale,
   useIOColors,
   VSpacer,
   withAlpha
@@ -44,13 +44,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { GuidedTour } from "../../features/tour/components/GuidedTour";
 import { useFooterActionsMargin } from "../../hooks/useFooterActionsMargin";
 import { WithTestID } from "../../types/WithTestID";
-import { useIOAlertVisible } from "../StatusMessages/IOAlertVisibleContext";
+import { useIOAlertVisible } from "../StatusMessages/IoAlertVisibleContext";
 import {
   ButtonBlockProps,
   ButtonBlockWithTourGuideProps
 } from "./utils/buttons";
 
-export type IOScrollViewActions =
+export type IoScrollViewActions =
   | {
       primary: ButtonBlockWithTourGuideProps;
       secondary: ButtonBlockProps;
@@ -70,9 +70,9 @@ export type IOScrollViewActions =
       type: "SingleButton";
     };
 
-export type IOScrollViewProps = WithTestID<
+export type IoScrollViewProps = WithTestID<
   PropsWithChildren<{
-    actions?: WithTestID<IOScrollViewActions>;
+    actions?: WithTestID<IoScrollViewActions>;
     alwaysBounceVertical?: boolean;
     animatedRef?: AnimatedRef<Animated.ScrollView>;
     /* Center content in iOS without inertial scrolling */
@@ -92,9 +92,9 @@ export type IOScrollViewProps = WithTestID<
   }>
 >;
 
-type ButtonLinkProps = Omit<IOButtonLinkSpecificProps, "color" | "variant">;
+type ButtonLinkProps = Omit<IoButtonLinkSpecificProps, "color" | "variant">;
 
-type IOSCrollViewHeaderScrollValues = ComponentProps<
+type IoSCrollViewHeaderScrollValues = ComponentProps<
   typeof HeaderSecondLevel
 >["scrollValues"];
 
@@ -102,7 +102,7 @@ type IOSCrollViewHeaderScrollValues = ComponentProps<
    the gradient opaciy transition */
 const gradientOpacityScrollTrigger = 0.85;
 /* Extended gradient area above the actions */
-const gradientSafeAreaHeight: IODimensionScale = 96;
+const gradientSafeAreaHeight: IoDimensionScale = 96;
 
 const styles = StyleSheet.create({
   gradientBottomActions: {
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill
   },
   buttonContainer: {
-    paddingHorizontal: IODimensions.padding.screen.default,
+    paddingHorizontal: IoDimensions.padding.screen.default,
     width: "100%",
     flexShrink: 0
   },
@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
  *   if you need to configure a custom header from scratch. If you need the
  *   predefined configuration with default `Back (<)` and `Help (?)` buttons,
  *   use `useHeaderSecondLevel`
- * @param {IOScrollViewActions} [actions] Actions to be rendered at the bottom
+ * @param {IoScrollViewActions} [actions] Actions to be rendered at the bottom
  *   of the `ScrollView`
  * @param [animatedRef] Ref generated through `useAnimatedRef` (used by
  *   `useScrollViewOffset` to get the scroll position)
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
  *   purposes. Default is `false`
  */
 // oxlint-disable-next-line complexity
-export const IOScrollView = ({
+export const IoScrollView = ({
   headerConfig,
   children,
   topElement,
@@ -168,7 +168,7 @@ export const IOScrollView = ({
   contentContainerStyle,
   alwaysBounceVertical,
   testID
-}: IOScrollViewProps) => {
+}: IoScrollViewProps) => {
   const { isAlertVisible } = useIOAlertVisible();
   const insets = useSafeAreaInsets();
 
@@ -211,7 +211,7 @@ export const IOScrollView = ({
      to avoid little space from iPhone bottom handle */
   const extraBottomMargin =
     actions?.secondary && needSafeAreaMargin
-      ? IODimensions.padding.footer.homeIndicator
+      ? IoDimensions.padding.footer.homeIndicator
       : 0;
 
   /* Safe background block. Cover at least 85% of the space
@@ -225,7 +225,7 @@ export const IOScrollView = ({
   /* Height of the safe bottom area, applied to the ScrollView:
      Actions + Content end margin */
   const safeBottomAreaHeight =
-    bottomMargin + actionBlockHeight + IODimensions.padding.screen.end;
+    bottomMargin + actionBlockHeight + IoDimensions.padding.screen.end;
 
   const handleScroll = useAnimatedScrollHandler(
     ({ contentOffset, layoutMeasurement, contentSize }) => {
@@ -260,7 +260,7 @@ export const IOScrollView = ({
      `useLayoutEffect` hook */
 
   useLayoutEffect(() => {
-    const scrollValues: IOSCrollViewHeaderScrollValues = {
+    const scrollValues: IoSCrollViewHeaderScrollValues = {
       contentOffsetY: scrollPositionAbsolute,
       triggerOffset: snapOffset || 0
     };
@@ -300,9 +300,9 @@ export const IOScrollView = ({
               ? 0
               : actions
                 ? safeBottomAreaHeight
-                : bottomMargin + IODimensions.padding.screen.end,
+                : bottomMargin + IoDimensions.padding.screen.end,
             paddingHorizontal: includeContentMargins
-              ? IODimensions.padding.screen.default
+              ? IoDimensions.padding.screen.default
               : 0,
             ...contentContainerStyle
           },
@@ -353,7 +353,7 @@ export const IOScrollView = ({
             style={[
               styles.gradientContainer,
               debugMode && {
-                backgroundColor: withAlpha(IOColorPalette.red[500], 0.15)
+                backgroundColor: withAlpha(IoColorPalette.red[500], 0.15)
               }
             ]}
           >
@@ -361,9 +361,9 @@ export const IOScrollView = ({
               style={[
                 opacityTransition,
                 debugMode && {
-                  borderTopColor: IOColorPalette.red[500],
+                  borderTopColor: IoColorPalette.red[500],
                   borderTopWidth: 1,
-                  backgroundColor: withAlpha(IOColorPalette.red[500], 0.4)
+                  backgroundColor: withAlpha(IoColorPalette.red[500], 0.4)
                 }
               ]}
             >
@@ -403,7 +403,7 @@ export const IOScrollView = ({
 };
 
 export const renderActionButtons = (
-  actions: IOScrollViewActions,
+  actions: IoScrollViewActions,
   extraBottomMargin: number
 ) => {
   const {
@@ -418,10 +418,10 @@ export const renderActionButtons = (
       {primaryAction &&
         (primaryAction.tourGuideProps ? (
           <GuidedTour {...primaryAction.tourGuideProps}>
-            <IOButton fullWidth variant="solid" {...primaryAction} />
+            <IoButton fullWidth variant="solid" {...primaryAction} />
           </GuidedTour>
         ) : (
-          <IOButton fullWidth variant="solid" {...primaryAction} />
+          <IoButton fullWidth variant="solid" {...primaryAction} />
         ))}
 
       {type === "TwoButtons" && (
@@ -431,15 +431,15 @@ export const renderActionButtons = (
             marginBottom: extraBottomMargin
           }}
         >
-          <VSpacer size={IODimensions.gap.footer.link} />
-          <IOButton color="primary" variant="link" {...secondaryAction} />
+          <VSpacer size={IoDimensions.gap.footer.link} />
+          <IoButton color="primary" variant="link" {...secondaryAction} />
         </View>
       )}
 
       {type === "ThreeButtons" && (
         <Fragment>
-          <VSpacer size={IODimensions.gap.footer.actions} />
-          <IOButton color="primary" variant="outline" {...secondaryAction} />
+          <VSpacer size={IoDimensions.gap.footer.actions} />
+          <IoButton color="primary" variant="outline" {...secondaryAction} />
 
           <View
             style={{
@@ -447,8 +447,8 @@ export const renderActionButtons = (
               marginBottom: extraBottomMargin
             }}
           >
-            <VSpacer size={IODimensions.gap.footer.link} />
-            <IOButton color="primary" variant="link" {...tertiaryAction} />
+            <VSpacer size={IoDimensions.gap.footer.link} />
+            <IoButton color="primary" variant="link" {...tertiaryAction} />
           </View>
         </Fragment>
       )}

@@ -1,4 +1,4 @@
-import { IOButton, IOMarkdownLite, VStack } from "@io-app/design-system";
+import { IoButton, IoMarkdownLite, VStack } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
@@ -19,13 +19,13 @@ export const useItwEidInvalidBottomSheet = (onUpdatePress: () => void) => {
     title: message?.title ?? I18n.t("features.itWallet.card.status.unknown"),
     component: (
       <VStack space={24}>
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={
             message?.description ??
             I18n.t("features.itWallet.card.status.unknown")
           }
         />
-        <IOButton
+        <IoButton
           fullWidth
           label={I18n.t(
             "features.itWallet.presentation.bottomSheets.eidInvalid.cta"

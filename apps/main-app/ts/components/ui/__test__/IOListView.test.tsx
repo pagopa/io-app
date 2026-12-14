@@ -7,20 +7,20 @@ import { applicationChangeState } from "../../../store/actions/application";
 import { appReducer } from "../../../store/reducers";
 import { GlobalState } from "../../../store/reducers/types";
 import { renderScreenWithNavigationStoreContext } from "../../../utils/testWrapper";
-import { IOListView } from "../IOListView";
+import { IoListView } from "../IoListView";
 
 type Data = { id: string; name: string };
-const renderComponent = (props: ComponentProps<typeof IOListView<Data>>) => {
+const renderComponent = (props: ComponentProps<typeof IoListView<Data>>) => {
   const globalState = appReducer(undefined, applicationChangeState("active"));
   return renderScreenWithNavigationStoreContext<GlobalState>(
-    () => <IOListView {...props} />,
+    () => <IoListView {...props} />,
     ROUTES.WALLET_HOME,
     {},
     createStore(appReducer, globalState as any)
   );
 };
 
-const defaultProps: ComponentProps<typeof IOListView<Data>> = {
+const defaultProps: ComponentProps<typeof IoListView<Data>> = {
   data: [
     { id: "1", name: "Item 1" },
     { id: "2", name: "Item 2" }
@@ -29,7 +29,7 @@ const defaultProps: ComponentProps<typeof IOListView<Data>> = {
   renderItem: ({ item }) => <Body>{item.name}</Body>
 };
 
-describe("IOListView", () => {
+describe("IoListView", () => {
   it("should render correctly", () => {
     const { getByText } = renderComponent(defaultProps);
     expect(getByText("Item 1")).toBeTruthy();

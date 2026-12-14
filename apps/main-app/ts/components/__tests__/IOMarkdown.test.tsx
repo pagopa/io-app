@@ -4,7 +4,7 @@ import { MESSAGES_ROUTES } from "../../features/messages/navigation/routes";
 import { applicationChangeState } from "../../store/actions/application";
 import { appReducer } from "../../store/reducers";
 import { renderScreenWithNavigationStoreContext } from "../../utils/testWrapper";
-import IOMarkdown from "../IOMarkdown";
+import IoMarkdown from "../IoMarkdown";
 
 const markdownString = `
 # Main Title
@@ -31,7 +31,7 @@ Here is an image:
 Here is a code block:
 `;
 
-describe("IOMarkdown", () => {
+describe("IoMarkdown", () => {
   it("Should match snapshot", () => {
     const component = renderComponent(markdownString);
     expect(component).toMatchSnapshot();
@@ -43,7 +43,7 @@ const renderComponent = (markdown: string) => {
   const store = createStore(appReducer, initialState as any);
 
   return renderScreenWithNavigationStoreContext(
-    () => <IOMarkdown content={markdown} />,
+    () => <IoMarkdown content={markdown} />,
     MESSAGES_ROUTES.MESSAGE_DETAIL,
     {},
     store

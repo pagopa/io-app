@@ -3,8 +3,8 @@ import I18n from "i18next";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { AccessibilityInfo, View } from "react-native";
 
-import { IOScrollViewActions } from "../../../../components/ui/IOScrollView";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewActions } from "../../../../components/ui/IoScrollView";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { setMixpanelEnabled } from "../../../../store/actions/mixpanel";
 import {
   useIODispatch,
@@ -84,7 +84,7 @@ const ShareDataScreen = () => {
     present();
   }, [present]);
 
-  const buttonProps = useMemo<IOScrollViewActions>(
+  const buttonProps = useMemo<IoScrollViewActions>(
     () => ({
       type: "SingleButton",
       primary: isMixpanelEnabled
@@ -126,7 +126,7 @@ const ShareDataScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={buttonProps}
       description={I18n.t("profile.main.privacy.shareData.screen.description")}
       title={{
@@ -138,7 +138,7 @@ const ShareDataScreen = () => {
         <ShareDataComponent trackAction={handleTrackingAction} />
       </ContentWrapper>
       {bottomSheet}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 
