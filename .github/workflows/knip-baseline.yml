@@ -12,6 +12,7 @@ jobs:
     environment: dev
     permissions:
       contents: read
+      packages: read
     concurrency:
       # Every master commit needs its own baseline: PRs look one up by exact SHA.
       # Keyed by commit and not by branch because a group shared across commits
