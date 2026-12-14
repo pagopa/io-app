@@ -1,3 +1,38 @@
+## 3.46.0-rc.1 (2026-12-11)
+
+### Features
+
+- **IT-Wallet:** [[SIW-5608](https://pagopa.atlassian.net/browse/SIW-5608)] Update CieID loading screen copy and cancel button ([#9004](https://github.com/pagopa/io-app/pull/9004))
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-3656](https://pagopa.atlassian.net/browse/SIW-3656)] Add confirm button to CIE PIN screen ([#8836](https://github.com/pagopa/io-app/pull/8836))
+
+### Refactors
+
+- [[IOCOM-3417](https://pagopa.atlassian.net/browse/IOCOM-3417)] remove fp ts from handleUpsertServicePreference saga ([#9008](https://github.com/pagopa/io-app/pull/9008))
+- [[IOCOM-3419](https://pagopa.atlassian.net/browse/IOCOM-3419)] remove fp ts from handleFindInstitutions saga in services home ([#9009](https://github.com/pagopa/io-app/pull/9009))
+
+### ❤️ Thank You
+
+- MonicaRungi-EY
+- Simone Bartolini @s-bartolini
+
+## 3.46.0-rc.0 (2026-12-11)
+
+This was a version bump only for @io-app/main-app to align it with other projects, there were no code changes.
+
+## 3.45.0-rc.8 (2026-12-10)
+
+### Refactors
+
+- [[IOCOM-3416](https://pagopa.atlassian.net/browse/IOCOM-3416)] remove fp ts from handleGetServicePreference saga ([#8967](https://github.com/pagopa/io-app/pull/8967))
+- [[IOCOM-3418](https://pagopa.atlassian.net/browse/IOCOM-3418)] remove fp ts from handleServiceDetails saga ([#9001](https://github.com/pagopa/io-app/pull/9001))
+
+### ❤️ Thank You
+
+- Simone Bartolini @s-bartolini
+
 ## 3.45.0-rc.7 (2026-12-09)
 
 ### Features
