@@ -100,11 +100,9 @@ Additional manufacturer-specific permissions are also declared for notification 
 | `NSCameraUsageDescription`                                             | QR code scanning                      |
 | `NSFaceIDUsageDescription`                                             | Face ID biometric login               |
 | `NSCalendarsUsageDescription`                                          | Adding event reminders                |
-| `NSContactsUsageDescription`                                           | Attaching contacts to calendar events |
 | `NSMicrophoneUsageDescription`                                         | Voice note in the assistance flow     |
 | `NSSpeechRecognitionUsageDescription`                                  | Speech-to-text in the assistance flow |
 | `NSPhotoLibraryUsageDescription` / `NSPhotoLibraryAddUsageDescription` | QR code scanning from gallery         |
-| `NSLocationWhenInUseUsageDescription`                                  | Location-based features               |
 | `NSBluetoothAlwaysUsageDescription`                                    | Bluetooth connectivity                |
 | `Remote Notification`                                                  | Push notifications                    |
 | `NFC Tag Reading`                                                      | NFC operations                        |
