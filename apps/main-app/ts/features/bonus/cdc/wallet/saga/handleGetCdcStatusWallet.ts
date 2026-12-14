@@ -1,11 +1,15 @@
 import { readableReport } from "@pagopa/ts-commons/lib/reporters";
+import { isPast } from "date-fns";
 import { call, put } from "typed-redux-saga/macro";
 import { ActionType } from "typesafe-actions";
 
 import { SagaCallReturnType } from "../../../../../types/utils";
 import { getNetworkError } from "../../../../../utils/errors";
 import { withRefreshApiCall } from "../../../../authentication/fastLogin/saga/utils";
-import { walletAddCards } from "../../../../wallet/store/actions/cards";
+import {
+  walletAddCards,
+  walletRemoveCards
+} from "../../../../wallet/store/actions/cards";
 import * as analytics from "../../analytics";
 import { CdcClient } from "../../common/api/client";
 import { getCdcStatusWallet } from "../store/actions";
@@ -30,6 +34,11 @@ export function* handleGetCdcStatusWallet(
       );
     } else if (cdcStatusResponse.right.status === 200) {
       const cdcInfo = cdcStatusResponse.right.value;
+      if (isPast(cdcInfo.expiration_date)) {
+        yield* put(walletRemoveCards(["cdc_card"]));
+        yield* put(getCdcStatusWallet.cancel());
+        return;
+      }
       yield* put(
         walletAddCards([
           {
@@ -43,6 +52,7 @@ export function* handleGetCdcStatusWallet(
       yield* put(getCdcStatusWallet.success(cdcInfo));
       yield* call(analytics.trackCdcStatus);
     } else if (cdcStatusResponse.right.status === 404) {
+      yield* put(walletRemoveCards(["cdc_card"]));
       yield* put(getCdcStatusWallet.cancel());
     } else {
       analytics.trackCdcCardError();
