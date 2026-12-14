@@ -1,9 +1,36 @@
+import { CitizenStatus } from "@io-app/api-types/generated/definitions/cdc/CitizenStatus";
 import { testSaga } from "redux-saga-test-plan";
 
+import { applicationChangeState } from "../../../../../../store/actions/application";
 import { backendStatusLoadSuccess } from "../../../../../../store/actions/backendStatus";
-import { walletRemoveCards } from "../../../../../wallet/store/actions/cards";
+import { appReducer } from "../../../../../../store/reducers";
+import {
+  walletAddCards,
+  walletRemoveCards
+} from "../../../../../wallet/store/actions/cards";
 import { isCdCWalletVisibilityEnabledSelector } from "../../store/selectors/remoteConfig";
 import { handleCdcWalletVisibilityConfigChanged, watchCdcSaga } from "../index";
+
+const cdcCard = {
+  type: "cdc",
+  category: "bonus",
+  key: "cdc_card",
+  expiration_date: new Date("2099-01-01T00:00:00.000Z"),
+  number_of_cards: 1
+} as const satisfies CitizenStatus & {
+  category: "bonus";
+  key: string;
+  type: "cdc";
+};
+
+const stateWithCdcCard = appReducer(
+  appReducer(undefined, applicationChangeState("active")),
+  walletAddCards([cdcCard])
+);
+const stateWithoutCdcCard = appReducer(
+  undefined,
+  applicationChangeState("active")
+);
 
 describe("watchCdcSaga", () => {
   it("removes the wallet card immediately when the feature flag is disabled", () => {
@@ -11,6 +38,8 @@ describe("watchCdcSaga", () => {
       .next()
       .select(isCdCWalletVisibilityEnabledSelector)
       .next(false)
+      .select()
+      .next(stateWithCdcCard)
       .put(walletRemoveCards(["cdc_card"]))
       .next()
       .takeEvery(
@@ -26,8 +55,20 @@ describe("watchCdcSaga", () => {
       .next()
       .select(isCdCWalletVisibilityEnabledSelector)
       .next(false)
+      .select()
+      .next(stateWithCdcCard)
       .put(walletRemoveCards(["cdc_card"]))
       .next()
+      .isDone();
+  });
+
+  it("does not dispatch a removal when the wallet card is already absent", () => {
+    testSaga(handleCdcWalletVisibilityConfigChanged)
+      .next()
+      .select(isCdCWalletVisibilityEnabledSelector)
+      .next(false)
+      .select()
+      .next(stateWithoutCdcCard)
       .isDone();
   });
 
