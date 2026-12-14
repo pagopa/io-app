@@ -31,6 +31,8 @@ export type Context = {
    * Attestation.
    */
   integrityKeyTag: string | undefined;
+  /** Level of the identity issuance flow that triggered the credential update. */
+  issuanceLevel: Input["issuanceLevel"];
   /**
    * The issuance mode considered by the credential upgrade machine.
    *
@@ -62,6 +64,7 @@ export const getInitialContext = (input: Input): Context => ({
   credentials: input.credentials,
   credentialIndex: -1,
   failedCredentials: [],
+  issuanceLevel: input.issuanceLevel,
   issuanceMode: input.issuanceMode,
   integrityKeyTag: undefined,
   issuerConf: undefined,
