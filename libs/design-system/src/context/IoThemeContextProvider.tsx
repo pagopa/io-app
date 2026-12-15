@@ -3,10 +3,10 @@ import { Appearance, ColorSchemeName } from "react-native";
 
 import { IoColors } from "../core/tokens";
 import {
-  IoDSContext,
+  IoDsContext,
   type IoThemeContextType,
-  useIODSContext
-} from "./IoDSContext";
+  useIoDsContext
+} from "./IoDsContext";
 
 type IoThemeContextProviderProps = {
   theme?: ColorSchemeName;
@@ -16,7 +16,7 @@ export const IoThemeContextProvider = ({
   children,
   theme
 }: PropsWithChildren<IoThemeContextProviderProps>) => {
-  const parentValue = useIODSContext();
+  const parentValue = useIoDsContext();
   const [currentTheme, setCurrentTheme] = useState<ColorSchemeName>(
     theme ?? "unspecified"
   );
@@ -44,5 +44,5 @@ export const IoThemeContextProvider = ({
     [parentValue, themeValue]
   );
 
-  return <IoDSContext.Provider value={value}>{children}</IoDSContext.Provider>;
+  return <IoDsContext.Provider value={value}>{children}</IoDsContext.Provider>;
 };

@@ -5,7 +5,7 @@ import type { ToastContext } from "../components/toast/context";
 
 import { type IoColorMode, IoColors, type IoColorTheme } from "../core/tokens";
 
-export type IoDSContextType = IoExperimentalContextType &
+export type IoDsContextType = IoExperimentalContextType &
   IoNewTypefaceContextType &
   IoThemeContextType & {
     switchAccessEnabled: boolean;
@@ -31,7 +31,7 @@ export type IoThemeContextType = {
 const systemColorScheme = Appearance.getColorScheme();
 const defaultThemeType = systemColorScheme === "dark" ? "dark" : "light";
 
-export const IoDSContext = createContext<IoDSContextType>({
+export const IoDsContext = createContext<IoDsContextType>({
   themeType: defaultThemeType,
   colors: defaultThemeType === "dark" ? IoColors.dark : IoColors.light,
   setTheme: () => void 0,
@@ -47,10 +47,10 @@ export const IoDSContext = createContext<IoDSContextType>({
   }
 });
 
-export const useIODSContext = () => useContext(IoDSContext);
+export const useIoDsContext = () => useContext(IoDsContext);
 
 export const useIOThemeContext = (): IoThemeContextType => {
-  const { colors, setTheme, themeType } = useIODSContext();
+  const { colors, setTheme, themeType } = useIoDsContext();
 
   return useMemo(
     () => ({ colors, setTheme, themeType }),
@@ -58,10 +58,10 @@ export const useIOThemeContext = (): IoThemeContextType => {
   );
 };
 
-export const useIOColors = () => useIODSContext().colors;
+export const useIOColors = () => useIoDsContext().colors;
 
 export const useIOExperimentalDesign = (): IoExperimentalContextType => {
-  const { isExperimental, setExperimental } = useIODSContext();
+  const { isExperimental, setExperimental } = useIoDsContext();
 
   return useMemo(
     () => ({ isExperimental, setExperimental }),
@@ -70,7 +70,7 @@ export const useIOExperimentalDesign = (): IoExperimentalContextType => {
 };
 
 export const useIONewTypeface = (): IoNewTypefaceContextType => {
-  const { newTypefaceEnabled, setNewTypefaceEnabled } = useIODSContext();
+  const { newTypefaceEnabled, setNewTypefaceEnabled } = useIoDsContext();
 
   return useMemo(
     () => ({ newTypefaceEnabled, setNewTypefaceEnabled }),
@@ -79,4 +79,4 @@ export const useIONewTypeface = (): IoNewTypefaceContextType => {
 };
 
 export const useSwitchAccessEnabled = () =>
-  useIODSContext().switchAccessEnabled;
+  useIoDsContext().switchAccessEnabled;

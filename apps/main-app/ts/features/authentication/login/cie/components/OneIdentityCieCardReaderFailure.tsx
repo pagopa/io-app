@@ -1,7 +1,7 @@
-import { Event as CEvent } from "@pagopa/react-native-cie";
 import { useMemo } from "react";
 
 import { useDebugInfo } from "../../../../../hooks/useDebugInfo";
+import { LoginFailureOf } from "../../../common/utils/loginFailure";
 import CieExpiredOrInvalidScreen from "../screens/CieExpiredOrInvalidScreen";
 import CieExtendedApduNotSupportedScreen from "../screens/CieExtendedApduNotSupportedScreen";
 import CieUnexpectedErrorScreen from "../screens/CieUnexpectedErrorScreen";
@@ -9,7 +9,7 @@ import CieWrongCardScreen from "../screens/CieWrongCardScreen";
 import { CieWrongPin } from "./CieWrongPin";
 
 export type OneIdentityCieCardReaderFailureProps = {
-  failure: CEvent;
+  failure: LoginFailureOf<"cieCard">;
 };
 
 export const OneIdentityCieCardReaderFailure = ({
@@ -18,14 +18,7 @@ export const OneIdentityCieCardReaderFailure = ({
   const debugInfo = useMemo(() => ({ failure }), [failure]);
   useDebugInfo(debugInfo);
 
-  switch (failure.event) {
-    // "Function not supported" seems to be TAG_ERROR_NFC_NOT_SUPPORTED
-    // for the iOS SDK
-    case "Function not supported" as unknown:
-    case "ON_TAG_DISCOVERED_NOT_CIE":
-    case "TAG_ERROR_NFC_NOT_SUPPORTED": {
-      return <CieWrongCardScreen />;
-    }
+  switch (failure.details.event) {
     case "AUTHENTICATION_ERROR":
     case "ON_NO_INTERNET_CONNECTION": {
       return <CieUnexpectedErrorScreen />;
@@ -38,6 +31,13 @@ export const OneIdentityCieCardReaderFailure = ({
     case "EXTENDED_APDU_NOT_SUPPORTED": {
       return <CieExtendedApduNotSupportedScreen />;
     }
+    // "Function not supported" seems to be TAG_ERROR_NFC_NOT_SUPPORTED
+    // for the iOS SDK
+    case "Function not supported":
+    case "ON_TAG_DISCOVERED_NOT_CIE":
+    case "TAG_ERROR_NFC_NOT_SUPPORTED": {
+      return <CieWrongCardScreen />;
+    }
     // The card is temporarily locked. Unlock is available by CieID app
     case "ON_CARD_PIN_LOCKED":
     case "ON_PIN_ERROR":
@@ -45,7 +45,9 @@ export const OneIdentityCieCardReaderFailure = ({
       return (
         <CieWrongPin
           remainingCount={
-            failure.event === "ON_CARD_PIN_LOCKED" ? 0 : failure.attemptsLeft
+            failure.details.event === "ON_CARD_PIN_LOCKED"
+              ? 0
+              : failure.details.attemptsLeft
           }
         />
       );

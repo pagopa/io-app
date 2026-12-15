@@ -27,7 +27,7 @@ import type { Toast } from "./components/toast/types";
 import { Dismissable } from "./components/templates";
 import { ToastNotification } from "./components/toast/ToastNotification";
 import { IoToastRef, useIOToast } from "./components/toast/useIOToast";
-import { IoDSContext } from "./context/IoDSContext";
+import { IoDsContext } from "./context/IoDsContext";
 import { IoDimensions } from "./core";
 import { type IoColorMode, IoColors } from "./core/tokens";
 import { triggerHaptic } from "./functions";
@@ -188,7 +188,7 @@ export const IoDsProvider = ({
   );
 
   return (
-    <IoDSContext.Provider value={value}>
+    <IoDsContext.Provider value={value}>
       <InitializeToastRef />
       <SafeAreaView
         pointerEvents="box-none"
@@ -216,7 +216,7 @@ export const IoDsProvider = ({
         </View>
       </SafeAreaView>
       {children}
-    </IoDSContext.Provider>
+    </IoDsContext.Provider>
   );
 };
 

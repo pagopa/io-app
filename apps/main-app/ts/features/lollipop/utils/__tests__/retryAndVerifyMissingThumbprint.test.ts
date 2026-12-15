@@ -11,7 +11,11 @@ jest.mock("../..", () => {
   const actualModule = jest.requireActual("../..");
   return {
     ...actualModule,
-    handleRegenerateEphemeralKey: jest.fn().mockResolvedValue(undefined)
+    regenerateEphemeralKey: jest
+      .fn()
+      .mockResolvedValue(
+        jest.requireActual("neverthrow").err("Key generation failed")
+      )
   };
 });
 jest.mock("@io-app/login-utils", () => ({
@@ -28,6 +32,12 @@ describe("Lollipop regenerate key, get redirects and verification", () => {
       dispatch
     );
 
-    expect(result).toEqual(err({ reason: "Missing publicKey" }));
+    expect(result).toEqual(
+      err({
+        kind: "keyGeneration",
+        details: { description: "Key generation failed" },
+        reason: "Unable to generate ephemeral public key"
+      })
+    );
   });
 });

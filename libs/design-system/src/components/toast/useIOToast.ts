@@ -1,10 +1,10 @@
 import { createRef, RefObject, useCallback, useMemo } from "react";
 
-import { useIODSContext } from "../../context/IoDSContext";
+import { useIoDsContext } from "../../context/IoDsContext";
 import { ToastOptions } from "./types";
 
 export const useIOToast = () => {
-  const { addToast, removeToast, removeAllToasts } = useIODSContext().toast;
+  const { addToast, removeToast, removeAllToasts } = useIoDsContext().toast;
 
   const show = useCallback(
     (message: string, options: ToastOptions) => {
