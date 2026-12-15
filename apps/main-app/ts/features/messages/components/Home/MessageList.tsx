@@ -1,16 +1,9 @@
 import { Divider } from "@io-app/design-system";
-import {
-  FlashList,
-  FlashListProps,
-  FlashListRef,
-  ListRenderItem
-} from "@shopify/flash-list";
+import { FlashList, FlashListRef, ListRenderItem } from "@shopify/flash-list";
 import I18n from "i18next";
 import { forwardRef, useCallback, useMemo } from "react";
-import { RefreshControl, StyleSheet, View } from "react-native";
-import Animated, {
-  type ILayoutAnimationBuilder
-} from "react-native-reanimated";
+import { RefreshControl, StyleSheet, View, ViewProps } from "react-native";
+import Animated from "react-native-reanimated";
 import {
   useSafeAreaFrame,
   useSafeAreaInsets
@@ -72,14 +65,11 @@ const keyExtractor = (item: MessageListItem) =>
   typeof item === "number" ? `${item}` : item.id;
 
 const maintainVisibleContentPosition = { disabled: true };
-const AnimatedFlashList = Animated.createAnimatedComponent(
-  FlashList
-) as React.ComponentType<
-  FlashListProps<MessageListItem> & {
-    itemLayoutAnimation?: ILayoutAnimationBuilder;
-    ref?: React.Ref<FlashListRef<MessageListItem>>;
-  }
->;
+const AnimatedMessageCell = forwardRef<View, ViewProps & { index: number }>(
+  (props, ref) => (
+    <Animated.View {...props} layout={bannerLayoutTransition} ref={ref} />
+  )
+);
 
 export const MessageList = forwardRef<
   FlashListRef<MessageListItem>,
@@ -163,14 +153,14 @@ export const MessageList = forwardRef<
   );
 
   return (
-    <AnimatedFlashList
+    <FlashList
+      // Messages slide along with the landing banner height changes
+      CellRendererComponent={
+        category === "INBOX" ? AnimatedMessageCell : undefined
+      }
       contentContainerStyle={styles.contentContainer}
       data={data}
       getItemType={getItemType}
-      // Messages slide along with the landing banner height changes
-      itemLayoutAnimation={
-        category === "INBOX" ? bannerLayoutTransition : undefined
-      }
       ItemSeparatorComponent={isLoading ? undefined : Divider}
       keyExtractor={keyExtractor}
       ListEmptyComponent={<EmptyList category={category} />}

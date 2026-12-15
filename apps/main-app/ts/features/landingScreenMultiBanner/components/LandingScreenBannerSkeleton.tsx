@@ -1,5 +1,5 @@
-import { IODimensions, IOSkeleton } from "@io-app/design-system";
-import { StyleSheet, View } from "react-native";
+import { IoDimensions, IoSkeleton } from "@io-app/design-system";
+import { View } from "react-native";
 
 /** Approximates the height of the landing screen banners */
 const BANNER_SKELETON_HEIGHT = 120;
@@ -8,21 +8,17 @@ export const LandingScreenBannerSkeleton = () => (
   <View
     accessibilityElementsHidden
     importantForAccessibility="no-hide-descendants"
-    style={styles.container}
+    style={{
+      marginHorizontal: IoDimensions.padding.screen.default,
+      marginVertical: 16
+    }}
     testID="landingScreenBannerSkeleton"
   >
-    <IOSkeleton
+    <IoSkeleton
       height={BANNER_SKELETON_HEIGHT}
-      radius={IODimensions.radius.banner}
+      radius={IoDimensions.radius.banner}
       shape="rectangle"
       width="100%"
     />
   </View>
 );
-
-const styles = StyleSheet.create({
-  container: {
-    marginHorizontal: IODimensions.padding.screen.default,
-    marginVertical: 16
-  }
-});

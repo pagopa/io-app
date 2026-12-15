@@ -1,9 +1,10 @@
 import { MessageCategory } from "@io-app/api-types/generated/definitions/communication/MessageCategory";
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
 import * as pot from "@pagopa/ts-commons/lib/pot";
-import { act, fireEvent, within } from "@testing-library/react-native";
+import { FlashList } from "@shopify/flash-list";
+import { act, fireEvent, render, within } from "@testing-library/react-native";
 import I18n from "i18next";
-import { ReactElement } from "react";
+import { createElement, ReactElement } from "react";
 import { Platform, RefreshControlProps, View } from "react-native";
 import { createStore } from "redux";
 
@@ -138,6 +139,25 @@ describe("MessageList", () => {
       expect(list.props.stickyHeaderIndices).toBeUndefined();
     }
   );
+  it("animates inbox message cells when the banner height changes", () => {
+    const component = renderComponent("INBOX");
+    const cellRenderer =
+      component.UNSAFE_root.findByType(FlashList).props.CellRendererComponent;
+    expect(cellRenderer).toBeDefined();
+
+    const onLayout = jest.fn();
+    const style = { position: "absolute" as const };
+    const cell = render(
+      createElement(cellRenderer, { index: 0, onLayout, style })
+    );
+
+    expect(cell.UNSAFE_root.props.onLayout).toBe(onLayout);
+    expect(cell.UNSAFE_root.props.style).toBe(style);
+    expect(
+      renderComponent("ARCHIVE").UNSAFE_root.findByType(FlashList).props
+        .CellRendererComponent
+    ).toBeUndefined();
+  });
   test.each<MessageListCategory>(["INBOX", "ARCHIVE"])(
     "updates the selected row in %s",
     category => {
