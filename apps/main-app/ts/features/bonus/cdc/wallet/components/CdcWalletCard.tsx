@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { useIOSelector } from "../../../../../store/hooks";
@@ -19,7 +19,7 @@ const WrappedCdcCard = (props: CdcCardProps) => {
 
   const handleOnPress = () => {
     if (!cdcWalletConfig?.url) {
-      IOToast.error(I18n.t("global.genericError"));
+      IoToast.error(I18n.t("global.genericError"));
       return;
     }
     const url = new URL(cdcWalletConfig.url);

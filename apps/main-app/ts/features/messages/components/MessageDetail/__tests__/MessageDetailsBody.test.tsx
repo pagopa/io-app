@@ -15,7 +15,7 @@ import { MessageDetailsBody } from "../MessageDetailsBody";
 let capturedOnError:
   | ((error: unknown, componentStack: string | undefined) => void)
   | undefined;
-jest.mock("../../../../../components/IOMarkdown", () => {
+jest.mock("../../../../../components/IoMarkdown", () => {
   const { Text, View } = require("react-native");
   return {
     __esModule: true,
@@ -65,7 +65,7 @@ describe("MessageDetailsBody", () => {
     const component = renderComponent(invalidCTAMarkdown);
     expect(component.toJSON()).toMatchSnapshot();
   });
-  it("should call trackAppCaughtError when IOMarkdown triggers onError", () => {
+  it("should call trackAppCaughtError when IoMarkdown triggers onError", () => {
     renderComponent("This is a message with no CTA");
 
     const testError = "Rendering failure";

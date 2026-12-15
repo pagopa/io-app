@@ -1,4 +1,4 @@
-import { IOEasingCurves } from "@io-app/design-system";
+import { IoEasingCurves } from "@io-app/design-system";
 import { StyleSheet, View } from "react-native";
 import Animated, { AnimatedStyle, FadeIn } from "react-native-reanimated";
 
@@ -39,7 +39,7 @@ const AnimatedCameraMarker = ({
       to: { transform: [{ translateY: lineSpan }] }
     },
     animationDuration: ANIMATION_DURATION,
-    animationTimingFunction: IOEasingCurves.easeInOutCubic,
+    animationTimingFunction: IoEasingCurves.easeInOutCubic,
     animationIterationCount: "infinite",
     animationDirection: "alternate",
     animationPlayState: isAnimated ? "running" : "paused"

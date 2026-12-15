@@ -1,6 +1,6 @@
 import type { MarkdownNode } from "./types";
 
-import { IOPictogramsBleed } from "../pictograms";
+import { IoPictogramsBleed } from "../pictograms";
 
 const BULLET_FULL = "\u2022";
 const BULLET_HOLLOW = "\u25E6";
@@ -88,11 +88,11 @@ export const getOrderedListMarker = (
 };
 
 /** Extracts a banner pictogram name from a `[!pictogramName]` prefix. */
-export const extractPictogramName = (text: string): IOPictogramsBleed => {
+export const extractPictogramName = (text: string): IoPictogramsBleed => {
   const match = PICTOGRAM_REGEXP.exec(text);
   const value = match?.[1];
-  const isValid = value != null && value in IOPictogramsBleed;
-  return isValid ? (value as IOPictogramsBleed) : "notification";
+  const isValid = value != null && value in IoPictogramsBleed;
+  return isValid ? (value as IoPictogramsBleed) : "notification";
 };
 
 /** Removes the leading pictogram directive from blockquote content. */

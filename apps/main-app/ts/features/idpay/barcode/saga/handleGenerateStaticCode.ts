@@ -2,7 +2,7 @@ import {
   CodeEnum,
   TransactionErrorDTO
 } from "@io-app/api-types/generated/definitions/idpay/TransactionErrorDTO";
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import * as E from "fp-ts/lib/Either";
 import { pipe } from "fp-ts/lib/function";
 import I18n from "i18next";
@@ -41,7 +41,7 @@ export function* handleGenerateStaticCode(
       retrieveBarCodeTransactionResult,
       E.fold(
         () => {
-          IOToast.error(
+          IoToast.error(
             I18n.t(
               "idpay.initiative.beneficiaryDetails.staticCodeModal.staticCodeErrorAlert"
             )
@@ -57,7 +57,7 @@ export function* handleGenerateStaticCode(
           if (response.status === 200) {
             return put(idPayGenerateStaticCode.success(response.value));
           }
-          IOToast.error(
+          IoToast.error(
             I18n.t(
               "idpay.initiative.beneficiaryDetails.staticCodeModal.staticCodeErrorAlert"
             )
@@ -74,7 +74,7 @@ export function* handleGenerateStaticCode(
       )
     );
   } catch (error) {
-    IOToast.error(
+    IoToast.error(
       I18n.t(
         "idpay.initiative.beneficiaryDetails.staticCodeModal.staticCodeErrorAlert"
       )

@@ -1,13 +1,13 @@
 import { useIOColors } from "../../context";
-import { IOTypography } from "../../core";
-import { IOFontWeight } from "../../utils/fonts";
-import { IOText, IOTextProps, TypographicStyleProps } from "./IOText";
+import { IoTypography } from "../../core";
+import { IoFontWeight } from "../../utils/fonts";
+import { IoText, IoTextProps, TypographicStyleProps } from "./IoText";
 
 type H2StyleProps = TypographicStyleProps & {
-  weight?: Extract<IOFontWeight, "Bold" | "Semibold">;
+  weight?: Extract<IoFontWeight, "Bold" | "Semibold">;
 };
 
-const { h2: h2Style } = IOTypography;
+const { h2: h2Style } = IoTypography;
 
 /** `H2` typographic style */
 export const H2 = ({
@@ -17,12 +17,12 @@ export const H2 = ({
 }: H2StyleProps) => {
   const typographyColors = useIOColors().component.typography;
 
-  const H2Props: IOTextProps = {
+  const H2Props: IoTextProps = {
     ...props,
     ...h2Style,
     weight: customWeight ?? h2Style.weight,
     color: customColor ?? typographyColors.h2
   };
 
-  return <IOText {...H2Props}>{props.children}</IOText>;
+  return <IoText {...H2Props}>{props.children}</IoText>;
 };

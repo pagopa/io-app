@@ -1,4 +1,4 @@
-import { IOSkeleton, VStack } from "@io-app/design-system";
+import { IoSkeleton, VStack } from "@io-app/design-system";
 import I18n from "i18next";
 import { DimensionValue, View } from "react-native";
 
@@ -35,7 +35,7 @@ export const LoadingSkeleton = ({
     >
       <VStack space={8}>
         {[...Array(lines)].map((_, i) => (
-          <IOSkeleton
+          <IoSkeleton
             height={21}
             key={`MD_SK_PB_${i}`}
             radius={4}

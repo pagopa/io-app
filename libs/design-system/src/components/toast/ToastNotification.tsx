@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { Icon } from "../icons";
 import { HSpacer } from "../layout";
 import { ButtonText } from "../typography";
@@ -30,11 +30,11 @@ const ToastNotification = ({ message, variant, icon }: Props) => {
       </ButtonText>
       {icon && (
         <>
-          <HSpacer size={IODimensions.gap.toast.trailing} />
+          <HSpacer size={IoDimensions.gap.toast.trailing} />
           <Icon
             color={toastColors.foreground}
             name={icon}
-            size={IODimensions.size.icon.toast}
+            size={IoDimensions.size.icon.toast}
           />
         </>
       )}
@@ -44,10 +44,10 @@ const ToastNotification = ({ message, variant, icon }: Props) => {
 
 const styles = StyleSheet.create({
   toast: {
-    borderRadius: IODimensions.radius.toast,
+    borderRadius: IoDimensions.radius.toast,
     borderCurve: "continuous",
-    borderWidth: IODimensions.stroke.default,
-    padding: IODimensions.padding.toast,
+    borderWidth: IoDimensions.stroke.default,
+    padding: IoDimensions.padding.toast,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between"

@@ -3,7 +3,7 @@ import {
   Avatar,
   Body,
   BodySmall,
-  IODimensionScale,
+  IoDimensionScale,
   useIOColors
 } from "@io-app/design-system";
 import I18n from "i18next";
@@ -26,7 +26,7 @@ export type OrganizationHeaderProps = {
   thirdPartySenderDenomination?: string;
 };
 
-const ITEM_PADDING_VERTICAL: IODimensionScale = 6;
+const ITEM_PADDING_VERTICAL: IoDimensionScale = 6;
 
 const styles = StyleSheet.create({
   item: {

@@ -1,17 +1,17 @@
 import {
-  IOColorMode,
-  IOColorPalette,
-  IOColorTheme
+  IoColorMode,
+  IoColorPalette,
+  IoColorTheme
 } from "@io-app/design-system";
 
 /**
  * Carta della Cultura colors of a mode. Read the current mode's with
  * `useFeatureColors(cdcColors)`
  */
-export const cdcColors = (_: IOColorTheme, mode: IOColorMode) => ({
+export const cdcColors = (_: IoColorTheme, mode: IoColorMode) => ({
   /** Text and icon of the card in the wallet, over its drawing */
   walletCard: {
     foreground:
-      mode === "dark" ? IOColorPalette.blueIO[50] : IOColorPalette.blueIO[850]
+      mode === "dark" ? IoColorPalette.blueIO[50] : IoColorPalette.blueIO[850]
   }
 });

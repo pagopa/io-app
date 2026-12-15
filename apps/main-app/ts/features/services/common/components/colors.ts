@@ -1,11 +1,11 @@
 import {
-  IOColorMode,
-  IOColorPalette,
-  IOColorTheme
+  IoColorMode,
+  IoColorPalette,
+  IoColorTheme
 } from "@io-app/design-system";
 
 /** Colors of the services screens. */
-export const servicesColors = (s: IOColorTheme, mode: IOColorMode) => {
+export const servicesColors = (s: IoColorTheme, mode: IoColorMode) => {
   const isDark = mode === "dark";
   return {
     /** Header of the service and institution screens, on a grey band */
@@ -15,8 +15,8 @@ export const servicesColors = (s: IOColorTheme, mode: IOColorMode) => {
       subtitle: s.text.content.tertiary,
       /* Darker than `surface.skeleton` in light mode, to show on the grey band */
       skeleton: isDark
-        ? IOColorPalette.greyscale[850]
-        : IOColorPalette.greyscale[200]
+        ? IoColorPalette.greyscale[850]
+        : IoColorPalette.greyscale[200]
     }
   };
 };

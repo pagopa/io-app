@@ -14,7 +14,7 @@ import { CiePlaygroundsNavigator } from "../../devMode/playgrounds/Cie/navigatio
 import { GuidedTourPlayground } from "../../devMode/playgrounds/GuidedTourPlayground";
 import { IdPayCodePlayGround } from "../../devMode/playgrounds/IdPayCodePlayground";
 import IdPayOnboardingPlayground from "../../devMode/playgrounds/IdPayOnboardingPlayground";
-import { IOMarkdownPlayground } from "../../devMode/playgrounds/IOMarkdownPlayground";
+import { IoMarkdownPlayground } from "../../devMode/playgrounds/IoMarkdownPlayground";
 import { NfcPlayground } from "../../devMode/playgrounds/NfcPlayground";
 import { SendPlaygroundScreen } from "../../devMode/playgrounds/SendPlaygroundScreen";
 import AppearancePreferenceScreen from "../../preferences/screens/AppearancePreferenceScreen";
@@ -131,7 +131,7 @@ const SettingsStackNavigator = () => (
       name={SETTINGS_ROUTES.PROFILE_DOWNLOAD_DATA}
     />
     <Stack.Screen
-      component={IOMarkdownPlayground}
+      component={IoMarkdownPlayground}
       name={SETTINGS_ROUTES.IO_MARKDOWN_PLAYGROUND}
     />
     <Stack.Screen

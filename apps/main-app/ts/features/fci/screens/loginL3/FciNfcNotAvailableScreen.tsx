@@ -1,7 +1,7 @@
-import { FeatureInfo, IODimensions, VSpacer } from "@io-app/design-system";
+import { FeatureInfo, IoDimensions, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 
-import { IOScrollViewCentredContent } from "../../../../components/ui/IOScrollViewCentredContent";
+import { IoScrollViewCentredContent } from "../../../../components/ui/IoScrollViewCentredContent";
 import { useIODispatch } from "../../../../store/hooks";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender.ts";
 import {
@@ -23,7 +23,7 @@ export const FciNfcNotAvailableScreen = () => {
   );
 
   return (
-    <IOScrollViewCentredContent
+    <IoScrollViewCentredContent
       actions={{
         type: "SingleButton",
         primary: {
@@ -36,7 +36,7 @@ export const FciNfcNotAvailableScreen = () => {
         }
       }}
       contentContainerStyle={{
-        paddingHorizontal: IODimensions.padding.screen.centred
+        paddingHorizontal: IoDimensions.padding.screen.centred
       }}
       description={I18n.t("features.fci.requestL3.nfcNotAvailable.description")}
       pictogram="updateOS"
@@ -46,6 +46,6 @@ export const FciNfcNotAvailableScreen = () => {
       <FeatureInfo body={featureInfoText[0]} iconName="contactless" />
       <VSpacer size={24} />
       <FeatureInfo body={featureInfoText[1]} iconName="history" />
-    </IOScrollViewCentredContent>
+    </IoScrollViewCentredContent>
   );
 };

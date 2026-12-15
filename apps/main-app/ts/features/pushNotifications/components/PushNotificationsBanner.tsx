@@ -2,7 +2,7 @@ import {
   Banner,
   Body,
   FooterActions,
-  IODimensions
+  IoDimensions
 } from "@io-app/design-system";
 import { useRoute } from "@react-navigation/native";
 import I18n from "i18next";
@@ -138,7 +138,7 @@ const usePushNotificationsBannerBottomSheet = (
 };
 const styles = StyleSheet.create({
   margins: {
-    marginHorizontal: IODimensions.padding.screen.default,
+    marginHorizontal: IoDimensions.padding.screen.default,
     marginVertical: 16
   }
 });

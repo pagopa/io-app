@@ -1,4 +1,4 @@
-import { IOColors } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 import { createStackNavigator } from "@react-navigation/stack";
 import { fireEvent } from "@testing-library/react-native";
 import I18n from "i18next";
@@ -397,7 +397,7 @@ describe("ItwIssuanceCredentialOfferIntroScreen", () => {
 
     expect(
       findAllByStyle(toJSON(), {
-        borderColor: IOColors.dark.stroke.default,
+        borderColor: IoColors.dark.stroke.default,
         borderWidth: 1
       })
     ).toHaveLength(1);

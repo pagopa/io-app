@@ -7,21 +7,21 @@ import {
 } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOOpacity } from "../../core";
+import { IoDimensions, IoOpacity } from "../../core";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { WithTestID } from "../../utils/types";
 import { Badge } from "../badge";
-import { Icon, IOIcons } from "../icons";
+import { Icon, IoIcons } from "../icons";
 import { HSpacer, VSpacer } from "../layout";
 import { LoadingSpinner } from "../loadingSpinner";
-import { IOLogoPaymentType, LogoPayment } from "../logos";
+import { IoLogoPaymentType, LogoPayment } from "../logos";
 import { Switch } from "../switch/Switch";
 import { BodySmall, H6, LabelMini } from "../typography";
-import { IOSelectionListItemStyles } from "./styles";
+import { IoSelectionListItemStyles } from "./styles";
 
 export type ListItemSwitchGraphicProps =
-  | { icon: IOIcons; paymentLogo?: never }
-  | { icon?: never; paymentLogo: IOLogoPaymentType }
+  | { icon: IoIcons; paymentLogo?: never }
+  | { icon?: never; paymentLogo: IoLogoPaymentType }
   | { icon?: never; paymentLogo?: never };
 
 export type SwitchAction = {
@@ -79,9 +79,9 @@ export const ListItemSwitch = memo(
         needsOffscreenAlphaCompositing={true}
         pointerEvents={disabled ? "none" : "auto"}
         style={[
-          IOSelectionListItemStyles.listItem,
+          IoSelectionListItemStyles.listItem,
           {
-            opacity: disabled ? IOOpacity.disabled : 1
+            opacity: disabled ? IoOpacity.disabled : 1
           }
         ]}
         testID={testID ?? "ListItemSwitch"}
@@ -89,7 +89,7 @@ export const ListItemSwitch = memo(
         <View
           accessible={false}
           style={[
-            IOSelectionListItemStyles.listItemInner,
+            IoSelectionListItemStyles.listItemInner,
             { alignItems: "center" }
           ]}
         >
@@ -100,7 +100,7 @@ export const ListItemSwitch = memo(
               flexDirection: "row",
               alignItems: icon ? "flex-start" : "center",
               columnGap:
-                IODimensions.gap.selection.leading *
+                IoDimensions.gap.selection.leading *
                 dynamicFontScale *
                 spacingScaleMultiplier
             }}
@@ -118,13 +118,13 @@ export const ListItemSwitch = memo(
                 allowFontScaling
                 color={listItemColors.foreground.icon}
                 name={icon}
-                size={IODimensions.size.icon.selection}
+                size={IoDimensions.size.icon.selection}
               />
             )}
             {paymentLogo && (
               <LogoPayment
                 name={paymentLogo}
-                size={IODimensions.size.icon.selection}
+                size={IoDimensions.size.icon.selection}
               />
             )}
 
@@ -139,7 +139,7 @@ export const ListItemSwitch = memo(
               {label}
             </H6>
           </View>
-          <HSpacer size={IODimensions.gap.selection.control} />
+          <HSpacer size={IoDimensions.gap.selection.control} />
           <View
             style={{
               justifyContent: "center",
@@ -168,7 +168,7 @@ export const ListItemSwitch = memo(
         </View>
         {description && (
           <>
-            <VSpacer size={IODimensions.gap.selection.description} />
+            <VSpacer size={IoDimensions.gap.selection.description} />
             <BodySmall
               color={listItemColors.foreground.description}
               weight="Regular"
@@ -179,7 +179,7 @@ export const ListItemSwitch = memo(
         )}
         {action && (
           <>
-            <VSpacer size={IODimensions.gap.selection.action} />
+            <VSpacer size={IoDimensions.gap.selection.action} />
             <LabelMini asLink onPress={action.onPress}>
               {action.label}
             </LabelMini>

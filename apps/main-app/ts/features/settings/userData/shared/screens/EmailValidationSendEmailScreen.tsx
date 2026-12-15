@@ -2,9 +2,9 @@ import {
   Body,
   ContentWrapper,
   H3,
-  IOButton,
-  IOPictogramSizeScale,
-  IOToast,
+  IoButton,
+  IoPictogramSizeScale,
+  IoToast,
   Pictogram,
   VSpacer
 } from "@io-app/design-system";
@@ -58,7 +58,7 @@ const emailSentTimeout = 60000 as Millisecond; // 60 seconds
 const countdownIntervalDuration = 1000 as Millisecond; // 1 second
 
 const EMPTY_EMAIL = "";
-const VALIDATION_ILLUSTRATION_WIDTH: IOPictogramSizeScale = 120;
+const VALIDATION_ILLUSTRATION_WIDTH: IoPictogramSizeScale = 120;
 
 export type SendEmailValidationScreenProp = {
   isEditingEmailMode?: boolean;
@@ -233,13 +233,13 @@ const EmailValidationSendEmailScreen = () => {
     ) {
       // send validation email KO
       if (pot.isError(emailValidation.sendEmailValidationRequest)) {
-        IOToast.error(I18n.t("global.actions.retry"));
+        IoToast.error(I18n.t("global.actions.retry"));
         setShowCountdown(false);
         stopPollingSaga();
       }
       // send validation email OK
       if (pot.isSome(emailValidation.sendEmailValidationRequest)) {
-        IOToast.success(I18n.t("email.newvalidate.toast"));
+        IoToast.success(I18n.t("email.newvalidate.toast"));
         setShowCountdown(true);
       }
     }
@@ -315,7 +315,7 @@ const EmailValidationSendEmailScreen = () => {
           <VSpacer size={24} />
           {!isEmailValidated && (
             <View style={{ alignSelf: "center" }}>
-              <IOButton
+              <IoButton
                 label={I18n.t("email.newvalidate.link")}
                 onPress={navigateBackToInsertEmail}
                 testID="link-test"
@@ -337,7 +337,7 @@ const EmailValidationSendEmailScreen = () => {
           </CountdownProvider>
           {isEmailValidated ? (
             <View style={{ alignSelf: "center" }}>
-              <IOButton
+              <IoButton
                 label={I18n.t("global.buttons.continue")}
                 onPress={handleContinue}
                 variant="solid"
@@ -346,7 +346,7 @@ const EmailValidationSendEmailScreen = () => {
           ) : (
             !showCountdown && (
               <View style={{ alignSelf: "center" }}>
-                <IOButton
+                <IoButton
                   label={I18n.t("email.newvalidate.buttonlabelsentagain")}
                   onPress={handleResendEmail}
                   variant="outline"

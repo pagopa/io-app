@@ -1,4 +1,4 @@
-import { FeatureInfo, IOButton, VStack } from "@io-app/design-system";
+import { FeatureInfo, IoButton, VStack } from "@io-app/design-system";
 import { constUndefined } from "fp-ts/lib/function";
 import I18n from "i18next";
 import { useRef } from "react";
@@ -44,7 +44,7 @@ const BsFooterButton = ({
   };
 
   return (
-    <IOButton
+    <IoButton
       fullWidth
       label={I18n.t("global.buttons.continue")}
       onPress={handlePress}

@@ -1,4 +1,4 @@
-import { IOColors } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 import { DarkTheme, DefaultTheme } from "@react-navigation/native";
 
 // React Navigation Themes
@@ -7,8 +7,8 @@ export const IONavigationDarkTheme = {
   ...DarkTheme,
   colors: {
     ...DarkTheme.colors,
-    background: IOColors.dark.background.default,
-    card: IOColors.dark.background.default
+    background: IoColors.dark.background.default,
+    card: IoColors.dark.background.default
   }
 };
 
@@ -16,7 +16,7 @@ export const IONavigationLightTheme = {
   ...DefaultTheme,
   colors: {
     ...DefaultTheme.colors,
-    background: IOColors.light.background.default,
-    card: IOColors.light.background.default
+    background: IoColors.light.background.default,
+    card: IoColors.light.background.default
   }
 };

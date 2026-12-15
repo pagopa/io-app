@@ -1,4 +1,4 @@
-import { H4, IODimensions, Stepper, VStack } from "@io-app/design-system";
+import { H4, IoDimensions, Stepper, VStack } from "@io-app/design-system";
 import { View } from "react-native";
 
 import { DesignSystemScreen } from "../components/DesignSystemScreen";
@@ -9,7 +9,7 @@ const sectionTitleMargin = 16;
 export const DSStepper = () => (
   <DesignSystemScreen noMargin title={"Stepper"}>
     <VStack space={sectionTitleMargin}>
-      <View style={{ paddingHorizontal: IODimensions.padding.screen.default }}>
+      <View style={{ paddingHorizontal: IoDimensions.padding.screen.default }}>
         <H4>Stepper</H4>
       </View>
       <VStack space={componentMargin}>

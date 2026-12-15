@@ -1,13 +1,13 @@
-import { HSpacer, IOSpace, useIOColors, VSpacer } from "@io-app/design-system";
+import { HSpacer, IoSpace, useIOColors, VSpacer } from "@io-app/design-system";
 import { Text, View } from "react-native";
 
 type DSSpacerLabelProps = {
-  value: IOSpace;
+  value: IoSpace;
 };
 
 type DSSpacerViewerBoxProps = {
   orientation?: "horizontal" | "vertical";
-  size: IOSpace;
+  size: IoSpace;
 };
 
 const DSSpacerLabel = ({ value }: DSSpacerLabelProps) => {

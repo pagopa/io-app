@@ -6,7 +6,7 @@ import { useCallback, useRef, useState } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import Barcode from "react-native-barcode-builder";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIOSelector } from "../../../../store/hooks";
 import { setAccessibilityFocus } from "../../../../utils/accessibility";
 import { useMaxBrightness } from "../../../../utils/brightness";
@@ -45,7 +45,7 @@ const FiscalCodeScreen = () => {
   }, [fiscalCode, isCFCopied]);
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: {
@@ -93,7 +93,7 @@ const FiscalCodeScreen = () => {
           <H3 testID="fiscal-code">{fiscalCode}</H3>
         </View>
       )}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

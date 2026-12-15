@@ -4,7 +4,7 @@ import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
 import { ComponentProps, useCallback, useMemo } from "react";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
 import { SETTINGS_ROUTES } from "../../common/navigation/routes";
@@ -81,7 +81,7 @@ const ProfileDataScreen = () => {
   }, [onPressEmail]);
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t("profile.data.subtitle")}
       headerActionsProp={{ showHelp: true }}
       title={{
@@ -121,7 +121,7 @@ const ProfileDataScreen = () => {
           value={email}
         />
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 
