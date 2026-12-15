@@ -1,4 +1,4 @@
-import { IOMarkdownLite, VSpacer } from "@io-app/design-system";
+import { IoMarkdownLite, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
@@ -7,7 +7,7 @@ import { WALLET_PAYMENT_SHOW_OTHER_CHANNELS_URL } from "../utils";
 export const usePaymentReversedInfoBottomSheet = () => {
   const getModalContent = () => (
     <>
-      <IOMarkdownLite
+      <IoMarkdownLite
         content={I18n.t(
           "features.payments.checkout.bottomSheet.PAYMENT_REVERSED.payNotice",
           {
@@ -16,13 +16,13 @@ export const usePaymentReversedInfoBottomSheet = () => {
         )}
       />
       <VSpacer size={24} />
-      <IOMarkdownLite
+      <IoMarkdownLite
         content={I18n.t(
           "features.payments.checkout.bottomSheet.PAYMENT_REVERSED.waitRefund"
         )}
       />
       <VSpacer size={24} />
-      <IOMarkdownLite
+      <IoMarkdownLite
         content={I18n.t(
           "features.payments.checkout.bottomSheet.PAYMENT_REVERSED.contactSupport"
         )}

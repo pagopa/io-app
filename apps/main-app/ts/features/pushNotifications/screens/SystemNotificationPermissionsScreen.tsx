@@ -2,7 +2,7 @@ import { HeaderSecondLevel } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback, useEffect } from "react";
 
-import { IOScrollViewCentredContent } from "../../../components/ui/IOScrollViewCentredContent";
+import { IoScrollViewCentredContent } from "../../../components/ui/IoScrollViewCentredContent";
 import { useIONavigation } from "../../../navigation/params/AppParamsList";
 import { useIODispatch } from "../../../store/hooks";
 import {
@@ -51,7 +51,7 @@ export const SystemNotificationPermissionsScreen = () => {
   }, [dispatch, navigation, onDismiss]);
 
   return (
-    <IOScrollViewCentredContent
+    <IoScrollViewCentredContent
       actions={{
         type: "TwoButtons",
         primary: {

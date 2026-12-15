@@ -1,5 +1,5 @@
 import { WalletInfo } from "@io-app/api-types/generated/definitions/pagopa/walletv3/WalletInfo";
-import { IOToast, ListItemAction } from "@io-app/design-system";
+import { IoToast, ListItemAction } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import I18n from "i18next";
 import { Alert, Platform } from "react-native";
@@ -47,7 +47,7 @@ const PaymentsMethodDetailsDeleteButton = ({
       paymentsDeleteMethodAction.request({
         walletId,
         onSuccess: () => {
-          IOToast.success(I18n.t("wallet.delete.successful"));
+          IoToast.success(I18n.t("wallet.delete.successful"));
           analytics.trackWalletPaymentRemoveMethodSuccess(analyticsData);
           void updateMixpanelProfileProperties(store.getState(), {
             property: "SAVED_PAYMENT_METHOD",
@@ -56,7 +56,7 @@ const PaymentsMethodDetailsDeleteButton = ({
           dispatch(getPaymentsWalletUserMethods.request());
         },
         onFailure: () => {
-          IOToast.error(I18n.t("wallet.delete.failed"));
+          IoToast.error(I18n.t("wallet.delete.failed"));
           analytics.trackWalletPaymentRemoveMethodFailure(analyticsData);
         }
       })

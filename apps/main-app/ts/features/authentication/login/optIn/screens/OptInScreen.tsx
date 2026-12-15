@@ -2,7 +2,7 @@ import {
   ContentWrapper,
   FeatureInfo,
   H3,
-  IODimensions,
+  IoDimensions,
   Pictogram,
   VSpacer
 } from "@io-app/design-system";
@@ -16,7 +16,7 @@ import I18n from "i18next";
 import { useRef } from "react";
 import { View } from "react-native";
 
-import { IOScrollView } from "../../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../../components/ui/IoScrollView";
 import { useDetectSmallScreen } from "../../../../../hooks/useDetectSmallScreen";
 import { useHeaderSecondLevel } from "../../../../../hooks/useHeaderSecondLevel";
 import { useSecuritySuggestionsBottomSheet } from "../../../../../hooks/useSecuritySuggestionBottomSheet";
@@ -107,7 +107,7 @@ const OptInScreen = () => {
   };
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={{
         type: "TwoButtons",
         primary: {
@@ -134,7 +134,7 @@ const OptInScreen = () => {
           <View style={{ alignSelf: "center" }} testID="pictogram-test">
             <Pictogram
               name="passcode"
-              size={IODimensions.size.pictogram.screen}
+              size={IoDimensions.size.pictogram.screen}
             />
           </View>
         )}
@@ -179,7 +179,7 @@ const OptInScreen = () => {
         />
       </ContentWrapper>
       {securitySuggestionBottomSheet}
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

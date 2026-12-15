@@ -1,12 +1,12 @@
 import { ServiceMetadata } from "@io-app/api-types/generated/definitions/services/ServiceMetadata";
-import { IOIcons } from "@io-app/design-system";
+import { IoIcons } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { handleItemOnPress } from "../../../../utils/url";
 
 type ServiceContact = {
   accessibilityLabel: () => string;
-  icon: IOIcons;
+  icon: IoIcons;
   label: () => string;
   openContact: (value: string) => void;
 };

@@ -2,7 +2,7 @@ import {
   ContentWrapper,
   ForceScrollDownView,
   H2,
-  IOMarkdownLite,
+  IoMarkdownLite,
   ListItemHeader,
   useIOColors,
   VSpacer
@@ -13,8 +13,8 @@ import { useCallback, useRef } from "react";
 
 import type { CredentialIssuanceMode } from "../../machine/credential/context";
 
-import IOMarkdown from "../../../../components/IOMarkdown";
-import { handleOpenLink } from "../../../../components/IOMarkdown/renderRules";
+import IoMarkdown from "../../../../components/IoMarkdown";
+import { handleOpenLink } from "../../../../components/IoMarkdown/renderRules";
 import { LoadingScreenContent } from "../../../../components/screens/LoadingScreenContent";
 import { useDebugInfo } from "../../../../hooks/useDebugInfo";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
@@ -231,7 +231,7 @@ const ContentView = ({
           })}
         </H2>
         <VSpacer size={16} />
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t(
             "features.itWallet.issuance.credentialAuth.subtitle",
             {
@@ -252,7 +252,7 @@ const ContentView = ({
         />
         <ItwRequestedClaimsList items={requiredClaims} />
         <VSpacer size={32} />
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={I18n.t("features.itWallet.issuance.credentialAuth.tos", {
             privacyUrl: ipzsPrivacyUrl
           })}

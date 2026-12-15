@@ -1,19 +1,19 @@
 import type {
-  IOColorSemantics,
-  IOComponentColor
+  IoColorSemantics,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 
 import {
-  type IOTokenColor,
-  IOColorPalette as p
+  type IoTokenColor,
+  IoColorPalette as p
 } from "../../core/tokens/colors/palette";
 
 /* The backdrop is black from the palette, faded by the tooltip per mode */
-export const tooltipColors = (s: IOColorSemantics) =>
+export const tooltipColors = (s: IoColorSemantics) =>
   ({
     background: s.surface.secondary,
     backdrop: p.greyscale.black
   }) satisfies {
-    backdrop: IOTokenColor;
-    background: IOComponentColor<"background">;
+    backdrop: IoTokenColor;
+    background: IoComponentColor<"background">;
   };

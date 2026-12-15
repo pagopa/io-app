@@ -1,8 +1,8 @@
 import { useIOColors } from "../../context";
-import { IOTypography } from "../../core";
-import { IOText, IOTextProps, TypographicStyleProps } from "./IOText";
+import { IoTypography } from "../../core";
+import { IoText, IoTextProps, TypographicStyleProps } from "./IoText";
 
-const { bodyMonospace: bodyMonospaceStyle } = IOTypography;
+const { bodyMonospace: bodyMonospaceStyle } = IoTypography;
 
 /** `BodyMonospace` typographic style */
 export const BodyMonospace = ({
@@ -11,11 +11,11 @@ export const BodyMonospace = ({
 }: TypographicStyleProps) => {
   const typographyColors = useIOColors().component.typography;
 
-  const BodyProps: IOTextProps = {
+  const BodyProps: IoTextProps = {
     ...props,
     ...bodyMonospaceStyle,
     color: customColor ?? typographyColors.bodyMonospace
   };
 
-  return <IOText {...BodyProps}>{props.children}</IOText>;
+  return <IoText {...BodyProps}>{props.children}</IoText>;
 };

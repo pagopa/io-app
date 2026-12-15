@@ -1,14 +1,14 @@
 import {
   Banner,
   ContentWrapper,
-  IOMarkdownLite,
+  IoMarkdownLite,
   VSpacer
 } from "@io-app/design-system";
 import I18n from "i18next";
 import { useMemo } from "react";
 
-import { IOScrollViewActions } from "../../../../components/ui/IOScrollView";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewActions } from "../../../../components/ui/IoScrollView";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch } from "../../../../store/hooks";
 import { SETTINGS_ROUTES } from "../../common/navigation/routes";
@@ -22,7 +22,7 @@ const RemoveAccountInfo = () => {
   const dispatch = useIODispatch();
   const { navigate } = useIONavigation();
 
-  const actions = useMemo<IOScrollViewActions>(
+  const actions = useMemo<IoScrollViewActions>(
     () => ({
       type: "SingleButton",
       primary: {
@@ -43,7 +43,7 @@ const RemoveAccountInfo = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={actions}
       description={I18n.t(
         "profile.main.privacy.removeAccount.info.description"
@@ -60,11 +60,11 @@ const RemoveAccountInfo = () => {
           pictogramName="attention"
         />
         <VSpacer size={24} />
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={I18n.t("profile.main.privacy.removeAccount.info.body")}
         />
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

@@ -9,11 +9,11 @@ import {
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { useScaleAnimation } from "../../hooks";
 import { WithTestID } from "../../utils/types";
-import { IOButton } from "../buttons";
-import { Icon, IOIcons } from "../icons";
+import { IoButton } from "../buttons";
+import { Icon, IoIcons } from "../icons";
 import { VStack } from "../layout";
 import { Body } from "../typography";
 
@@ -22,9 +22,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     alignContent: "center",
-    borderRadius: IODimensions.radius.banner,
+    borderRadius: IoDimensions.radius.banner,
     borderCurve: "continuous",
-    padding: IODimensions.padding.banner
+    padding: IoDimensions.padding.banner
   }
 });
 
@@ -49,7 +49,7 @@ type BaseBannerErrorStateProps = WithTestID<{
   accessibilityHint?: string;
   // A11y related props
   accessibilityLabel?: string;
-  icon?: IOIcons;
+  icon?: IoIcons;
   label: string;
   viewRef?: RefObject<View>;
 }>;
@@ -82,18 +82,18 @@ export const BannerErrorState = ({
       style={{
         flex: 1,
         alignItems: "center",
-        gap: IODimensions.gap.banner.action
+        gap: IoDimensions.gap.banner.action
       }}
     >
       <VStack
-        space={IODimensions.gap.banner.leading}
+        space={IoDimensions.gap.banner.leading}
         style={{ alignItems: "center" }}
       >
         {icon && (
           <Icon
             color={foregroundColor}
             name={icon}
-            size={IODimensions.size.icon.banner}
+            size={IoDimensions.size.icon.banner}
           />
         )}
         {label && (
@@ -110,7 +110,7 @@ export const BannerErrorState = ({
           importantForAccessibility="no-hide-descendants"
           pointerEvents="none"
         >
-          <IOButton
+          <IoButton
             color="primary"
             label={actionText}
             onPress={onPress}

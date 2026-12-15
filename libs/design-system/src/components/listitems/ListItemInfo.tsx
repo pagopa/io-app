@@ -8,7 +8,7 @@ import {
 import Animated from "react-native-reanimated";
 
 import { useIOColors, useSwitchAccessEnabled } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { useListItemAnimation } from "../../hooks";
 import {
   useIOFontDynamicScale,
@@ -17,13 +17,13 @@ import {
 import { WithTestID } from "../../utils/types";
 import { AvatarSearch } from "../avatar";
 import { Badge } from "../badge";
-import { IconButton, IOButton, IOButtonLinkSpecificProps } from "../buttons";
+import { IconButton, IoButton, IoButtonLinkSpecificProps } from "../buttons";
 import { LogoPaymentWithFallback } from "../common/LogoPaymentWithFallback";
-import { Icon, IOIcons, IOIconSizeScale } from "../icons";
+import { Icon, IoIcons, IoIconSizeScale } from "../icons";
 import { VSpacer } from "../layout";
-import { IOLogoPaymentType } from "../logos";
+import { IoLogoPaymentType } from "../logos";
 import { BodySmall, H6 } from "../typography";
-import { IOListItemStyles } from "./styles";
+import { IoListItemStyles } from "./styles";
 
 export type ListItemInfo = GraphicProps &
   InteractiveProps &
@@ -49,7 +49,7 @@ type BadgeProps = {
 };
 
 type ButtonLinkActionProps = {
-  componentProps: Omit<IOButtonLinkSpecificProps, "variant">;
+  componentProps: Omit<IoButtonLinkSpecificProps, "variant">;
   type: "buttonLink";
 };
 
@@ -59,8 +59,8 @@ type EndElementProps =
   | IconButtonActionProps;
 
 type GraphicProps =
-  | { icon?: IOIcons; paymentLogoIcon?: never }
-  | { icon?: never; paymentLogoIcon?: IOLogoPaymentType };
+  | { icon?: IoIcons; paymentLogoIcon?: never }
+  | { icon?: never; paymentLogoIcon?: IoLogoPaymentType };
 
 type IconButtonActionProps = {
   componentProps: ComponentProps<typeof IconButton>;
@@ -72,7 +72,7 @@ type InteractiveProps = Pick<
   "accessibilityActions" | "onAccessibilityAction" | "onLongPress"
 >;
 
-const PAYMENT_LOGO_SIZE: IOIconSizeScale = 24;
+const PAYMENT_LOGO_SIZE: IoIconSizeScale = 24;
 
 const getContainerAccessibilityProps = (
   hasInteractiveElements: boolean,
@@ -99,7 +99,7 @@ const EndElementComponent = ({ type, componentProps }: EndElementProps) => {
       return <Badge {...componentProps} />;
     case "buttonLink":
       return (
-        <IOButton
+        <IoButton
           variant="link"
           {...componentProps}
           accessibilityLabel={
@@ -161,7 +161,7 @@ const ListItemInfoContent = ({
           allowFontScaling
           color={listItemColors.foreground.icon}
           name={icon}
-          size={IODimensions.size.icon.listItem}
+          size={IoDimensions.size.icon.listItem}
         />
       )}
 
@@ -188,7 +188,7 @@ const ListItemInfoContent = ({
           {topElement?.type === "badge" && (
             <View style={{ alignSelf: "flex-start" }}>
               <Badge {...topElement.componentProps} />
-              <VSpacer size={IODimensions.gap.listItem.default.topElement} />
+              <VSpacer size={IoDimensions.gap.listItem.default.topElement} />
             </View>
           )}
 
@@ -368,14 +368,14 @@ export const ListItemInfo = ({
         testID={testID}
       >
         <Animated.View
-          style={[IOListItemStyles.listItem, backgroundAnimatedStyle]}
+          style={[IoListItemStyles.listItem, backgroundAnimatedStyle]}
         >
           <Animated.View
             style={[
-              IOListItemStyles.listItemInner,
+              IoListItemStyles.listItemInner,
               {
                 columnGap:
-                  IODimensions.gap.listItem.default.leading *
+                  IoDimensions.gap.listItem.default.leading *
                   dynamicFontScale *
                   spacingScaleMultiplier
               },
@@ -397,15 +397,15 @@ export const ListItemInfo = ({
         listItemAccessibilityLabel,
         accessibilityRole
       )}
-      style={IOListItemStyles.listItem}
+      style={IoListItemStyles.listItem}
       testID={testID}
     >
       <View
         style={[
-          IOListItemStyles.listItemInner,
+          IoListItemStyles.listItemInner,
           {
             columnGap:
-              IODimensions.gap.listItem.default.leading *
+              IoDimensions.gap.listItem.default.leading *
               dynamicFontScale *
               spacingScaleMultiplier
           }

@@ -1,10 +1,10 @@
 import {
   BodySmall,
   H6,
-  IOButton,
-  IOButtonBlockSpecificProps,
-  IODimensions,
-  IOPictograms,
+  IoButton,
+  IoButtonBlockSpecificProps,
+  IoDimensions,
+  IoPictograms,
   Pictogram,
   useIOColors,
   VSpacer
@@ -13,11 +13,11 @@ import { StyleSheet, View } from "react-native";
 
 type Props = {
   action: Pick<
-    IOButtonBlockSpecificProps,
+    IoButtonBlockSpecificProps,
     "accessibilityLabel" | "label" | "onPress"
   >;
   body: string;
-  pictogram: IOPictograms;
+  pictogram: IoPictograms;
   title: string;
 };
 
@@ -40,7 +40,7 @@ const CameraPermissionView = (props: Props) => {
         {props.body}
       </BodySmall>
       <VSpacer size={32} />
-      <IOButton
+      <IoButton
         color="contrast"
         fullWidth
         label={props.action.label}
@@ -53,7 +53,7 @@ const CameraPermissionView = (props: Props) => {
 
 const styles = StyleSheet.create({
   container: {
-    marginHorizontal: IODimensions.padding.screen.centred,
+    marginHorizontal: IoDimensions.padding.screen.centred,
     alignItems: "center"
   },
   text: {

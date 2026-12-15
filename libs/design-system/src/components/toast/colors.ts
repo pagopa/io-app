@@ -1,14 +1,14 @@
 import type {
-  IOColorMode,
-  IOColorSemantics,
-  IOComponentColor
+  IoColorMode,
+  IoColorSemantics,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 import type { ToastVariant } from "./types";
 
 import { withAlpha } from "../../core/tokens/colors/utils";
 
 /* Text and icon on the status tint; the border, the ink at 50%, hidden in dark */
-export const toastColors = (s: IOColorSemantics, mode: IOColorMode) => {
+export const toastColors = (s: IoColorSemantics, mode: IoColorMode) => {
   const borderOpacity = mode === "light" ? 0.5 : 0;
 
   const variant = (status: ToastVariant) => ({
@@ -25,9 +25,9 @@ export const toastColors = (s: IOColorSemantics, mode: IOColorMode) => {
   } satisfies Record<
     ToastVariant,
     {
-      background: IOComponentColor<"background">;
-      border: IOComponentColor<"foreground">;
-      foreground: IOComponentColor<"foreground">;
+      background: IoComponentColor<"background">;
+      border: IoComponentColor<"foreground">;
+      foreground: IoComponentColor<"foreground">;
     }
   >;
 };

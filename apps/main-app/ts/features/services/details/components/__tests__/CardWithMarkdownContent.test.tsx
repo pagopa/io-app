@@ -13,7 +13,7 @@ import { CardWithMarkdownContent } from "../CardWithMarkdownContent";
 let capturedOnError:
   | ((error: unknown, componentStack: string | undefined) => void)
   | undefined;
-jest.mock("../../../../../components/IOMarkdown", () => {
+jest.mock("../../../../../components/IoMarkdown", () => {
   const { Text, View } = require("react-native");
   return {
     __esModule: true,
@@ -50,7 +50,7 @@ describe("CardWithMarkdownContent", () => {
     jest.clearAllMocks();
   });
 
-  it("should call trackAppCaughtError when IOMarkdown triggers onError", () => {
+  it("should call trackAppCaughtError when IoMarkdown triggers onError", () => {
     renderComponent("Some markdown content");
 
     const testError = "Rendering failure";

@@ -1,8 +1,8 @@
 import {
   Body,
   Divider,
-  IOButton,
-  IOSpringValues,
+  IoButton,
+  IoSpringValues,
   ListItemHeader,
   ListItemSwitch,
   useIOColors,
@@ -22,7 +22,7 @@ import { DesignSystemScreen } from "../components/DesignSystemScreen";
 import DESIGN_SYSTEM_ROUTES from "../navigation/routes";
 
 /** Spring config for the transition applied to the secondary switches */
-const SPRING_CONFIG = IOSpringValues.accordion;
+const SPRING_CONFIG = IoSpringValues.accordion;
 /** Delay (ms) added per switch position, so each one trails the previous. */
 const STAGGER_DELAY = 75;
 /** Vertical offset (in points) applied to the secondary switches */
@@ -199,14 +199,14 @@ export const DSServicePreferences = () => {
 
         <Animated.View layout={layoutTransition}>
           <VStack space={8}>
-            <IOButton
+            <IoButton
               label={
                 isMainDisabled ? "Enable main switch" : "Disable main switch"
               }
               onPress={toggleMainDisabled}
               variant="solid"
             />
-            <IOButton
+            <IoButton
               label={isPremium ? "Disable premium" : "Enable premium"}
               onPress={togglePremium}
               variant="outline"

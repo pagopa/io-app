@@ -2,8 +2,8 @@ import { ServiceId } from "@io-app/api-types/generated/definitions/services/Serv
 import { ServiceMinified } from "@io-app/api-types/generated/definitions/services/ServiceMinified";
 import {
   Divider,
-  IODimensions,
-  IOToast,
+  IoDimensions,
+  IoToast,
   ListItemNav,
   VSpacer
 } from "@io-app/design-system";
@@ -81,7 +81,7 @@ export const InstitutionServicesScreen = ({
 
   useEffect(() => {
     if (!!data && isError) {
-      IOToast.error(I18n.t("global.genericError"));
+      IoToast.error(I18n.t("global.genericError"));
     }
   }, [data, isError]);
 
@@ -204,7 +204,7 @@ export const InstitutionServicesScreen = ({
       contentContainerStyle={{
         flexGrow: 1,
         paddingBottom: insets.bottom,
-        paddingHorizontal: IODimensions.padding.screen.default
+        paddingHorizontal: IoDimensions.padding.screen.default
       }}
       data={data?.services}
       ItemSeparatorComponent={Divider}
@@ -213,7 +213,7 @@ export const InstitutionServicesScreen = ({
       ListHeaderComponent={ListHeaderComponent}
       ListHeaderComponentStyle={{
         marginBottom: 16,
-        marginHorizontal: -IODimensions.padding.screen.default
+        marginHorizontal: -IoDimensions.padding.screen.default
       }}
       onEndReached={handleEndReached}
       onEndReachedThreshold={0.1}

@@ -1,4 +1,4 @@
-import { IOColors, useIOThemeContext } from "@io-app/design-system";
+import { IoColors, useIOThemeContext } from "@io-app/design-system";
 import Color from "color";
 import { useMemo } from "react";
 import { ColorSchemeName, ImageRequireSource } from "react-native";
@@ -363,7 +363,7 @@ const generateCredentialCardConfig = (
 ): CredentialCardConfig => {
   const isLight = colorScheme !== "dark";
   const mode = isLight ? "light" : "dark";
-  const { gradientEnd } = itwColors(IOColors[mode], mode).credentialCard;
+  const { gradientEnd } = itwColors(IoColors[mode], mode).credentialCard;
 
   const color =
     credentialColor || generateBaseColorFromCredentialType(credentialType);

@@ -7,14 +7,14 @@ import { useIOColors } from "../../context";
 import { WithTestID } from "../../utils/types";
 
 /** Size scale */
-export type IOLoadingSpinnerSizeScale = 24 | 48;
+export type IoLoadingSpinnerSizeScale = 24 | 48;
 
 export type LoadingSpinner = WithTestID<{
   accessibilityHint?: string;
   accessibilityLabel?: string;
   color?: ColorValue;
   durationMs?: number;
-  size?: IOLoadingSpinnerSizeScale;
+  size?: IoLoadingSpinnerSizeScale;
 }>;
 
 const spinKeyframes = {
@@ -22,7 +22,7 @@ const spinKeyframes = {
   to: { transform: [{ rotateZ: "360deg" }] }
 };
 
-const strokeMap: Record<IOLoadingSpinnerSizeScale, number> = {
+const strokeMap: Record<IoLoadingSpinnerSizeScale, number> = {
   24: 3,
   48: 5
 };

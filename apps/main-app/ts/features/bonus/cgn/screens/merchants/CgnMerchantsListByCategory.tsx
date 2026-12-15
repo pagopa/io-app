@@ -6,7 +6,7 @@ import {
   H3,
   HSpacer,
   Icon,
-  IODimensions
+  IoDimensions
 } from "@io-app/design-system";
 import { Route, useNavigation, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
@@ -225,7 +225,7 @@ const CgnMerchantsListByCategory = () => {
         <Animated.FlatList
           contentContainerStyle={{
             flexGrow: 1,
-            paddingBottom: IODimensions.padding.screen.default
+            paddingBottom: IoDimensions.padding.screen.default
           }}
           data={merchantsAll}
           ItemSeparatorComponent={() => <Divider />}
