@@ -1,4 +1,6 @@
-const spidErrorCodeMap = new Map<string, string>([
+import { LoginFailureOf } from "../../../common/utils/loginFailure";
+
+const idpErrorCodeMap = new Map<string, string>([
   ["1", "Autenticazione corretta"],
   ["2", "Indisponibilità sistema"],
   ["3", "Errore di sistema"],
@@ -61,5 +63,20 @@ const spidErrorCodeMap = new Map<string, string>([
   ["1002", "Utente con identità bloccata da ioapp.it"]
 ]);
 
-export const getSpidErrorCodeDescription = (errorCode: string) =>
-  spidErrorCodeMap.get(errorCode) ?? "N/A";
+export const getIdpErrorCodeDescription = (errorCode: string) =>
+  idpErrorCodeMap.get(errorCode) ?? "N/A";
+
+/**
+ * The text appended to the assistance (Zendesk) log when a SPID login ends on a
+ * Session Manager page without a token. Do not change it.
+ */
+export const getIdpErrorAssistanceLog = ({
+  details: { errorCode, errorMessage }
+}: LoginFailureOf<"loginErrorPage">): string =>
+  errorCode
+    ? `login failed with code (${errorCode}) : ${getIdpErrorCodeDescription(
+        errorCode
+      )}`
+    : errorMessage
+      ? `login failed with message ${errorMessage}`
+      : "login failed with no error code or message available";
