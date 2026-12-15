@@ -21,12 +21,15 @@ const digestOf = (body: string, algorithm: "sha256" | "sha512") =>
     .update(body)
     .digest("base64")}:`;
 
-const signedHeaders = async (contentDigest: string) => {
+const signedHeaders = async (
+  contentDigest: string,
+  params = ["created", "keyid", "alg"]
+) => {
   const signed = await httpbis.signMessage(
     {
       name: "sig1",
       fields: ["content-digest", "x-pagopa-lollipop-original-method"],
-      params: ["created", "keyid", "alg"],
+      params,
       key: {
         id: "key-id",
         alg: "ecdsa-p256-sha256",
@@ -91,10 +94,30 @@ describe("verifySignatureHeader content-digest", () => {
     });
   });
 
-  it("should not check the digest when no body is provided", async () => {
+  it("should fail when no body is provided", async () => {
     const headers = await signedHeaders(digestOf("anything", "sha256"));
     await expect(verify(headers, undefined)).resolves.toEqual({
-      verified: true
+      verified: false,
+      error: "ContentDigestMismatch"
+    });
+  });
+
+  it("should reject digest algorithms that match inherited object properties", async () => {
+    const headers = await signedHeaders("constructor=:AAAA:");
+    await expect(verify(headers, BODY)).resolves.toEqual({
+      verified: false,
+      error: "Content-Digest algorithm not supported"
+    });
+  });
+
+  it("should fail when the signature has no alg parameter", async () => {
+    const headers = await signedHeaders(
+      digestOf(JSON.stringify(BODY), "sha256"),
+      ["created", "keyid"]
+    );
+    await expect(verify(headers, BODY)).resolves.toEqual({
+      verified: false,
+      error: "Missing required signature parameters"
     });
   });
 });

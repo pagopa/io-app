@@ -170,7 +170,7 @@ export type VerifySignatureHeaderOptions = {
   body?: unknown;
   httpHeaders: Record<string, Array<string> | string | undefined>;
   method: string;
-  // label of the signature to verify (e.g. "sig1"), "sig1" when omitted
+  // when omitted, every signature in the message must verify
   signatureKey?: string;
   url: string;
   verifier: { verify: Verifier };
@@ -218,24 +218,28 @@ const digestAlgorithms: Record<string, string> = {
 
 const isContentDigestSigned = (
   headers: Record<string, Array<string> | string>,
-  label: string
+  label?: string
 ) => {
   const signatureInputName = findHeaderName(headers, "signature-input");
-  const signatureInput =
-    signatureInputName === undefined
-      ? undefined
-      : parseDictionary(joinHeaderValue(headers[signatureInputName])).get(
-          label
-        );
-  const components = signatureInput?.[0];
-  return (
-    Array.isArray(components) &&
-    components.some(
-      component =>
-        Array.isArray(component) &&
-        String(component[0]).toLowerCase() === "content-digest"
-    )
-  );
+  if (signatureInputName === undefined) {
+    return false;
+  }
+  return [
+    ...parseDictionary(joinHeaderValue(headers[signatureInputName]))
+  ].some(([signatureLabel, signatureInput]) => {
+    if (label !== undefined && signatureLabel !== label) {
+      return false;
+    }
+    const components = signatureInput[0];
+    return (
+      Array.isArray(components) &&
+      components.some(
+        component =>
+          Array.isArray(component) &&
+          String(component[0]).toLowerCase() === "content-digest"
+      )
+    );
+  });
 };
 
 // The body is serialized with JSON.stringify when it is not a string, since the
@@ -248,10 +252,13 @@ const verifyContentDigest = (
   if (digestName === undefined) {
     return "Content-Digest header missing";
   }
+  if (body === undefined || body === null) {
+    return "ContentDigestMismatch";
+  }
   const serializedBody = typeof body === "string" ? body : JSON.stringify(body);
   const supportedDigests = [
     ...parseDictionary(joinHeaderValue(headers[digestName])).entries()
-  ].filter(([algorithm]) => algorithm in digestAlgorithms);
+  ].filter(([algorithm]) => Object.hasOwn(digestAlgorithms, algorithm));
   if (supportedDigests.length === 0) {
     return "Content-Digest algorithm not supported";
   }
@@ -274,18 +281,19 @@ export const verifySignatureHeader = async ({
   method,
   httpHeaders,
   body,
-  signatureKey = "sig1"
+  signatureKey
 }: VerifySignatureHeaderOptions): Promise<SignatureVerificationResult> => {
   try {
-    const headers = keepSignature(
-      Object.fromEntries(
-        Object.entries(httpHeaders).filter(
-          (entry): entry is [string, Array<string> | string] =>
-            entry[1] !== undefined
-        )
-      ),
-      signatureKey
+    const allHeaders = Object.fromEntries(
+      Object.entries(httpHeaders).filter(
+        (entry): entry is [string, Array<string> | string] =>
+          entry[1] !== undefined
+      )
     );
+    const headers =
+      signatureKey === undefined
+        ? allHeaders
+        : keepSignature(allHeaders, signatureKey);
     if (headers === undefined) {
       return {
         verified: false,
@@ -296,14 +304,16 @@ export const verifySignatureHeader = async ({
       {
         keyLookup: async () => ({ verify: verifier.verify }),
         // expiration is not enforced by the dev server
-        tolerance: Number.POSITIVE_INFINITY
+        tolerance: Number.POSITIVE_INFINITY,
+        requiredParams: ["alg"],
+        all: signatureKey === undefined
       },
       { method, url, headers }
     );
     if (verified !== true) {
       return { verified: false };
     }
-    if (body !== undefined && isContentDigestSigned(headers, signatureKey)) {
+    if (isContentDigestSigned(headers, signatureKey)) {
       const error = verifyContentDigest(headers, body);
       if (error !== undefined) {
         return { verified: false, error };

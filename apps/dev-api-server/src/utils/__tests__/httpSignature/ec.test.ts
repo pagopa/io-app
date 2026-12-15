@@ -188,8 +188,7 @@ const MOCK_VERIFY_SIGNATURE_HEADER_OPTIONS: VerifySignatureHeaderOptions = {
     [SIGNATURE_HEADER_NAME]: CHALLENGE,
     signature: SIGNATURE,
     "signature-input": SIGNATURE_INPUT
-  },
-  signatureKey: ""
+  }
 };
 describe("Test http-signature request", () => {
   ["sig1", "sig2", "sig3", undefined, "sig8"].forEach(sigLabel => {
@@ -213,6 +212,17 @@ describe("Test http-signature request", () => {
         "x-pagopa-lollipop-original-method": "POST"
       },
       signatureKey: "sig1"
+    });
+    expect(verified).toBe(false);
+  });
+
+  it("should fail when any signature is invalid and no label is selected", async () => {
+    const { verified } = await verifySignatureHeader({
+      ...MOCK_VERIFY_SIGNATURE_HEADER_OPTIONS,
+      httpHeaders: {
+        ...MOCK_VERIFY_SIGNATURE_HEADER_OPTIONS.httpHeaders,
+        [TOS_HEADER_NAME]: "tampered"
+      }
     });
     expect(verified).toBe(false);
   });

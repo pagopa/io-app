@@ -191,8 +191,7 @@ const MOCK_VERIFY_SIGNATURE_HEADER_OPTIONS: VerifySignatureHeaderOptions = {
     [SIGNATURE_HEADER_NAME]: CHALLENGE,
     signature: SIGNATURE,
     "signature-input": SIGNATURE_INPUT
-  },
-  signatureKey: ""
+  }
 };
 describe("Test http-signature request", () => {
   ["sig1", "sig2", "sig3", undefined, "sig8"].forEach(sigLabel => {
