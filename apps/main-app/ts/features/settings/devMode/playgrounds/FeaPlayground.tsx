@@ -1,6 +1,6 @@
 import {
   ContentWrapper,
-  IOButton,
+  IoButton,
   ListItemHeader,
   ListItemSwitch,
   useIOColors,
@@ -20,10 +20,10 @@ import {
   View
 } from "react-native";
 
-import type { FeaPackage } from "../fea/feaPackage";
+import type { FeaPackage } from "../../../fea/feaPackage";
 
-import { useHeaderSecondLevel } from "../../../hooks/useHeaderSecondLevel";
-import { useFeaSigning } from "../fea/useFeaSigning";
+import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
+import { useFeaSigning } from "../../../fea/useFeaSigning";
 
 const BODY_PREVIEW_MAX_CHARS = 1000;
 
@@ -33,6 +33,8 @@ type FeaResult = {
 };
 
 type SelectedFile = { uri: string };
+
+class FileNotReadableError extends Error {}
 
 const styles = StyleSheet.create({
   textInput: {
@@ -114,7 +116,7 @@ export const FeaPlayground = () => {
         const body = await new File(file.uri).bytes();
         return { body, isTextBody: false };
       } catch {
-        throw new Error("The selected file is not readable");
+        throw new FileNotReadableError();
       }
     }
     return {
@@ -142,10 +144,10 @@ export const FeaPlayground = () => {
           return;
       }
     } catch (e) {
-      // Only our own validation messages are shown: crypto errors may carry details
+      // Crypto errors may carry details: only our own validation error is distinguished
       setError(
-        e instanceof Error && e.message.startsWith("The ")
-          ? e.message
+        e instanceof FileNotReadableError
+          ? "The selected file is not readable"
           : "Signature failed: key not available or signing error"
       );
     } finally {
@@ -166,6 +168,14 @@ export const FeaPlayground = () => {
     }
   }, [result]);
 
+  const onClear = useCallback(() => {
+    setText("");
+    setFile(undefined);
+    setResult(undefined);
+    setError(undefined);
+    setIsRaw(false);
+  }, []);
+
   const bodyPreview = result
     ? truncate(serializeBody(result), result.package.body.length)
     : "";
@@ -175,7 +185,7 @@ export const FeaPlayground = () => {
     <ScrollView>
       <ContentWrapper>
         <TextInput
-          accessibilityLabel="Content to sign"
+          accessibilityLabel={"Content to sign"}
           editable={file === undefined}
           multiline
           onChangeText={value => {
@@ -183,12 +193,12 @@ export const FeaPlayground = () => {
             setResult(undefined);
             setError(undefined);
           }}
-          placeholder="Paste text, JSON or encrypted data"
+          placeholder={"Paste text, JSON or encrypted data"}
           style={[styles.textInput, { borderColor: colors.stroke.default }]}
           value={text}
         />
         <VSpacer size={8} />
-        <IOButton
+        <IoButton
           label={file ? "File selected" : "Select file"}
           onPress={() => void pickFile()}
           variant="outline"
@@ -196,8 +206,8 @@ export const FeaPlayground = () => {
         {file && (
           <>
             <VSpacer size={8} />
-            <IOButton
-              label="Remove file"
+            <IoButton
+              label={"Remove file"}
               onPress={() => {
                 setFile(undefined);
                 setResult(undefined);
@@ -208,12 +218,19 @@ export const FeaPlayground = () => {
           </>
         )}
         <VSpacer size={16} />
-        <IOButton
+        <IoButton
           disabled={!hasInput || isLoading}
-          label="Continua"
+          label={"Continue"}
           loading={isLoading}
           onPress={() => void onContinue()}
           variant="solid"
+        />
+        <VSpacer size={8} />
+        <IoButton
+          disabled={(!hasInput && !result && !error) || isLoading}
+          label={"Clear"}
+          onPress={onClear}
+          variant="outline"
         />
         {error && (
           <>
@@ -223,29 +240,28 @@ export const FeaPlayground = () => {
         )}
         {result && (
           <View>
-            <ListItemHeader label="Headers" />
+            <ListItemHeader label={"Headers"} />
             <Text selectable style={styles.mono}>
               {serializeHeaders(result.package.headers)}
             </Text>
-
-            <ListItemHeader label="Body" />
+            <ListItemHeader label={"Body"} />
+            <Text selectable style={styles.mono}>
+              {isRaw ? bytesPreview : bodyPreview}
+            </Text>
             <ListItemSwitch
               label={isRaw ? "Raw (Uint8Array)" : "Human readable"}
               onSwitchValueChange={setIsRaw}
               value={isRaw}
             />
-            <Text selectable style={styles.mono}>
-              {isRaw ? bytesPreview : bodyPreview}
-            </Text>
             <VSpacer size={16} />
-            <IOButton
-              label="Copy"
+            <IoButton
+              label={"Copy"}
               onPress={() => void onCopy()}
               variant="outline"
             />
             <VSpacer size={8} />
-            <IOButton
-              label="Share"
+            <IoButton
+              label={"Share"}
               onPress={() => void onShare()}
               variant="outline"
             />

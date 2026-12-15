@@ -2,13 +2,13 @@ import { sign } from "@io-app/expo-crypto";
 import { useCallback } from "react";
 import { v4 as uuid } from "uuid";
 
-import { useIODispatch, useIOSelector } from "../../../store/hooks";
-import { identificationRequest } from "../../identification/store/actions";
+import { useIODispatch, useIOSelector } from "../../store/hooks";
+import { identificationRequest } from "../identification/store/actions";
 import {
   lollipopKeyTagSelector,
   lollipopPublicKeySelector
-} from "../store/reducers/lollipop";
-import { toThumbprint } from "../utils/crypto";
+} from "../lollipop/store/reducers/lollipop";
+import { toThumbprint } from "../lollipop/utils/crypto";
 import { buildFeaPackage, FeaPackage } from "./feaPackage";
 
 export type FeaSigningOutcome =

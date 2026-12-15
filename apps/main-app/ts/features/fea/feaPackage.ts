@@ -2,19 +2,19 @@ import { PublicKey } from "@io-app/expo-crypto";
 import sha from "sha.js";
 import URLParse from "url-parse";
 
-import { getSignAlgorithm, toSignatureComponents } from "..";
-import { constants } from "../httpSignature/constants";
+import { getSignAlgorithm, toSignatureComponents } from "../lollipop";
+import { constants } from "../lollipop/httpSignature/constants";
 import {
   generateSignatureBase,
   toSignatureHeaderValue
-} from "../httpSignature/signature";
-import { SignatureConfig } from "../httpSignature/types/SignatureConfig";
-import { Signer } from "../httpSignature/types/Signer";
+} from "../lollipop/httpSignature/signature";
+import { SignatureConfig } from "../lollipop/httpSignature/types/SignatureConfig";
+import { Signer } from "../lollipop/httpSignature/types/Signer";
 
-export const FEA_HTTP_METHOD = "POST";
+const FEA_HTTP_METHOD = "POST";
 // Placeholder: the FEA backend endpoint is not available yet
 export const FEA_ORIGINAL_URL = "https://api.io.pagopa.it/api/v1/fea/sign";
-export const FEA_DEFAULT_CONTENT_TYPE = "application/octet-stream";
+const FEA_DEFAULT_CONTENT_TYPE = "application/octet-stream";
 
 export type FeaPackage = {
   /** Original body, untouched, as bytes */

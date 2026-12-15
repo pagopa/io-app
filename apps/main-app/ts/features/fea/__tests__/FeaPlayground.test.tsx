@@ -3,17 +3,17 @@ import { fireEvent, waitFor } from "@testing-library/react-native";
 import { getDocumentAsync } from "expo-document-picker";
 import { createStore } from "redux";
 
-import { applicationChangeState } from "../../../../store/actions/application";
-import { useIODispatch, useIOSelector } from "../../../../store/hooks";
-import { appReducer } from "../../../../store/reducers";
-import { renderScreenWithNavigationStoreContext } from "../../../../utils/testWrapper";
-import { identificationRequest } from "../../../identification/store/actions";
+import { applicationChangeState } from "../../../store/actions/application";
+import { useIODispatch, useIOSelector } from "../../../store/hooks";
+import { appReducer } from "../../../store/reducers";
+import { renderScreenWithNavigationStoreContext } from "../../../utils/testWrapper";
+import { identificationRequest } from "../../identification/store/actions";
 import {
   lollipopKeyTagSelector,
   lollipopPublicKeySelector
-} from "../../store/reducers/lollipop";
-import { toThumbprint } from "../../utils/crypto";
-import { FeaPlayground } from "../FeaPlayground";
+} from "../../lollipop/store/reducers/lollipop";
+import { toThumbprint } from "../../lollipop/utils/crypto";
+import { FeaPlayground } from "../../settings/devMode/playgrounds/FeaPlayground";
 
 jest.mock("@io-app/expo-crypto", () => ({
   sign: jest.fn()
@@ -27,15 +27,15 @@ jest.mock("expo-file-system", () => ({
     bytes: jest.fn().mockResolvedValue(Uint8Array.from([0, 255, 128]))
   }))
 }));
-jest.mock("../../../../hooks/useHeaderSecondLevel", () => ({
+jest.mock("../../../hooks/useHeaderSecondLevel", () => ({
   useHeaderSecondLevel: jest.fn()
 }));
-jest.mock("../../../../store/hooks", () => ({
-  ...jest.requireActual("../../../../store/hooks"),
+jest.mock("../../../store/hooks", () => ({
+  ...jest.requireActual("../../../store/hooks"),
   useIODispatch: jest.fn(),
   useIOSelector: jest.fn()
 }));
-jest.mock("../../utils/crypto", () => ({
+jest.mock("../../lollipop/utils/crypto", () => ({
   toThumbprint: jest.fn()
 }));
 
@@ -89,7 +89,7 @@ describe("FeaPlayground", () => {
     await waitFor(() =>
       expect(screen.getByLabelText("Remove file")).toBeTruthy()
     );
-    fireEvent.press(screen.getByLabelText("Continua"));
+    fireEvent.press(screen.getByLabelText("Continue"));
 
     await waitFor(() => expect(screen.getByText("Headers")).toBeTruthy());
 
