@@ -1,4 +1,4 @@
-import { ComponentProps, memo, useState } from "react";
+import { ComponentProps, memo, useMemo, useState } from "react";
 import { Image, ImageSourcePropType, StyleSheet, View } from "react-native";
 import { SvgCssUri } from "react-native-svg/css";
 
@@ -9,7 +9,9 @@ import { addCacheTimestampToUri } from "../../utils/image";
 import avatarSearchPlaceholder from "./placeholder/avatar-placeholder.png";
 
 type Avatar = {
+  imageResizeMode?: "contain" | "cover";
   logoUri?: ImageSourcePropType;
+  preserveLogoUri?: boolean;
   size: "medium" | "small";
 };
 
@@ -27,6 +29,9 @@ const styles = StyleSheet.create({
     resizeMode: "contain",
     height: "100%",
     width: "100%"
+  },
+  avatarImageCover: {
+    resizeMode: "cover"
   }
 });
 
@@ -37,18 +42,32 @@ const styles = StyleSheet.create({
  * - `logoUri`: the uri of the image to display. If not provided, a placeholder
  *   icon will be displayed. It can be a single uri or an array of uris, in
  *   which case the first one that is available will be used.
+ * - `imageResizeMode`: controls how the logo fills its frame. Defaults to
+ *   "contain"; "cover" fills the frame and may crop the image.
+ * - `preserveLogoUri`: skips the daily Android cache timestamp for logos whose
+ *   URL must be requested unchanged.
  * - `shape`: the shape of the avatar, can be "circle" or "square"
  * - `size`: the size of the avatar, can be "small" or "medium"
  *
  * @param AvatarProps
  * @returns
  */
-export const Avatar = ({ logoUri, size }: Avatar) => {
+export const Avatar = ({
+  imageResizeMode = "contain",
+  logoUri,
+  preserveLogoUri = false,
+  size
+}: Avatar) => {
   const avatarColors = useIOColors().component.avatar;
   const [imageIndex, setImageIndex] = useState(0);
 
-  const [imageSource, setImageSource] = useState(
-    logoUri === undefined ? undefined : addCacheTimestampToUri(logoUri)
+  const [source, setSource] = useState(logoUri);
+  const imageSource = useMemo(
+    () =>
+      source === undefined || preserveLogoUri
+        ? source
+        : addCacheTimestampToUri(source),
+    [source, preserveLogoUri]
   );
   const logoKey = JSON.stringify(logoUri);
   const [prevLogoKey, setPrevLogoKey] = useState(logoKey);
@@ -58,18 +77,16 @@ export const Avatar = ({ logoUri, size }: Avatar) => {
   if (logoKey !== prevLogoKey) {
     setPrevLogoKey(logoKey);
     setImageIndex(0);
-    setImageSource(
-      logoUri === undefined ? undefined : addCacheTimestampToUri(logoUri)
-    );
+    setSource(logoUri);
   }
 
   const onError = () => {
     if (Array.isArray(logoUri) && imageIndex + 1 < logoUri.length) {
       setImageIndex(imageIndex + 1);
-      setImageSource(addCacheTimestampToUri(logoUri[imageIndex + 1]));
+      setSource(logoUri[imageIndex + 1]);
       return;
     }
-    setImageSource(undefined);
+    setSource(undefined);
   };
 
   const avatarSize = IODimensions.size.avatar[size];
@@ -113,7 +130,11 @@ export const Avatar = ({ logoUri, size }: Avatar) => {
             accessibilityIgnoresInvertColors
             onError={onError}
             source={imageSource}
-            style={styles.avatarImage}
+            style={
+              imageResizeMode === "cover"
+                ? [styles.avatarImage, styles.avatarImageCover]
+                : styles.avatarImage
+            }
             testID="avatar_image"
           />
         </View>

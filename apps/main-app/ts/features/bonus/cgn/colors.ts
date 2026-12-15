@@ -81,6 +81,16 @@ export const cgnColors = (s: IOColorTheme, mode: IOColorMode) => {
         text: IOColorPalette.hanPurple[500]
       }
     },
+    featuredOpportunity: {
+      background: s.surface.secondary,
+      border: s.stroke.default,
+      title: s.text.heading.secondary,
+      subtitle: s.text.content.tertiary,
+      // Darker than surface.skeleton in light mode to contrast with the card.
+      skeleton: isDark
+        ? IOColorPalette.greyscale[850]
+        : IOColorPalette.greyscale[200]
+    },
     category: {
       iconBackground: withAlpha(IOColorPalette.greyscale.white, 0.2),
       /** Text and icons over a category color, by the category's `textColor` */

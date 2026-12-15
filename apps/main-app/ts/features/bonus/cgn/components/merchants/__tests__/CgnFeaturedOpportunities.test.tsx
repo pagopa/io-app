@@ -1,6 +1,8 @@
+import { IODimensions } from "@io-app/design-system";
 import { NonEmptyString } from "@pagopa/ts-commons/lib/strings";
 import { fireEvent, render } from "@testing-library/react-native";
 import I18n from "i18next";
+import { FlatList, Platform, StyleSheet } from "react-native";
 
 import { ResolvedCgnFeaturedOpportunity } from "../../../store/actions/merchants";
 import { CgnFeaturedOpportunities } from "../CgnFeaturedOpportunities";
@@ -93,6 +95,21 @@ describe("CgnFeaturedOpportunities", () => {
     }
   );
 
+  it("does not add trailing scroll space after a single opportunity", () => {
+    const { UNSAFE_getByType } = render(
+      <CgnFeaturedOpportunities
+        hasConfiguredOpportunities
+        isLoading={false}
+        onSelect={jest.fn()}
+        opportunities={[makeOpportunity(1)]}
+      />
+    );
+
+    expect(
+      UNSAFE_getByType(FlatList).props.ListFooterComponent
+    ).toBeUndefined();
+  });
+
   it("renders at most 3 opportunities", () => {
     const opportunities = [1, 2, 3, 4, 5].map(makeOpportunity);
 
@@ -110,6 +127,73 @@ describe("CgnFeaturedOpportunities", () => {
     expect(getByText("Partner 3")).toBeTruthy();
     expect(queryByText("Partner 4")).toBeNull();
     expect(queryByText("Partner 5")).toBeNull();
+  });
+
+  it("keeps the screen gutter after the last opportunity when scrolling to the end", () => {
+    const { getByTestId } = render(
+      <CgnFeaturedOpportunities
+        hasConfiguredOpportunities
+        isLoading={false}
+        onSelect={jest.fn()}
+        opportunities={[makeOpportunity(1), makeOpportunity(2)]}
+      />
+    );
+
+    const list = getByTestId("CgnFeaturedOpportunities");
+    expect(StyleSheet.flatten(list.props.contentContainerStyle)).toMatchObject({
+      paddingHorizontal: IODimensions.padding.screen.default
+    });
+  });
+
+  it("requests the original merchant logo URL including its query on Android", () => {
+    jest.replaceProperty(Platform, "OS", "android");
+    const opportunity = makeOpportunity(1);
+    const uri = "https://example.com/logo?id=42&v=1" as NonEmptyString;
+    const { getByTestId } = render(
+      <CgnFeaturedOpportunities
+        hasConfiguredOpportunities
+        isLoading={false}
+        onSelect={jest.fn()}
+        opportunities={[
+          {
+            ...opportunity,
+            merchant: { ...opportunity.merchant, imageUrl: uri }
+          }
+        ]}
+      />
+    );
+
+    expect(getByTestId("avatar_image").props.source).toEqual({ uri });
+  });
+
+  it("stretches cards with and without a logo to fill the carousel row", () => {
+    const first = makeOpportunity(1);
+    const second = makeOpportunity(2);
+    const withLogo = {
+      ...second,
+      merchant: {
+        ...second.merchant,
+        imageUrl: "https://example.com/logo.png" as NonEmptyString
+      }
+    };
+    const { getByTestId, getByText } = render(
+      <CgnFeaturedOpportunities
+        hasConfiguredOpportunities
+        isLoading={false}
+        onSelect={jest.fn()}
+        opportunities={[first, withLogo]}
+      />
+    );
+
+    for (const { merchant, discount } of [first, withLogo]) {
+      expect(
+        getByTestId(`cgn-opportunity-${merchant.id}-${discount.id}`)
+      ).toHaveStyle({
+        flexGrow: 1
+      });
+      expect(getByText(merchant.name).props.numberOfLines).toBe(1);
+    }
+    expect(getByTestId("avatar_image")).toHaveStyle({ resizeMode: "cover" });
   });
 
   it.each([
@@ -139,7 +223,11 @@ describe("CgnFeaturedOpportunities", () => {
       />
     );
 
-    expect(getByText(expected).props.numberOfLines).toBe(1);
+    const descriptionText = getByText(expected);
+    expect(descriptionText.props.numberOfLines).toBe(1);
+    expect(StyleSheet.flatten(descriptionText.props.style)).toMatchObject({
+      fontSize: 12
+    });
     fireEvent.press(getByRole("button", { name: `Partner 1. ${expected}` }));
     expect(onSelect).toHaveBeenCalledWith(resolvedOpportunity);
   });

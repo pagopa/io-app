@@ -12,8 +12,8 @@ import {
 import I18n from "i18next";
 import { StyleSheet, View } from "react-native";
 
+import { CardPressableBase } from "../../../../components/CardPressableBase";
 import { WithTestID } from "../../../../types/WithTestID";
-import { CardPressableBase } from "../../common/components/CardPressableBase";
 import { useServiceCardStyle } from "../hooks/useServiceCardStyle";
 import { logoForService } from "../utils";
 
@@ -49,6 +49,9 @@ const styles = StyleSheet.create({
   cardTitle: {
     width: "100%",
     marginTop: cardSafeInnerSpace
+  },
+  skeletonSubtitle: {
+    marginTop: 10
   }
 });
 
@@ -122,7 +125,7 @@ const FeaturedServiceCardSkeleton = ({ testID }: TestID) => {
   return (
     <View
       style={[styles.cardContainer, defaultThemeStyle.card]}
-      testID={`${testID}-skeleton`}
+      testID={testID && `${testID}-skeleton`}
     >
       <View style={styles.cardHeader}>
         <IOSkeleton
@@ -140,7 +143,7 @@ const FeaturedServiceCardSkeleton = ({ testID }: TestID) => {
           shape="rectangle"
           width={"100%"}
         />
-        <View style={{ marginTop: 10 }}>
+        <View style={styles.skeletonSubtitle}>
           <IOSkeleton
             color={skeletonColor}
             height={16}
@@ -149,7 +152,7 @@ const FeaturedServiceCardSkeleton = ({ testID }: TestID) => {
             width={"70%"}
           />
         </View>
-        <View style={{ marginTop: 10 }}>
+        <View style={styles.skeletonSubtitle}>
           <IOSkeleton
             color={skeletonColor}
             height={8}
