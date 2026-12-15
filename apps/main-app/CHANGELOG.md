@@ -1,3 +1,71 @@
+## 3.46.0-canary.8246 (2026-12-15)
+
+### Features
+
+- **IT-Wallet:** [[SIW-5608](https://pagopa.atlassian.net/browse/SIW-5608)] Update CieID loading screen copy and cancel button ([#9004](https://github.com/pagopa/io-app/pull/9004))
+- **IT-Wallet:** [[SIW-5607](https://pagopa.atlassian.net/browse/SIW-5607)] Track credential selection in credentials catalogue ([#8977](https://github.com/pagopa/io-app/pull/8977))
+- **IT-Wallet:** [[SIW-5595](https://pagopa.atlassian.net/browse/SIW-5595)] Keep banner to add documents ([#8965](https://github.com/pagopa/io-app/pull/8965))
+- **IT-Wallet:** [[SIW-5594](https://pagopa.atlassian.net/browse/SIW-5594)] Restore added documents in credentials catalogue ([#8975](https://github.com/pagopa/io-app/pull/8975))
+- **IT-Wallet:** [[SIW-5606](https://pagopa.atlassian.net/browse/SIW-5606)] Add PID reissuing flow credentials tracking ([#8987](https://github.com/pagopa/io-app/pull/8987))
+- **IT-Wallet:** [[SIW-5600](https://pagopa.atlassian.net/browse/SIW-5600)] Add FAQ link to invalid status failure ([#8979](https://github.com/pagopa/io-app/pull/8979))
+- **IT-Wallet:** [[SIW-5187](https://pagopa.atlassian.net/browse/SIW-5187)] Consent management screen disalignment ([#8925](https://github.com/pagopa/io-app/pull/8925))
+- **IT-Wallet:** [[SIW-5588](https://pagopa.atlassian.net/browse/SIW-5588)] Retry CIE reading when the card is lost ([#8968](https://github.com/pagopa/io-app/pull/8968))
+- **IT-Wallet:** [[SIW-5587](https://pagopa.atlassian.net/browse/SIW-5587)] guide CIE detection and retry after timeout ([#8954](https://github.com/pagopa/io-app/pull/8954))
+- **IT-Wallet:** [[SIW-5586](https://pagopa.atlassian.net/browse/SIW-5586)] Guide CIE NFC reading by antenna position ([#8952](https://github.com/pagopa/io-app/pull/8952))
+- **IT-Wallet:** [[SIW-5555](https://pagopa.atlassian.net/browse/SIW-5555)] determine NFC antenna position and confidence ([#8893](https://github.com/pagopa/io-app/pull/8893))
+
+### Bug Fixes
+
+- [[IOPLT-2341](https://pagopa.atlassian.net/browse/IOPLT-2341)] Stop header icons crowding at large text sizes ([#9003](https://github.com/pagopa/io-app/pull/9003))
+- [[IOPID-4341](https://pagopa.atlassian.net/browse/IOPID-4341)] replace removed HTTP signature library ([#9015](https://github.com/pagopa/io-app/pull/9015))
+- **IT-Wallet:** [[SIW-3656](https://pagopa.atlassian.net/browse/SIW-3656)] Add confirm button to CIE PIN screen ([#8836](https://github.com/pagopa/io-app/pull/8836))
+- **IT-Wallet:** [[SIW-000](https://pagopa.atlassian.net/browse/SIW-000)] remove incognito mode from CieID webview ([#9002](https://github.com/pagopa/io-app/pull/9002))
+- **IT-Wallet:** [[SIW-5684](https://pagopa.atlassian.net/browse/SIW-5684)] Show activation survey banner after standard activation ([#9000](https://github.com/pagopa/io-app/pull/9000))
+- **IT-Wallet:** [[SIW-0000](https://pagopa.atlassian.net/browse/SIW-0000)] Unblock activation after leaving SPID login ([#8991](https://github.com/pagopa/io-app/pull/8991))
+
+### Refactors
+
+- [[IOPLT-2348](https://pagopa.atlassian.net/browse/IOPLT-2348)] Rename IO-prefixed components to Io PascalCase ([#9013](https://github.com/pagopa/io-app/pull/9013))
+- [[IOPLT-2334](https://pagopa.atlassian.net/browse/IOPLT-2334)] Apply `IoDsProvider` ([#8974](https://github.com/pagopa/io-app/pull/8974))
+- [[IOPID-4341](https://pagopa.atlassian.net/browse/IOPID-4341)] Refine OneIdentity login error handling ([#8933](https://github.com/pagopa/io-app/pull/8933))
+- [[IOCOM-3417](https://pagopa.atlassian.net/browse/IOCOM-3417)] remove fp ts from handleUpsertServicePreference saga ([#9008](https://github.com/pagopa/io-app/pull/9008))
+- [[IOCOM-3419](https://pagopa.atlassian.net/browse/IOCOM-3419)] remove fp ts from handleFindInstitutions saga in services home ([#9009](https://github.com/pagopa/io-app/pull/9009))
+- [[IOCOM-3416](https://pagopa.atlassian.net/browse/IOCOM-3416)] remove fp ts from handleGetServicePreference saga ([#8967](https://github.com/pagopa/io-app/pull/8967))
+- [[IOCOM-3418](https://pagopa.atlassian.net/browse/IOCOM-3418)] remove fp ts from handleServiceDetails saga ([#9001](https://github.com/pagopa/io-app/pull/9001))
+- [[IOPLT-2343](https://pagopa.atlassian.net/browse/IOPLT-2343)] Move `expo-switch-access` into DS side ([#8992](https://github.com/pagopa/io-app/pull/8992))
+
+### Chores
+
+- release 3.46.0-rc.1 ([df22b922c](https://github.com/pagopa/io-app/commit/df22b922c))
+- release 3.46.0-rc.0 ([507908b39](https://github.com/pagopa/io-app/commit/507908b39))
+- release 3.45.0-rc.8 ([a2d445fff](https://github.com/pagopa/io-app/commit/a2d445fff))
+- release 3.45.0-rc.7 ([f5227c6b2](https://github.com/pagopa/io-app/commit/f5227c6b2))
+- [[IOPLT-2339](https://pagopa.atlassian.net/browse/IOPLT-2339)] Common Nx release setup, add `@pagopa/expo-crypto` ([#8809](https://github.com/pagopa/io-app/pull/8809))
+- Update translations from Lokalise ([#8999](https://github.com/pagopa/io-app/pull/8999))
+- **IT-Wallet:** [[SIW-5596](https://pagopa.atlassian.net/browse/SIW-5596)] Upgrade credential banner reposition ([#8984](https://github.com/pagopa/io-app/pull/8984))
+- **IT-Wallet:** [[SIW-5526](https://pagopa.atlassian.net/browse/SIW-5526)] Remove Documenti su IO renewal surveys ([#8898](https://github.com/pagopa/io-app/pull/8898))
+- release 3.45.0-rc.6 ([4006eee49](https://github.com/pagopa/io-app/commit/4006eee49))
+- Update translations from Lokalise ([#8988](https://github.com/pagopa/io-app/pull/8988))
+- release 3.45.0-rc.5 ([73308ed7e](https://github.com/pagopa/io-app/commit/73308ed7e))
+- [[IOPLT-2336](https://pagopa.atlassian.net/browse/IOPLT-2336)] Upgrade `eslint-plugin-react-native` to `5.x` ([#8982](https://github.com/pagopa/io-app/pull/8982))
+- [[IOPLT-2331](https://pagopa.atlassian.net/browse/IOPLT-2331)] Replace `@pagopa/eslint-config` with `@pagopa/oxlint-config` ([#8973](https://github.com/pagopa/io-app/pull/8973))
+- release 3.45.0-rc.4 ([96155be3d](https://github.com/pagopa/io-app/commit/96155be3d))
+
+### ❤️ Thank You
+
+- Alessandra Lerteri @Leerti
+- Alessandro Dell'Oste @adelloste
+- Alessandro Mazzon
+- Andrea
+- Damiano Plebani
+- DavideOnano @DavideOnano
+- Emanuele Dall'Ara @LeleDallas
+- Federico Mastrini @mastro993
+- LazyAfternoons @LazyAfternoons
+- MonicaRungi-EY
+- Riccardo Sacco @riccardosacco99
+- Simone Bartolini @s-bartolini
+
 ## 3.46.0-rc.1 (2026-12-11)
 
 ### Features
