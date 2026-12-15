@@ -1,9 +1,9 @@
 import Svg, { Path } from "react-native-svg";
 
-import { IOColorPalette } from "../../core";
+import { IoColorPalette } from "../../core";
 
 export const LeftArrow = ({
-  color = IOColorPalette.greyscale.white
+  color = IoColorPalette.greyscale.white
 }: {
   color?: string;
 }) => (
@@ -15,7 +15,7 @@ export const LeftArrow = ({
   </Svg>
 );
 export const RightArrow = ({
-  color = IOColorPalette.greyscale.white
+  color = IoColorPalette.greyscale.white
 }: {
   color?: string;
 }) => (
@@ -27,7 +27,7 @@ export const RightArrow = ({
   </Svg>
 );
 export const BottomArrow = ({
-  color = IOColorPalette.greyscale.white
+  color = IoColorPalette.greyscale.white
 }: {
   color?: string;
 }) => (
@@ -39,7 +39,7 @@ export const BottomArrow = ({
   </Svg>
 );
 export const TopArrow = ({
-  color = IOColorPalette.greyscale.white
+  color = IoColorPalette.greyscale.white
 }: {
   color?: string;
 }) => (

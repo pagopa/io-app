@@ -1,8 +1,8 @@
-import { IOMarkdown, VStack } from "@io-app/design-system";
+import { IoMarkdown, VStack } from "@io-app/design-system";
 import I18n from "i18next";
 import { Platform, View } from "react-native";
 
-import { renderActionButtons } from "../../../../../components/ui/IOScrollView";
+import { renderActionButtons } from "../../../../../components/ui/IoScrollView";
 import { helpCenterHowToReadCieUrl } from "../../../../../config";
 import { useIOBottomSheetModal } from "../../../../../utils/hooks/bottomSheet";
 import { openWebUrl } from "../../../../../utils/url";
@@ -18,7 +18,7 @@ export const useCieNfcInfoBottomSheet = () => {
     title: I18n.t("features.itWallet.identification.cie.bottomSheet.nfc.title"),
     component: (
       <VStack space={24}>
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t(
             Platform.OS === "ios"
               ? "features.itWallet.identification.cie.bottomSheet.nfc.content.ios"

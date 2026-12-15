@@ -1,11 +1,11 @@
 import { Platform, StyleSheet, View, ViewStyle } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IOColors, IODimensions } from "../../core";
+import { IoColors, IoDimensions } from "../../core";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { WithTestID } from "../../utils/types";
-import { Icon, IOIcons } from "../icons";
-import { IOText } from "../typography";
+import { Icon, IoIcons } from "../icons";
+import { IoText } from "../typography";
 
 export type Tag = TextProps &
   WithTestID<
@@ -51,7 +51,7 @@ type TextProps =
 
 type VariantProps = {
   color: TagIconColor;
-  name: IOIcons;
+  name: IoIcons;
 };
 
 const styles = StyleSheet.create({
@@ -66,15 +66,15 @@ const styles = StyleSheet.create({
       }
     }),
     overflow: "hidden",
-    borderWidth: IODimensions.stroke.default,
+    borderWidth: IoDimensions.stroke.default,
     borderCurve: "continuous"
   },
   tagStatic: {
-    borderRadius: IODimensions.radius.tag,
+    borderRadius: IoDimensions.radius.tag,
     borderCurve: "continuous",
-    paddingHorizontal: IODimensions.padding.tag.horizontal,
-    paddingVertical: IODimensions.padding.tag.vertical,
-    columnGap: IODimensions.gap.tag.leading
+    paddingHorizontal: IoDimensions.padding.tag.horizontal,
+    paddingVertical: IoDimensions.padding.tag.vertical,
+    columnGap: IoDimensions.gap.tag.leading
   },
   iconWrapper: {
     flexShrink: 0
@@ -147,15 +147,15 @@ export const Tag = ({
   const variantProps = getVariantProps(variant, icon);
 
   const tagColors = forceLightMode
-    ? IOColors.light.component.tag
+    ? IoColors.light.component.tag
     : colors.component.tag;
 
   const tagDynamic: ViewStyle = {
-    paddingHorizontal: IODimensions.padding.tag.horizontal * dynamicFontScale,
-    paddingVertical: IODimensions.padding.tag.vertical * dynamicFontScale,
+    paddingHorizontal: IoDimensions.padding.tag.horizontal * dynamicFontScale,
+    paddingVertical: IoDimensions.padding.tag.vertical * dynamicFontScale,
     columnGap:
-      IODimensions.gap.tag.leading * dynamicFontScale * spacingScaleMultiplier,
-    borderRadius: IODimensions.radius.tag * dynamicFontScale
+      IoDimensions.gap.tag.leading * dynamicFontScale * spacingScaleMultiplier,
+    borderRadius: IoDimensions.radius.tag * dynamicFontScale
   };
 
   return (
@@ -178,12 +178,12 @@ export const Tag = ({
             allowFontScaling={allowFontScaling}
             color={tagColors.icon[variantProps.color]}
             name={variantProps.name}
-            size={IODimensions.size.icon.tag}
+            size={IoDimensions.size.icon.tag}
           />
         </View>
       )}
       {text && (
-        <IOText
+        <IoText
           allowFontScaling={allowFontScaling}
           color={tagColors.foreground.default}
           ellipsizeMode="tail"
@@ -199,7 +199,7 @@ export const Tag = ({
           weight={"Semibold"}
         >
           {text}
-        </IOText>
+        </IoText>
       )}
     </View>
   );

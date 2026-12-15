@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 import { Linking } from "react-native";
 
@@ -63,7 +63,7 @@ export const ItwRemoteAuthResponseScreen = () => {
         label: I18n.t("features.itWallet.presentation.remote.success.cta"),
         onPress: () => {
           Linking.openURL(redirectUri)
-            .catch(() => IOToast.error("global.genericError"))
+            .catch(() => IoToast.error("global.genericError"))
             .finally(closeMachine);
         }
       }

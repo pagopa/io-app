@@ -1,6 +1,6 @@
-import { Body, IOButton, VSpacer } from "@io-app/design-system";
+import { Body, IoButton, VSpacer } from "@io-app/design-system";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { useAppFeedbackContext } from "../../../appReviews/components/AppFeedbackProvider";
 import { clearFeedbackDatas } from "../../../appReviews/store/actions";
@@ -26,7 +26,7 @@ export const AppFeedbackPlayground = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       includeContentMargins
       title={{ label: "App Feedback Playground" }}
     >
@@ -38,30 +38,30 @@ export const AppFeedbackPlayground = () => {
       <VSpacer />
       <Body>{`Ultimo feedback positivo (generale): ${appReviewNegativeFeedbackLogGeneral}`}</Body>
       <VSpacer />
-      <IOButton
+      <IoButton
         color="danger"
         label="Rimuovi log sui feedback"
         onPress={() => dispatch(clearFeedbackDatas())}
         variant="solid"
       />
       <VSpacer />
-      <IOButton
+      <IoButton
         label="Richiedi feedback pagamenti"
         onPress={() => requestFeedback("payments")}
         variant="solid"
       />
       <VSpacer />
-      <IOButton
+      <IoButton
         label="Richiedi feedback ITW"
         onPress={() => requestFeedback("itw")}
         variant="solid"
       />
       <VSpacer />
-      <IOButton
+      <IoButton
         label="Richiedi feedback generale"
         onPress={() => requestFeedback("general")}
         variant="solid"
       />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };

@@ -2,22 +2,22 @@ import { Ref } from "react";
 import { Pressable, View } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IOTypography } from "../../core";
-import { IOFontWeight } from "../../utils/fonts";
+import { IoTypography } from "../../core";
+import { IoFontWeight } from "../../utils/fonts";
 import {
-  IOText,
-  IOTextProps,
+  IoText,
+  IoTextProps,
   TypographicStyleAsLinkProps,
   TypographicStyleProps
-} from "./IOText";
+} from "./IoText";
 
 type BodySmallProps = Omit<TypographicStyleProps, "ref"> &
   TypographicStyleAsLinkProps & {
     ref?: Ref<View>;
-    weight?: Extract<IOFontWeight, "Regular" | "Semibold">;
+    weight?: Extract<IoFontWeight, "Regular" | "Semibold">;
   };
 
-const { bodySmall: bodySmallStyle } = IOTypography;
+const { bodySmall: bodySmallStyle } = IoTypography;
 
 /** `BodySmall` typographic style */
 export const BodySmall = ({
@@ -37,7 +37,7 @@ export const BodySmall = ({
     ? typographyColors.link
     : typographyColors.bodySmall;
 
-  const BodySmallProps: IOTextProps = {
+  const BodySmallProps: IoTextProps = {
     ...props,
     ...bodySmallStyle,
     weight: customWeight ?? bodySmallStyle.weight,
@@ -51,7 +51,7 @@ export const BodySmall = ({
   };
 
   if (asLink && !avoidPressable) {
-    // TODO: If Pressable is replaced with `onPress` on IOText, ref would
+    // TODO: If Pressable is replaced with `onPress` on IoText, ref would
     // always point to a Text node and the Ref<View> override in the prop
     // type can be removed entirely.
     return (
@@ -60,17 +60,17 @@ export const BodySmall = ({
         onPress={onPress}
         ref={ref}
       >
-        <IOText {...BodySmallProps}>{props.children}</IOText>
+        <IoText {...BodySmallProps}>{props.children}</IoText>
       </Pressable>
     );
   }
 
   return (
-    <IOText
+    <IoText
       {...BodySmallProps}
       onPress={asLink && avoidPressable ? onPress : undefined}
     >
       {props.children}
-    </IOText>
+    </IoText>
   );
 };

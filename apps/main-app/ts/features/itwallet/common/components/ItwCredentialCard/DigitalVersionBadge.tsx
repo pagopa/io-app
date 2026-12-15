@@ -1,6 +1,6 @@
 import {
-  IOColorPalette,
-  IODimensions,
+  IoColorPalette,
+  IoDimensions,
   makeFontStyleObject
 } from "@io-app/design-system";
 import Color from "color";
@@ -156,16 +156,16 @@ const styles = StyleSheet.create({
       }
     }),
     borderCurve: "continuous",
-    borderRadius: IODimensions.radius.badge,
-    paddingHorizontal: IODimensions.padding.badge.horizontal,
-    paddingVertical: IODimensions.padding.badge.vertical,
-    paddingEnd: IODimensions.padding.badge.horizontal + 8,
-    marginEnd: -IODimensions.padding.badge.horizontal
+    borderRadius: IoDimensions.radius.badge,
+    paddingHorizontal: IoDimensions.padding.badge.horizontal,
+    paddingVertical: IoDimensions.padding.badge.vertical,
+    paddingEnd: IoDimensions.padding.badge.horizontal + 8,
+    marginEnd: -IoDimensions.padding.badge.horizontal
   },
   faded: {
     ...StyleSheet.absoluteFill,
     // Card artwork: same in both modes
-    backgroundColor: IOColorPalette.greyscale.white,
+    backgroundColor: IoColorPalette.greyscale.white,
     opacity: 0.6,
     zIndex: 10
   }

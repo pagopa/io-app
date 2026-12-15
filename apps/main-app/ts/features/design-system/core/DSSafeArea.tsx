@@ -1,8 +1,8 @@
 import {
   Body,
   H4,
-  IOColorPalette,
-  IODimensions,
+  IoColorPalette,
+  IoDimensions,
   useIOColors,
   withAlpha
 } from "@io-app/design-system";
@@ -15,7 +15,7 @@ export const DSSafeArea = () => {
   return (
     <View style={{ flex: 1 }}>
       <SafeAreaView
-        style={{ flex: 1, backgroundColor: IOColorPalette.red[100] }}
+        style={{ flex: 1, backgroundColor: IoColorPalette.red[100] }}
       >
         <ScrollView
           contentContainerStyle={{
@@ -33,8 +33,8 @@ export const DSSafeArea = () => {
         <View
           style={{
             width: "100%",
-            paddingHorizontal: IODimensions.padding.screen.default,
-            backgroundColor: withAlpha(IOColorPalette.blueIO[500], 0.7)
+            paddingHorizontal: IoDimensions.padding.screen.default,
+            backgroundColor: withAlpha(IoColorPalette.blueIO[500], 0.7)
           }}
         >
           <View
@@ -44,10 +44,10 @@ export const DSSafeArea = () => {
               justifyContent: "center",
               height: 70,
               width: "100%",
-              backgroundColor: withAlpha(IOColorPalette.greyscale.black, 0.8)
+              backgroundColor: withAlpha(IoColorPalette.greyscale.black, 0.8)
             }}
           >
-            <Text style={{ color: IOColorPalette.greyscale.white }}>
+            <Text style={{ color: IoColorPalette.greyscale.white }}>
               Fixed component
             </Text>
           </View>

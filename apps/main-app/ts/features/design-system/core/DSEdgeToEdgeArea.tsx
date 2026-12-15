@@ -1,8 +1,8 @@
 import {
   Body,
   H4,
-  IOColorPalette,
-  IODimensions,
+  IoColorPalette,
+  IoDimensions,
   useIOColors,
   withAlpha
 } from "@io-app/design-system";
@@ -46,20 +46,20 @@ export const DSEdgeToEdgeArea = () => {
             position: "absolute",
             top: 0,
             width: "100%",
-            backgroundColor: withAlpha(IOColorPalette.blueIO[500], 0.7),
+            backgroundColor: withAlpha(IoColorPalette.blueIO[500], 0.7),
             paddingTop: insets.top
           }}
         >
           <View
             style={{
-              backgroundColor: IOColorPalette.greyscale.black,
+              backgroundColor: IoColorPalette.greyscale.black,
               height: topBarHeight,
               width: "100%",
               alignItems: "center",
               justifyContent: "center"
             }}
           >
-            <Text style={{ color: IOColorPalette.greyscale.white }}>
+            <Text style={{ color: IoColorPalette.greyscale.white }}>
               Header
             </Text>
           </View>
@@ -71,21 +71,21 @@ export const DSEdgeToEdgeArea = () => {
             position: "absolute",
             bottom: 0,
             width: "100%",
-            paddingHorizontal: IODimensions.padding.screen.default,
-            backgroundColor: withAlpha(IOColorPalette.blueIO[500], 0.7),
+            paddingHorizontal: IoDimensions.padding.screen.default,
+            backgroundColor: withAlpha(IoColorPalette.blueIO[500], 0.7),
             paddingBottom: insets.bottom
           }}
         >
           <View
             style={{
-              backgroundColor: IOColorPalette.greyscale.black,
+              backgroundColor: IoColorPalette.greyscale.black,
               height: bottomBarHeight,
               width: "100%",
               alignItems: "center",
               justifyContent: "center"
             }}
           >
-            <Text style={{ color: IOColorPalette.greyscale.white }}>
+            <Text style={{ color: IoColorPalette.greyscale.white }}>
               Fixed component
             </Text>
           </View>

@@ -2,8 +2,8 @@
 import {
   Body,
   Icon,
-  IOButton,
-  IOIcons,
+  IoButton,
+  IoIcons,
   useIOColors
 } from "@io-app/design-system";
 import { memo } from "react";
@@ -22,7 +22,7 @@ type Props = QrCodeImageProps & {
   /** Text shown above the retry button to describe the issue or context */
   retryDescription: string;
   /** Icon shown above the retry description (defaults to "noticeFilled") */
-  retryIcon?: Extract<IOIcons, "noticeFilled" | "warningFilled">;
+  retryIcon?: Extract<IoIcons, "noticeFilled" | "warningFilled">;
   /** Label of the retry button */
   retryLabel: string;
   /** If `true`, displays the retry UI instead of the QR code */
@@ -64,7 +64,7 @@ const ItwRetryableQRCode = ({
         {/* This margin top is set to avoid a visual glitch when loading state changes */}
         <View style={{ marginTop: isRetrying ? -4 : 0 }}>
           {/* @ts-ignore */}
-          <IOButton
+          <IoButton
             label={retryLabel}
             loading={isRetrying}
             onPress={onRetry}

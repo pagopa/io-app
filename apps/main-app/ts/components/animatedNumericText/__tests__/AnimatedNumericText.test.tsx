@@ -5,7 +5,7 @@ import {
   font,
   foregroundStyle
 } from "@expo/ui/swift-ui/modifiers";
-import { IOColorPalette } from "@io-app/design-system";
+import { IoColorPalette } from "@io-app/design-system";
 import { render, waitFor } from "@testing-library/react-native";
 import { AccessibilityInfo, Dimensions, Platform } from "react-native";
 
@@ -78,7 +78,7 @@ describe("AnimatedNumericText", () => {
       render(
         <AnimatedNumericText
           accessibilityLabel="remaining time"
-          color={IOColorPalette.blueIO[500]}
+          color={IoColorPalette.blueIO[500]}
           size={20}
           value={42}
           weight="Bold"
@@ -90,7 +90,7 @@ describe("AnimatedNumericText", () => {
         size: 20
       });
       expect(jest.mocked(foregroundStyle)).toHaveBeenCalledWith(
-        IOColorPalette.blueIO[500]
+        IoColorPalette.blueIO[500]
       );
     });
 
@@ -204,7 +204,7 @@ describe("AnimatedNumericText", () => {
   });
 
   /* The SwiftUI text sits outside the React Native text tree, so the
-     accessibility settings `IOText` applies for free are applied by hand. */
+     accessibility settings `IoText` applies for free are applied by hand. */
   describe("iOS (SwiftUI) accessibility settings", () => {
     beforeEach(() => {
       jest.clearAllMocks();
@@ -216,7 +216,7 @@ describe("AnimatedNumericText", () => {
     it.each([
       { expectedSize: 28, fontScale: 1, name: "the default scale" },
       { expectedSize: 42, fontScale: 1.5, name: "a larger scale" },
-      /* The scale is clamped, as `IOMaxFontSizeMultiplier` does on `IOText` */
+      /* The scale is clamped, as `IoMaxFontSizeMultiplier` does on `IoText` */
       { expectedSize: 42, fontScale: 3, name: "a scale above the maximum" },
       { expectedSize: 24.5, fontScale: 0.875, name: "a smaller scale" }
     ])("scales the font size with $name", ({ expectedSize, fontScale }) => {

@@ -1,7 +1,7 @@
 import {
   ContentWrapper,
-  IODimensions,
-  IOPictogramSizeScale,
+  IoDimensions,
+  IoPictogramSizeScale,
   RadioGroup,
   useIOColors,
   withAlpha
@@ -13,12 +13,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
   AnimatedPictogram,
-  IOAnimatedPictograms
+  IoAnimatedPictograms
 } from "../../../components/ui/AnimatedPictogram";
 
 type AnimatedPictogramType = {
   label: string;
-  name: IOAnimatedPictograms;
+  name: IoAnimatedPictograms;
 };
 
 export const DSAnimatedPictograms = () => {
@@ -26,7 +26,7 @@ export const DSAnimatedPictograms = () => {
   const colors = useIOColors();
 
   const scrollGradientHeight = 32;
-  const pictogramSize: IOPictogramSizeScale = 180;
+  const pictogramSize: IoPictogramSizeScale = 180;
 
   const pictogramsRefs: Array<AnimatedPictogramType> = [
     { name: "welcome", label: "Welcome" },
@@ -67,7 +67,7 @@ export const DSAnimatedPictograms = () => {
 
   const pictogramAreaHeight =
     pictogramSize +
-    IODimensions.padding.screen.default * 2 -
+    IoDimensions.padding.screen.default * 2 -
     scrollGradientHeight;
 
   return (
@@ -82,7 +82,7 @@ export const DSAnimatedPictograms = () => {
           alignItems: "center"
         }}
       >
-        <View style={{ marginVertical: IODimensions.padding.screen.default }}>
+        <View style={{ marginVertical: IoDimensions.padding.screen.default }}>
           <AnimatedPictogram
             key={getCurrentPictogram()?.name || pictogramsRefs[0].name}
             name={getCurrentPictogram()?.name || pictogramsRefs[0].name}
@@ -98,8 +98,8 @@ export const DSAnimatedPictograms = () => {
           style={{
             height: scrollGradientHeight,
             position: "absolute",
-            left: -IODimensions.padding.screen.default,
-            right: -IODimensions.padding.screen.default,
+            left: -IoDimensions.padding.screen.default,
+            right: -IoDimensions.padding.screen.default,
             bottom: -scrollGradientHeight
           }}
         />

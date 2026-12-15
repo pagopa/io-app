@@ -1,8 +1,8 @@
 import { useIOColors } from "../../context";
-import { IOTypography } from "../../core";
-import { IOText, IOTextProps, TypographicStyleProps } from "./IOText";
+import { IoTypography } from "../../core";
+import { IoText, IoTextProps, TypographicStyleProps } from "./IoText";
 
-const { buttonText: buttonTextStyle } = IOTypography;
+const { buttonText: buttonTextStyle } = IoTypography;
 
 /** `ButtonText` typographic style */
 export const ButtonText = ({
@@ -11,11 +11,11 @@ export const ButtonText = ({
 }: TypographicStyleProps) => {
   const typographyColors = useIOColors().component.typography;
 
-  const ButtonTextProps: IOTextProps = {
+  const ButtonTextProps: IoTextProps = {
     ...props,
     ...buttonTextStyle,
     color: customColor ?? typographyColors.buttonText
   };
 
-  return <IOText {...ButtonTextProps}>{props.children}</IOText>;
+  return <IoText {...ButtonTextProps}>{props.children}</IoText>;
 };

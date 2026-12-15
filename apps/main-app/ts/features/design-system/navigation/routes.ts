@@ -41,7 +41,7 @@ const DESIGN_SYSTEM_ROUTES = {
     },
     IO_MARKDOWN: {
       route: "IO_MARKDOWN",
-      title: "IOMarkdown"
+      title: "IoMarkdown"
     }
   },
   HEADERS: {
@@ -63,27 +63,27 @@ const DESIGN_SYSTEM_ROUTES = {
     },
     IOSCROLLVIEW: {
       route: "IOSCROLLVIEW",
-      title: "IOScrollView"
+      title: "IoScrollView"
     },
     IOSCROLLVIEW_WO_ACTIONS: {
       route: "IOSCROLLVIEW_WO_ACTIONS",
-      title: "IOScrollView w/o Actions"
+      title: "IoScrollView w/o Actions"
     },
     IOSCROLLVIEW_LARGEHEADER: {
       route: "IOSCROLLVIEW_LARGEHEADER",
-      title: "IOScrollView w/ Large header"
+      title: "IoScrollView w/ Large header"
     },
     IOSCROLLVIEW_CENTRED_CONTENT: {
       route: "IOSCROLLVIEW_CENTRED_CONTENT",
-      title: "IOScrollView w/ Centred content"
+      title: "IoScrollView w/ Centred content"
     },
     IOSCROLLVIEW_WITH_LIST_ITEMS: {
       route: "IOSCROLLVIEW_WITH_LIST_ITEMS",
-      title: "IOScrollView w/ List items"
+      title: "IoScrollView w/ List items"
     },
     IOLISTVIEW_LARGE_HEADER: {
       route: "IOLISTVIEW_LARGE_HEADER",
-      title: "IOListView w/ Large header"
+      title: "IoListView w/ Large header"
     },
     FORSCESCROLLDOWNVIEW_ACTIONS: {
       route: "FORSCESCROLLDOWNVIEW_ACTIONS",

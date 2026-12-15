@@ -1,8 +1,8 @@
 import {
   ContentWrapper,
   IconButton,
-  IODimensions,
-  IOSpringValues,
+  IoDimensions,
+  IoSpringValues,
   triggerHaptic,
   useIOColors
 } from "@io-app/design-system";
@@ -123,7 +123,7 @@ const ListItemSwipeAction = ({
 
   const resetSwipePositionWorklet = useCallback(() => {
     "worklet";
-    translateX.value = withSpring(0, IOSpringValues.accordion);
+    translateX.value = withSpring(0, IoSpringValues.accordion);
   }, [translateX]);
 
   const triggerSwipeActionWorklet = useCallback(() => {
@@ -205,7 +205,7 @@ const ListItemSwipeAction = ({
       } else {
         translateX.value = withSpring(
           translationX < SNAP_THRESHOLD ? -ACTION_WIDTH : 0,
-          IOSpringValues.accordion
+          IoSpringValues.accordion
         );
       }
     })
@@ -225,7 +225,7 @@ const ListItemSwipeAction = ({
     () => ({
       flex: 1,
       backgroundColor: colors.background.default,
-      marginHorizontal: IODimensions.padding.screen.default * -1
+      marginHorizontal: IoDimensions.padding.screen.default * -1
     }),
     [colors]
   );

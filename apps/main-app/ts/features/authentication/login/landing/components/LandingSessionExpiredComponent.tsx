@@ -4,9 +4,9 @@ import {
   Body,
   ContentWrapper,
   H3,
-  IOButton,
-  IOButtonLinkSpecificProps,
-  IOPictograms,
+  IoButton,
+  IoButtonLinkSpecificProps,
+  IoPictograms,
   Pictogram,
   VSpacer
 } from "@io-app/design-system";
@@ -17,7 +17,7 @@ type Props = {
   accessibilityHint?: string;
   accessibilityLabel?: string;
   buttonLink?: Pick<
-    IOButtonLinkSpecificProps,
+    IoButtonLinkSpecificProps,
     | "accessibilityHint"
     | "accessibilityLabel"
     | "color"
@@ -27,7 +27,7 @@ type Props = {
     | "testID"
   >;
   content: string;
-  pictogramName: IOPictograms;
+  pictogramName: IoPictograms;
   ref?: Ref<View>;
   title: string;
 };
@@ -68,7 +68,7 @@ export const LandingSessionExpiredComponent = ({
         {buttonLink && (
           <View style={{ alignSelf: "center" }}>
             <VSpacer size={BUTTON_VERTICAL_SPACING} />
-            <IOButton variant="link" {...buttonLink} />
+            <IoButton variant="link" {...buttonLink} />
           </View>
         )}
       </ContentWrapper>

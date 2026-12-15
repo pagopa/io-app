@@ -2,7 +2,7 @@ import {
   StatusEnum,
   VoucherStatusEnum
 } from "@io-app/api-types/generated/definitions/idpay/InitiativeDTO";
-import { Badge, Divider, H6, IOListItemStyles } from "@io-app/design-system";
+import { Badge, Divider, H6, IoListItemStyles } from "@io-app/design-system";
 import I18n from "i18next";
 import { ComponentProps } from "react";
 import { View } from "react-native";
@@ -88,7 +88,7 @@ export const IdPayInitiativeStatusItem = ({
     <View testID="statusTestID">
       <View
         style={{
-          ...IOListItemStyles.listItem,
+          ...IoListItemStyles.listItem,
           justifyContent: "space-between",
           flexDirection: "row"
         }}

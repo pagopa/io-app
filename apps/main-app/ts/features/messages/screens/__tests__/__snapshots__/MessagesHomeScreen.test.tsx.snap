@@ -339,8 +339,8 @@ exports[`MessagesHomeScreen should match snapshot (with mocked components 1`] = 
                                           "justifyContent": "center",
                                         },
                                         {
-                                          "height": 24,
-                                          "width": 24,
+                                          "height": 36,
+                                          "width": 36,
                                         },
                                       ]
                                     }
@@ -352,8 +352,8 @@ exports[`MessagesHomeScreen should match snapshot (with mocked components 1`] = 
                                           "justifyContent": "center",
                                         },
                                         {
-                                          "height": 24,
-                                          "width": 24,
+                                          "height": 36,
+                                          "width": 36,
                                         },
                                         {
                                           "transform": [
@@ -497,8 +497,8 @@ exports[`MessagesHomeScreen should match snapshot (with mocked components 1`] = 
                                           "justifyContent": "center",
                                         },
                                         {
-                                          "height": 24,
-                                          "width": 24,
+                                          "height": 36,
+                                          "width": 36,
                                         },
                                       ]
                                     }
@@ -510,8 +510,8 @@ exports[`MessagesHomeScreen should match snapshot (with mocked components 1`] = 
                                           "justifyContent": "center",
                                         },
                                         {
-                                          "height": 24,
-                                          "width": 24,
+                                          "height": 36,
+                                          "width": 36,
                                         },
                                         {
                                           "transform": [
@@ -655,8 +655,8 @@ exports[`MessagesHomeScreen should match snapshot (with mocked components 1`] = 
                                           "justifyContent": "center",
                                         },
                                         {
-                                          "height": 24,
-                                          "width": 24,
+                                          "height": 36,
+                                          "width": 36,
                                         },
                                       ]
                                     }
@@ -668,8 +668,8 @@ exports[`MessagesHomeScreen should match snapshot (with mocked components 1`] = 
                                           "justifyContent": "center",
                                         },
                                         {
-                                          "height": 24,
-                                          "width": 24,
+                                          "height": 36,
+                                          "width": 36,
                                         },
                                         {
                                           "transform": [

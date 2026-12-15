@@ -40,7 +40,7 @@ import {
 } from "@io-app/api-types/generated/definitions/idpay/UnsubscribeOperationDTO";
 import {
   Icon,
-  IOIcons,
+  IoIcons,
   ListItemTransaction,
   ListItemTransactionLogo,
   useIOColors,
@@ -100,7 +100,7 @@ export const IdPayTimelineOperationListItem = (
 };
 
 /** Fallback logo of an operation without a brand logo */
-const OperationLogoIcon = (props: WithTestID<{ name: IOIcons }>) => (
+const OperationLogoIcon = (props: WithTestID<{ name: IoIcons }>) => (
   <Icon color={useIOColors().icon.decorative} {...props} />
 );
 

@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { constVoid } from "fp-ts/lib/function";
 import I18n from "i18next";
 import { useEffect, useRef } from "react";
@@ -14,10 +14,10 @@ import {
 import { fimsHistoryExportStateSelector } from "../store/selectors";
 
 const showFimsExportError = () =>
-  IOToast.error(I18n.t("FIMS.history.exportData.errorToast"));
+  IoToast.error(I18n.t("FIMS.history.exportData.errorToast"));
 
 const showFimsExportSuccess = () =>
-  IOToast.success(I18n.t("FIMS.history.exportData.successToast"));
+  IoToast.success(I18n.t("FIMS.history.exportData.successToast"));
 
 const showFimsAlreadyExportingAlert = (onPress: () => void) =>
   Alert.alert(

@@ -1,10 +1,10 @@
-import { ContentWrapper, IOMarkdownLite, VSpacer } from "@io-app/design-system";
+import { ContentWrapper, IoMarkdownLite, VSpacer } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
 import { useCallback, useState } from "react";
 
 import LoadingSpinnerOverlay from "../../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIOSelector } from "../../../../store/hooks";
 import { trackItwPrivacyScreen } from "../../analytics";
 import { ItwFlow } from "../../analytics/utils/types";
@@ -58,7 +58,7 @@ const ItwIpzsPrivacyScreen = () => {
       isLoading={isWebViewLoading || isLoadingMachine}
       loadingOpacity={1}
     >
-      <IOScrollViewWithLargeHeader
+      <IoScrollViewWithLargeHeader
         actions={{
           type: "SingleButton",
           primary: {
@@ -82,7 +82,7 @@ const ItwIpzsPrivacyScreen = () => {
         }}
       >
         <ContentWrapper>
-          <IOMarkdownLite
+          <IoMarkdownLite
             content={I18n.t("features.itWallet.discovery.ipzsPrivacy.warning")}
           />
           <VSpacer size={16} />
@@ -94,7 +94,7 @@ const ItwIpzsPrivacyScreen = () => {
             uri: privacyUrl ?? ""
           }}
         />
-      </IOScrollViewWithLargeHeader>
+      </IoScrollViewWithLargeHeader>
     </LoadingSpinnerOverlay>
   );
 };

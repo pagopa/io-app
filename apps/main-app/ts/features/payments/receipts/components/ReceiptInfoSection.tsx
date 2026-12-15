@@ -4,9 +4,9 @@ import {
   Alert,
   ContentWrapper,
   Divider,
-  IODimensions,
-  IOLogoPaymentType,
-  IOSkeleton,
+  IoDimensions,
+  IoLogoPaymentType,
+  IoSkeleton,
   ListItemHeader,
   ListItemInfo,
   ListItemInfoCopy,
@@ -48,8 +48,8 @@ const ReceiptInfoSection = ({
       <ContentWrapper style={{ flexGrow: 1 }}>
         <ContentWrapper
           style={{
-            borderRadius: IODimensions.radius.default,
-            marginVertical: IODimensions.padding.screen.default,
+            borderRadius: IoDimensions.radius.default,
+            marginVertical: IoDimensions.padding.screen.default,
             backgroundColor
           }}
         >
@@ -200,7 +200,7 @@ const renderPaymentMethod = (walletInfo: WalletInfo) => {
             .join(" ")
         })}
         label={I18n.t("transaction.details.info.paymentMethod")}
-        paymentLogoIcon={walletInfo.brand as IOLogoPaymentType}
+        paymentLogoIcon={walletInfo.brand as IoLogoPaymentType}
         value={`${capitalize(walletInfo.brand)} •••• ${removeAsterisks(
           walletInfo.blurredNumber
         )}`}
@@ -221,9 +221,9 @@ const renderPaymentMethod = (walletInfo: WalletInfo) => {
 
 const SkeletonItem = () => (
   <View style={{ flex: 1, paddingVertical: 12 }} testID="skeleton-item">
-    <IOSkeleton height={16} radius={4} shape="rectangle" width="80%" />
+    <IoSkeleton height={16} radius={4} shape="rectangle" width="80%" />
     <VSpacer size={8} />
-    <IOSkeleton height={16} radius={4} shape="rectangle" width="25%" />
+    <IoSkeleton height={16} radius={4} shape="rectangle" width="25%" />
   </View>
 );
 

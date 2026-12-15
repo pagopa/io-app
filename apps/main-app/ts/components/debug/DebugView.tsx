@@ -1,6 +1,6 @@
 import {
-  IOColorPalette,
-  IODimensions,
+  IoColorPalette,
+  IoDimensions,
   ListItemHeader
 } from "@io-app/design-system";
 import { PropsWithChildren } from "react";
@@ -27,9 +27,9 @@ export const DebugView = ({
       style={{
         paddingHorizontal: 24,
         paddingBottom: 12,
-        backgroundColor: IOColorPalette.greyscale[100],
+        backgroundColor: IoColorPalette.greyscale[100],
         marginHorizontal: ignoreHorizontalMargins
-          ? -IODimensions.padding.screen.default
+          ? -IoDimensions.padding.screen.default
           : 0
       }}
       testID="DebugViewTestID"
