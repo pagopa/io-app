@@ -6,10 +6,11 @@ import {
   NonEmptyString,
   OrganizationFiscalCode
 } from "@pagopa/ts-commons/lib/strings";
-import * as E from "fp-ts/lib/Either";
 import { testSaga } from "redux-saga-test-plan";
 
 import { servicesClientManager } from "../../../../../api/ServicesClientManager";
+import { convertUnknownToError } from "../../../../../utils/errors";
+import { readablePrivacyReport } from "../../../../../utils/reporters";
 import { withRefreshApiCall } from "../../../../authentication/fastLogin/saga/utils";
 import { loadServiceDetail } from "../../store/actions/details";
 import { handleServiceDetails } from "../handleServiceDetails";
@@ -40,6 +41,29 @@ describe("handleServiceDetails", () => {
       token: "mock-bearer-token"
     }
   );
+
+  it("returns an error if the service ID is invalid", () => {
+    const invalidServiceId = "" as ServiceId;
+    const getServiceById = jest.fn();
+
+    testSaga(
+      handleServiceDetails,
+      getServiceById,
+      loadServiceDetail.request(invalidServiceId)
+    )
+      .next()
+      .put(
+        loadServiceDetail.failure({
+          service_id: invalidServiceId,
+          error: new Error("Unable to decode ServiceId to ServiceId")
+        })
+      )
+      .next()
+      .isDone();
+
+    expect(getServiceById).not.toHaveBeenCalled();
+  });
+
   it("returns an error if backend response is 500", () => {
     testSaga(
       handleServiceDetails,
@@ -52,7 +76,7 @@ describe("handleServiceDetails", () => {
         mockedServicesClient.getServiceById({ serviceId: mockedServiceId }),
         loadServiceDetail.request(mockedServiceId)
       )
-      .next(E.right({ status: 500, value: "generic error" }))
+      .next({ _tag: "Right", right: { status: 500, value: "generic error" } })
       .put(
         loadServiceDetail.failure({
           service_id: mockedServiceId,
@@ -60,6 +84,22 @@ describe("handleServiceDetails", () => {
         })
       )
       .next()
+      .isDone();
+  });
+
+  it("terminates without dispatching actions if backend response is 401", () => {
+    testSaga(
+      handleServiceDetails,
+      mockedServicesClient.getServiceById,
+      loadServiceDetail.request(mockedServiceId)
+    )
+      .next()
+      .call(
+        withRefreshApiCall,
+        mockedServicesClient.getServiceById({ serviceId: mockedServiceId }),
+        loadServiceDetail.request(mockedServiceId)
+      )
+      .next({ _tag: "Right", right: { status: 401 } })
       .isDone();
   });
 
@@ -75,8 +115,58 @@ describe("handleServiceDetails", () => {
         mockedServicesClient.getServiceById({ serviceId: mockedServiceId }),
         loadServiceDetail.request(mockedServiceId)
       )
-      .next(E.right({ status: 200, value: mockedService }))
+      .next({ _tag: "Right", right: { status: 200, value: mockedService } })
       .put(loadServiceDetail.success(mockedService))
+      .next()
+      .isDone();
+  });
+
+  it("returns an error if the backend response cannot be decoded", () => {
+    const response = { _tag: "Left", left: [] };
+
+    testSaga(
+      handleServiceDetails,
+      mockedServicesClient.getServiceById,
+      loadServiceDetail.request(mockedServiceId)
+    )
+      .next()
+      .call(
+        withRefreshApiCall,
+        mockedServicesClient.getServiceById({ serviceId: mockedServiceId }),
+        loadServiceDetail.request(mockedServiceId)
+      )
+      .next(response)
+      .put(
+        loadServiceDetail.failure({
+          service_id: mockedServiceId,
+          error: new Error(readablePrivacyReport(response.left))
+        })
+      )
+      .next()
+      .isDone();
+  });
+
+  it("dispatches a failure when an unexpected error occurs", () => {
+    const error = new Error("Unexpected error");
+
+    testSaga(
+      handleServiceDetails,
+      mockedServicesClient.getServiceById,
+      loadServiceDetail.request(mockedServiceId)
+    )
+      .next()
+      .call(
+        withRefreshApiCall,
+        mockedServicesClient.getServiceById({ serviceId: mockedServiceId }),
+        loadServiceDetail.request(mockedServiceId)
+      )
+      .throw(error)
+      .put(
+        loadServiceDetail.failure({
+          service_id: mockedServiceId,
+          error: convertUnknownToError(error)
+        })
+      )
       .next()
       .isDone();
   });

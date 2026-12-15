@@ -1,4 +1,3 @@
-import { isSwitchAccessEnabled } from "@io-app/expo-switch-access";
 import {
   PropsWithChildren,
   useCallback,
@@ -32,6 +31,7 @@ import { IODSContext } from "./context/IODSContext";
 import { IODimensions } from "./core";
 import { type IOColorMode, IOColors } from "./core/tokens";
 import { triggerHaptic } from "./functions";
+import { isSwitchAccessEnabled } from "./native/switchAccess";
 import { throttle } from "./utils/throttle";
 
 /**
