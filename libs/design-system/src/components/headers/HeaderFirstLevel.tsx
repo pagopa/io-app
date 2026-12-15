@@ -151,6 +151,7 @@ export const HeaderFirstLevel = ({
             <IconButton
               key={`header-first-level-action-${action.icon}`}
               {...action}
+              allowScaleSize
               color={variant}
             />
           ))}
