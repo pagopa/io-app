@@ -8,5 +8,16 @@
   "rules": {
     // DS only for now: `core/tokens/colors` builds `IOColors` at load time from components' `colors.ts`
     "import/no-cycle": "error"
-  }
+  },
+  "overrides": [
+    {
+      // Sorting `Pictogram...` and `Icon...` SVG files doesn't offer any benefit
+      "files": ["**/src/components/{icons,pictograms}/svg/**/*.tsx"],
+      "rules": {
+        "perfectionist/sort-imports": "off",
+        "perfectionist/sort-jsx-props": "off",
+        "perfectionist/sort-named-imports": "off"
+      }
+    }
+  ]
 }

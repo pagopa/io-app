@@ -131,6 +131,29 @@ describe("useItwFailureSupportModal", () => {
     expect(queryByTestId("contact-method-help-center")).toBeTruthy();
   });
 
+  it("renders only the FAQ link when a faqLink is provided", () => {
+    const { queryByTestId, queryByText } = renderHook({
+      supportChatEnabled: false,
+      credentialType: CredentialType.EUROPEAN_HEALTH_INSURANCE_CARD,
+      zendeskSubcategory: ZendeskSubcategoryValue.IT_WALLET_AGGIUNTA_DOCUMENTI,
+      failure: {
+        type: CredentialIssuanceFailureType.INVALID_STATUS_BY_TSL,
+        reason: new Error("0xFF")
+      } as CredentialIssuanceFailure,
+      faqLink: "https://example.com/faq"
+    });
+    expect(
+      queryByText(I18n.t("features.itWallet.support.faq.description"))
+    ).toBeTruthy();
+    expect(queryByTestId("contact-method-faq")).toBeTruthy();
+    expect(
+      queryByText(I18n.t("features.itWallet.support.faq.detailsTitle"))
+    ).toBeTruthy();
+    expect(queryByTestId("contact-method-mobile")).toBeNull();
+    expect(queryByTestId("contact-method-chat")).toBeNull();
+    expect(queryByTestId("contact-method-help-center")).toBeNull();
+  });
+
   it("does not render the help center button when no supportLink is provided", () => {
     const { queryByTestId } = renderHook({
       supportChatEnabled: false,
@@ -148,6 +171,7 @@ describe("useItwFailureSupportModal", () => {
 type Params = {
   credentialType?: string;
   failure: CredentialIssuanceFailure | IssuanceFailure | ItwFailure;
+  faqLink?: string;
   supportChatEnabled: boolean;
   supportLink?: string;
   zendeskSubcategory: ZendeskSubcategoryValue;

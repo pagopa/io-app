@@ -124,7 +124,7 @@ const LanguagesPreferencesScreen = () => {
       [
         ...new Set<Locales>([
           "it",
-          // eslint-disable-next-line perfectionist/sort-sets -- IT, EN order is intentional (pinned first)
+          // oxlint-disable-next-line perfectionist/sort-sets -- IT, EN order is intentional (pinned first)
           "en",
           ...[...availableTranslations].sort((a, b) => a.localeCompare(b))
         ])

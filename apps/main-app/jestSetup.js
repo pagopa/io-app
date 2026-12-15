@@ -146,10 +146,13 @@ jest.mock("@io-app/expo-pdf-high-res-generator", () => ({
 
 jest.mock("@io-app/expo-nfc-antenna-info", () => ({
   getNfcAntennaInfo: jest.fn(),
+  getNfcAntennaPosition: jest
+    .fn()
+    .mockResolvedValue({ position: "top", confidence: "low" }),
   isHceSupported: jest.fn()
 }));
 
-jest.mock("@io-app/expo-switch-access", () => ({
+jest.mock("../../libs/design-system/src/native/switchAccess", () => ({
   isSwitchAccessEnabled: () => Promise.resolve(false)
 }));
 
