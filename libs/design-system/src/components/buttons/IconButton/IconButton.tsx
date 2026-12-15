@@ -6,8 +6,9 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { useIOColors } from "../../../context";
-import { IOColors, IOOpacity } from "../../../core";
+import { IOColors, IODimensions, IOOpacity } from "../../../core";
 import { useScaleAnimation } from "../../../hooks";
+import { useIOFontDynamicScale } from "../../../utils/accessibility";
 import { WithTestID } from "../../../utils/types";
 import {
   AnimatedIcon,
@@ -20,6 +21,8 @@ import { iconButtonStyles } from "./styles";
 export type IconButton = WithTestID<{
   accessibilityHint?: string;
   accessibilityLabel: string;
+  /** Scales the button box with the font, like its icon. */
+  allowScaleSize?: boolean;
   color?: "contrast" | "neutral" | "primary";
   disabled?: boolean;
   /**
@@ -43,9 +46,12 @@ export const IconButton = ({
   onPress,
   accessibilityLabel,
   accessibilityHint,
-  testID
+  testID,
+  allowScaleSize = false
 }: IconButton) => {
   const colors = useIOColors();
+  const { dynamicFontScale } = useIOFontDynamicScale();
+  const scaledSize = IODimensions.size.iconButton.small * dynamicFontScale;
   const { progress, onPressIn, onPressOut, scaleAnimatedStyle } =
     useScaleAnimation("exaggerated");
   const reducedMotion = useReducedMotion();
@@ -88,7 +94,9 @@ export const IconButton = ({
         pointerEvents="none"
         style={[
           iconButtonStyles.button,
-          iconButtonStyles.size,
+          allowScaleSize
+            ? { width: scaledSize, height: scaledSize }
+            : iconButtonStyles.size,
           // TODO: split into `disabled && { opacity }` when snapshots can be updated (folded to avoid churn)
           disabled
             ? { opacity: IOOpacity.disabled }
