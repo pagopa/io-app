@@ -4,6 +4,7 @@ import { isGestureEnabled } from "../../../../utils/navigation";
 import AuthenticationNavigator from "../../../authentication/common/navigation/AuthenticationNavigator";
 import { AuthenticationPlayground } from "../../../authentication/playgrounds/screens/AuthenticationPlayground";
 import { DesignSystemNavigator } from "../../../design-system/navigation/navigator";
+import { FeaPlayground } from "../../../lollipop/playgrounds/FeaPlayground";
 import LollipopPlayground from "../../../lollipop/playgrounds/LollipopPlayground";
 import ProfileAboutApp from "../../aboutApp/screens/ProfileAboutApp";
 import { AppFeedbackPlayground } from "../../devMode/playgrounds/AppFeedbackPlayground";
@@ -147,6 +148,10 @@ const SettingsStackNavigator = () => (
     <Stack.Screen
       component={LollipopPlayground}
       name={SETTINGS_ROUTES.LOLLIPOP_PLAYGROUND}
+    />
+    <Stack.Screen
+      component={FeaPlayground}
+      name={SETTINGS_ROUTES.FEA_PLAYGROUND}
     />
     <Stack.Screen
       component={AuthenticationPlayground}
