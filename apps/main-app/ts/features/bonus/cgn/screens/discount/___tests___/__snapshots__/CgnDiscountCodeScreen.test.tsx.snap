@@ -320,9 +320,9 @@ exports[`CgnDiscountCodeScreen should render correctly 1`] = `
                         edges={
                           {
                             "bottom": "additive",
-                            "left": "off",
-                            "right": "off",
-                            "top": "off",
+                            "left": "additive",
+                            "right": "additive",
+                            "top": "additive",
                           }
                         }
                         style={
