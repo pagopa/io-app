@@ -7,6 +7,7 @@ import { useIODispatch } from "../../../../../store/hooks";
 import { setSecurityAdviceReadyToShow } from "../../../../authentication/fastLogin/store/actions/securityAdviceActions";
 import { NOTIFICATIONS_ROUTES } from "../../../../pushNotifications/navigation/routes";
 import { areNotificationPermissionsEnabledSelector } from "../../../../pushNotifications/store/reducers/environment";
+import PN_ROUTES from "../../../navigation/routes";
 import { pnActivationUpsert } from "../../../store/actions";
 import { isLoadingPnActivationSelector } from "../../../store/reducers/activation";
 import { setSendEngagementScreenHasBeenDismissed } from "../../store/actions";
@@ -178,8 +179,10 @@ describe(useSendActivationFlow, () => {
         expect(mockPopToTop).not.toHaveBeenCalled();
         expect(mockToastSuccess).not.toHaveBeenCalled();
         expect(mockToastError).not.toHaveBeenCalled();
-        expect(mockReplace).toHaveBeenCalled();
         expect(mockReplace).toHaveBeenCalledTimes(1);
+        expect(mockReplace).toHaveBeenCalledWith(PN_ROUTES.MAIN, {
+          screen: PN_ROUTES.SEND_ENGAGEMENT_ACTIVATION_ERROR
+        });
       });
     });
 

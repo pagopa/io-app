@@ -30,15 +30,9 @@ describe("pnActivationBanner", () => {
     const banner = component.getByTestId("pn-banner");
     fireEvent.press(banner);
     expect(mockNavigate).toHaveBeenCalledTimes(1);
-    expect(mockNavigate).toHaveBeenCalledWith(
-      MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
-      {
-        screen: PN_ROUTES.MAIN,
-        params: {
-          screen: PN_ROUTES.ACTIVATION_BANNER_FLOW
-        }
-      }
-    );
+    expect(mockNavigate).toHaveBeenCalledWith(PN_ROUTES.MAIN, {
+      screen: PN_ROUTES.ACTIVATION_BANNER_FLOW
+    });
   });
 
   it("should call a tracking function on first render", () => {

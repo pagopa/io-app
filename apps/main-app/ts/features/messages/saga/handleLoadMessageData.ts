@@ -6,8 +6,9 @@ import { ServiceId } from "@io-app/api-types/generated/definitions/services/Serv
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { readableReport } from "@pagopa/ts-commons/lib/reporters";
 import { call, delay, put, race, select, take } from "typed-redux-saga/macro";
-import { ActionType, isActionOf } from "typesafe-actions";
+import { ActionType, isActionOf, PayloadAC } from "typesafe-actions";
 
+import { Action } from "../../../store/actions/types";
 import { isTestEnv } from "../../../utils/environment";
 import { isFIMSLink } from "../../fims/singleSignOn/utils";
 import { trackPNPushOpened } from "../../pn/analytics";
@@ -26,7 +27,8 @@ import {
   loadMessageDetails,
   loadThirdPartyMessage,
   RequestGetMessageDataActionType,
-  upsertMessageStatusAttributes
+  upsertMessageStatusAttributes,
+  UpsertMessageStatusAttributesPayload
 } from "../store/actions";
 import { isLoadingOrUpdatingInbox } from "../store/reducers/allPaginated";
 import { messageDetailsByIdSelector } from "../store/reducers/detailsById";
@@ -132,10 +134,11 @@ function* getMessageDetails(messageId: string) {
   ) {
     yield* put(loadMessageDetails.request({ id: messageId }));
 
-    const outputAction = yield* take([
+    const outputAction = yield* takeOutcomeForMessage(
       loadMessageDetails.success,
-      loadMessageDetails.failure
-    ]);
+      loadMessageDetails.failure,
+      messageId
+    );
     if (isActionOf(loadMessageDetails.failure, outputAction)) {
       return undefined;
     }
@@ -155,10 +158,11 @@ function* getPaginatedMessage(messageId: string) {
   if (!pot.isSome(initialMessagePot) || pot.isError(initialMessagePot)) {
     yield* put(loadMessageById.request({ id: messageId }));
 
-    const outputAction = yield* take([
+    const outputAction = yield* takeOutcomeForMessage(
       loadMessageById.success,
-      loadMessageById.failure
-    ]);
+      loadMessageById.failure,
+      messageId
+    );
     if (isActionOf(loadMessageById.failure, outputAction)) {
       return undefined;
     }
@@ -186,10 +190,11 @@ function* getThirdPartyDataMessage(
     })
   );
 
-  const outputAction = yield* take([
+  const outputAction = yield* takeOutcomeForMessage(
     loadThirdPartyMessage.success,
-    loadThirdPartyMessage.failure
-  ]);
+    loadThirdPartyMessage.failure,
+    messageId
+  );
   if (isActionOf(loadThirdPartyMessage.failure, outputAction)) {
     return undefined;
   }
@@ -336,16 +341,46 @@ function* setMessageReadIfNeeded(paginatedMessage: UIMessage) {
       })
     );
 
-    const outputAction = yield* take([
-      upsertMessageStatusAttributes.success,
-      upsertMessageStatusAttributes.failure
-    ]);
+    // Other messages can be updated in the meantime, e.g. when archived
+    const isReadingUpdate = ({
+      message,
+      update
+    }: UpsertMessageStatusAttributesPayload) =>
+      message.id === paginatedMessage.id && update.tag === "reading";
+
+    const outputAction = yield* take(
+      (action: Action) =>
+        (isActionOf(upsertMessageStatusAttributes.success, action) &&
+          isReadingUpdate(action.payload)) ||
+        (isActionOf(upsertMessageStatusAttributes.failure, action) &&
+          isReadingUpdate(action.payload.payload))
+    );
     if (isActionOf(upsertMessageStatusAttributes.failure, outputAction)) {
       return undefined;
     }
   }
 
   return true;
+}
+
+/**
+ * Take the outcome of a request about the given message. Requests made while
+ * opening a previous message can still complete, so outcomes about other
+ * messages are skipped.
+ */
+function* takeOutcomeForMessage<
+  S extends { id: string },
+  F extends { id: string }
+>(
+  success: PayloadAC<string, S>,
+  failure: PayloadAC<string, F>,
+  messageId: string
+) {
+  return yield* take(
+    (action: { type: string }) =>
+      (isActionOf(success, action) || isActionOf(failure, action)) &&
+      action.payload.id === messageId
+  );
 }
 
 const decodeAndTrackThirdPartyMessageDetailsIfNeeded = (

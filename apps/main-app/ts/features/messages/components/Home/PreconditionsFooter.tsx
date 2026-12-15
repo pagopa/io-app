@@ -1,3 +1,4 @@
+import { MessageCategory } from "@io-app/api-types/generated/definitions/communication/MessageCategory";
 import { FooterActions } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback } from "react";
@@ -15,7 +16,10 @@ import {
 export type PreconditionsFooterProps = {
   onDismiss: () => void;
   onFooterHeightAvailable: (height: number) => void;
-  onNavigation: (messageId: string) => void;
+  onNavigation: (
+    messageId: string,
+    categoryTag: MessageCategory["tag"]
+  ) => void;
 };
 
 export const PreconditionsFooter = ({
@@ -63,8 +67,8 @@ const PreconditionsFooterContent = ({
       trackUxConversion(categoryTag);
     }
     const messageId = preconditionsMessageIdSelector(state);
-    if (messageId) {
-      onNavigation(messageId);
+    if (messageId && categoryTag) {
+      onNavigation(messageId, categoryTag);
     }
     onDismiss();
   }, [onDismiss, onNavigation, store]);

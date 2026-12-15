@@ -7,8 +7,6 @@ import {
 } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { useFocusEffect } from "@react-navigation/native";
-import { pipe } from "fp-ts/lib/function";
-import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
 import { useCallback, useEffect, useMemo } from "react";
 import { StyleSheet, View } from "react-native";
@@ -29,6 +27,8 @@ import { MessageDetailsFooter } from "../components/MessageDetail/MessageDetails
 import { MessageDetailsHeader } from "../components/MessageDetail/MessageDetailsHeader";
 import { MessageDetailsPayment } from "../components/MessageDetail/MessageDetailsPayment";
 import { MessageDetailsReminder } from "../components/MessageDetail/MessageDetailsReminder";
+import { MessageGreenPassContent } from "../components/MessageDetail/MessageGreenPassContent";
+import { MessageLoader } from "../components/MessageDetail/MessageLoader";
 import { RemoteContentBanner } from "../components/MessageDetail/RemoteContentBanner";
 import { StandardMessageSurveyBanner } from "../components/MessageSurveyBanner";
 import { useMessageDetailsFooterActions } from "../hooks/useMessageDetailsFooterActions";
@@ -37,7 +37,6 @@ import {
   cancelPaymentStatusTracking,
   cancelPreviousAttachmentDownload,
   cancelQueuedPaymentUpdates,
-  resetGetMessageDataAction,
   startPaymentStatusTracking,
   updatePaymentForMessage
 } from "../store/actions";
@@ -61,6 +60,11 @@ const styles = StyleSheet.create({
 });
 
 export type MessageDetailsScreenRouteParams = {
+  fromNotification: boolean;
+  messageId: string;
+};
+
+type MessageDetailsContentProps = {
   firstTimeOpening: boolean;
   messageId: string;
   serviceId: ServiceId;
@@ -71,20 +75,17 @@ type MessageDetailsScreenProps = IOStackNavigationRouteProps<
   "MESSAGE_DETAIL"
 >;
 
-export const MessageDetailsScreen = (props: MessageDetailsScreenProps) => {
-  const { firstTimeOpening, messageId, serviceId } = props.route.params;
-
+const MessageDetailsContent = ({
+  firstTimeOpening,
+  messageId,
+  serviceId
+}: MessageDetailsContentProps) => {
   const dispatch = useIODispatch();
-  const message = pipe(
-    useIOSelector(state => getPaginatedMessageById(state, messageId)),
-    pot.toOption,
-    O.toUndefined
+  const message = useIOSelector(state =>
+    pot.toUndefined(getPaginatedMessageById(state, messageId))
   );
-
-  const messageDetails = pipe(
-    useIOSelector(state => messageDetailsByIdSelector(state, messageId)),
-    pot.toOption,
-    O.toUndefined
+  const messageDetails = useIOSelector(state =>
+    pot.toUndefined(messageDetailsByIdSelector(state, messageId))
   );
 
   const hasRemoteContent = messageDetails?.hasRemoteContent ?? false;
@@ -137,7 +138,6 @@ export const MessageDetailsScreen = (props: MessageDetailsScreenProps) => {
       dispatch(cancelPreviousAttachmentDownload());
       dispatch(cancelQueuedPaymentUpdates({ messageId }));
       dispatch(cancelPaymentStatusTracking());
-      dispatch(resetGetMessageDataAction());
     };
   }, [dispatch, messageId, isPNOptInMessage]);
 
@@ -163,8 +163,10 @@ export const MessageDetailsScreen = (props: MessageDetailsScreenProps) => {
   if (message === undefined || messageDetails === undefined) {
     return (
       <OperationResultScreenContent
+        isHeaderVisible
         pictogram={"umbrella"}
         subtitle={I18n.t("messageDetails.submitBugText")}
+        testID="message-details-error"
         title={I18n.t("global.genericError")}
       />
     );
@@ -235,5 +237,25 @@ export const MessageDetailsScreen = (props: MessageDetailsScreenProps) => {
         testID: "MessageDetailsScrollView"
       }}
     />
+  );
+};
+
+export const MessageDetailsScreen = ({ route }: MessageDetailsScreenProps) => {
+  const { fromNotification, messageId } = route.params;
+
+  return (
+    <MessageLoader fromNotification={fromNotification} messageId={messageId}>
+      {({ firstTimeOpening, isLegacyGreenPass, serviceId }) =>
+        isLegacyGreenPass ? (
+          <MessageGreenPassContent />
+        ) : (
+          <MessageDetailsContent
+            firstTimeOpening={firstTimeOpening}
+            messageId={messageId}
+            serviceId={serviceId}
+          />
+        )
+      }
+    </MessageLoader>
   );
 };

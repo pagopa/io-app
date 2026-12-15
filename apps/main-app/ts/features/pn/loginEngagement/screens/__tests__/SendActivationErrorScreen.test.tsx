@@ -44,15 +44,9 @@ describe(SendActivationErrorScreen, () => {
     fireEvent.press(retryButton);
 
     expect(mockReplace).toHaveBeenCalledTimes(1);
-    expect(mockReplace).toHaveBeenCalledWith(
-      MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
-      {
-        screen: PN_ROUTES.MAIN,
-        params: {
-          screen: PN_ROUTES.SEND_ENGAGEMENT_ON_FIRST_APP_OPENING
-        }
-      }
-    );
+    expect(mockReplace).toHaveBeenCalledWith(PN_ROUTES.MAIN, {
+      screen: PN_ROUTES.SEND_ENGAGEMENT_ON_FIRST_APP_OPENING
+    });
     expect(mockDispatch).not.toHaveBeenCalled();
   });
   it("should properly navigate to the message screen", () => {

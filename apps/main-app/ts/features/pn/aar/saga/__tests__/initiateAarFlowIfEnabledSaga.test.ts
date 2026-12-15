@@ -2,7 +2,6 @@ import { StackActions } from "@react-navigation/native";
 import { testSaga } from "redux-saga-test-plan";
 
 import NavigationService from "../../../../../navigation/NavigationService";
-import { MESSAGES_ROUTES } from "../../../../messages/navigation/routes";
 import PN_ROUTES from "../../../navigation/routes";
 import { initiateAarFlow, terminateAarFlow } from "../../store/actions";
 import {
@@ -37,12 +36,9 @@ describe("initiateAarFlowIfEnabled saga", () => {
       .next()
       .call(
         mockNavigate,
-        StackActions.replace(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
-          screen: PN_ROUTES.MAIN,
-          params: {
-            screen: PN_ROUTES.QR_SCAN_FLOW,
-            params: { aarUrl }
-          }
+        StackActions.replace(PN_ROUTES.MAIN, {
+          screen: PN_ROUTES.QR_SCAN_FLOW,
+          params: { aarUrl }
         })
       )
       .next()
@@ -56,12 +52,9 @@ describe("initiateAarFlowIfEnabled saga", () => {
       .next()
       .select(currentAarFlowStateType)
       .next(sendAarFlowStates.none)
-      .call(mockNavigate, MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
-        screen: PN_ROUTES.MAIN,
-        params: {
-          screen: PN_ROUTES.QR_SCAN_FLOW,
-          params: { aarUrl }
-        }
+      .call(mockNavigate, PN_ROUTES.MAIN, {
+        screen: PN_ROUTES.QR_SCAN_FLOW,
+        params: { aarUrl }
       })
       .next()
       .isDone();

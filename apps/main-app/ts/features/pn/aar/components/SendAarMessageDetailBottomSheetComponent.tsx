@@ -5,8 +5,8 @@ import { RefObject } from "react";
 import { IOStackNavigationProp } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
-import { MessagesParamsList } from "../../../messages/navigation/params";
 import { SendUserType } from "../../../pushNotifications/analytics";
+import { PnParamsList } from "../../navigation/params";
 import PN_ROUTES from "../../navigation/routes";
 import { isPnServiceEnabled } from "../../reminderBanner/reducer/bannerDismiss";
 import {
@@ -26,7 +26,7 @@ export const SendAarMessageDetailBottomSheetComponent = ({
 }: SendAarMessageDetailBottomSheetComponentProps) => {
   const navigation =
     useNavigation<
-      IOStackNavigationProp<MessagesParamsList, "MESSAGE_DETAIL">
+      IOStackNavigationProp<PnParamsList, typeof PN_ROUTES.MESSAGE_DETAILS>
     >();
   // This selector returns undefined if service's preferences have
   // not been requested and loaded yet. But here, we are looking at
@@ -48,12 +48,9 @@ export const SendAarMessageDetailBottomSheetComponent = ({
       return;
     }
 
-    navigation.replace(PN_ROUTES.MAIN, {
-      screen: PN_ROUTES.ENGAGEMENT_SCREEN,
-      params: {
-        sendOpeningSource: "aar",
-        sendUserType
-      }
+    navigation.replace(PN_ROUTES.ENGAGEMENT_SCREEN, {
+      sendOpeningSource: "aar",
+      sendUserType
     });
   };
 

@@ -58,6 +58,8 @@ import { PaymentsOnboardingParamsList } from "../../features/payments/onboarding
 import { PaymentsOnboardingRoutes } from "../../features/payments/onboarding/navigation/routes";
 import { PaymentsReceiptParamsList } from "../../features/payments/receipts/navigation/params";
 import { PaymentsReceiptRoutes } from "../../features/payments/receipts/navigation/routes";
+import { PnParamsList } from "../../features/pn/navigation/params";
+import PN_ROUTES from "../../features/pn/navigation/routes";
 import { NOTIFICATIONS_ROUTES } from "../../features/pushNotifications/navigation/routes";
 import { PushNotificationEngagementScreenNavigationParams } from "../../features/pushNotifications/screens/PushNotificationEngagementScreen.tsx";
 import { ServicesParamsList } from "../../features/services/common/navigation/params";
@@ -105,6 +107,7 @@ export type AppParamsList = {
   [PaymentsOnboardingRoutes.PAYMENT_ONBOARDING_NAVIGATOR]: NavigatorScreenParams<PaymentsOnboardingParamsList>;
 
   [PaymentsReceiptRoutes.PAYMENT_RECEIPT_NAVIGATOR]: NavigatorScreenParams<PaymentsReceiptParamsList>;
+  [PN_ROUTES.MAIN]: NavigatorScreenParams<PnParamsList>;
   [ROUTES.BACKGROUND]: undefined;
   [ROUTES.BARCODE_SCAN]: undefined;
   [ROUTES.BARCODE_SCAN_TAB_EMPTY]: undefined;

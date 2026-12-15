@@ -4,7 +4,6 @@ import { select } from "redux-saga/effects";
 
 import NavigationService from "../../../../../navigation/NavigationService";
 import { setSecurityAdviceReadyToShow } from "../../../../authentication/fastLogin/store/actions/securityAdviceActions";
-import { MESSAGES_ROUTES } from "../../../../messages/navigation/routes";
 import PN_ROUTES from "../../../navigation/routes";
 import { isPnServiceEnabled } from "../../../reminderBanner/reducer/bannerDismiss";
 import { hasSendEngagementScreenBeenDismissedSelector } from "../../store/reducers";
@@ -58,11 +57,8 @@ describe("checkShouldDisplaySendEngagementScreen saga", () => {
       expectSaga(handleNavigateToSendEngagementScreen, false, false)
         .call(
           NavigationService.dispatchNavigationAction,
-          StackActions.push(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
-            screen: PN_ROUTES.MAIN,
-            params: {
-              screen: PN_ROUTES.SEND_ENGAGEMENT_ON_FIRST_APP_OPENING
-            }
+          StackActions.push(PN_ROUTES.MAIN, {
+            screen: PN_ROUTES.SEND_ENGAGEMENT_ON_FIRST_APP_OPENING
           })
         )
         .run()

@@ -79,10 +79,6 @@ export const loadThirdPartyMessage = createAsyncAction(
   { error: Error; id: string }
 >();
 
-export const resetGetMessageDataAction = createAction(
-  "GET_MESSAGE_DATA_RESET_REQUEST"
-);
-
 export const cancelGetMessageDataAction = createAction(
   "GET_MESSAGE_DATA_CANCEL_REQUEST"
 );
@@ -329,7 +325,6 @@ export type MessagesActions = ActionType<
   | typeof reloadAllMessages
   | typeof removeCachedAttachment
   | typeof removeScheduledMessageArchivingAction
-  | typeof resetGetMessageDataAction
   | typeof resetMessageArchivingAction
   | typeof retrievingDataPreconditionStatusAction
   | typeof scheduledPreconditionStatusAction

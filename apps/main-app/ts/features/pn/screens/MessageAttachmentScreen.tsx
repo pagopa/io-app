@@ -1,7 +1,7 @@
 import { useHeaderSecondLevel } from "../../../hooks/useHeaderSecondLevel";
 import { IOStackNavigationRouteProps } from "../../../navigation/params/AppParamsList";
 import { MessageAttachment } from "../../messages/components/MessageAttachment/MessageAttachment";
-import { PnParamsList } from "../navigation/params";
+import { MessagesParamsList } from "../../messages/navigation/params";
 
 export type MessageAttachmentScreenRouteParams = Readonly<{
   attachmentId: string;
@@ -9,7 +9,7 @@ export type MessageAttachmentScreenRouteParams = Readonly<{
 }>;
 
 type MessageAttachmentScreenProps = IOStackNavigationRouteProps<
-  PnParamsList,
+  MessagesParamsList,
   "PN_ROUTES_MESSAGE_ATTACHMENT"
 >;
 

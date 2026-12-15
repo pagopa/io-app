@@ -2,13 +2,16 @@ import { PaymentFaultV2Enum } from "@io-app/api-types/generated/definitions/comm
 import { PaymentInfoResponse } from "@io-app/api-types/generated/definitions/communication/PaymentInfoResponse";
 import { NotificationPaymentInfo } from "@io-app/api-types/generated/definitions/pn/NotificationPaymentInfo";
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
+import { fireEvent } from "@testing-library/react-native";
 import { createStore } from "redux";
 
 import { remoteError, remoteReady } from "../../../../common/model/RemoteValue";
+import * as IO_NAV from "../../../../navigation/params/AppParamsList";
 import { applicationChangeState } from "../../../../store/actions/application";
 import { appReducer } from "../../../../store/reducers";
 import { GlobalState } from "../../../../store/reducers/types";
 import { renderScreenWithNavigationStoreContext } from "../../../../utils/testWrapper";
+import { MESSAGES_ROUTES } from "../../../messages/navigation/routes";
 import { toSpecificMessagePaymentError } from "../../../messages/types/paymentErrors";
 import PN_ROUTES from "../../navigation/routes";
 import { MessagePayments } from "../MessagePayments";
@@ -33,6 +36,9 @@ const notificationPaymentInfosFromPaymentIds = (paymentIds: Array<string>) =>
   );
 
 describe("MessagePayments", () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
   it("should match snapshot when cancelled, without payments, without cancelled-completed-payments", () => {
     const initialState = globalState();
     const component = renderComponent(
@@ -564,6 +570,46 @@ describe("MessagePayments", () => {
     );
     expect(component.toJSON()).toMatchSnapshot();
   });
+  it.each([
+    {
+      name: "a payment of the message",
+      payments: notificationPaymentInfosFromPaymentIds([
+        "01234567890012345678912345610"
+      ]),
+      expectedCreditorTaxId: "01234567890"
+    },
+    {
+      name: "no payment of the message",
+      payments: [],
+      expectedCreditorTaxId: undefined
+    }
+  ])(
+    "should open the paid payment in the Messages navigator when the completed payment matches $name",
+    ({ payments, expectedCreditorTaxId }) => {
+      const mockNavigate = jest.fn();
+      jest.spyOn(IO_NAV, "useIONavigation").mockReturnValue({
+        navigate: mockNavigate
+      } as unknown as ReturnType<typeof IO_NAV.useIONavigation>);
+      const noticeCode = "012345678912345610";
+      const { getByTestId } = renderComponent(
+        globalMessageId,
+        true,
+        payments,
+        [noticeCode],
+        globalState()
+      );
+
+      fireEvent.press(getByTestId("PnCancelledPaymentModulePaymentNotice"));
+
+      expect(mockNavigate).toHaveBeenCalledWith(
+        MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
+        {
+          screen: PN_ROUTES.CANCELLED_MESSAGE_PAID_PAYMENT,
+          params: { noticeCode, creditorTaxId: expectedCreditorTaxId }
+        }
+      );
+    }
+  );
 });
 
 const globalState = (): GlobalState =>

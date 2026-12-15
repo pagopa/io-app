@@ -1,7 +1,7 @@
 import { IOButton } from "@io-app/design-system";
 import { View } from "react-native";
 
-export const MessageRouterScreenErrorComponent = ({
+export const MessageLoadingErrorComponent = ({
   onRetry,
   onCancel,
   messageId
@@ -11,19 +11,17 @@ export const MessageRouterScreenErrorComponent = ({
   onRetry: () => void;
 }) => (
   <>
-    <View testID="mock-msgRouterErrorComponent">
-      {`Message Id: ${messageId}`}
-    </View>
+    <View testID="mock-messageLoadingError">{`Message Id: ${messageId}`}</View>
     <IOButton
       label="Mock retry button"
       onPress={onRetry}
-      testID="messageRouterError-retry-button"
+      testID="messageLoadingError-retry-button"
       variant="solid"
     />
     <IOButton
       label="Mock cancel button"
       onPress={onCancel}
-      testID="messageRouterError-cancel-button"
+      testID="messageLoadingError-cancel-button"
       variant="solid"
     />
   </>

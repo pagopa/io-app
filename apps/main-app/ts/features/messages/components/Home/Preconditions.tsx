@@ -2,7 +2,6 @@ import { useLinkTo } from "@react-navigation/native";
 import { useCallback, useEffect, useState } from "react";
 import { Keyboard } from "react-native";
 
-import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import {
   useIODispatch,
   useIOSelector,
@@ -10,7 +9,7 @@ import {
 } from "../../../../store/hooks";
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
 import { trackDisclaimerOpened } from "../../analytics";
-import { MESSAGES_ROUTES } from "../../navigation/routes";
+import { useOpenMessage } from "../../hooks/useOpenMessage";
 import {
   idlePreconditionStatusAction,
   retrievingDataPreconditionStatusAction,
@@ -30,25 +29,13 @@ import { PreconditionsTitle } from "./PreconditionsTitle";
 
 export const Preconditions = () => {
   const [footerHeight, setFooterHeight] = useState<number>(0);
-  const navigation = useIONavigation();
   const linkTo = useLinkTo();
   const dispatch = useIODispatch();
   const store = useIOStore();
   const onDismissCallback = useCallback(() => {
     dispatch(idlePreconditionStatusAction(toIdlePayload()));
   }, [dispatch]);
-  const onNavigationCallback = useCallback(
-    (messageId: string) => {
-      navigation.navigate(MESSAGES_ROUTES.MESSAGES_NAVIGATOR, {
-        screen: MESSAGES_ROUTES.MESSAGE_ROUTER,
-        params: {
-          messageId,
-          fromNotification: false
-        }
-      });
-    },
-    [navigation]
-  );
+  const openMessage = useOpenMessage();
   const modal = useIOBottomSheetModal({
     snapPoint: [550],
     title: <PreconditionsTitle />,
@@ -59,7 +46,7 @@ export const Preconditions = () => {
       <PreconditionsFooter
         onDismiss={() => modal.dismiss()}
         onFooterHeightAvailable={setFooterHeight}
-        onNavigation={onNavigationCallback}
+        onNavigation={openMessage}
       />
     ),
     onDismiss: onDismissCallback

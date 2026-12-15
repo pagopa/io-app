@@ -1,18 +1,18 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`getMessageRouterErrorMap matches snapshot 1`] = `
+exports[`getMessageLoadingErrorMap matches snapshot 1`] = `
 {
   "genericError": {
     "action": {
       "label": "Riprova",
       "onPress": [MockFunction],
-      "testID": "messageRouterError-retry-button",
+      "testID": "messageLoadingError-retry-button",
     },
     "pictogram": "umbrella",
     "secondaryAction": {
       "label": "Annulla",
       "onPress": [MockFunction],
-      "testID": "messageRouterError-cancel-button",
+      "testID": "messageLoadingError-cancel-button",
     },
     "title": "C'è un problema temporaneo, riprova.",
   },
@@ -20,7 +20,7 @@ exports[`getMessageRouterErrorMap matches snapshot 1`] = `
     "action": {
       "label": "Chiudi",
       "onPress": [MockFunction],
-      "testID": "messageRouterError-close-button",
+      "testID": "messageLoadingError-close-button",
     },
     "pictogram": "empty",
     "subtitle": "Il messaggio che stai cercando non è disponibile per il profilo attuale. Vai alla lista messaggi per vedere le tue comunicazioni.",
@@ -30,13 +30,13 @@ exports[`getMessageRouterErrorMap matches snapshot 1`] = `
     "action": {
       "label": "Riprova",
       "onPress": [MockFunction],
-      "testID": "messageRouterError-retry-button",
+      "testID": "messageLoadingError-retry-button",
     },
     "pictogram": "umbrella",
     "secondaryAction": {
       "label": "Annulla",
       "onPress": [MockFunction],
-      "testID": "messageRouterError-cancel-button",
+      "testID": "messageLoadingError-cancel-button",
     },
     "subtitle": "Abbiamo riscontrato un errore nelle informazioni fornite dall'Ente. Riprova tra qualche minuto. Se il problema persiste, contatta l’assistenza.",
     "title": "Non è stato possibile recuperare i dettagli del messaggio",
@@ -44,7 +44,7 @@ exports[`getMessageRouterErrorMap matches snapshot 1`] = `
 }
 `;
 
-exports[`variant: genericError MessageRouterScreenErrorComponent matches snapshot 1`] = `
+exports[`variant: genericError MessageLoadingError matches snapshot 1`] = `
 <View
   style={
     {
@@ -202,7 +202,7 @@ exports[`variant: genericError MessageRouterScreenErrorComponent matches snapsho
                       }
                     }
                   >
-                    MESSAGE_ROUTER
+                    MESSAGE_DETAIL
                   </Text>
                 </View>
                 <View
@@ -364,9 +364,9 @@ exports[`variant: genericError MessageRouterScreenErrorComponent matches snapsho
                         edges={
                           {
                             "bottom": "additive",
-                            "left": "additive",
-                            "right": "additive",
-                            "top": "additive",
+                            "left": "off",
+                            "right": "off",
+                            "top": "off",
                           }
                         }
                         style={
@@ -653,7 +653,7 @@ exports[`variant: genericError MessageRouterScreenErrorComponent matches snapsho
                                       "flexShrink": 1,
                                     }
                                   }
-                                  testID="messageRouterError-retry-button"
+                                  testID="messageLoadingError-retry-button"
                                 >
                                   <View
                                     collapsable={false}
@@ -893,7 +893,7 @@ exports[`variant: genericError MessageRouterScreenErrorComponent matches snapsho
                                       "alignSelf": "flex-start",
                                     }
                                   }
-                                  testID="messageRouterError-cancel-button"
+                                  testID="messageLoadingError-cancel-button"
                                 >
                                   <View
                                     collapsable={false}
@@ -1086,7 +1086,7 @@ exports[`variant: genericError MessageRouterScreenErrorComponent matches snapsho
 </View>
 `;
 
-exports[`variant: messageNotFound MessageRouterScreenErrorComponent matches snapshot 1`] = `
+exports[`variant: messageNotFound MessageLoadingError matches snapshot 1`] = `
 <View
   style={
     {
@@ -1244,7 +1244,7 @@ exports[`variant: messageNotFound MessageRouterScreenErrorComponent matches snap
                       }
                     }
                   >
-                    MESSAGE_ROUTER
+                    MESSAGE_DETAIL
                   </Text>
                 </View>
                 <View
@@ -1406,9 +1406,9 @@ exports[`variant: messageNotFound MessageRouterScreenErrorComponent matches snap
                         edges={
                           {
                             "bottom": "additive",
-                            "left": "additive",
-                            "right": "additive",
-                            "top": "additive",
+                            "left": "off",
+                            "right": "off",
+                            "top": "off",
                           }
                         }
                         style={
@@ -1657,7 +1657,7 @@ exports[`variant: messageNotFound MessageRouterScreenErrorComponent matches snap
                                       "flexShrink": 1,
                                     }
                                   }
-                                  testID="messageRouterError-close-button"
+                                  testID="messageLoadingError-close-button"
                                 >
                                   <View
                                     collapsable={false}
@@ -1853,7 +1853,7 @@ exports[`variant: messageNotFound MessageRouterScreenErrorComponent matches snap
 </View>
 `;
 
-exports[`variant: thirdPartyError MessageRouterScreenErrorComponent matches snapshot 1`] = `
+exports[`variant: thirdPartyError MessageLoadingError matches snapshot 1`] = `
 <View
   style={
     {
@@ -2011,7 +2011,7 @@ exports[`variant: thirdPartyError MessageRouterScreenErrorComponent matches snap
                       }
                     }
                   >
-                    MESSAGE_ROUTER
+                    MESSAGE_DETAIL
                   </Text>
                 </View>
                 <View
@@ -2173,9 +2173,9 @@ exports[`variant: thirdPartyError MessageRouterScreenErrorComponent matches snap
                         edges={
                           {
                             "bottom": "additive",
-                            "left": "additive",
-                            "right": "additive",
-                            "top": "additive",
+                            "left": "off",
+                            "right": "off",
+                            "top": "off",
                           }
                         }
                         style={
@@ -2472,7 +2472,7 @@ exports[`variant: thirdPartyError MessageRouterScreenErrorComponent matches snap
                                       "flexShrink": 1,
                                     }
                                   }
-                                  testID="messageRouterError-retry-button"
+                                  testID="messageLoadingError-retry-button"
                                 >
                                   <View
                                     collapsable={false}
@@ -2712,7 +2712,7 @@ exports[`variant: thirdPartyError MessageRouterScreenErrorComponent matches snap
                                       "alignSelf": "flex-start",
                                     }
                                   }
-                                  testID="messageRouterError-cancel-button"
+                                  testID="messageLoadingError-cancel-button"
                                 >
                                   <View
                                     collapsable={false}

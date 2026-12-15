@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`MessageGreenPassScreen Should match snapshost 1`] = `
+exports[`MessageGreenPassContent Should match snapshost 1`] = `
 <View
   style={
     {
@@ -158,7 +158,7 @@ exports[`MessageGreenPassScreen Should match snapshost 1`] = `
                       }
                     }
                   >
-                    MESSAGE_GREEN_PASS
+                    MESSAGE_DETAIL
                   </Text>
                 </View>
                 <View
