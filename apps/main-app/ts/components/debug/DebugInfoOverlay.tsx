@@ -1,7 +1,7 @@
 import {
   HStack,
-  IOColorPalette,
-  IOText,
+  IoColorPalette,
+  IoText,
   useIOColors,
   VStack,
   withAlpha
@@ -20,8 +20,8 @@ import PagoPATestIndicator from "../PagoPATestIndicator";
 import { DebugDataIndicator } from "./DebugDataIndicator";
 import { DebugDataOverlay } from "./DebugDataOverlay";
 
-const debugItemBgColor = withAlpha(IOColorPalette.greyscale.white, 0.4);
-const debugItemBorderColor = withAlpha(IOColorPalette.greyscale.black, 0.1);
+const debugItemBgColor = withAlpha(IoColorPalette.greyscale.white, 0.4);
+const debugItemBorderColor = withAlpha(IoColorPalette.greyscale.black, 0.1);
 
 const styles = StyleSheet.create({
   versionContainer: {
@@ -79,7 +79,7 @@ const DebugInfoOverlay = () => {
               onPress={() => setShowRootName(prevState => !prevState)}
               style={styles.versionTextWrapper}
             >
-              <IOText
+              <IoText
                 color={colors.text.content.secondary}
                 font="TitilliumSansPro"
                 lineHeight={16}
@@ -87,7 +87,7 @@ const DebugInfoOverlay = () => {
                 weight="Semibold"
               >
                 {appVersionText}
-              </IOText>
+              </IoText>
             </Pressable>
             {isPagoPATestEnabled && <PagoPATestIndicator />}
             <ItwPreIndicator />
@@ -99,7 +99,7 @@ const DebugInfoOverlay = () => {
               onPress={() => clipboardSetStringWithFeedback(screenNameDebug)}
               style={styles.routeText}
             >
-              <IOText
+              <IoText
                 color={colors.text.content.secondary}
                 font="TitilliumSansPro"
                 lineHeight={16}
@@ -110,7 +110,7 @@ const DebugInfoOverlay = () => {
                 weight="Regular"
               >
                 {screenNameDebug}
-              </IOText>
+              </IoText>
             </Pressable>
           )}
           <DebugDataIndicator
@@ -137,20 +137,20 @@ const ItwPreIndicator = () => {
       style={[
         styles.versionTextWrapper,
         {
-          backgroundColor: withAlpha(IOColorPalette.red[500], 0.4),
-          borderColor: withAlpha(IOColorPalette.red[850], 0.1)
+          backgroundColor: withAlpha(IoColorPalette.red[500], 0.4),
+          borderColor: withAlpha(IoColorPalette.red[850], 0.1)
         }
       ]}
     >
-      <IOText
-        color={IOColorPalette.red[850]}
+      <IoText
+        color={IoColorPalette.red[850]}
         font="TitilliumSansPro"
         lineHeight={16}
         size={12}
         weight="Semibold"
       >
         ITW PRE
-      </IOText>
+      </IoText>
     </View>
   );
 };

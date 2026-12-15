@@ -16,8 +16,8 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IOSpringValues } from "../../core/IOAnimations";
-import { IODimensions } from "../../core/tokens";
+import { IoSpringValues } from "../../core/IoAnimations";
+import { IoDimensions } from "../../core/tokens";
 import { AnimatedTick } from "../common/AnimatedTick";
 
 type OwnProps = Pick<PressableProps, "disabled" | "onPress"> & Props;
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     left: 0,
     top: 0,
-    borderWidth: IODimensions.stroke.selection.control
+    borderWidth: IoDimensions.stroke.selection.control
   },
   radioCircle: {
     position: "absolute",
@@ -66,7 +66,7 @@ export const Radio = ({ size, checked, onPress, disabled }: OwnProps) => {
   useEffect(() => {
     circleAnimationProgress.value = withSpring(
       checked ? 1 : 0,
-      IOSpringValues.selection
+      IoSpringValues.selection
     );
     tickAnimationProgress.value = withTiming(checked ? 1 : 0, {
       duration: 400,

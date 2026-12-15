@@ -1,4 +1,4 @@
-import { IOThemeContextProvider } from "@io-app/design-system";
+import { IoThemeContextProvider } from "@io-app/design-system";
 import { createStackNavigator } from "@react-navigation/stack";
 import {
   render,
@@ -75,7 +75,7 @@ const createScreenWithNavigationStoreContext = <S,>(
   const Stack = createStackNavigator();
   return (
     <Provider store={store}>
-      <IOThemeContextProvider theme={"light"}>
+      <IoThemeContextProvider theme={"light"}>
         <TestInnerNavigationContainer>
           <Stack.Navigator>
             <Stack.Screen
@@ -85,7 +85,7 @@ const createScreenWithNavigationStoreContext = <S,>(
             />
           </Stack.Navigator>
         </TestInnerNavigationContainer>
-      </IOThemeContextProvider>
+      </IoThemeContextProvider>
     </Provider>
   );
 };

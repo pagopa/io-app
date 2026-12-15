@@ -3,15 +3,15 @@ import { Pressable, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOOpacity } from "../../core";
+import { IoDimensions, IoOpacity } from "../../core";
 import { triggerHaptic } from "../../functions";
 import { useListItemAnimation } from "../../hooks";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { Checkbox } from "../checkbox/Checkbox";
-import { Icon, IOIcons } from "../icons";
+import { Icon, IoIcons } from "../icons";
 import { HSpacer, VSpacer } from "../layout";
 import { BodySmall, H6 } from "../typography";
-import { IOSelectionListItemStyles } from "./styles";
+import { IoSelectionListItemStyles } from "./styles";
 
 type ListItemCheckboxProps = Pick<
   ComponentProps<typeof Pressable>,
@@ -21,7 +21,7 @@ type ListItemCheckboxProps = Pick<
 
 type Props = {
   description?: string;
-  icon?: IOIcons;
+  icon?: IoIcons;
   label: string;
   onValueChange?: (newValue: boolean) => void;
   selected?: boolean;
@@ -90,19 +90,19 @@ export const ListItemCheckbox = ({
         // inheritance on Android
         needsOffscreenAlphaCompositing={true}
         style={[
-          IOSelectionListItemStyles.listItem,
+          IoSelectionListItemStyles.listItem,
           backgroundAnimatedStyle,
-          { opacity: disabled ? IOOpacity.disabled : 1 }
+          { opacity: disabled ? IoOpacity.disabled : 1 }
         ]}
       >
         <Animated.View style={scaleAnimatedStyle}>
-          <View style={IOSelectionListItemStyles.listItemInner}>
+          <View style={IoSelectionListItemStyles.listItemInner}>
             <View
               style={{
                 flexDirection: "row",
                 flexShrink: 1,
                 columnGap:
-                  IODimensions.gap.selection.leading *
+                  IoDimensions.gap.selection.leading *
                   dynamicFontScale *
                   spacingScaleMultiplier
               }}
@@ -112,7 +112,7 @@ export const ListItemCheckbox = ({
                   allowFontScaling
                   color={listItemColors.foreground.icon}
                   name={icon}
-                  size={IODimensions.size.icon.selection}
+                  size={IoDimensions.size.icon.selection}
                 />
               )}
               <H6
@@ -122,7 +122,7 @@ export const ListItemCheckbox = ({
                 {label}
               </H6>
             </View>
-            <HSpacer size={IODimensions.gap.selection.control} />
+            <HSpacer size={IoDimensions.gap.selection.control} />
             <View
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
@@ -130,13 +130,13 @@ export const ListItemCheckbox = ({
             >
               <Checkbox
                 checked={selected ?? toggleValue}
-                size={IODimensions.size.selection.control * dynamicFontScale}
+                size={IoDimensions.size.selection.control * dynamicFontScale}
               />
             </View>
           </View>
           {description && (
             <View>
-              <VSpacer size={IODimensions.gap.selection.description} />
+              <VSpacer size={IoDimensions.gap.selection.description} />
               <BodySmall
                 color={listItemColors.foreground.description}
                 weight="Regular"

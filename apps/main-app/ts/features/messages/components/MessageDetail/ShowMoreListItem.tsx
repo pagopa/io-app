@@ -1,6 +1,6 @@
 import {
   Divider,
-  IOIcons,
+  IoIcons,
   ListItemAction,
   ListItemHeader,
   ListItemInfoCopy
@@ -13,7 +13,7 @@ import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
 
 export type ShowMoreItem = {
   accessibilityLabel: string;
-  icon?: IOIcons;
+  icon?: IoIcons;
   label: string;
   value: string;
   valueToCopy?: string;

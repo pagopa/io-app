@@ -1,6 +1,6 @@
 import { ThirdPartyAttachment } from "@io-app/api-types/generated/definitions/communication/ThirdPartyAttachment";
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { fireEvent, waitFor } from "@testing-library/react-native";
 import * as Sharing from "expo-sharing";
 import I18n from "i18next";
@@ -90,8 +90,8 @@ const attachment = {
 describe("MessageAttachment", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.spyOn(IOToast, "info").mockImplementation(jest.fn());
-    jest.spyOn(IOToast, "error").mockImplementation(jest.fn());
+    jest.spyOn(IoToast, "info").mockImplementation(jest.fn());
+    jest.spyOn(IoToast, "error").mockImplementation(jest.fn());
     jest.replaceProperty(platform, "isIos", false);
   });
 
@@ -203,7 +203,7 @@ describe("MessageAttachment", () => {
       expect(
         trackThirdPartyMessageAttachmentCorruptedFile
       ).toHaveBeenCalledWith(messageId, serviceId);
-      expect(IOToast.error).toHaveBeenCalledWith(
+      expect(IoToast.error).toHaveBeenCalledWith(
         I18n.t("messageDetails.attachments.corruptedFile")
       );
       expect(trackPNAttachmentOpeningSuccess).not.toHaveBeenCalled();
@@ -226,7 +226,7 @@ describe("MessageAttachment", () => {
       expect(
         trackThirdPartyMessageAttachmentCorruptedFile
       ).not.toHaveBeenCalled();
-      expect(IOToast.error).not.toHaveBeenCalled();
+      expect(IoToast.error).not.toHaveBeenCalled();
     });
 
     it("should keep the footer actions available", () => {
@@ -245,8 +245,8 @@ describe("MessageAttachment", () => {
 describe("MessageAttachmentFooter", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.spyOn(IOToast, "info").mockImplementation(jest.fn());
-    jest.spyOn(IOToast, "error").mockImplementation(jest.fn());
+    jest.spyOn(IoToast, "info").mockImplementation(jest.fn());
+    jest.spyOn(IoToast, "error").mockImplementation(jest.fn());
   });
 
   afterEach(() => {
@@ -348,7 +348,7 @@ describe("MessageAttachmentFooter", () => {
         fireEvent.press(getByTestId(testIDs.saveButton));
 
         expectTracking();
-        await waitFor(() => expect(IOToast.info).toHaveBeenCalled());
+        await waitFor(() => expect(IoToast.info).toHaveBeenCalled());
       }
     );
 
@@ -371,11 +371,11 @@ describe("MessageAttachmentFooter", () => {
         downloadPath
       );
       await waitFor(() =>
-        expect(IOToast.info).toHaveBeenCalledWith(
+        expect(IoToast.info).toHaveBeenCalledWith(
           I18n.t("messagePDFPreview.savedAtLocation", { name: "receipt" })
         )
       );
-      expect(IOToast.error).not.toHaveBeenCalled();
+      expect(IoToast.error).not.toHaveBeenCalled();
     });
 
     it("should show an error toast when saving fails", async () => {
@@ -385,11 +385,11 @@ describe("MessageAttachmentFooter", () => {
       fireEvent.press(getByTestId(testIDs.saveButton));
 
       await waitFor(() =>
-        expect(IOToast.error).toHaveBeenCalledWith(
+        expect(IoToast.error).toHaveBeenCalledWith(
           I18n.t("messagePDFPreview.errors.saving")
         )
       );
-      expect(IOToast.info).not.toHaveBeenCalled();
+      expect(IoToast.info).not.toHaveBeenCalled();
     });
 
     test.each([

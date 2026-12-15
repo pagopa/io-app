@@ -1,4 +1,4 @@
-import { IOButton } from "@io-app/design-system";
+import { IoButton } from "@io-app/design-system";
 import * as rnCieId from "@pagopa/io-react-native-cieid";
 import { fireEvent, render } from "@testing-library/react-native";
 import { View } from "react-native";
@@ -158,19 +158,19 @@ const TestComponent = withStore(() => {
   } = useNavigateToLoginMethod();
   return (
     <View>
-      <IOButton
+      <IoButton
         label=" Navigate to Cie + Pin"
         onPress={navigateToCiePinInsertion}
         testID="navigate-to-cie-pin"
         variant="solid"
       />
-      <IOButton
+      <IoButton
         label=" Navigate to CieID"
         onPress={() => navigateToCieIdLoginScreen(AUTH_LEVEL_L2)}
         testID="navigate-to-cie-id"
         variant="solid"
       />
-      <IOButton
+      <IoButton
         label=" Navigate to IDP selection"
         onPress={navigateToIdpSelection}
         testID="navigate-to-idp-selection"

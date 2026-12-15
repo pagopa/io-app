@@ -7,10 +7,10 @@ import {
   withSpring
 } from "react-native-reanimated";
 
-import { IOSpringValues } from "../../core";
+import { IoSpringValues } from "../../core";
 
 export const useSpringPressProgressValue = (
-  springValue: IOSpringValues = "button"
+  springValue: IoSpringValues = "button"
 ): {
   onPressIn: (event: GestureResponderEvent) => void;
   onPressOut: (event: GestureResponderEvent) => void;
@@ -19,7 +19,7 @@ export const useSpringPressProgressValue = (
   const isPressed: SharedValue<number> = useSharedValue(0);
 
   const progress = useDerivedValue(() =>
-    withSpring(isPressed.value, IOSpringValues[springValue])
+    withSpring(isPressed.value, IoSpringValues[springValue])
   );
 
   const onPressIn = useCallback(() => {

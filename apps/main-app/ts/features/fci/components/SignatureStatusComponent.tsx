@@ -1,5 +1,5 @@
 import { ToolEnum } from "@io-app/api-types/generated/definitions/content/AssistanceToolConfig";
-import { IOPictograms } from "@io-app/design-system";
+import { IoPictograms } from "@io-app/design-system";
 import { EmailString } from "@pagopa/ts-commons/lib/strings";
 import I18n from "i18next";
 import { Linking } from "react-native";
@@ -33,7 +33,7 @@ export type Props = WithTestID<{
   email?: EmailString;
   onPress: () => void;
   onPressAssistance?: () => void;
-  pictogram: IOPictograms;
+  pictogram: IoPictograms;
   retry?: boolean;
   subTitle: string;
   title: string;

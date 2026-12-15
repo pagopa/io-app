@@ -1,4 +1,4 @@
-import { Body, IOButton, IODimensions, Pictogram } from "@io-app/design-system";
+import { Body, IoButton, IoDimensions, Pictogram } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
 import { useCallback } from "react";
@@ -56,7 +56,7 @@ const WalletEmptyScreenContent = () => {
         <Body style={styles.text} weight="Regular">
           {I18n.t("features.wallet.home.screen.emptyMessage")}
         </Body>
-        <IOButton
+        <IoButton
           fullWidth
           label={I18n.t("features.wallet.home.screen.cta")}
           onPress={handleAddToWalletButtonPress}
@@ -73,7 +73,7 @@ const WalletEmptyScreenContent = () => {
       <Body style={styles.text} weight="Regular">
         {I18n.t("features.wallet.home.screen.legacy.emptyMessage")}
       </Body>
-      <IOButton
+      <IoButton
         fullWidth
         icon="addSmall"
         iconPosition="end"
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     gap: 24,
-    paddingHorizontal: IODimensions.padding.screen.default,
+    paddingHorizontal: IoDimensions.padding.screen.default,
     justifyContent: "center",
     alignItems: "center"
   },

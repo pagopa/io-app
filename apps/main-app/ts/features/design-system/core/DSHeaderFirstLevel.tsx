@@ -2,7 +2,7 @@ import { Body, H4 } from "@io-app/design-system";
 import { Alert } from "react-native";
 import Animated, { useAnimatedRef } from "react-native-reanimated";
 
-import { IOScrollView } from "../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../components/ui/IoScrollView";
 import { useHeaderFirstLevel } from "../../../hooks/useHeaderFirstLevel";
 import ROUTES from "../../../navigation/routes";
 
@@ -34,7 +34,7 @@ export const DSHeaderFirstLevel = () => {
   });
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={{
         type: "SingleButton",
         primary: {
@@ -49,6 +49,6 @@ export const DSHeaderFirstLevel = () => {
         <Body key={`body-${i}`}>Repeated text</Body>
       ))}
       <H4>End</H4>
-    </IOScrollView>
+    </IoScrollView>
   );
 };

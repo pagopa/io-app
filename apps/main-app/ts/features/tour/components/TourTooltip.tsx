@@ -3,7 +3,7 @@ import {
   H6,
   HStack,
   IconButton,
-  IOButton,
+  IoButton,
   useIOColors,
   VStack
 } from "@io-app/design-system";
@@ -176,7 +176,7 @@ export const TourTooltip = ({
             </View>
             <TourStepIndicator stepIndex={stepIndex} totalSteps={totalSteps} />
             <View style={{ alignSelf: "center" }}>
-              <IOButton
+              <IoButton
                 color="primary"
                 label={
                   isLastStep

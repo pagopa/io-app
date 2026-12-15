@@ -1,7 +1,7 @@
 import { Body, ContentWrapper, VStack } from "@io-app/design-system";
 import I18n from "i18next";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { IOStackNavigationRouteProps } from "../../../../navigation/params/AppParamsList";
 import { useMaxBrightness } from "../../../../utils/brightness";
 import { usePreventScreenCapture } from "../../../../utils/hooks/usePreventScreenCapture";
@@ -30,7 +30,7 @@ const ItwCredentialTrustmarkScreenComponent = (params: ScreenProps) => {
 
   return (
     <ItwTrustmarkMachineProvider credentialType={credentialType}>
-      <IOScrollViewWithLargeHeader
+      <IoScrollViewWithLargeHeader
         headerActionsProp={{ showHelp: true }}
         title={{
           label: credentialName
@@ -43,7 +43,7 @@ const ItwCredentialTrustmarkScreenComponent = (params: ScreenProps) => {
             <ItwTrustmarkExpirationTimer />
           </VStack>
         </ContentWrapper>
-      </IOScrollViewWithLargeHeader>
+      </IoScrollViewWithLargeHeader>
     </ItwTrustmarkMachineProvider>
   );
 };

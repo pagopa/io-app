@@ -1,7 +1,7 @@
 import {
   Body,
   H6,
-  IODimensions,
+  IoDimensions,
   VSpacer,
   VStack,
   WithTestID
@@ -10,7 +10,7 @@ import { StyleSheet, View } from "react-native";
 
 import {
   AnimatedPictogram,
-  IOAnimatedPictograms
+  IoAnimatedPictograms
 } from "../../../../components/ui/AnimatedPictogram";
 
 const styles = StyleSheet.create({
@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
 });
 
 export type EmptyStateProps = WithTestID<{
-  pictogram: IOAnimatedPictograms;
+  pictogram: IoAnimatedPictograms;
   subtitle?: string;
   title: string;
 }>;
@@ -35,7 +35,7 @@ export const EmptyState = ({
     <VStack space={24} style={{ alignItems: "center" }}>
       <AnimatedPictogram
         name={pictogram}
-        size={IODimensions.size.pictogram.screen}
+        size={IoDimensions.size.pictogram.screen}
       />
       <H6 accessibilityRole="header" style={styles.text}>
         {title}

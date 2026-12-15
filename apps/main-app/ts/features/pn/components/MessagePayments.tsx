@@ -1,8 +1,8 @@
 import { NotificationPaymentInfo } from "@io-app/api-types/generated/definitions/pn/NotificationPaymentInfo";
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
 import {
-  IOButton,
-  IOSkeleton,
+  IoButton,
+  IoSkeleton,
   ListItemHeader,
   ModulePaymentNotice,
   useIOColors,
@@ -204,7 +204,7 @@ export const MessagePayments = ({
               <VSpacer size={32} />
               {paymentsButtonStatus === "visibleLoading" && (
                 <View style={styles.morePaymentsSkeletonContainer}>
-                  <IOSkeleton
+                  <IoSkeleton
                     height={16}
                     radius={8}
                     shape="rectangle"
@@ -214,7 +214,7 @@ export const MessagePayments = ({
               )}
               {paymentsButtonStatus === "visibleEnabled" && (
                 <View style={styles.morePaymentsLinkContainer}>
-                  <IOButton
+                  <IoButton
                     label={morePaymentsLabel}
                     onPress={() => {
                       trackPNShowAllPayments();

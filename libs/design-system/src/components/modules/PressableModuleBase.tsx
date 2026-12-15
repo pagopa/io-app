@@ -6,7 +6,7 @@ import { useIOColors } from "../../context";
 import { triggerHaptic } from "../../functions";
 import { useScaleAnimation } from "../../hooks";
 import { WithTestID } from "../../utils/types";
-import { IOModuleStyles } from "./styles";
+import { IoModuleStyles } from "./styles";
 
 export type PressableModuleBaseProps = WithTestID<
   Pick<
@@ -57,7 +57,7 @@ export const PressableModuleBase = ({
     >
       <Animated.View
         style={[
-          IOModuleStyles.button,
+          IoModuleStyles.button,
           { borderColor: moduleColors.border },
           scaleAnimatedStyle
         ]}

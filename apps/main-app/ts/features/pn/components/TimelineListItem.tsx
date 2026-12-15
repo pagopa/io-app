@@ -1,8 +1,8 @@
 import { NotificationStatusHistory } from "@io-app/api-types/generated/definitions/pn/NotificationStatusHistory";
 import {
   Alert,
-  IODimensions,
-  IOMaxFontSizeMultiplier,
+  IoDimensions,
+  IoMaxFontSizeMultiplier,
   ListItemAction
 } from "@io-app/design-system";
 import I18n from "i18next";
@@ -84,7 +84,7 @@ export const TimelineListItem = ({
   );
 
   const { fontScale } = useWindowDimensions();
-  const isFontTooBig = fontScale >= IOMaxFontSizeMultiplier;
+  const isFontTooBig = fontScale >= IoMaxFontSizeMultiplier;
 
   const timelineData = useMemo(() => generateTimelineData(history), [history]);
   const { bottomSheet, present } = useIOBottomSheetModal({
@@ -96,7 +96,7 @@ export const TimelineListItem = ({
         onLayout={layoutChangeEvent =>
           setFooterHeight(layoutChangeEvent.nativeEvent.layout.height)
         }
-        style={{ padding: IODimensions.padding.screen.default }}
+        style={{ padding: IoDimensions.padding.screen.default }}
       >
         <Alert
           action={

@@ -1,9 +1,9 @@
 import {
   Avatar,
   H6,
-  IODimensions,
-  IODimensionScale,
-  IOSkeleton,
+  IoDimensions,
+  IoDimensionScale,
+  IoSkeleton,
   VSpacer
 } from "@io-app/design-system";
 import { Dimensions, StyleSheet, View } from "react-native";
@@ -22,10 +22,10 @@ export type FeaturedInstitutionCardProps = WithTestID<{
 }>;
 
 export const CARD_WIDTH =
-  Dimensions.get("window").width - IODimensions.padding.screen.default * 2;
+  Dimensions.get("window").width - IoDimensions.padding.screen.default * 2;
 
-const cardPaddingHorizontal: IODimensionScale = 12;
-const cardAvatarMargin: IODimensionScale = 8;
+const cardPaddingHorizontal: IoDimensionScale = 12;
+const cardAvatarMargin: IoDimensionScale = 8;
 
 const styles = StyleSheet.create({
   cardContainer: {
@@ -105,15 +105,15 @@ const FeaturedInstitutionCardSkeleton = ({ testID }: WithTestID<unknown>) => {
     >
       <View style={styles.cardContent}>
         <View style={styles.cardAvatar}>
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
-            radius={IODimensions.radius.avatar.small}
+            radius={IoDimensions.radius.avatar.small}
             shape="square"
-            size={IODimensions.size.avatar.small}
+            size={IoDimensions.size.avatar.small}
           />
         </View>
         <View style={styles.cardLabel}>
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
             height={16}
             radius={8}
@@ -121,7 +121,7 @@ const FeaturedInstitutionCardSkeleton = ({ testID }: WithTestID<unknown>) => {
             width="70%"
           />
           <VSpacer size={8} />
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
             height={16}
             radius={8}

@@ -11,35 +11,35 @@ where they differ. `on<Background>` names what the ink sits on: `onTint`,
 */
 
 import {
-  IOColorRole,
-  IORoleColor,
-  IOTokenColor,
-  IOColorPalette as p
+  IoColorRole,
+  IoRoleColor,
+  IoTokenColor,
+  IoColorPalette as p
 } from "./palette";
 import { withAlpha } from "./utils";
 
-export type IOColorMode = "dark" | "light";
+export type IoColorMode = "dark" | "light";
 
 /* Same shape as `T`, leaves widened: a token can be opaque in one mode only */
-export type IOColorScheme<T> = {
-  [K in keyof T]: T[K] extends string ? IOTokenColor : IOColorScheme<T[K]>;
+export type IoColorScheme<T> = {
+  [K in keyof T]: T[K] extends string ? IoTokenColor : IoColorScheme<T[K]>;
 };
 
 /* State colors of one role: `default` is required */
-export type IOColorStates<R extends IOColorRole = IOColorRole> = Partial<
-  Record<"disabled" | "pressed", IOComponentColor<R>>
-> & { default: IOComponentColor<R> };
+export type IoColorStates<R extends IoColorRole = IoColorRole> = Partial<
+  Record<"disabled" | "pressed", IoComponentColor<R>>
+> & { default: IoComponentColor<R> };
 
 /* A color a component can apply: a token of that role, or none */
-export type IOComponentColor<R extends IOColorRole = IOColorRole> =
+export type IoComponentColor<R extends IoColorRole = IoColorRole> =
   | "transparent"
-  | IORoleColor<R>;
+  | IoRoleColor<R>;
 
 /* Colors of one component variant, by role then state */
-export type IOComponentColors = {
-  background?: IOColorStates<"background">;
-  border?: IOColorStates<"stroke">;
-  foreground: IOColorStates<"foreground">;
+export type IoComponentColors = {
+  background?: IoColorStates<"background">;
+  border?: IoColorStates<"stroke">;
+  foreground: IoColorStates<"foreground">;
 };
 
 export type Named<T> = { [key: string]: Named<T> | T };
@@ -207,11 +207,11 @@ export const light = {
     error: p.red[600],
     onAccent: p.greyscale.white
   }
-} as const satisfies Named<IOTokenColor>;
+} as const satisfies Named<IoTokenColor>;
 
 /* The semantic tokens, each tagged with its group's role */
-export type IOColorSemantics = {
-  [G in keyof typeof light]: IORoleScheme<(typeof light)[G], GroupRole<G>>;
+export type IoColorSemantics = {
+  [G in keyof typeof light]: IoRoleScheme<(typeof light)[G], GroupRole<G>>;
 };
 
 type GroupRole<G> = G extends "background" | "surface"
@@ -220,8 +220,8 @@ type GroupRole<G> = G extends "background" | "surface"
     ? "stroke"
     : "foreground";
 
-type IORoleScheme<T, R extends IOColorRole> = {
-  [K in keyof T]: T[K] extends string ? IORoleColor<R> : IORoleScheme<T[K], R>;
+type IoRoleScheme<T, R extends IoColorRole> = {
+  [K in keyof T]: T[K] extends string ? IoRoleColor<R> : IoRoleScheme<T[K], R>;
 };
 
 export const dark = {
@@ -352,4 +352,4 @@ export const dark = {
     error: p.red[400],
     onAccent: light.stroke.onAccent
   }
-} as const satisfies IOColorScheme<typeof light>;
+} as const satisfies IoColorScheme<typeof light>;

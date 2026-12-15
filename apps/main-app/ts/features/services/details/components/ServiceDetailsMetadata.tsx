@@ -1,7 +1,7 @@
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
 import {
   Divider,
-  IODimensions,
+  IoDimensions,
   ListItemAction,
   ListItemHeader,
   ListItemInfo,
@@ -167,7 +167,7 @@ export const ServiceDetailsMetadata = ({
   return (
     <FlatList
       contentContainerStyle={{
-        paddingHorizontal: IODimensions.padding.screen.default
+        paddingHorizontal: IoDimensions.padding.screen.default
       }}
       data={filteredMetadataListItems}
       ItemSeparatorComponent={() => <Divider />}

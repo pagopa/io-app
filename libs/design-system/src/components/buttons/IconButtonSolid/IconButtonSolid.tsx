@@ -6,10 +6,10 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { useIOColors } from "../../../context";
-import { IOOpacity } from "../../../core";
+import { IoOpacity } from "../../../core";
 import { useScaleAnimation } from "../../../hooks";
 import { WithTestID } from "../../../utils/types";
-import { AnimatedIcon, IOIcons } from "../../icons";
+import { AnimatedIcon, IoIcons } from "../../icons";
 import { iconButtonSolidStyles } from "./styles";
 
 export type IconButtonSolid = WithTestID<{
@@ -17,7 +17,7 @@ export type IconButtonSolid = WithTestID<{
   accessibilityLabel: string;
   color?: "contrast" | "primary";
   disabled?: boolean;
-  icon: IOIcons;
+  icon: IoIcons;
   onPress: (event: GestureResponderEvent) => void;
 }>;
 
@@ -68,7 +68,7 @@ export const IconButtonSolid = ({
           disabled
             ? {
                 backgroundColor: buttonColors.background.disabled,
-                opacity: IOOpacity.disabled
+                opacity: IoOpacity.disabled
               }
             : { backgroundColor: buttonColors.background.default }
         ]}

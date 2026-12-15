@@ -2,7 +2,7 @@ import { ComponentProps, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOOpacity } from "../../core";
+import { IoDimensions, IoOpacity } from "../../core";
 import { triggerHaptic } from "../../functions/haptic-feedback/hapticFeedback";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { HStack } from "../layout";
@@ -62,13 +62,13 @@ export const CheckboxLabel = ({
       onPress={toggleCheckbox}
       style={{
         alignSelf: "flex-start",
-        opacity: disabled ? IOOpacity.disabled : 1
+        opacity: disabled ? IoOpacity.disabled : 1
       }}
       testID="Checkbox"
     >
       <HStack
         allowScaleSpacing
-        space={IODimensions.gap.selection.control}
+        space={IoDimensions.gap.selection.control}
         style={{ alignItems: "center", width: "100%" }}
       >
         <View
@@ -81,7 +81,7 @@ export const CheckboxLabel = ({
         >
           <Checkbox
             checked={checked ?? toggleValue}
-            size={IODimensions.size.selection.control * dynamicFontScale}
+            size={IoDimensions.size.selection.control * dynamicFontScale}
           />
         </View>
         <H6 color={checkboxColors.label} style={{ flexShrink: 1 }}>

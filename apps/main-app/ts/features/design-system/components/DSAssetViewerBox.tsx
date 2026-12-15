@@ -1,4 +1,4 @@
-import { IOColorPalette, useIOColors, withAlpha } from "@io-app/design-system";
+import { IoColorPalette, useIOColors, withAlpha } from "@io-app/design-system";
 /* Fake Transparent BG */
 import { ReactNode } from "react";
 import {
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: "center",
     justifyContent: "center",
-    borderColor: withAlpha(IOColorPalette.greyscale.black, 0.1),
+    borderColor: withAlpha(IoColorPalette.greyscale.black, 0.1),
     borderWidth: 1
   },
   assetItemSpacingSmall: {
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end"
   },
   assetItemDark: {
-    backgroundColor: IOColorPalette.greyscale.black
+    backgroundColor: IoColorPalette.greyscale.black
   },
   pill: {
     position: "absolute",
@@ -76,12 +76,12 @@ const styles = StyleSheet.create({
     top: 4
   },
   pillRaster: {
-    backgroundColor: IOColorPalette.yellow[500],
-    color: IOColorPalette.greyscale.black
+    backgroundColor: IoColorPalette.yellow[500],
+    color: IoColorPalette.greyscale.black
   },
   pillBleed: {
-    backgroundColor: IOColorPalette.green[500],
-    color: IOColorPalette.greyscale.white
+    backgroundColor: IoColorPalette.green[500],
+    color: IoColorPalette.greyscale.white
   }
 });
 

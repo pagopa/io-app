@@ -1,4 +1,4 @@
-import { FeatureInfo, IOMarkdownLite, VSpacer } from "@io-app/design-system";
+import { FeatureInfo, IoMarkdownLite, VSpacer } from "@io-app/design-system";
 import { Millisecond } from "@pagopa/ts-commons/lib/units";
 import I18n from "i18next";
 import { useCallback, useMemo, useRef } from "react";
@@ -25,7 +25,7 @@ const MarkdownBody = () => {
 
   return (
     <View
-      // Necessary because `IOMarkdown` does not handle accessibility properly at the moment
+      // Necessary because `IoMarkdown` does not handle accessibility properly at the moment
       accessibilityLabel={
         I18n.t("profile.main.privacy.shareData.whyBottomSheet.body").replace(
           /\*/g,
@@ -40,7 +40,7 @@ const MarkdownBody = () => {
         accessible={false}
         importantForAccessibility="no-hide-descendants"
       >
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={I18n.t("profile.main.privacy.shareData.whyBottomSheet.body")}
         />
       </View>
@@ -66,7 +66,7 @@ const AnalyticsFeatureInfo = ({ trackAction }: FeatureProps) => {
   const analyticsBody = useMemo(
     () => (
       <View ref={bodyRef}>
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={I18n.t(
             "profile.main.privacy.shareData.screen.why.description"
           )}
@@ -109,7 +109,7 @@ const SecurityFeatureInfo = ({ trackAction }: FeatureProps) => {
         onPress: handleOnPress
       }}
       body={
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={I18n.t(
             "profile.main.privacy.shareData.screen.security.description"
           )}
@@ -136,7 +136,7 @@ const GDPRFeatureInfo = ({ trackAction }: FeatureProps) => {
         onPress: handleOnPress
       }}
       body={
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={I18n.t(
             "profile.main.privacy.shareData.screen.gdpr.description"
           )}

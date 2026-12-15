@@ -1,4 +1,4 @@
-import { BodySmall, IOSkeleton } from "@io-app/design-system";
+import { BodySmall, IoSkeleton } from "@io-app/design-system";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
@@ -12,7 +12,7 @@ const IdPayInitiativeLastUpdateCounter = (props: Props) => {
   if (props.isLoading) {
     return (
       <View style={styles.lastUpdate}>
-        <IOSkeleton height={16} radius={4} shape="rectangle" width={180} />
+        <IoSkeleton height={16} radius={4} shape="rectangle" width={180} />
       </View>
     );
   }

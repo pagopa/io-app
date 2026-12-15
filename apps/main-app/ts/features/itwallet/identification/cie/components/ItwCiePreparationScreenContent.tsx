@@ -8,11 +8,11 @@ import {
   View
 } from "react-native";
 
-import { IOScrollViewActions } from "../../../../../components/ui/IOScrollView";
-import { IOScrollViewWithLargeHeader } from "../../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewActions } from "../../../../../components/ui/IoScrollView";
+import { IoScrollViewWithLargeHeader } from "../../../../../components/ui/IoScrollViewWithLargeHeader";
 
 type Props = {
-  actions?: IOScrollViewActions;
+  actions?: IoScrollViewActions;
   description: string;
   goBack?: () => void;
   title: string;
@@ -42,7 +42,7 @@ export const ItwCiePreparationScreenContent = ({
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={actions}
       description={description}
       goBack={goBack}
@@ -54,7 +54,7 @@ export const ItwCiePreparationScreenContent = ({
           <View style={styles.imageContainer}>{image}</View>
         </VStack>
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 
