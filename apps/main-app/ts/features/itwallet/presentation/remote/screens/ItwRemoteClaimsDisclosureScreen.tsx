@@ -2,7 +2,7 @@ import {
   ContentWrapper,
   ForceScrollDownView,
   H2,
-  IOMarkdownLite,
+  IoMarkdownLite,
   VStack
 } from "@io-app/design-system";
 import I18n from "i18next";
@@ -131,7 +131,7 @@ const ContentView = () => {
                 "features.itWallet.presentation.selectiveDisclosure.title"
               )}
             </H2>
-            <IOMarkdownLite
+            <IoMarkdownLite
               content={I18n.t(
                 "features.itWallet.presentation.selectiveDisclosure.subtitle",
                 { relyingParty: rpData?.organization_name }
@@ -139,7 +139,7 @@ const ContentView = () => {
             />
           </VStack>
           <ItwRemotePresentationDetails />
-          <IOMarkdownLite
+          <IoMarkdownLite
             content={I18n.t(
               "features.itWallet.presentation.selectiveDisclosure.tos",
               { privacyUrl: rpData?.policy_uri }

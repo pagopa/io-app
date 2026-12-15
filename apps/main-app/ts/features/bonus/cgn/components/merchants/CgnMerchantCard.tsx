@@ -1,10 +1,10 @@
 import {
   H6,
   Icon,
-  IOCategoryIcons,
-  IODimensions,
-  IODimensionScale,
-  IOText
+  IoCategoryIcons,
+  IoDimensions,
+  IoDimensionScale,
+  IoText
 } from "@io-app/design-system";
 import I18n from "i18next";
 import { StyleSheet, View } from "react-native";
@@ -17,7 +17,7 @@ import { cgnColors } from "../../colors";
 type CgnMerchantCardProps = WithTestID<{
   accessibilityLabel?: string;
   backgroundColor: string;
-  icon: IOCategoryIcons;
+  icon: IoCategoryIcons;
   isNew?: boolean;
   name: string;
   onPress?: () => void;
@@ -26,7 +26,7 @@ type CgnMerchantCardProps = WithTestID<{
 
 const iconSize = 32;
 const cardMinHeight = 116;
-const cardSafeInnerSpace: IODimensionScale = 24;
+const cardSafeInnerSpace: IoDimensionScale = 24;
 const badgeTextLetterSpacing = 0.5;
 const badgeTextLineHeight = 16;
 const badgeTextSize = 12;
@@ -36,10 +36,10 @@ const styles = StyleSheet.create({
     flex: 1,
     width: "100%",
     minHeight: cardMinHeight,
-    padding: IODimensions.padding.card,
-    borderRadius: IODimensions.radius.card,
+    padding: IoDimensions.padding.card,
+    borderRadius: IoDimensions.radius.card,
     borderCurve: "continuous",
-    borderWidth: IODimensions.stroke.default,
+    borderWidth: IoDimensions.stroke.default,
     flexDirection: "column",
     alignItems: "flex-start",
     justifyContent: "space-between"
@@ -58,13 +58,13 @@ const styles = StyleSheet.create({
   // TODO: replace with `<Badge forceLightMode variant="cgn" />` once `Badge` supports `forceLightMode`, like `Tag`
   newsBadge: {
     alignItems: "center",
-    borderRadius: IODimensions.radius.badge,
+    borderRadius: IoDimensions.radius.badge,
     borderCurve: "continuous",
     flexDirection: "row",
     justifyContent: "center",
     overflow: "hidden",
-    paddingHorizontal: IODimensions.padding.badge.horizontal,
-    paddingVertical: IODimensions.padding.badge.vertical
+    paddingHorizontal: IoDimensions.padding.badge.horizontal,
+    paddingVertical: IoDimensions.padding.badge.vertical
   },
   newsBadgeText: {
     letterSpacing: badgeTextLetterSpacing,
@@ -115,7 +115,7 @@ const CgnMerchantCard = ({
                 { backgroundColor: colors.merchantCard.newsBadge.background }
               ]}
             >
-              <IOText
+              <IoText
                 color={colors.merchantCard.newsBadge.text}
                 lineHeight={badgeTextLineHeight}
                 numberOfLines={1}
@@ -124,7 +124,7 @@ const CgnMerchantCard = ({
                 weight="Semibold"
               >
                 {I18n.t("bonus.cgn.merchantsList.news")}
-              </IOText>
+              </IoText>
             </View>
           )}
           <Icon color={contentColor} name={icon} size={iconSize} />

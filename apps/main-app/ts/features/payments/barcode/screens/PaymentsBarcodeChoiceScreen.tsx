@@ -8,7 +8,7 @@ import * as N from "fp-ts/number";
 import I18n from "i18next";
 import { Fragment, useCallback } from "react";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import * as analytics from "../../../barcode/analytics";
 import { PagoPaBarcode } from "../../../barcode/types/IOBarcode";
 import { usePagoPaPayment } from "../../checkout/hooks/usePagoPaPayment";
@@ -69,7 +69,7 @@ const PaymentsBarcodeChoiceScreen = () => {
   const sortedBarcodes = pipe(barcodes, A.sortBy([sortByAmount]), A.reverse);
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       canGoback
       includeContentMargins
       title={{
@@ -82,7 +82,7 @@ const PaymentsBarcodeChoiceScreen = () => {
           {index <= sortedBarcodes.length - 2 && <Divider />}
         </Fragment>
       ))}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

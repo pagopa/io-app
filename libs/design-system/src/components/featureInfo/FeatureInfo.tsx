@@ -2,10 +2,10 @@ import { ReactNode } from "react";
 import { AccessibilityRole, GestureResponderEvent } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
-import { Icon, IOIcons } from "../icons";
+import { IoDimensions } from "../../core";
+import { Icon, IoIcons } from "../icons";
 import { HStack, VStack } from "../layout";
-import { IOPictogramsProps, Pictogram } from "../pictograms";
+import { IoPictogramsProps, Pictogram } from "../pictograms";
 import { Body } from "../typography";
 
 type FeatureInfoActionProps =
@@ -21,10 +21,10 @@ type FeatureInfoActionProps =
     };
 
 type FeatureInfoGraphicProps =
-  | { iconName: IOIcons; pictogramProps?: never }
+  | { iconName: IoIcons; pictogramProps?: never }
   | {
       iconName?: never;
-      pictogramProps: Pick<IOPictogramsProps, "name" | "pictogramStyle">;
+      pictogramProps: Pick<IoPictogramsProps, "name" | "pictogramStyle">;
     };
 
 type FeatureInfoProps = FeatureInfoActionProps &
@@ -62,7 +62,7 @@ export const FeatureInfo = ({
 
   return (
     <HStack
-      space={IODimensions.gap.featureInfo.leading}
+      space={IoDimensions.gap.featureInfo.leading}
       style={{ alignItems: "center" }}
     >
       {iconName && (
@@ -70,19 +70,19 @@ export const FeatureInfo = ({
           allowFontScaling
           color={colors.icon}
           name={iconName}
-          size={IODimensions.size.icon.featureInfo}
+          size={IoDimensions.size.icon.featureInfo}
         />
       )}
       {pictogramProps && (
         <Pictogram
           {...pictogramProps}
           allowFontScaling
-          size={IODimensions.size.pictogram.featureInfo}
+          size={IoDimensions.size.pictogram.featureInfo}
         />
       )}
       <VStack
         allowScaleSpacing
-        space={IODimensions.gap.featureInfo.action}
+        space={IoDimensions.gap.featureInfo.action}
         style={{ flexShrink: 1 }}
       >
         <FeatureInfoContent />

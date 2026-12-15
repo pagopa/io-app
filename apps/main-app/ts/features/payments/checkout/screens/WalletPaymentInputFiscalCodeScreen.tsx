@@ -1,4 +1,4 @@
-import { IOButton, TextInputValidation } from "@io-app/design-system";
+import { IoButton, TextInputValidation } from "@io-app/design-system";
 import {
   PaymentNoticeNumberFromString,
   RptId
@@ -13,7 +13,7 @@ import { ComponentRef, useEffect, useRef, useState } from "react";
 import { Keyboard, Platform, View } from "react-native";
 import { KeyboardStickyView } from "react-native-keyboard-controller";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useFooterActionsMargin } from "../../../../hooks/useFooterActionsMargin";
 import {
   AppParamsList,
@@ -113,7 +113,7 @@ const WalletPaymentInputFiscalCodeScreen = () => {
 
   return (
     <>
-      <IOScrollViewWithLargeHeader
+      <IoScrollViewWithLargeHeader
         canGoback
         description={I18n.t("wallet.payment.manual.fiscalCode.subtitle")}
         headerActionsProp={{ showHelp: true }}
@@ -156,10 +156,10 @@ const WalletPaymentInputFiscalCodeScreen = () => {
             value={inputState.fiscalCodeText}
           />
         )}
-      </IOScrollViewWithLargeHeader>
+      </IoScrollViewWithLargeHeader>
       <KeyboardStickyView offset={{ closed: 0 }}>
         <View style={{ paddingHorizontal: 20, marginBottom: bottomMargin }}>
-          <IOButton
+          <IoButton
             fullWidth
             label={I18n.t("global.buttons.continue")}
             onPress={handleContinueClick}

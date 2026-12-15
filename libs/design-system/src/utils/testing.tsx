@@ -1,15 +1,31 @@
 import { render, RenderOptions } from "@testing-library/react-native";
-import { ReactElement } from "react";
+import { ReactElement, useMemo } from "react";
 
-import { IODSExperimentalContextProvider } from "../context/IODSExperimentalContextProvider";
+import { IoDsContext, useIoDsContext } from "../context/IoDsContext";
+
+const ExperimentalEnabledContext = ({
+  children
+}: {
+  children: ReactElement;
+}) => {
+  const contextValue = useIoDsContext();
+  const experimentalContextValue = useMemo(
+    () => ({ ...contextValue, isExperimental: true }),
+    [contextValue]
+  );
+
+  return (
+    <IoDsContext.Provider value={experimentalContextValue}>
+      {children}
+    </IoDsContext.Provider>
+  );
+};
 
 export const renderWithExperimentalEnabledContextProvider = (
   ui: ReactElement,
   options?: RenderOptions
 ) =>
   render(
-    <IODSExperimentalContextProvider isExperimentaEnabled={true}>
-      {ui}
-    </IODSExperimentalContextProvider>,
+    <ExperimentalEnabledContext>{ui}</ExperimentalEnabledContext>,
     options
   );

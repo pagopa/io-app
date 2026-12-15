@@ -1,4 +1,4 @@
-import { IOColors } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 import { Platform, processColor } from "react-native";
 import { createStore } from "redux";
 import { createActor } from "xstate";
@@ -35,11 +35,11 @@ describe("ItwProximityNfcPresentmentScreen on Android", () => {
 
     expect(track.props.stroke).toEqual({
       type: 0,
-      payload: processColor(IOColors.dark.stroke.default)
+      payload: processColor(IoColors.dark.stroke.default)
     });
     expect(progress.props.stroke).toEqual({
       type: 0,
-      payload: processColor(IOColors.dark.foreground.accent)
+      payload: processColor(IoColors.dark.foreground.accent)
     });
   });
 });

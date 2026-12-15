@@ -1,8 +1,8 @@
 import {
   H4,
   HStack,
-  IOButton,
-  IODimensions,
+  IoButton,
+  IoDimensions,
   Pictogram,
   useIOColors
 } from "@io-app/design-system";
@@ -12,7 +12,7 @@ import { Platform, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { CircularProgress } from "../../../../../components/ui/CircularProgress.tsx";
-import { IOScrollView } from "../../../../../components/ui/IOScrollView.tsx";
+import { IoScrollView } from "../../../../../components/ui/IoScrollView.tsx";
 import { ItwProximityMachineContext } from "../machine/provider.tsx";
 import { selectIsLoading, selectIsSuccess } from "../machine/selectors.ts";
 
@@ -52,7 +52,7 @@ const IOsContent = () => {
   }, [isLoading, isSuccess]);
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={{
         type: "SingleButton",
         primary: {
@@ -67,12 +67,12 @@ const IOsContent = () => {
           {isSuccess ? (
             <Pictogram
               name="success"
-              size={IODimensions.size.pictogram.screen}
+              size={IoDimensions.size.pictogram.screen}
             />
           ) : null}
         </HStack>
       </View>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 
@@ -106,7 +106,7 @@ const AndroidContent = () => {
   }, [isLoading, isSuccess]);
 
   return (
-    <IOScrollView centerContent={true}>
+    <IoScrollView centerContent={true}>
       <View style={{ alignItems: "center", gap: 24 }}>
         <CircularProgress
           progress={isSuccess ? 100 : 0}
@@ -123,7 +123,7 @@ const AndroidContent = () => {
         </CircularProgress>
         <H4 textStyle={{ textAlign: "center" }}>{title}</H4>
         <View style={{ alignSelf: "center" }}>
-          <IOButton
+          <IoButton
             label={
               isSuccess
                 ? I18n.t("global.buttons.close")
@@ -134,13 +134,13 @@ const AndroidContent = () => {
           />
         </View>
       </View>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: IODimensions.height.header
+    paddingTop: IoDimensions.height.header
   },
   title: {
     flex: 1,

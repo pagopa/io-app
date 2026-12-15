@@ -1,10 +1,10 @@
 import { Body, ContentWrapper, H3, VSpacer } from "@io-app/design-system";
 import { Alert } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../components/ui/IoScrollViewWithLargeHeader";
 
 export const DSIOScrollViewScreenWithLargeHeader = () => (
-  <IOScrollViewWithLargeHeader
+  <IoScrollViewWithLargeHeader
     actions={{
       type: "SingleButton",
       primary: {
@@ -27,5 +27,5 @@ export const DSIOScrollViewScreenWithLargeHeader = () => (
       ))}
       <H3>End</H3>
     </ContentWrapper>
-  </IOScrollViewWithLargeHeader>
+  </IoScrollViewWithLargeHeader>
 );

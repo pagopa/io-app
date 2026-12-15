@@ -1,4 +1,4 @@
-import { Divider, IOSkeleton, VSpacer } from "@io-app/design-system";
+import { Divider, IoSkeleton, VSpacer } from "@io-app/design-system";
 import { View } from "react-native";
 
 import { FimsHistorySharedStyles } from "../utils/styles";
@@ -18,10 +18,10 @@ export const LoadingFimsHistoryItemsFooter = ({
 
 export const LoadingFimsHistoryListItem = () => (
   <View style={FimsHistorySharedStyles.fixedHeightListItem}>
-    <IOSkeleton height={8} radius={8} shape="rectangle" width={"25%"} />
+    <IoSkeleton height={8} radius={8} shape="rectangle" width={"25%"} />
     <VSpacer size={16} />
-    <IOSkeleton height={16} radius={8} shape="rectangle" width={"70%"} />
+    <IoSkeleton height={16} radius={8} shape="rectangle" width={"70%"} />
     <VSpacer size={8} />
-    <IOSkeleton height={16} radius={8} shape="rectangle" width={"50%"} />
+    <IoSkeleton height={16} radius={8} shape="rectangle" width={"50%"} />
   </View>
 );

@@ -4,8 +4,8 @@ import I18n from "i18next";
 import { ComponentProps, useCallback, useEffect, useState } from "react";
 
 import LoadingSpinnerOverlay from "../../../../components/LoadingSpinnerOverlay";
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import {
   isLoadingSelector,
   isUpsertingSelector
@@ -96,7 +96,7 @@ export const IdPayIbanEnrollmentScreen = () => {
   };
 
   const renderActionProps = (): ComponentProps<
-    typeof IOScrollView
+    typeof IoScrollView
   >["actions"] => {
     if (isIbanOnly) {
       return {
@@ -129,7 +129,7 @@ export const IdPayIbanEnrollmentScreen = () => {
   };
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={renderActionProps()}
       description={I18n.t("idpay.configuration.iban.enrollment.subTitle")}
       goBack={handleBackPress}
@@ -164,6 +164,6 @@ export const IdPayIbanEnrollmentScreen = () => {
           iconName="profile"
         />
       </LoadingSpinnerOverlay>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };

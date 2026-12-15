@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 
 import CalendarsListContainer from "../../../../components/CalendarsListContainer";
 import LoadingSpinnerOverlay from "../../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import {
   preferredCalendarRemoveSuccess,
   preferredCalendarSaveSuccess
@@ -36,7 +36,7 @@ const CalendarsPreferencesScreen = () => {
   }, []);
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t("messages.cta.reminderCalendarSelect")}
       headerActionsProp={{ showHelp: true }}
       includeContentMargins
@@ -51,7 +51,7 @@ const CalendarsPreferencesScreen = () => {
           onCalendarsLoaded={onCalendarsLoaded}
         />
       </LoadingSpinnerOverlay>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

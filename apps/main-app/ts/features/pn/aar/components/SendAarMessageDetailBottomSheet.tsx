@@ -1,7 +1,7 @@
 import {
   FeatureInfo,
-  IOButton,
-  IOMarkdownLite,
+  IoButton,
+  IoMarkdownLite,
   VSpacer
 } from "@io-app/design-system";
 import I18n from "i18next";
@@ -50,7 +50,7 @@ export const SendAarMessageDetailBottomSheet = ({
         <>
           <FeatureInfo
             body={
-              <IOMarkdownLite
+              <IoMarkdownLite
                 content={I18n.t(
                   "features.pn.aar.flow.closeNotification.paragraph3",
                   { url: sendVisitTheWebsiteUrl }
@@ -67,7 +67,7 @@ export const SendAarMessageDetailBottomSheet = ({
 
       {isDelegate && <SendAArFeedbackBanner />}
 
-      <IOButton
+      <IoButton
         label={I18n.t("features.pn.aar.flow.closeNotification.primaryAction")}
         onPress={onPrimaryActionPress}
         testID="primary_button"
@@ -78,7 +78,7 @@ export const SendAarMessageDetailBottomSheet = ({
           alignSelf: "center"
         }}
       >
-        <IOButton
+        <IoButton
           label={I18n.t(
             "features.pn.aar.flow.closeNotification.secondaryAction"
           )}

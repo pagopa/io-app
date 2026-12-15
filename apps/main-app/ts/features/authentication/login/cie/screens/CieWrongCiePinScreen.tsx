@@ -1,4 +1,4 @@
-import { IOPictograms } from "@io-app/design-system";
+import { IoPictograms } from "@io-app/design-system";
 import { Route, StackActions, useRoute } from "@react-navigation/native";
 import { constNull } from "fp-ts/lib/function";
 import I18n from "i18next";
@@ -55,7 +55,7 @@ const CieWrongCiePinScreen = () => {
 
   type Message = {
     action: MessageAction<string>;
-    pictogram: IOPictograms;
+    pictogram: IoPictograms;
     secondaryAction: MessageAction<string>;
     subtitle: string;
     title: string;

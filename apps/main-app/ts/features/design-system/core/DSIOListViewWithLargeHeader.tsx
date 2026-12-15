@@ -3,7 +3,7 @@ import I18n from "i18next";
 import { useState } from "react";
 import { Alert } from "react-native";
 
-import { IOListViewWithLargeHeader } from "../../../components/ui/IOListViewWithLargeHeader";
+import { IoListViewWithLargeHeader } from "../../../components/ui/IoListViewWithLargeHeader";
 
 export const DSIOListViewWithLargeHeader = () => {
   const [refreshing, setRefreshing] = useState(false);
@@ -80,7 +80,7 @@ export const DSIOListViewWithLargeHeader = () => {
   ];
 
   return (
-    <IOListViewWithLargeHeader
+    <IoListViewWithLargeHeader
       data={renderItems}
       headerActionsProp={{
         showHelp: true

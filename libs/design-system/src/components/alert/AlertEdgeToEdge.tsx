@@ -14,15 +14,15 @@ import {
   enterTransitionAlertEdgeToEdge,
   enterTransitionAlertEdgeToEdgeContent,
   exitTransitionAlertEdgeToEdge,
-  IODimensions
+  IoDimensions
 } from "../../core";
 import { useScaleAnimation } from "../../hooks";
 import { makeFontStyleObject } from "../../utils/fonts";
 import { WithTestID } from "../../utils/types";
-import { Icon, IOIcons } from "../icons";
+import { Icon, IoIcons } from "../icons";
 import { Body } from "../typography";
 
-const spacingDefault = IODimensions.padding.alert.default;
+const spacingDefault = IoDimensions.padding.alert.default;
 
 const styles = StyleSheet.create({
   alert: {
@@ -55,7 +55,7 @@ type AlertProps = WithTestID<{
 
 // COMPONENT CONFIGURATION
 
-const variantIcons: Record<AlertEdgeToEdgeProps["variant"], IOIcons> = {
+const variantIcons: Record<AlertEdgeToEdgeProps["variant"], IoIcons> = {
   error: "errorFilled",
   warning: "warningFilled",
   info: "infoFilled",
@@ -79,14 +79,14 @@ export const AlertEdgeToEdge = ({
     <>
       <View
         style={{
-          marginRight: IODimensions.gap.alert.leading,
+          marginRight: IoDimensions.gap.alert.leading,
           alignSelf: "center"
         }}
       >
         <Icon
           color={alertColors.foreground}
           name={variantIcons[variant]}
-          size={IODimensions.size.icon.alert}
+          size={IoDimensions.size.icon.alert}
         />
       </View>
       <View style={{ flex: 1 }}>

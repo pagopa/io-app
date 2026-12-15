@@ -1,7 +1,7 @@
 import { HeaderFirstLevel } from "@io-app/design-system";
 import { useLayoutEffect, useMemo } from "react";
 
-import { useIOAlertVisible } from "../components/StatusMessages/IOAlertVisibleContext";
+import { useIOAlertVisible } from "../components/StatusMessages/IoAlertVisibleContext";
 import { useIONavigation } from "../navigation/params/AppParamsList";
 import { MainTabParamsList } from "../navigation/params/MainTabParamsList";
 import { useHeaderFirstLevelActionPropHelp } from "./useHeaderFirstLevelActionPropHelp";

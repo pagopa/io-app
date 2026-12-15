@@ -1,9 +1,9 @@
-import { IOColorPalette, IOText } from "@io-app/design-system";
+import { IoColorPalette, IoText } from "@io-app/design-system";
 import * as Clipboard from "expo-clipboard";
 import { Alert, Platform, Share, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { IOScrollView } from "../../../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../../../hooks/useHeaderSecondLevel";
 import { IOStackNavigationRouteProps } from "../../../../../../navigation/params/AppParamsList";
 import { CiePlaygroundsParamsList } from "../navigation/CiePlaygroundsParamsList";
@@ -46,7 +46,7 @@ export function CieResultScreen({ route }: Props) {
 
   return (
     <SafeAreaView edges={["bottom"]} style={styles.container}>
-      <IOScrollView
+      <IoScrollView
         actions={{
           type: "TwoButtons",
           primary: {
@@ -61,17 +61,17 @@ export function CieResultScreen({ route }: Props) {
         contentContainerStyle={styles.contentContainer}
       >
         <View pointerEvents="box-only" style={styles.content}>
-          <IOText
-            color={IOColorPalette.greyscale[700]}
+          <IoText
+            color={IoColorPalette.greyscale[700]}
             font="FiraCode"
             lineHeight={18}
             size={12}
             weight="Medium"
           >
             {JSON.stringify(data, null, 2)}
-          </IOText>
+          </IoText>
         </View>
-      </IOScrollView>
+      </IoScrollView>
     </SafeAreaView>
   );
 }
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     paddingBottom: 128
   },
   content: {
-    backgroundColor: IOColorPalette.greyscale[50],
+    backgroundColor: IoColorPalette.greyscale[50],
     padding: 8
   }
 });

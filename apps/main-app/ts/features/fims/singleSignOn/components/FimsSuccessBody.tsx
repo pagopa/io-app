@@ -8,10 +8,10 @@ import {
   H2,
   HStack,
   Icon,
-  IOButton,
-  IOColors,
-  IODimensions,
-  IOMarkdownLite,
+  IoButton,
+  IoColors,
+  IoDimensions,
+  IoMarkdownLite,
   ListItemHeader,
   useIOColors,
   VSpacer
@@ -140,7 +140,7 @@ export const FimsFlowSuccessBody = ({
           >
             {/* The tile is white in both modes */}
             <Icon
-              color={IOColors.light.foreground.accent}
+              color={IoColors.light.foreground.accent}
               name="productIOApp"
               size={"100%"}
             />
@@ -157,7 +157,7 @@ export const FimsFlowSuccessBody = ({
         <Subtitle />
 
         <VSpacer size={24} />
-        <IOButton
+        <IoButton
           label={I18n.t("global.why")}
           onPress={BottomSheet.present}
           variant="link"
@@ -172,7 +172,7 @@ export const FimsFlowSuccessBody = ({
 
         <FimsPrivacyInfo privacyUrl={privacyUrl} />
 
-        <VSpacer size={IODimensions.padding.screen.end} />
+        <VSpacer size={IoDimensions.padding.screen.end} />
       </ContentWrapper>
       {BottomSheet.bottomSheet}
     </ForceScrollDownView>
@@ -183,7 +183,7 @@ type BSPropType = Parameters<typeof useIOBottomSheetModal>[0];
 const generateBottomSheetProps = (privacyUrl: string): BSPropType => ({
   title: I18n.t("FIMS.consentsScreen.bottomSheet.title"),
   component: (
-    <IOMarkdownLite
+    <IoMarkdownLite
       content={I18n.t("FIMS.consentsScreen.bottomSheet.body", {
         privacyUrl
       })}
@@ -195,13 +195,13 @@ const generateBottomSheetProps = (privacyUrl: string): BSPropType => ({
 
 const styles = StyleSheet.create({
   outlineContainer: {
-    borderWidth: IODimensions.stroke.default,
+    borderWidth: IoDimensions.stroke.default,
     padding: 8,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: IODimensions.radius.avatar.small,
+    borderRadius: IoDimensions.radius.avatar.small,
     borderCurve: "continuous",
-    width: IODimensions.size.avatar.small,
-    height: IODimensions.size.avatar.small
+    width: IoDimensions.size.avatar.small,
+    height: IoDimensions.size.avatar.small
   }
 });

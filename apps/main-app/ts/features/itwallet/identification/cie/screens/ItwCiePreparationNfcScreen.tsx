@@ -1,4 +1,4 @@
-import { IOButton } from "@io-app/design-system";
+import { IoButton } from "@io-app/design-system";
 import { NfcAntennaPosition } from "@io-app/expo-nfc-antenna-info";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
@@ -116,7 +116,7 @@ export const ItwCiePreparationNfcScreen = () => {
         "features.itWallet.identification.cie.prepare.nfc.placing.title"
       )}
     >
-      <IOButton
+      <IoButton
         label={I18n.t(
           `features.itWallet.identification.cie.prepare.nfc.buttonLink`
         )}

@@ -45,7 +45,10 @@ describe("followNativeRedirectsAndVerifySaml", () => {
     {
       name: "no redirects are returned",
       redirects: [],
-      expected: { reason: "Missing Redirects" }
+      expected: {
+        reason: "Missing Redirects",
+        url: authorizeUrl
+      }
     }
   ])("returns an error when $name", async ({ redirects, expected }) => {
     jest.mocked(getRedirects).mockResolvedValue(redirects);
@@ -56,10 +59,16 @@ describe("followNativeRedirectsAndVerifySaml", () => {
       publicKey
     );
 
-    expect(result).toEqual(err(expected));
+    expect(result).toEqual(
+      err({
+        kind: "nativeRedirects",
+        details: { url: expected.url },
+        reason: expected.reason
+      })
+    );
   });
 
-  it("returns the native failure reason without a URL", async () => {
+  it("returns the native failure reason with the starting URL", async () => {
     jest
       .mocked(getRedirects)
       .mockRejectedValue(new Error("Native redirect failed"));
@@ -71,7 +80,11 @@ describe("followNativeRedirectsAndVerifySaml", () => {
     );
 
     expect(result).toEqual(
-      err({ reason: expect.stringContaining("Native redirect failed") })
+      err({
+        kind: "nativeRedirects",
+        details: { url: authorizeUrl },
+        reason: expect.stringContaining("Native redirect failed")
+      })
     );
   });
 });

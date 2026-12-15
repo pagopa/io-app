@@ -2,7 +2,7 @@ import {
   BodySmall,
   Divider,
   H2,
-  IODimensions,
+  IoDimensions,
   ListItemNav,
   useIOColors,
   VSpacer,
@@ -186,8 +186,8 @@ export const DesignSystem = () => {
   return (
     <SectionList
       contentContainerStyle={{
-        paddingHorizontal: IODimensions.padding.screen.default,
-        paddingTop: IODimensions.padding.screen.default,
+        paddingHorizontal: IoDimensions.padding.screen.default,
+        paddingTop: IoDimensions.padding.screen.default,
         paddingBottom: screenEndMargin
       }}
       contentInsetAdjustmentBehavior="automatic"

@@ -1,11 +1,11 @@
 import type {
-  IOColorSemantics,
-  IOColorStates,
-  IOComponentColor
+  IoColorSemantics,
+  IoColorStates,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 
 /* `disabled` keeps the `default` border, faded with the whole field */
-export const textInputColors = (s: IOColorSemantics) =>
+export const textInputColors = (s: IoColorSemantics) =>
   ({
     /* Fade behind the trailing element */
     background: s.background.default,
@@ -27,14 +27,14 @@ export const textInputColors = (s: IOColorSemantics) =>
     },
     helper: { default: s.text.helper.default, error: s.text.helper.error }
   }) satisfies {
-    background: IOComponentColor<"background">;
-    border: Record<"default" | "error" | "focused", IOComponentColor<"stroke">>;
-    caret: IOComponentColor<"foreground">;
-    foreground: IOColorStates<"foreground">;
-    helper: Record<"default" | "error", IOComponentColor<"foreground">>;
+    background: IoComponentColor<"background">;
+    border: Record<"default" | "error" | "focused", IoComponentColor<"stroke">>;
+    caret: IoComponentColor<"foreground">;
+    foreground: IoColorStates<"foreground">;
+    helper: Record<"default" | "error", IoComponentColor<"foreground">>;
     icon: Record<
       "default" | "error" | "success",
-      IOComponentColor<"foreground">
+      IoComponentColor<"foreground">
     >;
-    label: IOComponentColor<"foreground">;
+    label: IoComponentColor<"foreground">;
   };

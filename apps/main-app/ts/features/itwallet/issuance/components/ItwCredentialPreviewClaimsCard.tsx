@@ -1,4 +1,4 @@
-import { IODimensions } from "@io-app/design-system";
+import { IoDimensions } from "@io-app/design-system";
 import { StyleSheet, View } from "react-native";
 
 import { useCredentialCardConfig } from "../../common/components/ItwCredentialCard/config";
@@ -36,6 +36,6 @@ export const ItwCredentialPreviewClaimsCard = ({ title, data }: Props) => {
 
 const styles = StyleSheet.create({
   body: {
-    paddingHorizontal: IODimensions.padding.card
+    paddingHorizontal: IoDimensions.padding.card
   }
 });

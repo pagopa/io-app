@@ -3,8 +3,8 @@ import {
   BodySmall,
   H6,
   HeaderSecondLevel,
-  IOButton,
-  IODimensions,
+  IoButton,
+  IoDimensions,
   useIOColors,
   VSpacer,
   VStack
@@ -18,7 +18,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { IOScrollView } from "../../../../../components/ui/IOScrollView.tsx";
+import { IoScrollView } from "../../../../../components/ui/IoScrollView.tsx";
 import { useDebugInfo } from "../../../../../hooks/useDebugInfo.ts";
 import {
   IOStackNavigationRouteProps,
@@ -136,10 +136,10 @@ export const ItwProximityPresentmentScreen = ({
   };
 
   return (
-    <IOScrollView
+    <IoScrollView
       animatedRef={animatedScrollViewRef}
       contentContainerStyle={{
-        marginTop: safeAreaInsets.top + IODimensions.height.header
+        marginTop: safeAreaInsets.top + IoDimensions.height.header
       }}
     >
       {shouldShowExpiredCredentialsBanner && (
@@ -193,7 +193,7 @@ export const ItwProximityPresentmentScreen = ({
               "features.itWallet.presentation.proximity.engagement.nfc.or"
             )}
           </BodySmall>
-          <IOButton
+          <IoButton
             icon="contactless"
             iconPosition="end"
             label={I18n.t(
@@ -211,7 +211,7 @@ export const ItwProximityPresentmentScreen = ({
           <ItwProximityQrCodeInfoBanner />
         </Animated.View>
       )}
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

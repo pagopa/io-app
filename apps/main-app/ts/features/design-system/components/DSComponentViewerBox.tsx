@@ -1,4 +1,4 @@
-import { IOColorPalette, useIOColors } from "@io-app/design-system";
+import { IoColorPalette, useIOColors } from "@io-app/design-system";
 import { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     fontSize: 10
   },
   componenentLabelDark: {
-    color: IOColorPalette.greyscale[100]
+    color: IoColorPalette.greyscale[100]
   }
 });
 

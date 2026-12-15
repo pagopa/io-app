@@ -1,4 +1,4 @@
-import { IOColorPalette, useIOColors } from "@io-app/design-system";
+import { IoColorPalette, useIOColors } from "@io-app/design-system";
 import { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     width: 4,
     height: 4,
     borderRadius: 4,
-    backgroundColor: IOColorPalette.green[500]
+    backgroundColor: IoColorPalette.green[500]
   }
 });
 

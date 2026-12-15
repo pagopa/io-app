@@ -1,15 +1,15 @@
 import type { ComponentProps } from "react";
 
 import type {
-  IOColorSemantics,
-  IOComponentColor
+  IoColorSemantics,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 import type { CodeInput, CodeInputStatus } from "./CodeInput";
 
 import { withAlpha } from "../../core/tokens/colors/utils";
 
 /* Empty dots take `border`, filled dots `foreground` by status; `contrast` sits on `background.accent` */
-export const codeInputColors = (s: IOColorSemantics) =>
+export const codeInputColors = (s: IoColorSemantics) =>
   ({
     contrast: {
       border: withAlpha(s.stroke.onAccent, 0.7),
@@ -25,7 +25,7 @@ export const codeInputColors = (s: IOColorSemantics) =>
   }) satisfies Record<
     NonNullable<ComponentProps<typeof CodeInput>["variant"]>,
     {
-      border: IOComponentColor<"stroke">;
-      foreground: Record<CodeInputStatus, IOComponentColor<"foreground">>;
+      border: IoComponentColor<"stroke">;
+      foreground: Record<CodeInputStatus, IoComponentColor<"foreground">>;
     }
   >;

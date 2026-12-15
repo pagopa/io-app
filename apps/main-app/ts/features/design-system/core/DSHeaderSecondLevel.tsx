@@ -1,9 +1,9 @@
 import { Body, VSpacer } from "@io-app/design-system";
 
-import { IOScrollViewWithLargeHeader } from "../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../components/ui/IoScrollViewWithLargeHeader";
 
 export const DSHeaderSecondLevel = () => (
-  <IOScrollViewWithLargeHeader
+  <IoScrollViewWithLargeHeader
     includeContentMargins
     title={{
       label: "Questo è un titolo lungo, ma lungo lungo davvero, eh!"
@@ -13,5 +13,5 @@ export const DSHeaderSecondLevel = () => (
     {[...Array(50)].map((_el, i) => (
       <Body key={`body-${i}`}>Repeated text</Body>
     ))}
-  </IOScrollViewWithLargeHeader>
+  </IoScrollViewWithLargeHeader>
 );

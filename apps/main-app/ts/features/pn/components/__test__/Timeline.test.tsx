@@ -1,4 +1,4 @@
-import { IOColors } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 import { createStore } from "redux";
 
 import { applicationChangeState } from "../../../../store/actions/application";
@@ -134,12 +134,12 @@ describe("Timeline component", () => {
 
     expect(
       findAllByStyle(tree, {
-        borderColor: IOColors.dark.background.default,
+        borderColor: IoColors.dark.background.default,
         borderWidth: 1.5
       })
     ).toHaveLength(middleDots);
     expect(
-      findAllByStyle(tree, { backgroundColor: IOColors.dark.stroke.divider })
+      findAllByStyle(tree, { backgroundColor: IoColors.dark.stroke.divider })
     ).toHaveLength(defaultProps.data.length * 2);
   });
   it("should color the texts with dark tokens in dark mode", () => {
@@ -151,16 +151,16 @@ describe("Timeline component", () => {
     const [{ day, description, month, time }] = defaultProps.data;
 
     expect(getAllByText(day)[0]).toHaveStyle({
-      color: IOColors.dark.text.content.secondary
+      color: IoColors.dark.text.content.secondary
     });
     expect(getAllByText(month)[0]).toHaveStyle({
-      color: IOColors.dark.text.content.tertiary
+      color: IoColors.dark.text.content.tertiary
     });
     expect(getAllByText(description)[0]).toHaveStyle({
-      color: IOColors.dark.text.heading.secondary
+      color: IoColors.dark.text.heading.secondary
     });
     expect(getAllByText(time)[0]).toHaveStyle({
-      color: IOColors.dark.text.content.tertiary
+      color: IoColors.dark.text.content.tertiary
     });
   });
 });
