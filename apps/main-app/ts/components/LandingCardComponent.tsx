@@ -4,7 +4,7 @@ import {
   Body,
   ContentWrapper,
   H3,
-  IOPictograms,
+  IoPictograms,
   Pictogram,
   VStack
 } from "@io-app/design-system";
@@ -16,7 +16,7 @@ type Props = {
   accessibilityLabel?: string;
   content: string;
   id: number;
-  pictogramName: IOPictograms;
+  pictogramName: IoPictograms;
   ref?: Ref<View>;
   title: string;
 };

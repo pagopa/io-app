@@ -10,7 +10,7 @@ import I18n from "i18next";
 import { useCallback, useMemo, useRef } from "react";
 import { Alert, AlertButton, View } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../../components/ui/IoScrollViewWithLargeHeader";
 import { IOStackNavigationRouteProps } from "../../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../../store/hooks";
 import { useItwCredentialName } from "../../../common/hooks/useItwCredentialName";
@@ -115,7 +115,7 @@ export const ItwConsentManagementScreen = ({ navigation, route }: Props) => {
   }
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t(
         "features.itWallet.presentation.proximity.consentManagement.subtitle",
         { credentialName }
@@ -161,6 +161,6 @@ export const ItwConsentManagementScreen = ({ navigation, route }: Props) => {
           </VStack>
         </View>
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };

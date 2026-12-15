@@ -4,7 +4,7 @@ import {
   H4,
   H6,
   HStack,
-  IOColorPalette,
+  IoColorPalette,
   TabItem,
   TabNavigation,
   VStack
@@ -23,7 +23,7 @@ const sectionTitleMargin = 16;
 const blockTitleMargin = 24;
 const blockMargin = 48;
 
-const blueBackground = IOColorPalette.blueIO[850];
+const blueBackground = IoColorPalette.blueIO[850];
 
 export const DSTabNavigation = () => (
   <DesignSystemScreen

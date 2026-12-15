@@ -1,4 +1,4 @@
-import { IOColors } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 import { act } from "@testing-library/react-native";
 import I18n from "i18next";
 import { createStore } from "redux";
@@ -232,7 +232,7 @@ describe("ItwProximityPresentmentScreen", () => {
     expect(
       findAllByStyle(toJSON(), {
         aspectRatio: 1,
-        backgroundColor: IOColors.dark.component.banner.background.neutral
+        backgroundColor: IoColors.dark.component.banner.background.neutral
       })
     ).toHaveLength(1);
   });

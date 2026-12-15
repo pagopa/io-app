@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import {
   HttpClientResponse,
   HttpClientSuccessResponse,
@@ -428,5 +428,5 @@ export function* enrichFimsRedirectUrl(
 export function* handleInAppBrowserErrorIfNeeded(error: unknown) {
   const debugMessage = `InApp Browser opening failed: ${JSON.stringify(error)}`;
   yield* call(computeAndTrackAuthenticationError, debugMessage);
-  yield* call(IOToast.error, I18n.t("FIMS.consentsScreen.inAppBrowserError"));
+  yield* call(IoToast.error, I18n.t("FIMS.consentsScreen.inAppBrowserError"));
 }

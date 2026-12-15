@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { Alert } from "react-native";
 
 type ConfirmConfig = {
@@ -29,7 +29,7 @@ export const actionWithAlert = (confirmConfig: ConfirmConfig) => {
         onPress: () => {
           confirmConfig.onConfirmAction();
           if (confirmConfig.completedFeedbackText) {
-            IOToast.success(confirmConfig.completedFeedbackText);
+            IoToast.success(confirmConfig.completedFeedbackText);
           }
         },
         style: "cancel"

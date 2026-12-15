@@ -6,8 +6,8 @@ import {
   BodySmall,
   HStack,
   IconButton,
-  IOColorPalette,
-  IOText,
+  IoColorPalette,
+  IoText,
   useIOToast
 } from "@io-app/design-system";
 import { File, Paths } from "expo-file-system";
@@ -58,8 +58,8 @@ export const DebugPrettyPrint = ({
 
     return (
       <View pointerEvents="box-only" style={styles.content}>
-        <IOText
-          color={IOColorPalette.greyscale[700]}
+        <IoText
+          color={IoColorPalette.greyscale[700]}
           font="FiraCode"
           lineHeight={18}
           size={12}
@@ -70,7 +70,7 @@ export const DebugPrettyPrint = ({
             debugInfoReplacer({ truncateStrings: true }),
             2
           )}
-        </IOText>
+        </IoText>
       </View>
     );
   }, [data, expandable, expanded]);
@@ -94,7 +94,7 @@ export const DebugPrettyPrint = ({
     <WithDebugEnabled>
       <View style={styles.container} testID="DebugPrettyPrintTestID">
         <View style={styles.header}>
-          <BodySmall color={IOColorPalette.greyscale.white} weight="Semibold">
+          <BodySmall color={IoColorPalette.greyscale.white} weight="Semibold">
             {title}
           </BodySmall>
           <HStack space={16}>
@@ -138,14 +138,14 @@ const styles = StyleSheet.create({
     marginVertical: 4
   },
   header: {
-    backgroundColor: IOColorPalette.red[600],
+    backgroundColor: IoColorPalette.red[600],
     padding: 12,
     flex: 1,
     flexDirection: "row",
     justifyContent: "space-between"
   },
   content: {
-    backgroundColor: IOColorPalette.greyscale[50],
+    backgroundColor: IoColorPalette.greyscale[50],
     padding: 8
   }
 });

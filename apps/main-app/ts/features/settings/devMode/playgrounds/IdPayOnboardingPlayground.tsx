@@ -3,8 +3,8 @@ import {
   BodyMonospace,
   BodySmall,
   H4,
-  IOColorPalette,
-  IODimensions,
+  IoColorPalette,
+  IoDimensions,
   PressableListItemBase,
   TextInput,
   VSpacer
@@ -48,7 +48,7 @@ const IdPayOnboardingPlayground = () => {
   return (
     <ScrollView
       contentContainerStyle={{
-        paddingHorizontal: IODimensions.padding.screen.default,
+        paddingHorizontal: IoDimensions.padding.screen.default,
         flexGrow: 1
       }}
     >
@@ -201,7 +201,7 @@ const TestServiceItem = (props: TestServiceItemProps) => {
     <View
       style={{
         borderBottomWidth: 1,
-        borderBottomColor: IOColorPalette.greyscale[100]
+        borderBottomColor: IoColorPalette.greyscale[100]
       }}
     >
       <PressableListItemBase onPress={props.onPress}>

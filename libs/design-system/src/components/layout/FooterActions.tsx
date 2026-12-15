@@ -10,12 +10,12 @@ import {
 import Animated, { AnimatedStyle } from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { WithTestID } from "../../utils/types";
 import {
-  IOButton,
-  IOButtonBlockSpecificProps,
-  IOButtonLinkSpecificProps
+  IoButton,
+  IoButtonBlockSpecificProps,
+  IoButtonLinkSpecificProps
 } from "../buttons";
 import { useBottomMargins } from "./hooks/useBottomMargins";
 import { VSpacer } from "./Spacer";
@@ -58,36 +58,36 @@ type FooterAnimatedStyles = {
 };
 
 type FooterSingleButton = {
-  primary: IOButtonBlockProps;
+  primary: IoButtonBlockProps;
   secondary?: never;
   tertiary?: never;
   type: "SingleButton";
 };
 
 type FooterThreeButtons = {
-  primary: IOButtonBlockProps;
-  secondary: IOButtonBlockProps;
-  tertiary: IOButtonLinkProps;
+  primary: IoButtonBlockProps;
+  secondary: IoButtonBlockProps;
+  tertiary: IoButtonLinkProps;
   type: "ThreeButtons";
 };
 
 type FooterTwoButtons = {
-  primary: IOButtonBlockProps;
-  secondary: IOButtonLinkProps;
+  primary: IoButtonBlockProps;
+  secondary: IoButtonLinkProps;
   tertiary?: never;
   type: "TwoButtons";
 };
 
-type IOButtonBlockProps = Omit<
-  IOButtonBlockSpecificProps,
+type IoButtonBlockProps = Omit<
+  IoButtonBlockSpecificProps,
   "fullWidth" | "variant"
 >;
 
-type IOButtonLinkProps = Omit<IOButtonLinkSpecificProps, "variant">;
+type IoButtonLinkProps = Omit<IoButtonLinkSpecificProps, "variant">;
 
 const styles = StyleSheet.create({
   buttonContainer: {
-    paddingHorizontal: IODimensions.padding.screen.default,
+    paddingHorizontal: IoDimensions.padding.screen.default,
     width: "100%",
     flexShrink: 0
   }
@@ -122,7 +122,7 @@ export const FooterActions = ({
      the half of the primary action button. It avoids
      glitchy behavior underneath.  */
   const safeBackgroundBlockHeight =
-    bottomMargin + actionBlockHeight - IODimensions.height.button / 2;
+    bottomMargin + actionBlockHeight - IoDimensions.height.button / 2;
 
   const getActionBlockMeasurements = (event: LayoutChangeEvent) => {
     const { height } = event.nativeEvent.layout;
@@ -130,7 +130,7 @@ export const FooterActions = ({
     /* Height of the safe bottom area, applied to the ScrollView:
        Actions + Content end margin */
     const safeBottomAreaHeight =
-      bottomMargin + height + IODimensions.padding.screen.end;
+      bottomMargin + height + IoDimensions.padding.screen.end;
     onMeasure?.({ actionBlockHeight: height, safeBottomAreaHeight });
   };
 
@@ -143,7 +143,7 @@ export const FooterActions = ({
         },
         fixed
           ? { position: "absolute", bottom: 0 }
-          : { marginTop: IODimensions.padding.screen.end },
+          : { marginTop: IoDimensions.padding.screen.end },
         animatedStyles?.mainBlock
       ]}
       testID={testID}
@@ -198,13 +198,13 @@ const renderActions = (
     <Fragment>
       {/* eslint-disable-next-line @typescript-eslint/strict-boolean-expressions */}
       {primaryAction && (
-        <IOButton fullWidth variant="solid" {...primaryAction} />
+        <IoButton fullWidth variant="solid" {...primaryAction} />
       )}
       {/* eslint-disable-next-line @typescript-eslint/strict-boolean-expressions */}
       {type === "TwoButtons" && secondaryAction && (
         <View style={{ alignSelf: "center", marginBottom: extraBottomMargin }}>
-          <VSpacer size={IODimensions.gap.footer.link} />
-          <IOButton variant="link" {...secondaryAction} />
+          <VSpacer size={IoDimensions.gap.footer.link} />
+          <IoButton variant="link" {...secondaryAction} />
         </View>
       )}
       {type === "ThreeButtons" && (
@@ -212,8 +212,8 @@ const renderActions = (
           {/* eslint-disable-next-line @typescript-eslint/strict-boolean-expressions */}
           {secondaryAction && (
             <>
-              <VSpacer size={IODimensions.gap.footer.actions} />
-              <IOButton fullWidth variant="outline" {...secondaryAction} />
+              <VSpacer size={IoDimensions.gap.footer.actions} />
+              <IoButton fullWidth variant="outline" {...secondaryAction} />
             </>
           )}
           {/* eslint-disable-next-line @typescript-eslint/strict-boolean-expressions */}
@@ -221,8 +221,8 @@ const renderActions = (
             <View
               style={{ alignSelf: "center", marginBottom: extraBottomMargin }}
             >
-              <VSpacer size={IODimensions.gap.footer.link} />
-              <IOButton variant="link" {...tertiaryAction} />
+              <VSpacer size={IoDimensions.gap.footer.link} />
+              <IoButton variant="link" {...tertiaryAction} />
             </View>
           )}
         </>

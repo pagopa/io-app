@@ -10,7 +10,7 @@ import { IoDsProvider } from "@io-app/design-system";
 const App = () => <IoDsProvider theme="light">{/* …App code… */}</IoDsProvider>;
 ```
 
-Read values through `useIODSContext` or focused hooks such as `useIOColors`,
+Read values through `useIoDsContext` or focused hooks such as `useIOColors`,
 `useIONewTypeface`, `useSwitchAccessEnabled`, and `useIOToast`.
 `IOThemeContextProvider` remains available for scoped theme overrides and uses
 the same `IODSContext`.

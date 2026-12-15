@@ -5,7 +5,7 @@ import {
   H2,
   HStack,
   Icon,
-  IOMarkdownLite,
+  IoMarkdownLite,
   useIOColors,
   VStack
 } from "@io-app/design-system";
@@ -205,7 +205,7 @@ const ContentView = ({ eid }: ContentViewProps) => {
                   : I18n.t("features.itWallet.issuance.eidPreview.title")}
               </H2>
             </HStack>
-            <IOMarkdownLite
+            <IoMarkdownLite
               content={
                 isL3
                   ? I18n.t("features.itWallet.issuance.eidPreview.subtitleL3")

@@ -15,7 +15,7 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useIOColors } from "../../context";
-import { alertEdgeToEdgeInsetTransitionConfig, IODimensions } from "../../core";
+import { alertEdgeToEdgeInsetTransitionConfig, IoDimensions } from "../../core";
 import { WithTestID } from "../../utils/types";
 import { IconButton } from "../buttons";
 import { HStack } from "../layout";
@@ -41,8 +41,8 @@ type Variant = "contrast" | "primary";
 
 const styles = StyleSheet.create({
   headerInner: {
-    paddingHorizontal: IODimensions.padding.screen.default,
-    height: IODimensions.height.header,
+    paddingHorizontal: IoDimensions.padding.screen.default,
+    height: IoDimensions.height.header,
     width: "100%",
     flexDirection: "row",
     alignItems: "center",
@@ -144,7 +144,7 @@ export const HeaderFirstLevel = ({
           </H2>
         </View>
         <HStack
-          space={IODimensions.gap.header.actions}
+          space={IoDimensions.gap.header.actions}
           style={{ flexShrink: 0 }}
         >
           {actions.map(action => (

@@ -6,7 +6,7 @@ import { Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import cieScanningEducationalSource from "../../../../../img/features/itWallet/identification/itw_cie_nfc.gif";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useHardwareBackButtonWhenFocused } from "../../../../hooks/useHardwareBackButton";
 import { IOStackNavigationRouteProps } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
@@ -108,7 +108,7 @@ export const SendAarCieCardReadingEducationalScreen = ({
 
   return (
     <SafeAreaView edges={["bottom"]} style={{ flex: 1 }}>
-      <IOScrollViewWithLargeHeader
+      <IoScrollViewWithLargeHeader
         actions={{
           type: "SingleButton",
           primary: {
@@ -143,7 +143,7 @@ export const SendAarCieCardReadingEducationalScreen = ({
             aspectRatio
           }}
         />
-      </IOScrollViewWithLargeHeader>
+      </IoScrollViewWithLargeHeader>
     </SafeAreaView>
   );
 };

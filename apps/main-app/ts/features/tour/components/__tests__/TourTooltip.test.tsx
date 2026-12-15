@@ -1,4 +1,4 @@
-import { IOThemeContextProvider } from "@io-app/design-system";
+import { IoThemeContextProvider } from "@io-app/design-system";
 import { fireEvent, render } from "@testing-library/react-native";
 import I18n from "i18next";
 import { useSharedValue } from "react-native-reanimated";
@@ -36,7 +36,7 @@ const TestWrapper = ({
   const opacity = useSharedValue(1);
 
   return (
-    <IOThemeContextProvider theme="light">
+    <IoThemeContextProvider theme="light">
       <TourTooltip
         cutoutH={cutoutH}
         cutoutW={cutoutW}
@@ -51,7 +51,7 @@ const TestWrapper = ({
         title={title}
         totalSteps={totalSteps}
       />
-    </IOThemeContextProvider>
+    </IoThemeContextProvider>
   );
 };
 

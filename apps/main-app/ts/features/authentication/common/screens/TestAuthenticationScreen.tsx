@@ -18,7 +18,7 @@ import I18n from "i18next";
 import { useCallback, useState } from "react";
 import { View } from "react-native";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { isMixpanelEnabled } from "../../../../store/reducers/persistedPreferences";
@@ -152,7 +152,7 @@ const TestAuthenticationScreen = () => {
   });
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={{
         type: "SingleButton",
         primary: {
@@ -198,7 +198,7 @@ const TestAuthenticationScreen = () => {
       {isLoading && <LoadingView />}
       {isError && ErrorView(loginState.errorMessage)}
       {isSuccessful && SuccessfulView()}
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

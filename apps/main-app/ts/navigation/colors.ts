@@ -1,7 +1,7 @@
-import { IOColorTheme } from "@io-app/design-system";
+import { IoColorTheme } from "@io-app/design-system";
 
 /** Colors of the main navigation. */
-export const navigationColors = (s: IOColorTheme) => ({
+export const navigationColors = (s: IoColorTheme) => ({
   /** Icon and label of the main tab bar items */
   tabBar: {
     foreground: {

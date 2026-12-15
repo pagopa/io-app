@@ -1,8 +1,8 @@
 import {
   Body,
   H4,
-  IOButton,
-  IODimensions,
+  IoButton,
+  IoDimensions,
   Pictogram,
   VSpacer
 } from "@io-app/design-system";
@@ -45,7 +45,7 @@ const PaymentsHomeEmptyScreenContent = ({ withPictogram = false }: Props) => {
       </Body>
       <VSpacer size={24} />
       <View style={{ alignItems: "center" }}>
-        <IOButton
+        <IoButton
           fullWidth
           icon="qrCode"
           iconPosition="end"
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     flexGrow: 1,
-    paddingHorizontal: IODimensions.padding.screen.default,
+    paddingHorizontal: IoDimensions.padding.screen.default,
     alignItems: "center",
     justifyContent: "center"
   },

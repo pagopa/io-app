@@ -2,8 +2,8 @@ import { InitiativeDataDTO } from "@io-app/api-types/generated/definitions/idpay
 import {
   ContentWrapper,
   H1,
-  IOImage,
-  IOSkeleton,
+  IoImage,
+  IoSkeleton,
   VSpacer,
   VStack
 } from "@io-app/design-system";
@@ -29,7 +29,7 @@ const IdPayOnboardingServiceHeader = (props: Props) => {
       () => <Skeleton />,
       ({ initiativeName, thumbnailUrl }) => (
         <VStack>
-          <IOImage
+          <IoImage
             alt={I18n.t("idpay.onboarding.initiativeImageAltText")}
             aspectRatio="4:3"
             imageProps={{
@@ -48,10 +48,10 @@ const IdPayOnboardingServiceHeader = (props: Props) => {
 
 const Skeleton = () => (
   <VStack>
-    <IOSkeleton height={270} shape="rectangle" width="auto" />
+    <IoSkeleton height={270} shape="rectangle" width="auto" />
     <ContentWrapper>
       <VSpacer size={24} />
-      <IOSkeleton height={16} radius={4} shape="rectangle" width="80%" />
+      <IoSkeleton height={16} radius={4} shape="rectangle" width="80%" />
     </ContentWrapper>
   </VStack>
 );

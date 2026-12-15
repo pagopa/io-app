@@ -1,7 +1,7 @@
 import {
   ContentWrapper,
-  IOButton,
-  IOMarkdown,
+  IoButton,
+  IoMarkdown,
   useIOToast,
   VSpacer
 } from "@io-app/design-system";
@@ -10,8 +10,8 @@ import I18n from "i18next";
 import { useRef } from "react";
 import { View } from "react-native";
 
-import { IOScrollViewActions } from "../../../../../../components/ui/IOScrollView";
-import { IOScrollViewWithLargeHeader } from "../../../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewActions } from "../../../../../../components/ui/IoScrollView";
+import { IoScrollViewWithLargeHeader } from "../../../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIONavigation } from "../../../../../../navigation/params/AppParamsList";
 import { useIOSelector, useIOStore } from "../../../../../../store/hooks";
 import { setAccessibilityFocus } from "../../../../../../utils/accessibility";
@@ -44,13 +44,13 @@ const CiePinWizard = () => {
     title: I18n.t("authentication.wizards.cie_pin_wizard.bottom_sheet.title"),
     component: (
       <>
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t(
             "authentication.wizards.cie_pin_wizard.bottom_sheet.content"
           )}
         />
         <VSpacer size={24} />
-        <IOButton
+        <IoButton
           label={I18n.t(
             "authentication.wizards.cie_pin_wizard.bottom_sheet.link"
           )}
@@ -81,7 +81,7 @@ const CiePinWizard = () => {
     };
   });
 
-  const screenActions = (): IOScrollViewActions => ({
+  const screenActions = (): IoScrollViewActions => ({
     type: "TwoButtons",
     primary: {
       testID: "cie-pin-wizard-navigate-to-cie-pin-screen",
@@ -112,14 +112,14 @@ const CiePinWizard = () => {
   };
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={screenActions()}
       description={I18n.t("authentication.wizards.cie_pin_wizard.description")}
       title={{ label, accessibilityLabel: label }}
     >
       <ContentWrapper>
         <VSpacer size={12} />
-        <IOButton
+        <IoButton
           label={I18n.t(
             "authentication.wizards.cie_pin_wizard.bottom_sheet.cta.label"
           )}
@@ -130,7 +130,7 @@ const CiePinWizard = () => {
         />
       </ContentWrapper>
       {bottomSheet}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

@@ -9,7 +9,7 @@ import I18n from "i18next";
 import { useCallback } from "react";
 import { Alert } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../../components/ui/IoScrollViewWithLargeHeader";
 import * as cieUtils from "../../../../authentication/login/cie/utils/cie";
 import { ItwEidIssuanceMachineContext } from "../../../machine/eid/provider";
 import { isL3FeaturesEnabledSelector } from "../../../machine/eid/selectors";
@@ -55,7 +55,7 @@ export const ItwActivateNfcScreen = () => {
   }, [openSettings, machineRef]);
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "TwoButtons",
         primary: {
@@ -98,6 +98,6 @@ export const ItwActivateNfcScreen = () => {
           value={I18n.t("features.itWallet.identification.nfc.steps.3")}
         />
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };

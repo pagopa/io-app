@@ -2,8 +2,8 @@ import { UserDataProcessingChoiceEnum } from "@io-app/api-types/generated/defini
 import { UserDataProcessingStatusEnum } from "@io-app/api-types/generated/definitions/identity/UserDataProcessingStatus";
 import {
   Divider,
-  IODimensions,
-  IOToast,
+  IoDimensions,
+  IoToast,
   ListItemNav
 } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
@@ -19,7 +19,7 @@ import {
 import { Alert, AlertButton, FlatList, ListRenderItemInfo } from "react-native";
 
 import LoadingSpinnerOverlay from "../../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { IOStackNavigationProp } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
@@ -173,7 +173,7 @@ const PrivacyMainScreen = ({ navigation }: Props) => {
           // This reference ensures to display the toast message once between re-execution of this effect
           canShowTooltipRef.current = false;
 
-          IOToast.error(errorMessage);
+          IoToast.error(errorMessage);
         }
         // if the user asks for download/delete prompt an alert
         else if (requestProcess) {
@@ -312,7 +312,7 @@ const PrivacyMainScreen = ({ navigation }: Props) => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t("profile.main.privacy.subtitle")}
       headerActionsProp={{ showHelp: true }}
       title={{
@@ -326,7 +326,7 @@ const PrivacyMainScreen = ({ navigation }: Props) => {
       >
         <FlatList
           contentContainerStyle={{
-            paddingHorizontal: IODimensions.padding.screen.default
+            paddingHorizontal: IoDimensions.padding.screen.default
           }}
           data={privacyNavListItems}
           ItemSeparatorComponent={Divider}
@@ -335,7 +335,7 @@ const PrivacyMainScreen = ({ navigation }: Props) => {
           scrollEnabled={false}
         />
       </LoadingSpinnerOverlay>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

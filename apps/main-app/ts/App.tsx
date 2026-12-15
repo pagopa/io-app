@@ -9,7 +9,7 @@ import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 
 import { persistor, store } from "./boot/configureStoreAndPersistor";
-import { IOAlertVisibleContextProvider } from "./components/StatusMessages/IOAlertVisibleContext";
+import { IoAlertVisibleContextProvider } from "./components/StatusMessages/IoAlertVisibleContext";
 import { StatusMessages } from "./components/StatusMessages/StatusMessages";
 import { LightModalProvider } from "./components/ui/LightModal";
 import { AppFeedbackProvider } from "./features/appReviews/components/AppFeedbackProvider";
@@ -31,7 +31,7 @@ const App = (): JSX.Element => (
           <Provider store={store}>
             <PersistGate loading={undefined} persistor={persistor}>
               <TourProvider>
-                <IOAlertVisibleContextProvider>
+                <IoAlertVisibleContextProvider>
                   <BottomSheetModalProvider>
                     <LightModalProvider>
                       <AppFeedbackProvider>
@@ -48,7 +48,7 @@ const App = (): JSX.Element => (
                       </AppFeedbackProvider>
                     </LightModalProvider>
                   </BottomSheetModalProvider>
-                </IOAlertVisibleContextProvider>
+                </IoAlertVisibleContextProvider>
               </TourProvider>
             </PersistGate>
           </Provider>

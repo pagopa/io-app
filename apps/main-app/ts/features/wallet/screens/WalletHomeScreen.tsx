@@ -1,13 +1,13 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Animated, { useAnimatedRef } from "react-native-reanimated";
 
 import {
-  IOScrollView,
-  IOScrollViewActions
-} from "../../../components/ui/IOScrollView";
+  IoScrollView,
+  IoScrollViewActions
+} from "../../../components/ui/IoScrollView";
 import { useHeaderFirstLevel } from "../../../hooks/useHeaderFirstLevel";
 import { useOfflineToastGuard } from "../../../hooks/useOfflineToastGuard";
 import { useTabItemPressWhenScreenActive } from "../../../hooks/useTabItemPressWhenScreenActive";
@@ -151,7 +151,7 @@ const WalletHomeScreen = ({ route }: ScreenProps) => {
   useFocusEffect(
     useCallback(() => {
       if (isNewElementAdded.current) {
-        IOToast.success(I18n.t("features.wallet.home.toast.newMethod"));
+        IoToast.success(I18n.t("features.wallet.home.toast.newMethod"));
         isNewElementAdded.current = false;
       }
     }, [isNewElementAdded])
@@ -162,7 +162,7 @@ const WalletHomeScreen = ({ route }: ScreenProps) => {
     dispatch(walletUpdate());
   }, [dispatch]);
 
-  const proximityActionProps: IOScrollViewActions["primary"] | undefined =
+  const proximityActionProps: IoScrollViewActions["primary"] | undefined =
     isProximityEnabled
       ? {
           label: I18n.t("features.itWallet.presentation.ctas.present"),
@@ -191,7 +191,7 @@ const WalletHomeScreen = ({ route }: ScreenProps) => {
 
   return (
     <>
-      <IOScrollView
+      <IoScrollView
         actions={
           proximityActionProps
             ? { type: "SingleButton", primary: proximityActionProps }
@@ -208,7 +208,7 @@ const WalletHomeScreen = ({ route }: ScreenProps) => {
       >
         <WalletCategoryFilterTabs />
         <WalletCardsContainer />
-      </IOScrollView>
+      </IoScrollView>
       {activationExitSurvey.bottomSheet}
       {credentialExitSurvey.bottomSheet}
     </>

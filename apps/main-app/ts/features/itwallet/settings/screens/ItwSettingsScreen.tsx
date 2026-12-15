@@ -1,10 +1,10 @@
-import { ContentWrapper, IOMarkdown, VStack } from "@io-app/design-system";
+import { ContentWrapper, IoMarkdown, VStack } from "@io-app/design-system";
 import { useFocusEffect, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 import { useCallback, useMemo } from "react";
 import { Alert, View } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { ButtonBlockProps } from "../../../../components/ui/utils/buttons";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
@@ -78,7 +78,7 @@ const ItwSettingsScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: ctaProps
@@ -95,12 +95,12 @@ const ItwSettingsScreen = () => {
               navigation={navigation}
             />
           )}
-          <IOMarkdown
+          <IoMarkdown
             content={I18n.t("features.itWallet.settings.manage.content")}
           />
         </VStack>
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 
