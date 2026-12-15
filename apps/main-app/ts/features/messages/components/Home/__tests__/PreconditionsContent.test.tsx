@@ -29,7 +29,7 @@ jest.mock("react-redux", () => ({
 
 jest.mock("../../../../../components/ui/AnimatedPictogram", () => ({
   AnimatedPictogram: () => null,
-  IOAnimatedPictogramsAssets: {}
+  IoAnimatedPictogramsAssets: {}
 }));
 
 const sendMinAppVersion = "2.0.0.0";

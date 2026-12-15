@@ -1,4 +1,4 @@
-import { Banner, IOSkeleton } from "@io-app/design-system";
+import { Banner, IoSkeleton } from "@io-app/design-system";
 import { useFocusEffect, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 import { ComponentProps, useCallback, useMemo } from "react";
@@ -114,7 +114,7 @@ export const ItwDiscoveryBanner = ({
 
   if (!hasItwInstance && isRemotelyActive === undefined) {
     return (
-      <IOSkeleton height={200} radius={8} shape="rectangle" width={"100%"} />
+      <IoSkeleton height={200} radius={8} shape="rectangle" width={"100%"} />
     );
   }
 

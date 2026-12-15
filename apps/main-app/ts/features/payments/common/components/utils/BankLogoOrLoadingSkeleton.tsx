@@ -1,4 +1,4 @@
-import { IOSkeleton } from "@io-app/design-system";
+import { IoSkeleton } from "@io-app/design-system";
 import { useEffect, useState } from "react";
 import { Image } from "react-native";
 
@@ -58,7 +58,7 @@ export const BankLogoOrSkeleton = ({
       }}
     />
   ) : (
-    <IOSkeleton height={height} radius={8} shape="rectangle" width={width} />
+    <IoSkeleton height={height} radius={8} shape="rectangle" width={width} />
   );
 };
 async function fetchBlob(url: string) {

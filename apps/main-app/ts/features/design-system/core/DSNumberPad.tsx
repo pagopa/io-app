@@ -3,8 +3,8 @@ import {
   BodySmall,
   CodeInput,
   H2,
-  IOButton,
-  IODimensions,
+  IoButton,
+  IoDimensions,
   ListItemSwitch,
   NumberPad,
   Pictogram,
@@ -59,7 +59,7 @@ export const DSNumberPad = () => {
           justifyContent: "flex-end",
           paddingTop: insets.top,
           paddingBottom: insets.bottom,
-          paddingHorizontal: IODimensions.padding.screen.default
+          paddingHorizontal: IoDimensions.padding.screen.default
         },
         { backgroundColor }
       ]}
@@ -133,7 +133,7 @@ export const DSNumberPad = () => {
         />
         <VSpacer size={32} />
         <View style={{ alignSelf: "center" }}>
-          <IOButton
+          <IoButton
             color={accentBackground ? "contrast" : "primary"}
             label="Hai dimenticato il codice di sblocco?"
             onPress={() => Alert.alert("Forgot unlock code")}

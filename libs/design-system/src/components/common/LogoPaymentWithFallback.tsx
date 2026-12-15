@@ -1,12 +1,12 @@
 import { useIOColors } from "../../context";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { findFirstCaseInsensitive } from "../../utils/object";
-import { Icon, IOIconSizeScale } from "../icons";
+import { Icon, IoIconSizeScale } from "../icons";
 import {
-  IOLogoPaymentExtType,
-  IOLogoPaymentType,
-  IOPaymentExtLogos,
-  IOPaymentLogos,
+  IoLogoPaymentExtType,
+  IoLogoPaymentType,
+  IoPaymentExtLogos,
+  IoPaymentLogos,
   LogoPayment,
   LogoPaymentExt
 } from "../logos";
@@ -14,7 +14,7 @@ import {
 type LogoPaymentWithFallbackProps = {
   brand?: string;
   isExtended?: boolean;
-  size?: IOIconSizeScale;
+  size?: IoIconSizeScale;
 };
 
 /**
@@ -23,7 +23,7 @@ type LogoPaymentWithFallbackProps = {
  * - A LogoPayment/LogoPaymentExt component
  * - A default credit card icon
  *
- * @param cardIcon: IOLogoPaymentType icon
+ * @param cardIcon: IoLogoPaymentType icon
  * @param size: The size of the icon (standard is 24/48)
  * @param isExtended: If true, renders a LogoPaymentExt component
  * @returns A LogoPayment/LogopaymentExt component if the cardIcon is supported,
@@ -36,7 +36,7 @@ export const LogoPaymentWithFallback = ({
 }: LogoPaymentWithFallbackProps) => {
   const fallbackIconColor = useIOColors().icon.default;
   const { dynamicFontScale } = useIOFontDynamicScale();
-  const logos = isExtended ? IOPaymentExtLogos : IOPaymentLogos;
+  const logos = isExtended ? IoPaymentExtLogos : IoPaymentLogos;
 
   if (!brand) {
     return (
@@ -64,12 +64,12 @@ export const LogoPaymentWithFallback = ({
 
   return isExtended ? (
     <LogoPaymentExt
-      name={findCase as IOLogoPaymentExtType}
+      name={findCase as IoLogoPaymentExtType}
       size={size * dynamicFontScale}
     />
   ) : (
     <LogoPayment
-      name={findCase as IOLogoPaymentType}
+      name={findCase as IoLogoPaymentType}
       size={size * dynamicFontScale}
     />
   );

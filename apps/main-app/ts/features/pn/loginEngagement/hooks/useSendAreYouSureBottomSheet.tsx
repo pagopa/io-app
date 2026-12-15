@@ -1,7 +1,7 @@
 import {
   FeatureInfo,
-  IOButton,
-  IOMarkdownLite,
+  IoButton,
+  IoMarkdownLite,
   VSpacer,
   VStack
 } from "@io-app/design-system";
@@ -44,7 +44,7 @@ export const useSendAreYouSureBottomSheet = () => {
       <VStack space={24}>
         <FeatureInfo
           body={
-            <IOMarkdownLite
+            <IoMarkdownLite
               content={I18n.t(
                 "features.pn.loginEngagement.send.areYouSureBottomSheet.content.features.savingMoney"
               )}
@@ -54,7 +54,7 @@ export const useSendAreYouSureBottomSheet = () => {
         />
         <FeatureInfo
           body={
-            <IOMarkdownLite
+            <IoMarkdownLite
               content={I18n.t(
                 "features.pn.loginEngagement.send.areYouSureBottomSheet.content.features.notification"
               )}
@@ -62,14 +62,14 @@ export const useSendAreYouSureBottomSheet = () => {
           }
           pictogramProps={{ name: "message", pictogramStyle: "default" }}
         />
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={I18n.t(
             "features.pn.loginEngagement.send.areYouSureBottomSheet.content.privacyAndTos",
             { privacyUrl: privacy, tosUrl: tos }
           )}
         />
         <VStack space={16} style={{ alignItems: "center" }}>
-          <IOButton
+          <IoButton
             fullWidth
             label={I18n.t(
               "features.pn.loginEngagement.send.areYouSureBottomSheet.action"
@@ -83,7 +83,7 @@ export const useSendAreYouSureBottomSheet = () => {
             testID="sendActivationID"
           />
           <View>
-            <IOButton
+            <IoButton
               label={I18n.t(
                 "features.pn.loginEngagement.send.areYouSureBottomSheet.secondaryAction"
               )}

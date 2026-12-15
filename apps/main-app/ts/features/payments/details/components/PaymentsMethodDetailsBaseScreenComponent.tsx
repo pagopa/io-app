@@ -1,7 +1,7 @@
 import {
   ContentWrapper,
-  IODimensions,
-  IODimensionScale,
+  IoDimensions,
+  IoDimensionScale,
   VSpacer
 } from "@io-app/design-system";
 import I18n from "i18next";
@@ -70,7 +70,7 @@ const PaymentsMethodDetailsBaseScreenComponent = ({
   const getTitleHeight = (event: LayoutChangeEvent) => {
     const { height } = event.nativeEvent.layout;
     if (titleHeight === 0) {
-      setTitleHeight(height - insets.top - IODimensions.height.header);
+      setTitleHeight(height - insets.top - IoDimensions.height.header);
     }
   };
 
@@ -112,7 +112,7 @@ const PaymentsMethodDetailsBaseScreenComponent = ({
   );
 };
 
-const cardContainerHorizontalSpacing: IODimensionScale = 16;
+const cardContainerHorizontalSpacing: IoDimensionScale = 16;
 
 const styles = StyleSheet.create({
   cardContainer: {

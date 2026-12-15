@@ -1,5 +1,5 @@
 import {
-  IOColorPalette,
+  IoColorPalette,
   ScrollViewWithStickyFooterActions,
   useIOColors,
   VSpacer
@@ -62,6 +62,6 @@ const styles = StyleSheet.create({
     aspectRatio: 16 / 10
   },
   footer: {
-    backgroundColor: IOColorPalette.green[100]
+    backgroundColor: IoColorPalette.green[100]
   }
 });

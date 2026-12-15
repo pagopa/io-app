@@ -2,7 +2,7 @@ import { ListItemInfo } from "@io-app/design-system";
 import I18n from "i18next";
 import { Alert } from "react-native";
 
-import { IOScrollViewWithListItems } from "../../../components/ui/IOScrollViewWithListItems";
+import { IoScrollViewWithListItems } from "../../../components/ui/IoScrollViewWithListItems";
 import { useHeaderSecondLevel } from "../../../hooks/useHeaderSecondLevel";
 import { useIONavigation } from "../../../navigation/params/AppParamsList";
 
@@ -36,7 +36,7 @@ export const DSIOScrollViewWithListItems = () => {
   ];
 
   return (
-    <IOScrollViewWithListItems
+    <IoScrollViewWithListItems
       actions={{
         type: "TwoButtons",
         primary: {

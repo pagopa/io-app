@@ -1,10 +1,10 @@
 import { TagEnum as SENDTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryPN";
-import { IOSkeleton, VStack } from "@io-app/design-system";
+import { IoSkeleton, VStack } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback } from "react";
 import { View } from "react-native";
 
-import IOMarkdown from "../../../../components/IOMarkdown";
+import IoMarkdown from "../../../../components/IoMarkdown";
 import {
   useIODispatch,
   useIOSelector,
@@ -14,7 +14,7 @@ import {
   messageDetailsMinAppVersionSelector,
   pnMinAppVersionSelector
 } from "../../../../store/reducers/backendStatus/remoteConfig";
-import { generateMessagesAndServicesRules } from "../../../common/components/IOMarkdown/customRules";
+import { generateMessagesAndServicesRules } from "../../../common/components/IoMarkdown/customRules";
 import { trackDisclaimerLoadError } from "../../analytics";
 import {
   errorPreconditionStatusAction,
@@ -84,7 +84,7 @@ const PreconditionsContentMarkdown = ({
   }
   return (
     <View>
-      <IOMarkdown
+      <IoMarkdown
         content={markdown}
         onError={onErrorCallback}
         rules={generateMessagesAndServicesRules(linkTo)}
@@ -108,9 +108,9 @@ const PreconditionsContentSkeleton = () => (
   <View accessible={false}>
     {Array.from({ length: 3 }).map((_, i) => (
       <VStack key={`pre_content_ske_${i}`} space={8}>
-        <IOSkeleton height={20} radius={4} shape="rectangle" width={"100%"} />
-        <IOSkeleton height={20} radius={4} shape="rectangle" width={"100%"} />
-        <IOSkeleton height={20} radius={4} shape="rectangle" width={"90%"} />
+        <IoSkeleton height={20} radius={4} shape="rectangle" width={"100%"} />
+        <IoSkeleton height={20} radius={4} shape="rectangle" width={"100%"} />
+        <IoSkeleton height={20} radius={4} shape="rectangle" width={"90%"} />
       </VStack>
     ))}
   </View>

@@ -5,9 +5,9 @@ import { Dimensions, Image, View } from "react-native";
 import landingHeroImage from "../../../../../img/features/pn/activationLandingHero.png";
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
 import {
-  IOScrollView,
-  IOScrollViewActions
-} from "../../../../components/ui/IOScrollView";
+  IoScrollView,
+  IoScrollViewActions
+} from "../../../../components/ui/IoScrollView";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import ROUTES from "../../../../navigation/routes";
 import { useIOSelector } from "../../../../store/hooks";
@@ -179,12 +179,12 @@ const ErrorScreen = ({ flowState, reason }: ErrorFlowStateProps) => {
 const CtaScreen = ({
   scrollViewAction
 }: {
-  scrollViewAction: IOScrollViewActions;
+  scrollViewAction: IoScrollViewActions;
 }) => {
   const screenWidth = Dimensions.get("screen").width;
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={scrollViewAction}
       contentContainerStyle={{ paddingHorizontal: 0 }}
       testID={`cta-${pnBannerFlowStateEnum.WAITING_USER_INPUT}`}
@@ -249,7 +249,7 @@ const CtaScreen = ({
         <VSpacer size={24} />
         <Paragraph4 />
       </ContentWrapper>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

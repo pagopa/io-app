@@ -2,8 +2,8 @@ import { WalletInfo } from "@io-app/api-types/generated/definitions/pagopa/walle
 import {
   Banner,
   BannerErrorState,
-  IODimensions,
-  IOToast,
+  IoDimensions,
+  IoToast,
   ListItemHeader,
   VSpacer
 } from "@io-app/design-system";
@@ -154,7 +154,7 @@ const PaymentsHomeUserMethodsList = ({ enforcedLoadingState }: Props) => {
     }
 
     return (
-      <View style={{ paddingVertical: IODimensions.padding.screen.default }}>
+      <View style={{ paddingVertical: IoDimensions.padding.screen.default }}>
         <Banner
           action={I18n.t("features.payments.methods.banner.action")}
           color="neutral"
@@ -163,7 +163,7 @@ const PaymentsHomeUserMethodsList = ({ enforcedLoadingState }: Props) => {
           onClose={() => dispatch(paymentsSetAddMethodsBannerVisible(false))}
           onPress={() =>
             openWebUrl(AVAILABLE_PAYMENT_METHODS_URL, () =>
-              IOToast.error(I18n.t("global.jserror.title"))
+              IoToast.error(I18n.t("global.jserror.title"))
             )
           }
           pictogramName="payments"

@@ -1,4 +1,4 @@
-import { Alert, Body, IOButton, VStack } from "@io-app/design-system";
+import { Alert, Body, IoButton, VStack } from "@io-app/design-system";
 import I18n from "i18next";
 import { View } from "react-native";
 
@@ -30,7 +30,7 @@ export const ItwEnvironmentAlert = () => {
             "features.itWallet.playgrounds.environment.bottom_sheet.content"
           )}
         </Body>
-        <IOButton
+        <IoButton
           label={I18n.t(
             "features.itWallet.playgrounds.environment.bottom_sheet.action"
           )}

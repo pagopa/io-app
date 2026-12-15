@@ -1,13 +1,13 @@
 import type {
-  IOColorSemantics,
-  IOColorStates,
-  IOComponentColor,
+  IoColorSemantics,
+  IoColorStates,
+  IoComponentColor,
   Named
 } from "../../core/tokens/colors/semantic";
 
 import { withAlpha } from "../../core/tokens/colors/utils";
 
-export const listItemColors = (s: IOColorSemantics) =>
+export const listItemColors = (s: IoColorSemantics) =>
   ({
     background: {
       default: withAlpha(s.surface.secondary, 0),
@@ -29,6 +29,6 @@ export const listItemColors = (s: IOColorSemantics) =>
       featured: s.foreground.featured
     }
   }) satisfies {
-    background: IOColorStates<"background">;
-    foreground: Named<IOComponentColor<"foreground">>;
+    background: IoColorStates<"background">;
+    foreground: Named<IoComponentColor<"foreground">>;
   };

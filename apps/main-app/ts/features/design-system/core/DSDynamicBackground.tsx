@@ -5,7 +5,7 @@ import {
   ContentWrapper,
   H3,
   HStack,
-  IODimensions,
+  IoDimensions,
   RadioGroup,
   useIOColors,
   VStack,
@@ -147,7 +147,7 @@ export const DSDynamicBackground = () => {
         style={{
           zIndex: 10,
           marginTop: headerHeight + insets.top,
-          marginHorizontal: IODimensions.padding.screen.default
+          marginHorizontal: IoDimensions.padding.screen.default
         }}
       >
         <VStack space={24}>
@@ -171,7 +171,7 @@ export const DSDynamicBackground = () => {
 
           <View
             style={{
-              borderRadius: IODimensions.radius.avatar.medium,
+              borderRadius: IoDimensions.radius.avatar.medium,
               borderCurve: "continuous",
               backgroundColor: colors.background.default,
               borderWidth: 1,
@@ -199,8 +199,8 @@ export const DSDynamicBackground = () => {
           style={{
             height: scrollGradientHeight,
             position: "absolute",
-            left: -IODimensions.padding.screen.default,
-            right: -IODimensions.padding.screen.default,
+            left: -IoDimensions.padding.screen.default,
+            right: -IoDimensions.padding.screen.default,
             bottom: -scrollGradientHeight
           }}
         />

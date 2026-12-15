@@ -5,8 +5,8 @@ import {
   H6,
   HStack,
   Icon,
-  IODimensions,
-  IOListItemStyles,
+  IoDimensions,
+  IoListItemStyles,
   useIOColors,
   useListItemAnimation,
   WithTestID
@@ -91,14 +91,14 @@ export const ListItemSearchInstitution = memo(
         testID={testID}
       >
         <Animated.View
-          style={[IOListItemStyles.listItem, backgroundAnimatedStyle]}
+          style={[IoListItemStyles.listItem, backgroundAnimatedStyle]}
         >
           <Animated.View
-            style={[IOListItemStyles.listItemInner, scaleAnimatedStyle]}
+            style={[IoListItemStyles.listItemInner, scaleAnimatedStyle]}
           >
             <HStack
               allowScaleSpacing
-              space={IODimensions.gap.listItem.default.leading}
+              space={IoDimensions.gap.listItem.default.leading}
               style={{ flex: 1, alignItems: "center" }}
             >
               <AvatarSearch {...avatar} />
@@ -109,7 +109,7 @@ export const ListItemSearchInstitution = memo(
             <Icon
               color={colors.icon.action}
               name="chevronRightListItem"
-              size={IODimensions.size.icon.chevron}
+              size={IoDimensions.size.icon.chevron}
             />
           </Animated.View>
         </Animated.View>

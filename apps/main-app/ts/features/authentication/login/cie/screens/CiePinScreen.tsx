@@ -4,7 +4,7 @@ import {
   Body,
   ContentWrapper,
   H2,
-  IOMarkdown,
+  IoMarkdown,
   OTPInput,
   useIOToast,
   VSpacer
@@ -119,7 +119,7 @@ const CiePinScreen = () => {
   const { present, bottomSheet } = useIOBottomSheetModal({
     component: (
       <View>
-        <IOMarkdown content={I18n.t("bottomSheets.ciePin.content")} />
+        <IoMarkdown content={I18n.t("bottomSheets.ciePin.content")} />
         <VSpacer size={24} />
         <Body asLink onPress={onOpenForgotPinPage} weight="Semibold">
           {I18n.t("authentication.cie.pin.bottomSheetCTA")}

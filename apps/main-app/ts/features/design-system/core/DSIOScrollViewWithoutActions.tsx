@@ -1,9 +1,9 @@
 import { Body, H2, VSpacer } from "@io-app/design-system";
 
-import { IOScrollView } from "../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../components/ui/IoScrollView";
 
 export const DSIOScrollViewWithoutActions = () => (
-  <IOScrollView>
+  <IoScrollView>
     <H2>Start</H2>
     <VSpacer />
     {[...Array(50)].map((_el, i) => (
@@ -11,5 +11,5 @@ export const DSIOScrollViewWithoutActions = () => (
     ))}
     <VSpacer />
     <H2>End</H2>
-  </IOScrollView>
+  </IoScrollView>
 );

@@ -23,11 +23,11 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IODimensionScale } from "../../core";
+import { IoDimensions, IoDimensionScale } from "../../core";
 import { FooterActions, FooterActionsMeasurements } from "./FooterActions";
 import { footerBoxShadow } from "./styles";
 
-const shadowTransitionDistance: IODimensionScale = 24;
+const shadowTransitionDistance: IoDimensionScale = 24;
 const defaultScrollEventThrottle = 8;
 
 export type ScrollViewWithStickyFooterActionsProps = {
@@ -75,7 +75,7 @@ export const ScrollViewWithStickyFooterActions = ({
   const { actions, onMeasure, transparent } = footerActionProps;
   const placeholderHeight = actions
     ? footerHeight
-    : IODimensions.padding.screen.end;
+    : IoDimensions.padding.screen.end;
 
   const placeholderTopEdge =
     placeholderY - scrollViewHeight + placeholderHeight;
@@ -103,7 +103,7 @@ export const ScrollViewWithStickyFooterActions = ({
   const notifyActionsAbsent = useEffectEvent(() => {
     onMeasure?.({
       actionBlockHeight: 0,
-      safeBottomAreaHeight: IODimensions.padding.screen.end
+      safeBottomAreaHeight: IoDimensions.padding.screen.end
     });
   });
 
@@ -156,7 +156,7 @@ export const ScrollViewWithStickyFooterActions = ({
         />
         {afterPlaceholder}
         <View
-          style={{ height: IODimensions.padding.screen.end + safeAreaBottom }}
+          style={{ height: IoDimensions.padding.screen.end + safeAreaBottom }}
           testID="ScrollViewWithStickyFooterActionsEndSpacer"
         />
       </Animated.ScrollView>

@@ -32,10 +32,10 @@ import { scheduleOnRN } from "react-native-worklets";
 import { useIOColors } from "../../context";
 import {
   alertEdgeToEdgeInsetTransitionConfig,
-  IOColors,
-  IODimensions,
-  IOSpringValues,
-  IOTypography,
+  IoColors,
+  IoDimensions,
+  IoSpringValues,
+  IoTypography,
   withAlpha
 } from "../../core";
 import { WithTestID } from "../../utils/types";
@@ -122,8 +122,8 @@ interface TwoActions extends CommonProps {
 
 const styles = StyleSheet.create({
   headerInner: {
-    paddingHorizontal: IODimensions.padding.screen.default,
-    height: IODimensions.height.header,
+    paddingHorizontal: IoDimensions.padding.screen.default,
+    height: IoDimensions.height.header,
     flexGrow: 1,
     flexDirection: "row",
     alignItems: "center",
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   titleContainer: {
     flexGrow: 1,
     flexShrink: 1,
-    marginHorizontal: IODimensions.gap.header.title
+    marginHorizontal: IoDimensions.gap.header.title
   }
 });
 
@@ -183,7 +183,7 @@ export const HeaderSecondLevel = ({
   be persistent, otherwise it will vary depending
   on the color scheme. */
   const titleColorScheme = variant
-    ? IOColors[variant === "contrast" ? "dark" : "light"]
+    ? IoColors[variant === "contrast" ? "dark" : "light"]
     : colors;
 
   const titleColor: ColorValue =
@@ -211,7 +211,7 @@ export const HeaderSecondLevel = ({
   }, []);
 
   const bgColorDiscreteTransition = useDerivedValue(() =>
-    withSpring(scrollOffset.value > 0 ? 1 : 0, IOSpringValues.header)
+    withSpring(scrollOffset.value > 0 ? 1 : 0, IoSpringValues.header)
   );
 
   useEffect(() => {
@@ -297,7 +297,7 @@ export const HeaderSecondLevel = ({
       accessibilityRole="header"
       style={[
         {
-          borderBottomWidth: IODimensions.stroke.default,
+          borderBottomWidth: IoDimensions.stroke.default,
           borderColor: borderColorTransparentState
         },
         ignoreSafeAreaMargin ? { borderColor: borderColorSolidState } : {},
@@ -324,7 +324,7 @@ export const HeaderSecondLevel = ({
             testID={backTestID}
           />
         ) : (
-          <HSpacer size={IODimensions.size.iconButton.small} />
+          <HSpacer size={IoDimensions.size.iconButton.small} />
         )}
         <View
           accessibilityElementsHidden={!isTitleAccessible}
@@ -338,7 +338,7 @@ export const HeaderSecondLevel = ({
           <AnimatedIOText
             accessible={false}
             numberOfLines={1}
-            size={IOTypography.bodySmall.size}
+            size={IoTypography.bodySmall.size}
             style={[
               { color: titleColor, textAlign: "center" },
               titleAnimatedStyle
@@ -350,7 +350,7 @@ export const HeaderSecondLevel = ({
         </View>
         <HStack
           allowScaleSpacing
-          space={IODimensions.gap.header.actions}
+          space={IoDimensions.gap.header.actions}
           style={{ flexShrink: 0 }}
         >
           {type === "threeActions" && (
@@ -377,7 +377,7 @@ export const HeaderSecondLevel = ({
               persistentColorMode={!!variant}
             />
           ) : (
-            <HSpacer size={IODimensions.size.iconButton.small} />
+            <HSpacer size={IoDimensions.size.iconButton.small} />
           )}
         </HStack>
       </Animated.View>

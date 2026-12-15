@@ -10,14 +10,14 @@ on:
 
 permissions:
   contents: write
+  packages: read
 
 jobs:
   update-snapshots:
     if: >-
       ${{
         startsWith(github.head_ref, 'lok_') &&
-        github.event.pull_request.head.repo.full_name == github.repository &&
-        github.event.pull_request.user.login == 'github-actions[bot]'
+        github.event.pull_request.head.repo.full_name == github.repository
       }}
     runs-on: ubuntu-latest
     env:
@@ -27,6 +27,9 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          # A PAT/App token is required: pushes made with GITHUB_TOKEN do not
+          # trigger the PR checks, which would stay stale.
+          token: ${{ secrets.LOKALISE_PR_TOKEN }}
 
       - name: Setup pnpm and install dependencies
         uses: ./.github/actions/setup-pnpm

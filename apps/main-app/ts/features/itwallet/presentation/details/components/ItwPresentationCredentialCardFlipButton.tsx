@@ -1,4 +1,4 @@
-import { IOButton } from "@io-app/design-system";
+import { IoButton } from "@io-app/design-system";
 import I18n from "i18next";
 import { memo } from "react";
 import { StyleSheet, View } from "react-native";
@@ -16,7 +16,7 @@ const ItwPresentationCredentialCardFlipButton = ({
   fullScreen = false
 }: ItwPresentationCredentialCardFlipButtonProps) => (
   <View style={fullScreen ? styles.fullWidthButton : styles.button}>
-    <IOButton
+    <IoButton
       icon="switchCard"
       iconPosition="end"
       label={I18n.t(

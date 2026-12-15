@@ -10,8 +10,8 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IOSpringValues } from "../../core/IOAnimations";
-import { IODimensions, IODimensionScale } from "../../core/tokens";
+import { IoSpringValues } from "../../core/IoAnimations";
+import { IoDimensions, IoDimensionScale } from "../../core/tokens";
 import { AnimatedTick } from "../common/AnimatedTick";
 
 type MessageCheckbox = Pick<PressableProps, "accessible" | "onPress"> & Props;
@@ -20,21 +20,21 @@ type Props = {
   checked?: boolean;
 };
 
-const internalSpacing: IODimensionScale = 4;
+const internalSpacing: IoDimensionScale = 4;
 
 const styles = StyleSheet.create({
   checkBoxWrapper: {
-    width: IODimensions.size.avatar.small,
-    height: IODimensions.size.avatar.small,
+    width: IoDimensions.size.avatar.small,
+    height: IoDimensions.size.avatar.small,
     padding: internalSpacing
   },
   checkBoxShape: {
     position: "absolute",
     left: 0,
     top: 0,
-    width: IODimensions.size.avatar.small,
-    height: IODimensions.size.avatar.small,
-    borderRadius: IODimensions.radius.avatar.small,
+    width: IoDimensions.size.avatar.small,
+    height: IoDimensions.size.avatar.small,
+    borderRadius: IoDimensions.radius.avatar.small,
     borderCurve: "continuous"
   }
 });
@@ -57,7 +57,7 @@ export const MessageCheckbox = ({
   useEffect(() => {
     shapeAnimationProgress.value = withSpring(
       checked ? 1 : 0,
-      IOSpringValues.selection
+      IoSpringValues.selection
     );
     tickAnimationProgress.value = withTiming(checked ? 1 : 0, {
       duration: 250,

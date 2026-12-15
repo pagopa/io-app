@@ -1,4 +1,4 @@
-import { IOColors, IOSkeleton } from "@io-app/design-system";
+import { IoColors, IoSkeleton } from "@io-app/design-system";
 import { memo, useMemo } from "react";
 import { useWindowDimensions, View } from "react-native";
 import QRCode, { QRCodeProps } from "react-native-qrcode-svg";
@@ -30,8 +30,8 @@ const QrCodeImage = ({
   value,
   size = 200,
   // Dark on light in both modes, for scanners: `inverted` flips it
-  color = IOColors.light.foreground.default,
-  backgroundColor = IOColors.light.background.default,
+  color = IoColors.light.foreground.default,
+  backgroundColor = IoColors.light.background.default,
   inverted = false,
   correctionLevel = "H",
   accessibilityLabel = defaultAccessibilityLabel,
@@ -65,7 +65,7 @@ const QrCodeImage = ({
       />
     </View>
   ) : (
-    <IOSkeleton radius={16} shape="square" size={realSize} />
+    <IoSkeleton radius={16} shape="square" size={realSize} />
   );
 };
 
