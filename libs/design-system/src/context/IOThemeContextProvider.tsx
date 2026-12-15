@@ -6,7 +6,7 @@ import {
   IODSContext,
   type IOThemeContextType,
   useIODSContext
-} from "./IODSContext";
+} from "./IoDsContext";
 
 type IOThemeContextProviderProps = {
   theme?: ColorSchemeName;

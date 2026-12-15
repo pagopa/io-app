@@ -1,7 +1,8 @@
 import { PublicKey } from "@io-app/expo-crypto";
 import { act, renderHook, waitFor } from "@testing-library/react-native";
+import { err, ok } from "neverthrow";
 
-import { handleRegenerateEphemeralKey } from "../..";
+import { regenerateEphemeralKey } from "../..";
 import { useIODispatch } from "../../../../store/hooks";
 import { hashedProfileFiscalCodeSelector } from "../../../../store/reducers/crossSessions";
 import { isMixpanelEnabled } from "../../../../store/reducers/persistedPreferences";
@@ -22,7 +23,7 @@ import { useLollipopLoginSource } from "../useLollipopLoginSource";
 // the code path rewritten from fp-ts (pipe/Task/Option) to async/await.
 
 jest.mock("../..", () => ({
-  handleRegenerateEphemeralKey: jest.fn()
+  regenerateEphemeralKey: jest.fn()
 }));
 
 jest.mock("../../../../store/hooks", () => ({
@@ -49,9 +50,7 @@ jest.mock("../../utils/login", () => ({
 
 const mockDispatch = jest.fn();
 const mockUseIODispatch = jest.mocked(useIODispatch);
-const mockHandleRegenerateEphemeralKey = jest.mocked(
-  handleRegenerateEphemeralKey
-);
+const mockRegenerateEphemeralKey = jest.mocked(regenerateEphemeralKey);
 const mockEphemeralKeyTagSelector = jest.mocked(ephemeralKeyTagSelector);
 const mockEphemeralPublicKeySelector = jest.mocked(ephemeralPublicKeySelector);
 const mockIsMixpanelEnabled = jest.mocked(isMixpanelEnabled);
@@ -105,13 +104,13 @@ describe("useLollipopLoginSource - regenerateLoginSource", () => {
     );
 
     await waitFor(() => {
-      expect(mockHandleRegenerateEphemeralKey).not.toHaveBeenCalled();
+      expect(mockRegenerateEphemeralKey).not.toHaveBeenCalled();
     });
     expect(result.current.webviewSource).toBeUndefined();
   });
 
   it("should set webviewSource with uri and headers when a key is regenerated", async () => {
-    mockHandleRegenerateEphemeralKey.mockResolvedValue(publicKey);
+    mockRegenerateEphemeralKey.mockResolvedValue(ok(publicKey));
 
     const { result } = renderUseLollipopLoginSource();
 
@@ -135,7 +134,7 @@ describe("useLollipopLoginSource - regenerateLoginSource", () => {
   });
 
   it("should set webviewSource with only uri when no key is regenerated", async () => {
-    mockHandleRegenerateEphemeralKey.mockResolvedValue(undefined);
+    mockRegenerateEphemeralKey.mockResolvedValue(err("Key generation failed"));
 
     const { result } = renderUseLollipopLoginSource();
 
@@ -146,15 +145,15 @@ describe("useLollipopLoginSource - regenerateLoginSource", () => {
   });
 
   it("should reset status and webviewSource, then regenerate it on retryLollipopLogin", async () => {
-    mockHandleRegenerateEphemeralKey.mockResolvedValue(publicKey);
+    mockRegenerateEphemeralKey.mockResolvedValue(ok(publicKey));
     const { result } = renderUseLollipopLoginSource();
 
     await waitFor(() => {
       expect(result.current.webviewSource).toBeDefined();
     });
 
-    mockHandleRegenerateEphemeralKey.mockClear();
-    mockHandleRegenerateEphemeralKey.mockResolvedValue(undefined);
+    mockRegenerateEphemeralKey.mockClear();
+    mockRegenerateEphemeralKey.mockResolvedValue(err("Key generation failed"));
 
     act(() => {
       result.current.retryLollipopLogin();
@@ -165,6 +164,6 @@ describe("useLollipopLoginSource - regenerateLoginSource", () => {
     await waitFor(() => {
       expect(result.current.webviewSource).toEqual({ uri: loginUri });
     });
-    expect(mockHandleRegenerateEphemeralKey).toHaveBeenCalledTimes(1);
+    expect(mockRegenerateEphemeralKey).toHaveBeenCalledTimes(1);
   });
 });

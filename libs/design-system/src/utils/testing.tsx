@@ -1,7 +1,7 @@
 import { render, RenderOptions } from "@testing-library/react-native";
 import { ReactElement, useMemo } from "react";
 
-import { IODSContext, useIODSContext } from "../context/IODSContext";
+import { IODSContext, useIODSContext } from "../context/IoDsContext";
 
 const ExperimentalEnabledContext = ({
   children

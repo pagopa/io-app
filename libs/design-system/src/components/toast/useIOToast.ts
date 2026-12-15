@@ -1,6 +1,6 @@
 import { createRef, RefObject, useCallback, useMemo } from "react";
 
-import { useIODSContext } from "../../context/IODSContext";
+import { useIODSContext } from "../../context/IoDsContext";
 import { ToastOptions } from "./types";
 
 export const useIOToast = () => {

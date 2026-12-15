@@ -27,7 +27,7 @@ import type { Toast } from "./components/toast/types";
 import { Dismissable } from "./components/templates";
 import { ToastNotification } from "./components/toast/ToastNotification";
 import { IOToastRef, useIOToast } from "./components/toast/useIOToast";
-import { IODSContext } from "./context/IODSContext";
+import { IODSContext } from "./context/IoDsContext";
 import { IODimensions } from "./core";
 import { type IOColorMode, IOColors } from "./core/tokens";
 import { triggerHaptic } from "./functions";
