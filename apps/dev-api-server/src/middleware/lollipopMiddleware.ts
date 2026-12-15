@@ -99,7 +99,8 @@ const toVerifySignatureHeaderOptions = (req: Request, publicKey: jose.JWK) => {
     httpHeaders:
       req.body.message === "INVALID"
         ? { ...headers, "x-pagopa-lollipop-original-method": "xxx" }
-        : headers
+        : headers,
+    body: req.body
   };
 };
 

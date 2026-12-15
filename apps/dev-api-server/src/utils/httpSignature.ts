@@ -165,6 +165,9 @@ export type SignatureVerificationResult = {
 };
 
 export type VerifySignatureHeaderOptions = {
+  // when provided and "content-digest" is a signed component, the header is
+  // checked against the digest of the body
+  body?: unknown;
   httpHeaders: Record<string, Array<string> | string | undefined>;
   method: string;
   // label of the signature to verify (e.g. "sig1"), "sig1" when omitted
@@ -208,11 +211,69 @@ const keepSignature = (
   };
 };
 
+const digestAlgorithms: Record<string, string> = {
+  "sha-256": "sha256",
+  "sha-512": "sha512"
+};
+
+const isContentDigestSigned = (
+  headers: Record<string, Array<string> | string>,
+  label: string
+) => {
+  const signatureInputName = findHeaderName(headers, "signature-input");
+  const signatureInput =
+    signatureInputName === undefined
+      ? undefined
+      : parseDictionary(joinHeaderValue(headers[signatureInputName])).get(
+          label
+        );
+  const components = signatureInput?.[0];
+  return (
+    Array.isArray(components) &&
+    components.some(
+      component =>
+        Array.isArray(component) &&
+        String(component[0]).toLowerCase() === "content-digest"
+    )
+  );
+};
+
+// The body is serialized with JSON.stringify when it is not a string, since the
+// dev server only has the parsed body, not the received bytes
+const verifyContentDigest = (
+  headers: Record<string, Array<string> | string>,
+  body: unknown
+): string | undefined => {
+  const digestName = findHeaderName(headers, "content-digest");
+  if (digestName === undefined) {
+    return "Content-Digest header missing";
+  }
+  const serializedBody = typeof body === "string" ? body : JSON.stringify(body);
+  const supportedDigests = [
+    ...parseDictionary(joinHeaderValue(headers[digestName])).entries()
+  ].filter(([algorithm]) => algorithm in digestAlgorithms);
+  if (supportedDigests.length === 0) {
+    return "Content-Digest algorithm not supported";
+  }
+  const mismatch = supportedDigests.some(([algorithm, [value]]) => {
+    const expected = crypto
+      .createHash(digestAlgorithms[algorithm])
+      .update(serializedBody ?? "")
+      .digest("base64");
+    return (
+      !(value instanceof ArrayBuffer) ||
+      Buffer.from(value).toString("base64") !== expected
+    );
+  });
+  return mismatch ? "ContentDigestMismatch" : undefined;
+};
+
 export const verifySignatureHeader = async ({
   verifier,
   url,
   method,
   httpHeaders,
+  body,
   signatureKey = "sig1"
 }: VerifySignatureHeaderOptions): Promise<SignatureVerificationResult> => {
   try {
@@ -239,7 +300,16 @@ export const verifySignatureHeader = async ({
       },
       { method, url, headers }
     );
-    return { verified: verified === true };
+    if (verified !== true) {
+      return { verified: false };
+    }
+    if (body !== undefined && isContentDigestSigned(headers, signatureKey)) {
+      const error = verifyContentDigest(headers, body);
+      if (error !== undefined) {
+        return { verified: false, error };
+      }
+    }
+    return { verified: true };
   } catch (e) {
     return {
       verified: false,
