@@ -1,3 +1,23 @@
+## 3.46.0-rc.1 (2026-12-11)
+
+### Features
+
+- **IT-Wallet:** [[SIW-5608](https://pagopa.atlassian.net/browse/SIW-5608)] Update CieID loading screen copy and cancel button ([#9004](https://github.com/pagopa/io-app/pull/9004))
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-3656](https://pagopa.atlassian.net/browse/SIW-3656)] Add confirm button to CIE PIN screen ([#8836](https://github.com/pagopa/io-app/pull/8836))
+
+### Refactors
+
+- [[IOCOM-3417](https://pagopa.atlassian.net/browse/IOCOM-3417)] remove fp ts from handleUpsertServicePreference saga ([#9008](https://github.com/pagopa/io-app/pull/9008))
+- [[IOCOM-3419](https://pagopa.atlassian.net/browse/IOCOM-3419)] remove fp ts from handleFindInstitutions saga in services home ([#9009](https://github.com/pagopa/io-app/pull/9009))
+
+### ❤️ Thank You
+
+- MonicaRungi-EY
+- Simone Bartolini @s-bartolini
+
 ## 3.46.0-rc.0 (2026-12-11)
 
 This was a version bump only for @io-app/main-app to align it with other projects, there were no code changes.
