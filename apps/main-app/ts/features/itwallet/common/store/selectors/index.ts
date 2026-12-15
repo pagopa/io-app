@@ -1,9 +1,13 @@
+import { createSelector } from "reselect";
+
 import { GlobalState } from "../../../../../store/reducers/types";
 import { OfflineAccessReasonEnum } from "../../../../ingress/store/reducer";
 import { offlineAccessReasonSelector } from "../../../../ingress/store/selectors";
 import {
   itwCredentialsEidIssuedAtSelector,
   itwCredentialsEidStatusSelector,
+  itwCredentialsSelector,
+  itwHasWalletAtLeastTwoCredentialsSelector,
   itwIsWalletEmptySelector
 } from "../../../credentials/store/selectors";
 import {
@@ -17,6 +21,7 @@ import {
   itwIsWalletInstanceStatusFailureSelector
 } from "../../../walletInstance/store/selectors";
 import { isCredentialIssuedBeforePid } from "../../utils/itwCredentialUtils";
+import { ItwBannerId } from "../reducers/banners";
 import {
   itwIsAgeVerificationUsageDetailsBannerVisibleSelector,
   itwIsBannerVisibleSelector,
@@ -86,6 +91,27 @@ export const isDocSuIOPersistedDiscoveryBannerRenderableSelector = (
   isDocSuIODiscoveryBannerRenderableSelector(state);
 
 /**
+ * Returns the wallet ready banner identifier: the legacy wallet always uses
+ * `itwAddCredential`, the new IT-Wallet picks it from the current document
+ * count.
+ */
+export const itwWalletReadyBannerIdSelector = (
+  state: GlobalState
+): Extract<ItwBannerId, "itwAddCredential" | "itwCompleteWallet"> =>
+  !itwShouldRenderNewItWalletSelector(state) || itwIsWalletEmptySelector(state)
+    ? "itwAddCredential"
+    : "itwCompleteWallet";
+
+/**
+ * Returns if the new IT-Wallet banner can be shown: the wallet has fewer than
+ * two documents and the banner for the current document count was not
+ * dismissed.
+ */
+const itwIsNewWalletBannerEligibleSelector = (state: GlobalState) =>
+  !itwHasWalletAtLeastTwoCredentialsSelector(state) &&
+  itwIsBannerVisibleSelector(itwWalletReadyBannerIdSelector(state))(state);
+
+/**
  * Returns if the wallet ready banner should be visible. The banner is visible
  * if:
  *
@@ -93,7 +119,9 @@ export const isDocSuIOPersistedDiscoveryBannerRenderableSelector = (
  * - The Wallet has valid Wallet Instance with a known status, and a valid eID
  * - The Wallet Instance is not in a failure status
  * - The eID is not expired or expiring
- * - The Wallet is empty
+ * - The new IT-Wallet has fewer than two documents and its banner was not
+ *   dismissed
+ * - The legacy wallet is empty
  *
  * @param state The application global state
  * @returns True if the banner should be visible, false otherwise
@@ -104,7 +132,9 @@ export const itwShouldRenderWalletReadyBannerSelector = (state: GlobalState) =>
   !itwIsWalletInstanceStatusFailureSelector(state) &&
   itwCredentialsEidStatusSelector(state) !== "jwtExpired" &&
   itwCredentialsEidStatusSelector(state) !== "jwtExpiring" &&
-  itwIsWalletEmptySelector(state);
+  (itwShouldRenderNewItWalletSelector(state)
+    ? itwIsNewWalletBannerEligibleSelector(state)
+    : itwIsWalletEmptySelector(state));
 
 /**
  * Selectors that returns if the wallet is available for offline access. It
@@ -129,6 +159,25 @@ export const itwShouldUpgradeCredentialSelector =
 
     return isIssuedBeforePid || hasUpgradeFailed;
   };
+
+/**
+ * Returns the types of the stored credentials (eID excluded) that should be
+ * upgraded in IT Wallet: those issued before the IT-Wallet PID, failed upgrades
+ * included. Empty without an IT-Wallet PID.
+ */
+export const itwCredentialToUpgradeTypesSelector = createSelector(
+  itwCredentialsSelector,
+  itwLifecycleIsITWalletValidSelector,
+  itwCredentialsEidIssuedAtSelector,
+  (credentials, isItwPid, pidIssuedAt) =>
+    isItwPid
+      ? Object.values(credentials)
+          .filter(({ jwt }) =>
+            isCredentialIssuedBeforePid(jwt.issuedAt, pidIssuedAt)
+          )
+          .map(({ credentialType }) => credentialType)
+      : []
+);
 
 /**
  * Returns whether the new IT-Wallet variant should be rendered.

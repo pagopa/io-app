@@ -15,7 +15,10 @@ import { useAnimationPlayback } from "../hooks/useAnimationPlayback";
 type Props = Omit<ImageProps, "source"> & {
   /** Starts playback when the component mounts. Defaults to `true`. */
   autoPlay?: boolean;
-  /** Stops playback after this duration. Defaults to eight seconds. */
+  /**
+   * Stops playback after this duration. Defaults to eight seconds. `Infinity`
+   * keeps playing until the user stops it.
+   */
   maxDurationMs?: number;
   /** Accessible name announced while the animation is playing. */
   pauseAccessibilityLabel: string;
