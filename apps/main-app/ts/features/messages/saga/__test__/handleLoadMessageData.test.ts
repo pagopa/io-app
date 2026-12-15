@@ -1507,6 +1507,7 @@ describe("message details minimum app version", () => {
         })
       )
       .not.call.fn(getServiceDetails)
+      .not.put(loadMessageDetails.request({ id: message.id }))
       .run();
 
     expect(storeState.entities.messages.precondition).toEqual(

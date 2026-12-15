@@ -114,7 +114,9 @@ describe("WrappedListItemMessage", () => {
       id: "01J1PVGMXAZ2SGCQ4H3341MARC"
     };
     const component = renderComponent(0, message, false, "INBOX");
+    expect(mockNavigate).toHaveBeenCalledTimes(0);
     fireEvent.press(component.getByTestId("wrapped_message_list_item_0"));
+    expect(mockNavigate).toHaveBeenCalledTimes(1);
     expect(mockNavigate).toHaveBeenCalledWith(
       MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
       {

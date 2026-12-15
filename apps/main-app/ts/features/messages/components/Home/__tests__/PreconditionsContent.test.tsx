@@ -129,7 +129,7 @@ const renderComponent = (
 ) => {
   const store = createStore(appReducer);
   store.dispatch(applicationChangeState("active"));
-  if (updateCategory) {
+  if (updateCategory !== undefined) {
     store.dispatch(
       backendStatusLoadSuccess({
         ...baseRawBackendStatus,

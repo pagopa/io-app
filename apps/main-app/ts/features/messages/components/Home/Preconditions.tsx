@@ -76,7 +76,7 @@ export const Preconditions = () => {
       // The message details update request is not a disclaimer, so
       // it should not be tracked as such
       if (
-        categoryTag &&
+        categoryTag !== undefined &&
         !messageRequiresAppUpdateSelector(state, categoryTag)
       ) {
         trackDisclaimerOpened(categoryTag);
