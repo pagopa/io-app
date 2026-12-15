@@ -3,8 +3,8 @@ import I18n from "i18next";
 import { useMemo } from "react";
 import { Platform } from "react-native";
 
-import { IOScrollViewActions } from "../../../../components/ui/IOScrollView";
-import { IOScrollViewWithListItems } from "../../../../components/ui/IOScrollViewWithListItems";
+import { IoScrollViewActions } from "../../../../components/ui/IoScrollView";
+import { IoScrollViewWithListItems } from "../../../../components/ui/IoScrollViewWithListItems";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { preferenceFingerprintIsEnabledSaveSuccess } from "../../../../store/actions/persistedPreferences";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
@@ -51,7 +51,7 @@ const MissingDevicePinScreen = () => {
     []
   );
 
-  const actions: IOScrollViewActions = useMemo(
+  const actions: IoScrollViewActions = useMemo(
     () => ({
       type: "SingleButton",
       primary: {
@@ -68,7 +68,7 @@ const MissingDevicePinScreen = () => {
   );
 
   return (
-    <IOScrollViewWithListItems
+    <IoScrollViewWithListItems
       actions={actions}
       listItemHeaderLabel={I18n.t(
         "onboarding.biometric.unavailable.body.label"

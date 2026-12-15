@@ -2,7 +2,7 @@ import {
   SelfCriteriaMultiTypeDTO,
   _typeEnum as SelfCriteriaMultiTypeVariationEnum
 } from "@io-app/api-types/generated/definitions/idpay/SelfCriteriaMultiTypeDTO";
-import { IOToast, RadioGroup, VSpacer } from "@io-app/design-system";
+import { IoToast, RadioGroup, VSpacer } from "@io-app/design-system";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
@@ -10,8 +10,8 @@ import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import PagerView from "react-native-pager-view";
 
-import IOMarkdown from "../../../../components/IOMarkdown";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import IoMarkdown from "../../../../components/IoMarkdown";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
 import {
   trackIDPayOnboardingAlert,
@@ -95,7 +95,7 @@ const MultiValuePrerequisiteItemScreenContent = ({
 
   const handleContinuePress = () => {
     if (selectedValueIndex === undefined) {
-      IOToast.error(
+      IoToast.error(
         I18n.t("idpay.onboarding.multiPrerequisites.emptyValueError")
       );
       trackIDPayOnboardingAlert({
@@ -106,7 +106,7 @@ const MultiValuePrerequisiteItemScreenContent = ({
     }
     const value = selfDeclaration.value?.[selectedValueIndex].value;
     if (!selfDeclaration.code || !value) {
-      IOToast.error(I18n.t("global.genericError"));
+      IoToast.error(I18n.t("global.genericError"));
       return;
     }
 
@@ -127,7 +127,7 @@ const MultiValuePrerequisiteItemScreenContent = ({
     I18n.t("idpay.onboarding.boolPrerequisites.header");
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: {
@@ -146,7 +146,7 @@ const MultiValuePrerequisiteItemScreenContent = ({
     >
       {selfDeclaration.subDescription && (
         <>
-          <IOMarkdown content={selfDeclaration.subDescription} />
+          <IoMarkdown content={selfDeclaration.subDescription} />
           <VSpacer size={16} />
         </>
       )}
@@ -162,7 +162,7 @@ const MultiValuePrerequisiteItemScreenContent = ({
         selectedItem={selectedValueIndex}
         type="radioListItem"
       />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

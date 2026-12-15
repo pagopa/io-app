@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 import { type Metrics, SafeAreaProvider } from "react-native-safe-area-context";
 
-import { IODimensions } from "../../../core";
+import { IoDimensions } from "../../../core";
 import { ScrollViewWithStickyFooterActions } from "../ScrollViewWithStickyFooterActions";
 
 /* The component and FooterActions read safe-area insets, so every case uses
@@ -76,7 +76,7 @@ describe("ScrollViewWithStickyFooterActions", () => {
       paddingBottom: metrics.insets.bottom
     });
     expect(getByTestId(endSpacerTestID)).toHaveStyle({
-      height: IODimensions.padding.screen.end + metrics.insets.bottom
+      height: IoDimensions.padding.screen.end + metrics.insets.bottom
     });
   });
 
@@ -87,10 +87,10 @@ describe("ScrollViewWithStickyFooterActions", () => {
     });
 
     expect(getByTestId(placeholderTestID)).toHaveStyle({
-      height: IODimensions.padding.screen.end
+      height: IoDimensions.padding.screen.end
     });
     expect(getByTestId(endSpacerTestID)).toHaveStyle({
-      height: IODimensions.padding.screen.end + metrics.insets.bottom
+      height: IoDimensions.padding.screen.end + metrics.insets.bottom
     });
     expect(queryByRole("button")).toBeNull();
     expect(onMeasure).toHaveBeenCalledWith({
@@ -136,7 +136,7 @@ describe("ScrollViewWithStickyFooterActions", () => {
     const placeholderHeight =
       actionBlockHeight +
       metrics.insets.bottom +
-      IODimensions.padding.screen.end;
+      IoDimensions.padding.screen.end;
     const placeholderY = 1000;
     const placeholderTopEdge =
       placeholderY - scrollViewHeight + placeholderHeight;
@@ -190,7 +190,7 @@ describe("ScrollViewWithStickyFooterActions", () => {
     const { getByTestId } = renderComponent({}, metricsWithoutInsets);
 
     expect(getByTestId(endSpacerTestID)).toHaveStyle({
-      height: IODimensions.padding.screen.end
+      height: IoDimensions.padding.screen.end
     });
   });
 });

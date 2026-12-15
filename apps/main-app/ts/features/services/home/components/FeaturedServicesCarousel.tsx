@@ -1,4 +1,4 @@
-import { HSpacer, IODimensions, IODimensionScale } from "@io-app/design-system";
+import { HSpacer, IoDimensions, IoDimensionScale } from "@io-app/design-system";
 import { FlatList, FlatListProps, StyleSheet } from "react-native";
 
 import { TestID, WithTestID } from "../../../../types/WithTestID";
@@ -13,13 +13,13 @@ export type FeaturedServicesCarouselProps = WithTestID<{
   services: Array<FeaturedServiceCardProps>;
 }>;
 
-const CARD_SPACING: IODimensionScale = 8;
+const CARD_SPACING: IoDimensionScale = 8;
 const CARD_TOTAL_WIDTH = CARD_WIDTH + CARD_SPACING;
 
 const style = StyleSheet.create({
   list: {
-    marginHorizontal: -IODimensions.padding.screen.default,
-    paddingHorizontal: IODimensions.padding.screen.default
+    marginHorizontal: -IoDimensions.padding.screen.default,
+    paddingHorizontal: IoDimensions.padding.screen.default
   }
 });
 

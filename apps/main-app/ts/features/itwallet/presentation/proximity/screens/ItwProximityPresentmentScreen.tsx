@@ -3,9 +3,9 @@ import {
   BodySmall,
   H6,
   HeaderSecondLevel,
-  IOButton,
-  IODimensions,
-  IOThemeContextProvider,
+  IoButton,
+  IoDimensions,
+  IoThemeContextProvider,
   useIOColors,
   VSpacer,
   VStack
@@ -19,7 +19,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { IOScrollView } from "../../../../../components/ui/IOScrollView.tsx";
+import { IoScrollView } from "../../../../../components/ui/IoScrollView.tsx";
 import { useDebugInfo } from "../../../../../hooks/useDebugInfo.ts";
 import {
   IOStackNavigationRouteProps,
@@ -137,10 +137,10 @@ export const ItwProximityPresentmentScreen = ({
   };
 
   return (
-    <IOScrollView
+    <IoScrollView
       animatedRef={animatedScrollViewRef}
       contentContainerStyle={{
-        marginTop: safeAreaInsets.top + IODimensions.height.header
+        marginTop: safeAreaInsets.top + IoDimensions.height.header
       }}
     >
       {shouldShowExpiredCredentialsBanner && (
@@ -164,7 +164,7 @@ export const ItwProximityPresentmentScreen = ({
 
       {/* Light in both modes, as the fiscal code: verifier apps may not read an
       inverted QR code */}
-      <IOThemeContextProvider theme="light">
+      <IoThemeContextProvider theme="light">
         <ItwBrandedBox
           backgroundVariant={"gradient"}
           style={{ boxShadow: `0px 4px 32px ${colors.surface.shadow}` }}
@@ -189,7 +189,7 @@ export const ItwProximityPresentmentScreen = ({
             <ItwProximityQrCodeImage source={source} />
           </VStack>
         </ItwBrandedBox>
-      </IOThemeContextProvider>
+      </IoThemeContextProvider>
 
       {isNfcPresentmentSupported && (
         <View style={styles.nfcSection} testID="itwNfcSectionTestID">
@@ -198,7 +198,7 @@ export const ItwProximityPresentmentScreen = ({
               "features.itWallet.presentation.proximity.engagement.nfc.or"
             )}
           </BodySmall>
-          <IOButton
+          <IoButton
             icon="contactless"
             iconPosition="end"
             label={I18n.t(
@@ -216,7 +216,7 @@ export const ItwProximityPresentmentScreen = ({
           <ItwProximityQrCodeInfoBanner />
         </Animated.View>
       )}
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

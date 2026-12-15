@@ -5,98 +5,113 @@ import pako from "pako";
 import URLParse from "url-parse";
 import { parseStringPromise, processors } from "xml2js";
 
-import { handleRegenerateEphemeralKey } from "..";
+import { regenerateEphemeralKey } from "..";
 import { AppDispatch } from "../../../App";
 import { trackLollipopIdpLoginFailure } from "../../../utils/analytics";
 import { unknownToString } from "../../../utils/errors";
 import { getLoginHeaders } from "../../authentication/common/utils";
+import { LoginFailureOf } from "../../authentication/common/utils/loginFailure";
 import { toBase64EncodedThumbprint } from "./crypto";
 
 export const DEFAULT_LOLLIPOP_HASH_ALGORITHM_CLIENT = "SHA-256";
 export const DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER = "sha256";
 
-export const lollipopSamlVerify = (
+/**
+ * Decodes the `SAMLRequest`, URL encoded and then base64 encoded and
+ * compressed, into the original XML of the server.
+ */
+const decodeSamlRequest = (
+  urlEncodedSamlRequest: string
+): Result<string, string> =>
+  Result.fromThrowable(
+    // `inflateRaw` returns `undefined` instead of throwing on invalid data
+    (): string | undefined =>
+      pako.inflateRaw(
+        new Uint8Array(
+          Buffer.from(decodeURIComponent(urlEncodedSamlRequest), "base64")
+        ),
+        { to: "string" }
+      ),
+    () => "Unable to decode saml request"
+  )().andThen(xml =>
+    xml === undefined ? err("Unable to decode saml request") : ok(xml)
+  );
+
+/**
+ * Verifies that the `SAMLRequest` is bound to the given Lollipop public key,
+ * i.e. that its `AuthnRequest` ID is the thumbprint of the key.
+ *
+ * @param urlEncodedSamlRequest The `SAMLRequest` query parameter, URL encoded.
+ * @param publicKey The Lollipop public key the request must be bound to.
+ * @returns Why the request is not bound to the key, if it is not.
+ */
+export const verifySamlRequest = async (
+  urlEncodedSamlRequest: string,
+  publicKey: PublicKey
+): Promise<Result<void, string>> => {
+  const xmlResult = decodeSamlRequest(urlEncodedSamlRequest);
+  if (xmlResult.isErr()) {
+    return err(xmlResult.error);
+  }
+
+  // Parse the XML into a JS object. We strip XML namespace prefixes (e.g.,
+  // 'samlp:' or 'saml2p:') from tag names to reliably access the
+  // 'AuthnRequest', regardless of the namespace alias.
+  const jsonResult = await ResultAsync.fromPromise(
+    parseStringPromise(xmlResult.value, {
+      tagNameProcessors: [processors.stripPrefix]
+    }),
+    () => "Unable to convert saml request from xml to json"
+  );
+  if (jsonResult.isErr()) {
+    return err("Unable to convert saml request from xml to json");
+  }
+
+  // The ID parameter (which may not be there, as in an empty XML that parses
+  // to `null`) is in the format {HashAlgorithmName}-{HashedPublicKey}
+  const remoteThumbprint = jsonResult.value?.AuthnRequest?.$?.ID;
+  if (!remoteThumbprint) {
+    return err("Missing ID parameter in AuthnRequest");
+  }
+
+  // Hash the local public key, in the representation that the server
+  // recognizes
+  const thumbprintResult = Result.fromThrowable(
+    () => toBase64EncodedThumbprint(publicKey),
+    () => "Unable to compute local thumbprint"
+  )();
+  if (thumbprintResult.isErr()) {
+    return err(thumbprintResult.error);
+  }
+
+  // Prepend the algorithm used to hash the key
+  const localThumbprint = `${DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER}-${thumbprintResult.value}`;
+
+  // If they do not match, the response cannot be trusted
+  return localThumbprint === remoteThumbprint
+    ? ok(undefined)
+    : err("Mismatch between local and remote ID parameter content");
+};
+
+/** Callback version of `verifySamlRequest`. */
+export const lollipopSamlVerify = async (
   urlEncodedSamlRequest: string,
   publicKey: PublicKey,
   onSuccess: () => void,
   onFailure: (reason: string) => void
 ) => {
-  // SAMLRequest is URL encoded, so decode it
-  try {
-    const decodedSamlRequest = decodeURIComponent(urlEncodedSamlRequest);
-    // Result is a base64 encoded string, so decode it to obtain the (server) original XML
-    const xmlSamlRequest = pako.inflateRaw(
-      new Uint8Array(Buffer.from(decodedSamlRequest, "base64")),
-      {
-        to: "string"
-      }
-    );
-
-    // Convert XML to JSON (in order not to include an XML Parser library).
-    // We strip XML namespace prefixes (e.g., 'samlp:' or 'saml2p:') from tag names
-    // to reliably access the 'AuthnRequest', regardless of the namespace alias.
-    parseStringPromise(xmlSamlRequest, {
-      tagNameProcessors: [processors.stripPrefix]
-    })
-      .then(jsonSamlRequest => {
-        // Extract the AuthnRequest from the JSON
-        const authnRequest = jsonSamlRequest.AuthnRequest;
-        // Extract the ID parameter (which may not be there, so handle the case).
-        // The extracted string is in the format {HashAlgorithmName}-{HashedPublicKey}
-        const responseThumbprintWithHashAlgorithm = authnRequest?.$?.ID;
-        if (!responseThumbprintWithHashAlgorithm) {
-          // If the request did not include the ID, treat it as a failure
-          onFailure("Missing ID parameter in AuthnRequest");
-          return;
-        }
-
-        // Hash the local public key
-        const localPublicKeyThumbprint = toBase64EncodedThumbprint(publicKey);
-        // And append the algorithm used to hash it. The algorithm
-        // representation must be the one that the server recognizes
-        const localPublicKeyThumbprintWithHashAlgorithm = `${DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER}-${localPublicKeyThumbprint}`;
-
-        if (
-          localPublicKeyThumbprintWithHashAlgorithm !==
-          responseThumbprintWithHashAlgorithm
-        ) {
-          // Hash signature from server did not match the
-          // local one, so the response cannot be trusted
-          onFailure("Mismatch between local and remote ID parameter content");
-          return;
-        }
-
-        onSuccess();
-      })
-      .catch(_ => {
-        onFailure("Unable to convert saml request from xml to json");
-      });
-  } catch {
-    onFailure("Unable to decode saml request");
+  const verificationResult = await verifySamlRequest(
+    urlEncodedSamlRequest,
+    publicKey
+  );
+  if (verificationResult.isErr()) {
+    onFailure(verificationResult.error);
+    return;
   }
+  onSuccess();
 };
 
-export const verifyLollipopSamlRequestTask = (
-  url: string,
-  urlEncodedSamlRequest: string,
-  publicKey: PublicKey
-): Promise<string> =>
-  new Promise((resolve, reject) => {
-    lollipopSamlVerify(
-      urlEncodedSamlRequest,
-      publicKey,
-      () => {
-        resolve(url);
-      },
-      (reason: string) => {
-        trackLollipopIdpLoginFailure(reason);
-        reject(new Error(reason));
-      }
-    );
-  });
-
-type RedirectsResult = Result<string, { reason: string; url?: string }>;
-
+// TODO: remove together with the IO login flow
 /**
  * Generates a new ephemeral key, then follows the native redirects and verifies
  * the SAML request bound to it.
@@ -109,17 +124,29 @@ export const regenerateKeyGetRedirectsAndVerifySaml = async (
   dispatch: AppDispatch,
   idpId?: string,
   hashedFiscalCode?: string
-): Promise<RedirectsResult> => {
-  const publicKey = await handleRegenerateEphemeralKey(
+): Promise<
+  Result<
+    string,
+    LoginFailureOf<
+      "assertionRefVerification" | "keyGeneration" | "nativeRedirects"
+    >
+  >
+> => {
+  const keyResult = await regenerateEphemeralKey(
     keyTag,
     isMixpanelEnabled,
     dispatch
   );
 
-  if (!publicKey) {
-    return err({ reason: "Missing publicKey" });
+  if (keyResult.isErr()) {
+    return err({
+      kind: "keyGeneration",
+      details: { description: keyResult.error },
+      reason: "Unable to generate ephemeral public key"
+    });
   }
 
+  const publicKey = keyResult.value;
   const headers = getLoginHeaders(
     publicKey,
     DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER,
@@ -137,23 +164,33 @@ export const regenerateKeyGetRedirectsAndVerifySaml = async (
  *
  * @param url The URL to start following the redirects from.
  * @param headers Headers sent with the first request only.
- * @returns The last redirect URL wrapped in a `Result` object.
+ * @returns The last redirect URL, or a `nativeRedirects` failure.
  */
-export const getLastRedirect = async (
+const getLastRedirect = async (
   url: string,
   headers: Record<string, string | undefined>
-) => {
+): Promise<Result<string, LoginFailureOf<"nativeRedirects">>> => {
   const redirectsResult = await ResultAsync.fromPromise(
     getRedirects(url, headers, "SAMLRequest"),
     unknownToString
   );
 
   if (redirectsResult.isErr()) {
-    return err(redirectsResult.error);
+    return err({
+      kind: "nativeRedirects",
+      details: { url },
+      reason: redirectsResult.error
+    });
   }
 
   const lastRedirect = redirectsResult.value?.at(-1);
-  return lastRedirect ? ok(lastRedirect) : err("Missing Redirects");
+  return lastRedirect
+    ? ok(lastRedirect)
+    : err({
+        kind: "nativeRedirects",
+        details: { url },
+        reason: "Missing Redirects"
+      });
 };
 
 /**
@@ -163,18 +200,20 @@ export const getLastRedirect = async (
  * @param url The URL to start following the redirects from.
  * @param headers Headers sent with the first request only.
  * @param publicKey The lollipop public key the SAML request must be bound to.
- * @returns The verified `SAMLRequest` redirect URL wrapped in a `Result`
- *   object.
+ * @returns The verified `SAMLRequest` redirect URL, or a `nativeRedirects` or
+ *   `lollipop` failure.
  */
 export const followNativeRedirectsAndVerifySaml = async (
   url: string,
   headers: Record<string, string | undefined>,
   publicKey: PublicKey
-): Promise<RedirectsResult> => {
+): Promise<
+  Result<string, LoginFailureOf<"assertionRefVerification" | "nativeRedirects">>
+> => {
   const lastRedirectResult = await getLastRedirect(url, headers);
 
   if (lastRedirectResult.isErr()) {
-    return err({ reason: lastRedirectResult.error });
+    return err(lastRedirectResult.error);
   }
 
   const lastRedirectUrl = lastRedirectResult.value;
@@ -182,18 +221,21 @@ export const followNativeRedirectsAndVerifySaml = async (
 
   if (!SAMLRequest) {
     return err({
-      reason: "Missing SAMLRequest parameter in URL",
-      url: lastRedirectUrl
+      kind: "nativeRedirects",
+      details: { url: lastRedirectUrl },
+      reason: "Missing SAMLRequest parameter in URL"
     });
   }
 
-  const verifiedResult = await ResultAsync.fromPromise(
-    verifyLollipopSamlRequestTask(lastRedirectUrl, SAMLRequest, publicKey),
-    error => (error instanceof Error ? error.message : unknownToString(error))
-  );
+  const verificationResult = await verifySamlRequest(SAMLRequest, publicKey);
 
-  if (verifiedResult.isErr()) {
-    return err({ reason: verifiedResult.error });
+  if (verificationResult.isErr()) {
+    trackLollipopIdpLoginFailure(verificationResult.error);
+    return err({
+      kind: "assertionRefVerification",
+      details: { url: lastRedirectUrl },
+      reason: verificationResult.error
+    });
   }
   return ok(lastRedirectUrl);
 };

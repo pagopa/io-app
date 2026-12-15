@@ -1,4 +1,4 @@
-import { Banner, IOToast, VSpacer } from "@io-app/design-system";
+import { Banner, IoToast, VSpacer } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import I18n from "i18next";
 import { useEffect } from "react";
@@ -75,7 +75,7 @@ export const EmailNotificationBanner = () => {
   useEffect(() => {
     if (prevProfile && pot.isUpdating(prevProfile)) {
       if (pot.isError(profile)) {
-        IOToast.error(I18n.t("global.genericError"));
+        IoToast.error(I18n.t("global.genericError"));
         trackIDPayOnboardingEmailActivationError();
         return;
       }
@@ -85,8 +85,8 @@ export const EmailNotificationBanner = () => {
         prevProfile.value.is_email_enabled !== profile.value.is_email_enabled
       ) {
         dispatch(setIdPayOnboardingSucceeded(false));
-        IOToast.hideAll();
-        IOToast.success(
+        IoToast.hideAll();
+        IoToast.success(
           I18n.t(
             "idpay.onboarding.preferences.enableEmailBanner.successOutcome"
           )

@@ -11,7 +11,7 @@ import I18n from "i18next";
 import { useCallback, useMemo } from "react";
 
 import LoadingSpinnerOverlay from "../../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { IOStackNavigationProp } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { useIdPayInfoCieBottomSheet } from "../../code/components/IdPayInfoCieBottomSheet";
@@ -106,7 +106,7 @@ export const IdPayDiscountInstrumentsScreen = () => {
   };
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t(
         "idpay.configuration.instruments.paymentMethods.body",
         {
@@ -137,6 +137,6 @@ export const IdPayDiscountInstrumentsScreen = () => {
         />
       </LoadingSpinnerOverlay>
       {bottomSheet}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };

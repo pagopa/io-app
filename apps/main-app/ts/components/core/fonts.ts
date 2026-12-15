@@ -6,15 +6,15 @@
 
 import { Platform } from "react-native";
 
-type IOFontFamily = keyof typeof fonts;
+type IoFontFamily = keyof typeof fonts;
 
 const weights = ["Light", "Regular", "Semibold", "Bold"] as const;
-export type IOFontWeight = (typeof weights)[number];
+export type IoFontWeight = (typeof weights)[number];
 
 const weightValues = ["300", "400", "600", "700"] as const;
 export type FontWeightValue = (typeof weightValues)[number];
 
-const fontKeys: ReadonlyArray<IOFontFamily> = ["TitilliumSansPro"];
+const fontKeys: ReadonlyArray<IoFontFamily> = ["TitilliumSansPro"];
 
 /** Choose the font name based on the platform */
 const fonts = {
@@ -37,7 +37,7 @@ const fonts = {
  * Mapping between the nominal description of the weight (also the postfix used
  * on Android) and the numeric value used on iOS
  */
-export const fontWeights: Record<IOFontWeight, FontWeightValue> = {
+export const fontWeights: Record<IoFontWeight, FontWeightValue> = {
   Light: "300",
   Regular: "400",
   Semibold: "600",
@@ -57,8 +57,8 @@ export enum FontStyle {
  * @param isItalic
  */
 const makeFontFamilyName = (
-  font: IOFontFamily,
-  weight?: IOFontWeight,
+  font: IoFontFamily,
+  weight?: IoFontWeight,
   isItalic = false
 ): string =>
   Platform.select({

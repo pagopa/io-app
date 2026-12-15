@@ -2,9 +2,9 @@ import { Institution } from "@io-app/api-types/generated/definitions/services/In
 import {
   BannerErrorState,
   Divider,
-  IOButton,
-  IODimensions,
-  IOToast,
+  IoButton,
+  IoDimensions,
+  IoToast,
   ListItemHeader,
   SearchInput,
   VSpacer,
@@ -56,7 +56,7 @@ export const InstitutionList = ({
   useEffect(() => {
     // Show an error toast for subsequent page loads
     if (isError && data?.institutions) {
-      IOToast.error(I18n.t("global.genericError"));
+      IoToast.error(I18n.t("global.genericError"));
     }
   }, [data?.institutions, isError]);
 
@@ -132,7 +132,7 @@ export const InstitutionList = ({
             marginVertical: 24
           }}
         >
-          <IOButton
+          <IoButton
             label={I18n.t("services.home.searchLink")}
             onPress={() => {
               analytics.trackSearchStart({ source: "bottom_link" });
@@ -192,7 +192,7 @@ export const InstitutionList = ({
     <Animated.FlatList
       contentContainerStyle={{
         flexGrow: 1,
-        paddingHorizontal: IODimensions.padding.screen.default
+        paddingHorizontal: IoDimensions.padding.screen.default
       }}
       data={data?.institutions}
       ItemSeparatorComponent={Divider}

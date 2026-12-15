@@ -1,4 +1,4 @@
-import { H3, IODimensions, useScaleAnimation } from "@io-app/design-system";
+import { H3, IoDimensions, useScaleAnimation } from "@io-app/design-system";
 import I18n from "i18next";
 import { memo } from "react";
 import { Dimensions, Pressable, StyleSheet } from "react-native";
@@ -26,7 +26,7 @@ const ENCODED_FISCAL_CODE_LENGTH_CODE39 = 288;
  */
 const windowWidth = Dimensions.get("window").width;
 
-const buttonPaddingHorizontal = IODimensions.padding.card;
+const buttonPaddingHorizontal = IoDimensions.padding.card;
 
 /**
  * The total width is the window width minus the horizontal screen padding and
@@ -34,7 +34,7 @@ const buttonPaddingHorizontal = IODimensions.padding.card;
  */
 const barcodeTotalWidth =
   windowWidth -
-  IODimensions.padding.screen.default * 2 - // Screen padding, both sides
+  IoDimensions.padding.screen.default * 2 - // Screen padding, both sides
   buttonPaddingHorizontal * 2; // Fiscal code button padding, both sides
 
 /**
@@ -99,8 +99,8 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
     paddingHorizontal: buttonPaddingHorizontal,
     rowGap: 0,
-    borderWidth: IODimensions.stroke.default,
-    borderRadius: IODimensions.radius.card,
+    borderWidth: IoDimensions.stroke.default,
+    borderRadius: IoDimensions.radius.card,
     borderCurve: "continuous"
   },
   text: {

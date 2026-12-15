@@ -1,4 +1,4 @@
-import { IODimensions, IOTokenColor } from "@io-app/design-system";
+import { IoDimensions, IoTokenColor } from "@io-app/design-system";
 import { ColorValue, ViewStyle } from "react-native";
 
 import { useFeatureColors } from "../../../../hooks/useFeatureColors";
@@ -7,8 +7,8 @@ import { servicesHomeColors } from "../colors";
 type ServiceCardStyle = {
   card: ViewStyle;
   foreground: {
-    primary: IOTokenColor;
-    secondary: IOTokenColor;
+    primary: IoTokenColor;
+    secondary: IoTokenColor;
   };
 };
 
@@ -25,9 +25,9 @@ export const useServiceCardStyle = (): ServiceCardStyleProps => {
   return {
     default: {
       card: {
-        borderRadius: IODimensions.radius.card,
+        borderRadius: IoDimensions.radius.card,
         borderCurve: "continuous",
-        borderWidth: IODimensions.stroke.default,
+        borderWidth: IoDimensions.stroke.default,
         borderColor: featuredCard.default.border,
         backgroundColor: featuredCard.default.background
       },

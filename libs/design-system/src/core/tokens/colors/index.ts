@@ -1,7 +1,7 @@
 /*
 COLOR TOKENS
-Three tiers, as in `IODimensions`:
-- Palette: `IOColorPalette`, the hue ramps (see `palette.ts`)
+Three tiers, as in `IoDimensions`:
+- Palette: `IoColorPalette`, the hue ramps (see `palette.ts`)
 - Semantic: one object per mode, from the Figma `Semantics` collection
   (see `semantic.ts`)
 - Component: each component declares its colors in its own `colors.ts`, by
@@ -20,7 +20,7 @@ import { badgeColors } from "../../../components/badge/colors";
 import { bannerColors } from "../../../components/banner/colors";
 import { iconButtonColors } from "../../../components/buttons/IconButton/colors";
 import { iconButtonSolidColors } from "../../../components/buttons/IconButtonSolid/colors";
-import { buttonColors } from "../../../components/buttons/IOButton/colors";
+import { buttonColors } from "../../../components/buttons/IoButton/colors";
 import { checkboxColors } from "../../../components/checkbox/colors";
 import { codeInputColors } from "../../../components/codeInput/colors";
 import { featureInfoColors } from "../../../components/featureInfo/colors";
@@ -44,24 +44,24 @@ import { textInputColors } from "../../../components/textInput/colors";
 import { toastColors } from "../../../components/toast/colors";
 import { tooltipColors } from "../../../components/tooltip/colors";
 import { typographyColors } from "../../../components/typography/colors";
-import { IOColorPalette } from "./palette";
-import { dark, IOColorMode, IOColorSemantics, light } from "./semantic";
+import { IoColorPalette } from "./palette";
+import { dark, IoColorMode, IoColorSemantics, light } from "./semantic";
 
 export * from "./palette";
 export type {
-  IOColorMode,
-  IOColorSemantics,
-  IOColorStates,
-  IOComponentColor,
-  IOComponentColors
+  IoColorMode,
+  IoColorSemantics,
+  IoColorStates,
+  IoComponentColor,
+  IoComponentColors
 } from "./semantic";
 export { withAlpha } from "./utils";
 
 /* Tags each token with its group's role: types only, values unchanged */
 const withRoles = (s: typeof dark | typeof light) =>
-  s as unknown as IOColorSemantics;
+  s as unknown as IoColorSemantics;
 
-const theme = (s: IOColorSemantics, mode: IOColorMode) => ({
+const theme = (s: IoColorSemantics, mode: IoColorMode) => ({
   ...s,
   component: {
     accordion: accordionColors(s),
@@ -102,16 +102,16 @@ const theme = (s: IOColorSemantics, mode: IOColorMode) => ({
   }
 });
 
-export type IOColorTheme = ReturnType<typeof theme>;
+export type IoColorTheme = ReturnType<typeof theme>;
 
 /**
  * Color tokens of each mode: the design tool's semantic tokens, plus the
  * component colors under `component`.
  */
-export const IOColors: Record<IOColorMode, IOColorTheme> & {
-  palette: typeof IOColorPalette;
+export const IoColors: Record<IoColorMode, IoColorTheme> & {
+  palette: typeof IoColorPalette;
 } = {
-  palette: IOColorPalette,
+  palette: IoColorPalette,
   light: theme(withRoles(light), "light"),
   dark: theme(withRoles(dark), "dark")
 };

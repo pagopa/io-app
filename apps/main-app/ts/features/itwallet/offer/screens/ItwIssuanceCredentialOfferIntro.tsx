@@ -1,7 +1,7 @@
 import {
   ContentWrapper,
   H2,
-  IOMarkdown,
+  IoMarkdown,
   useIOColors,
   VSpacer
 } from "@io-app/design-system";
@@ -13,7 +13,7 @@ import { Image, StyleSheet, View } from "react-native";
 import introHeroSource from "../../../../../img/features/itWallet/issuance/intro_hero.png";
 import { LoadingScreenContent } from "../../../../components/screens/LoadingScreenContent";
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { IOStackNavigationRouteProps } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
@@ -325,7 +325,7 @@ const ContentView = ({ credentialOfferUri }: ContentViewProps) => {
   const title = resolveCredentialName(credentialType, fallbackTitle);
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={{
         type: "SingleButton",
         primary: {
@@ -348,11 +348,11 @@ const ContentView = ({ credentialOfferUri }: ContentViewProps) => {
           <View
             style={[styles.contentBox, { borderColor: colors.stroke.default }]}
           >
-            <IOMarkdown content={introductionContent} />
+            <IoMarkdown content={introductionContent} />
           </View>
         )}
       </ContentWrapper>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

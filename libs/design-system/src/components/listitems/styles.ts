@@ -1,10 +1,10 @@
 import { StyleSheet } from "react-native";
 
-import { IODimensions } from "../../core/tokens";
+import { IoDimensions } from "../../core/tokens";
 
-const { padding } = IODimensions;
+const { padding } = IoDimensions;
 
-export const IOListItemStyles = StyleSheet.create({
+export const IoListItemStyles = StyleSheet.create({
   listItem: {
     paddingVertical: padding.listItem.default.vertical,
     paddingHorizontal: padding.listItem.default.horizontal,
@@ -17,7 +17,7 @@ export const IOListItemStyles = StyleSheet.create({
   }
 });
 
-export const IOSelectionListItemStyles = StyleSheet.create({
+export const IoSelectionListItemStyles = StyleSheet.create({
   listItem: {
     paddingVertical: padding.listItem.default.vertical,
     paddingHorizontal: padding.listItem.default.horizontal,

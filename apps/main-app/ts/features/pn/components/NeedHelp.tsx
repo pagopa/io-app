@@ -1,4 +1,4 @@
-import { Body, IOButton, ListItemAction, VSpacer } from "@io-app/design-system";
+import { Body, IoButton, ListItemAction, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 import { View } from "react-native";
 
@@ -19,7 +19,7 @@ export const NeedHelp = () => {
       <View>
         <Body>{I18n.t("features.pn.details.help.bottomSheet.content")}</Body>
         <VSpacer size={16} />
-        <IOButton
+        <IoButton
           icon="website"
           label={I18n.t("features.pn.details.help.bottomSheet.action")}
           onPress={openCustomerServiceCenterUrl}

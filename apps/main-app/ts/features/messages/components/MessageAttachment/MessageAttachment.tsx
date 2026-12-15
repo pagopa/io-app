@@ -2,7 +2,7 @@ import { ServiceId } from "@io-app/api-types/generated/definitions/services/Serv
 import {
   FooterActions,
   FooterActionsInline,
-  IOToast
+  IoToast
 } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback, useState } from "react";
@@ -83,14 +83,14 @@ const MessageAttachmentFooter = ({
             downloadPath
           )
             .then(_ => {
-              IOToast.info(
+              IoToast.info(
                 I18n.t("messagePDFPreview.savedAtLocation", {
                   name
                 })
               );
             })
             .catch(_ => {
-              IOToast.error(I18n.t("messagePDFPreview.errors.saving"));
+              IoToast.error(I18n.t("messagePDFPreview.errors.saving"));
             });
         }
       }}
@@ -102,7 +102,7 @@ const MessageAttachmentFooter = ({
         onPress: () => {
           onShare(isPN, attachmentCategory);
           share(toFileUri(downloadPath), undefined, false)().catch(_ => {
-            IOToast.error(I18n.t("messagePDFPreview.errors.sharing"));
+            IoToast.error(I18n.t("messagePDFPreview.errors.sharing"));
           });
         }
       }}
@@ -119,7 +119,7 @@ const onPDFError = (
     trackPNAttachmentOpeningSuccess("error", attachmentCategory);
   } else {
     trackThirdPartyMessageAttachmentCorruptedFile(messageId, serviceId);
-    IOToast.error(I18n.t("messageDetails.attachments.corruptedFile"));
+    IoToast.error(I18n.t("messageDetails.attachments.corruptedFile"));
   }
 };
 

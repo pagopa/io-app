@@ -88,7 +88,7 @@ const IdPayEnableMessageScreen = () => {
         /*
           Toast error intentionally omitted: error handling is managed within ServiceDetailsPreferences.
           Uncomment below to enable toast notifications for debugging or testing purposes:
-          IOToast.error("I18n.t("global.genericError")");
+          IoToast.error("I18n.t("global.genericError")");
         */
         trackIDPayOnboardingNotificationError({ initiativeId });
       } else if (isSuccessServicePreference) {

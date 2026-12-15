@@ -9,7 +9,7 @@ import I18n from "i18next";
 import { useCallback, useMemo } from "react";
 import { View } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { cgnActivationStart } from "../../../bonus/cgn/store/actions/activation";
@@ -51,7 +51,7 @@ const WalletCardOnboardingScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       headerActionsProp={{ showHelp: true }}
       includeContentMargins
       title={{
@@ -63,7 +63,7 @@ const WalletCardOnboardingScreen = () => {
         {isItwSectionVisible ? <ItwCredentialOnboardingSection /> : null}
         <OtherCardsOnboardingSection showTitle={isItwSectionVisible} />
       </VStack>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

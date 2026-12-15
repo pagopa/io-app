@@ -2,7 +2,7 @@ import {
   StatusEnum,
   TransactionBarCodeResponse
 } from "@io-app/api-types/generated/definitions/idpay/TransactionBarCodeResponse";
-import { IOColors } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { fireEvent } from "@testing-library/react-native";
 import I18n from "i18next";
@@ -119,7 +119,7 @@ describe("IdPayBarcodeResultScreen", () => {
 
     expect(
       findAllByStyle(toJSON(), {
-        borderColor: IOColors.dark.stroke.default,
+        borderColor: IoColors.dark.stroke.default,
         borderWidth: 1
       })
     ).toHaveLength(1);

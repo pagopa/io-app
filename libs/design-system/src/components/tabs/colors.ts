@@ -1,26 +1,26 @@
 import type {
-  IOColorMode,
-  IOColorSemantics,
-  IOComponentColor
+  IoColorMode,
+  IoColorSemantics,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 import type { TabItem } from "./TabItem";
 
 import {
-  type IOTokenColor,
-  IOColorPalette as p
+  type IoTokenColor,
+  IoColorPalette as p
 } from "../../core/tokens/colors/palette";
 import { withAlpha } from "../../core/tokens/colors/utils";
 
 type TabItemColors = {
-  background: Record<"default" | "selected", IOComponentColor<"background">>;
-  border?: { default: IOTokenColor; selected: IOComponentColor<"stroke"> };
-  foreground: Record<"default" | "disabled", IOComponentColor<"foreground">> & {
-    selected: IOTokenColor;
+  background: Record<"default" | "selected", IoComponentColor<"background">>;
+  border?: { default: IoTokenColor; selected: IoComponentColor<"stroke"> };
+  foreground: Record<"default" | "disabled", IoComponentColor<"foreground">> & {
+    selected: IoTokenColor;
   };
 };
 
 /* Keyed by `color`. Fills and the selected border are the ink hue faded; `primary` follows the mode, and dark mode needs stronger alphas to match the legacy contrast */
-export const tabItemColors = (s: IOColorSemantics, mode: IOColorMode) => {
+export const tabItemColors = (s: IoColorSemantics, mode: IoColorMode) => {
   const isDark = mode === "dark";
   return {
     primary: {

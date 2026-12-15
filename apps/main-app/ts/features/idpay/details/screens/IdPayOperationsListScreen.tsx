@@ -3,9 +3,9 @@ import {
   Body,
   Divider,
   HSpacer,
-  IODimensions,
-  IOSkeleton,
-  IOToast,
+  IoDimensions,
+  IoSkeleton,
+  IoToast,
   LoadingSpinner,
   VSpacer
 } from "@io-app/design-system";
@@ -17,7 +17,7 @@ import I18n from "i18next";
 import { useRef } from "react";
 import { View } from "react-native";
 
-import { IOListViewWithLargeHeader } from "../../../../components/ui/IOListViewWithLargeHeader";
+import { IoListViewWithLargeHeader } from "../../../../components/ui/IoListViewWithLargeHeader";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
 import { useIdPayTimelineDetailsBottomSheet } from "../../timeline/components/IdPayTimelineDetailsBottomSheet";
 import { IdPayTimelineOperationListItem } from "../components/IdPayTimelineOperationListItem";
@@ -49,7 +49,7 @@ export const IdPayOperationsListScreen = () => {
   const { initiativeId } = route.params;
 
   const handleOnError = () => {
-    IOToast.error("Errore nel caricamento, riprova.");
+    IoToast.error("Errore nel caricamento, riprova.");
   };
 
   const {
@@ -91,16 +91,16 @@ export const IdPayOperationsListScreen = () => {
       }).format(date)
     ),
     O.fold(
-      () => <IOSkeleton height={18} radius={4} shape="rectangle" width={70} />,
+      () => <IoSkeleton height={18} radius={4} shape="rectangle" width={70} />,
       dateString => <Body weight="Semibold">{dateString}</Body>
     )
   );
 
   return (
-    <IOListViewWithLargeHeader
+    <IoListViewWithLargeHeader
       contentContainerStyle={{
         paddingBottom: 120,
-        paddingHorizontal: IODimensions.padding.screen.default
+        paddingHorizontal: IoDimensions.padding.screen.default
       }}
       data={timeline}
       ItemSeparatorComponent={() => <Divider />}
@@ -137,6 +137,6 @@ export const IdPayOperationsListScreen = () => {
       }}
     >
       {detailsBottomSheet.bottomSheet}
-    </IOListViewWithLargeHeader>
+    </IoListViewWithLargeHeader>
   );
 };

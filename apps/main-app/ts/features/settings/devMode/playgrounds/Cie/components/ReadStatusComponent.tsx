@@ -1,7 +1,7 @@
 import {
-  IOColorPalette,
-  IOPictograms,
-  IOText,
+  IoColorPalette,
+  IoPictograms,
+  IoText,
   Pictogram
 } from "@io-app/design-system";
 import { ColorValue, Platform, StyleSheet } from "react-native";
@@ -10,7 +10,7 @@ import Animated, { LinearTransition } from "react-native-reanimated";
 import { CircularProgress } from "../../../../../../components/ui/CircularProgress";
 import { ReadStatus } from "../types/ReadStatus";
 
-const pictogramMap: Record<ReadStatus, IOPictograms> = {
+const pictogramMap: Record<ReadStatus, IoPictograms> = {
   idle: "smile",
   reading: Platform.select({ ios: "nfcScaniOS", default: "nfcScanAndroid" }),
   success: "success",
@@ -18,10 +18,10 @@ const pictogramMap: Record<ReadStatus, IOPictograms> = {
 };
 
 const statusColorMap: Record<ReadStatus, ColorValue> = {
-  idle: IOColorPalette.blueIO[500],
-  reading: IOColorPalette.blueIO[500],
-  success: IOColorPalette.green[500],
-  error: IOColorPalette.red[500]
+  idle: IoColorPalette.blueIO[500],
+  reading: IoColorPalette.blueIO[500],
+  success: IoColorPalette.green[500],
+  error: IoColorPalette.red[500]
 };
 
 type ReadStatusComponentProps = {
@@ -40,7 +40,7 @@ export const ReadStatusComponent = ({
       progress={progress * 100}
       radius={125}
       size={250}
-      strokeBgColor={IOColorPalette.greyscale[100]}
+      strokeBgColor={IoColorPalette.greyscale[100]}
       strokeColor={statusColorMap[status]}
       strokeWidth={8}
     >
@@ -49,14 +49,14 @@ export const ReadStatusComponent = ({
           <Pictogram name={pictogramMap[status]} size={180} />
         </Animated.View>
         {status === "reading" && step && (
-          <IOText
-            color={IOColorPalette.greyscale.black}
+          <IoText
+            color={IoColorPalette.greyscale.black}
             font="FiraCode"
             size={12}
             weight="Bold"
           >
             {step}
-          </IOText>
+          </IoText>
         )}
       </>
     </CircularProgress>

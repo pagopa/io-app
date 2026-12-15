@@ -1,7 +1,7 @@
 import {
   ContentWrapper,
   HStack,
-  IODimensions,
+  IoDimensions,
   TabItem,
   TabNavigation,
   VSpacer,
@@ -174,13 +174,13 @@ const PaymentCards = () => (
         <DSComponentViewerBox name="PaymentCard">
           <ScrollView
             contentContainerStyle={{
-              paddingHorizontal: IODimensions.padding.screen.default
+              paddingHorizontal: IoDimensions.padding.screen.default
             }}
             horizontal={true}
             showsHorizontalScrollIndicator={false}
             style={{
               aspectRatio: 16 / 9,
-              marginHorizontal: -IODimensions.padding.screen.default
+              marginHorizontal: -IoDimensions.padding.screen.default
             }}
           >
             <HStack space={cardHorizontalScrollGap}>

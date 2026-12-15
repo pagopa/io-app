@@ -1,4 +1,4 @@
-import { Divider, IODimensions, ListItemNav } from "@io-app/design-system";
+import { Divider, IoDimensions, ListItemNav } from "@io-app/design-system";
 import { Millisecond } from "@pagopa/ts-commons/lib/units";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
@@ -9,7 +9,7 @@ import I18n from "i18next";
 import { ComponentProps, useCallback, useRef } from "react";
 import { Alert, FlatList, ListRenderItemInfo, View } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { setAccessibilityFocus } from "../../../../utils/accessibility";
 import { openAppSettings } from "../../../../utils/appSettings";
@@ -161,7 +161,7 @@ const PreferencesScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t("profile.preferences.subtitle")}
       headerActionsProp={{ showHelp: true }}
       ref={titleRef}
@@ -171,7 +171,7 @@ const PreferencesScreen = () => {
     >
       <FlatList
         contentContainerStyle={{
-          paddingHorizontal: IODimensions.padding.screen.default
+          paddingHorizontal: IoDimensions.padding.screen.default
         }}
         data={preferencesNavListItems}
         ItemSeparatorComponent={() => <Divider />}
@@ -181,7 +181,7 @@ const PreferencesScreen = () => {
         renderItem={renderPreferencesNavItem}
         scrollEnabled={false}
       />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

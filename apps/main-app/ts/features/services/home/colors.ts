@@ -1,7 +1,7 @@
 import {
-  IOColorMode,
-  IOColorPalette,
-  IOColorTheme,
+  IoColorMode,
+  IoColorPalette,
+  IoColorTheme,
   withAlpha
 } from "@io-app/design-system";
 
@@ -9,7 +9,7 @@ import {
  * Colors of the services home. Read the current mode's with
  * `useServiceCardStyle()`
  */
-export const servicesHomeColors = (s: IOColorTheme, mode: IOColorMode) => {
+export const servicesHomeColors = (s: IoColorTheme, mode: IoColorMode) => {
   const isDark = mode === "dark";
   return {
     /** Featured service and institution cards */
@@ -22,22 +22,22 @@ export const servicesHomeColors = (s: IOColorTheme, mode: IOColorMode) => {
       },
       new: {
         background: isDark
-          ? withAlpha(IOColorPalette.hanPurple[250], 0.2)
-          : IOColorPalette.hanPurple[50],
+          ? withAlpha(IoColorPalette.hanPurple[250], 0.2)
+          : IoColorPalette.hanPurple[50],
         border: isDark
-          ? withAlpha(IOColorPalette.hanPurple[250], 0.35)
-          : IOColorPalette.hanPurple[100],
+          ? withAlpha(IoColorPalette.hanPurple[250], 0.35)
+          : IoColorPalette.hanPurple[100],
         title: isDark
-          ? IOColorPalette.hanPurple[50]
-          : IOColorPalette.hanPurple[850],
+          ? IoColorPalette.hanPurple[50]
+          : IoColorPalette.hanPurple[850],
         subtitle: isDark
-          ? IOColorPalette.hanPurple[250]
-          : IOColorPalette.greyscale[700]
+          ? IoColorPalette.hanPurple[250]
+          : IoColorPalette.greyscale[700]
       },
       /* Darker than `surface.skeleton` in light mode, to show on the grey card */
       skeleton: isDark
-        ? IOColorPalette.greyscale[850]
-        : IOColorPalette.greyscale[200]
+        ? IoColorPalette.greyscale[850]
+        : IoColorPalette.greyscale[200]
     }
   };
 };

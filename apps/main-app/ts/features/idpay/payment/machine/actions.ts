@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
@@ -22,7 +22,7 @@ export const createActionsImplementation = (
     });
 
   const showErrorToast = () =>
-    IOToast.error(I18n.t("idpay.payment.authorization.error"));
+    IoToast.error(I18n.t("idpay.payment.authorization.error"));
 
   const closeAuthorization = () => {
     navigation.pop();

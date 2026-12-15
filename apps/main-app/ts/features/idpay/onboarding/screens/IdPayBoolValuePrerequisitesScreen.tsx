@@ -2,7 +2,7 @@ import { _typeEnum as SelfConsentBoolTypeEnum } from "@io-app/api-types/generate
 import { SelfCriteriaBoolDTO } from "@io-app/api-types/generated/definitions/idpay/SelfCriteriaBoolDTO";
 import {
   Divider,
-  IOToast,
+  IoToast,
   ListItemSwitch,
   VSpacer
 } from "@io-app/design-system";
@@ -11,9 +11,9 @@ import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
 import { View } from "react-native";
 
-import IOMarkdown from "../../../../components/IOMarkdown";
+import IoMarkdown from "../../../../components/IoMarkdown";
 import LoadingSpinnerOverlay from "../../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
 import { isLoadingSelector } from "../../common/machine/selectors";
 import {
@@ -51,7 +51,7 @@ const IdPayBoolValuePrerequisitesScreen = () => {
 
   const continueOnPress = () => {
     if (!areAllSelfCriteriaBoolAccepted) {
-      IOToast.error(
+      IoToast.error(
         I18n.t("idpay.onboarding.boolPrerequisites.emptyValueError")
       );
       trackIDPayOnboardingAlert({
@@ -93,7 +93,7 @@ const IdPayBoolValuePrerequisitesScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: {
@@ -113,7 +113,7 @@ const IdPayBoolValuePrerequisitesScreen = () => {
       <LoadingSpinnerOverlay isLoading={isLoading}>
         {selfCriteriaBoolSubtitle && (
           <>
-            <IOMarkdown content={selfCriteriaBoolSubtitle} />
+            <IoMarkdown content={selfCriteriaBoolSubtitle} />
             <VSpacer size={16} />
           </>
         )}
@@ -128,7 +128,7 @@ const IdPayBoolValuePrerequisitesScreen = () => {
           </View>
         ))}
       </LoadingSpinnerOverlay>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

@@ -2,6 +2,7 @@ import { openCieIdApp } from "@pagopa/io-react-native-cieid";
 import { useCallback, useEffect } from "react";
 import { Linking } from "react-native";
 
+import { unknownToString } from "../../../../utils/errors";
 import { isAndroid, isIos } from "../../../../utils/platform";
 import { CIE_ENVS, CieEnv } from "../../login/cie/utils";
 import {
@@ -10,6 +11,7 @@ import {
   IO_LOGIN_CIE_SOURCE_APP,
   IO_LOGIN_CIE_URL_SCHEME
 } from "../../login/cie/utils/cie";
+import { LoginFailure } from "../utils/loginFailure";
 
 /**
  * Extracts the error message from a CIE ID app deep-link (`iologincie://...`)
@@ -30,7 +32,7 @@ type UseCieIdApp = (params: {
   /** CIE environment targeted by the CieID app. Defaults to production. */
   cieEnv?: CieEnv;
   /** Handler called upon failure of the CIE authentication flow. */
-  onFailure: (error: string) => void;
+  onFailure: (failure: LoginFailure) => void;
   /** Handler called upon successful CIE authentication flow. */
   onSuccess: (authenticationUrl: string) => void;
 }) => {
@@ -54,7 +56,11 @@ export const useCieIdApp: UseCieIdApp = ({
         const cieIdError = extractCieIdErrorFromUrl(continueUrl);
 
         if (cieIdError) {
-          onFailure(cieIdError);
+          onFailure({
+            kind: "cieIdApp",
+            details: { errorMessage: cieIdError },
+            reason: `CieID app failure with message (${cieIdError})`
+          });
           return;
         }
 
@@ -75,7 +81,14 @@ export const useCieIdApp: UseCieIdApp = ({
             if (result.id === "URL") {
               onSuccess(result.url);
             } else {
-              onFailure(result.code);
+              onFailure({
+                kind: "cieIdApp",
+                details: {
+                  errorCode: result.code,
+                  cause: result.message
+                },
+                reason: `CieID app failure with code (${result.code}) caused by ${result.message ?? "n/a"}`
+              });
             }
           },
           cieEnv
@@ -84,9 +97,14 @@ export const useCieIdApp: UseCieIdApp = ({
 
       // Try to directly open the CieID app on iOS
       if (isIos) {
-        Linking.openURL(
-          `CIEID://${url}&sourceApp=${IO_LOGIN_CIE_SOURCE_APP}`
-        ).catch(onFailure);
+        const cieIdAppUrl = `CIEID://${url}&sourceApp=${IO_LOGIN_CIE_SOURCE_APP}`;
+        Linking.openURL(cieIdAppUrl).catch((error: unknown) => {
+          onFailure({
+            kind: "idpAppNotOpened",
+            details: { url: cieIdAppUrl },
+            reason: unknownToString(error)
+          });
+        });
       }
     },
     [cieEnv, onFailure, onSuccess]

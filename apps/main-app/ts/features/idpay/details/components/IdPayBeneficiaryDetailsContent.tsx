@@ -10,7 +10,7 @@ import {
 } from "@io-app/api-types/generated/definitions/idpay/RewardValueDTO";
 import {
   Divider,
-  IOSkeleton,
+  IoSkeleton,
   ListItemAction,
   ListItemHeader,
   ListItemInfo,
@@ -375,7 +375,7 @@ const BeneficiaryDetailsContentSkeleton = () => (
     {Array.from({ length: 3 }).map((_, i) => (
       <View key={i}>
         <VSpacer size={32} />
-        <IOSkeleton height={24} radius={4} shape="rectangle" width={"40%"} />
+        <IoSkeleton height={24} radius={4} shape="rectangle" width={"40%"} />
         <VSpacer size={8} />
         {Array.from({ length: 2 }).map((_, j) => (
           <View key={j}>

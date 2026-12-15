@@ -2,7 +2,7 @@ import {
   HeaderActionProps,
   HStack,
   IconButton,
-  IODimensions,
+  IoDimensions,
   LoadingSpinner,
   TabItem,
   TabNavigation,
@@ -264,8 +264,8 @@ const BarcodeScanBaseScreenComponent = ({
   const HeaderTransparent = () => (
     <View
       style={{
-        paddingHorizontal: IODimensions.padding.screen.default,
-        height: IODimensions.height.header,
+        paddingHorizontal: IoDimensions.padding.screen.default,
+        height: IoDimensions.height.header,
         flexGrow: 1,
         flexDirection: "row",
         alignItems: "center",

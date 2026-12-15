@@ -15,9 +15,9 @@ import I18n from "i18next";
 import { useCallback, useEffect } from "react";
 import { AccessibilityInfo } from "react-native";
 
-import IOMarkdown from "../../../../components/IOMarkdown";
-import { getTxtNodeKey } from "../../../../components/IOMarkdown/renderRules";
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import IoMarkdown from "../../../../components/IoMarkdown";
+import { getTxtNodeKey } from "../../../../components/IoMarkdown/renderRules";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { formatNumberCentsToAmount } from "../../../../utils/stringBuilder";
@@ -214,7 +214,7 @@ const WalletPaymentConfirmScreen = () => {
     });
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={{
         type: "SingleButton",
         primary: {
@@ -248,7 +248,7 @@ const WalletPaymentConfirmScreen = () => {
       <VSpacer size={24} />
       <WalletPaymentTotalAmount totalAmount={totalAmount} />
       <VSpacer size={16} />
-      <IOMarkdown
+      <IoMarkdown
         content={I18n.t("payment.confirm.termsAndConditions", {
           pspName
         })}
@@ -267,7 +267,7 @@ const WalletPaymentConfirmScreen = () => {
           )
         }}
       />
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 
