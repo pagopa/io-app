@@ -1,5 +1,5 @@
+import { openCieIdApp } from "@io-app/expo-cieid";
 import { generate, PublicKey } from "@io-app/expo-crypto";
-import { openCieIdApp } from "@pagopa/io-react-native-cieid";
 import { StackActions } from "@react-navigation/native";
 import { act, fireEvent } from "@testing-library/react-native";
 import { EmitterSubscription, Linking, Platform } from "react-native";
@@ -267,7 +267,7 @@ describe("ActiveSessionCieIdLoginScreen", () => {
           callback({
             id: "ERROR",
             code: "GENERIC_ERROR",
-            userInfo: null,
+            userInfo: undefined,
             message
           });
         });

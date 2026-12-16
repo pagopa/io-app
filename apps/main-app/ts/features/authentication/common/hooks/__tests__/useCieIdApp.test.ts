@@ -186,7 +186,7 @@ describe("useCieIdApp", () => {
           callback({
             id: "ERROR",
             code: "GENERIC_ERROR",
-            userInfo: null,
+            userInfo: undefined,
             message
           });
         });
