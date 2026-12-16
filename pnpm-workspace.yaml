@@ -34,7 +34,7 @@ patchedDependencies:
   react-native-screens@4.16.0: patches/react-native-screens@4.16.0.patch
 
 allowBuilds:
-  '@mattrglobal/http-signatures': false
+  "@mattrglobal/http-signatures": false
   "@shopify/react-native-skia": true
   "@swc/core": true
   cbor-extract: true
