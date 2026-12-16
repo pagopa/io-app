@@ -1,3 +1,26 @@
+## 3.46.0-rc.2 (2026-12-15)
+
+### Bug Fixes
+
+- [[IEL-1068](https://pagopa.atlassian.net/browse/IEL-1068),[IEL-1069](https://pagopa.atlassian.net/browse/IEL-1069)] X-Api-Version header value and navigation issue ([#9020](https://github.com/pagopa/io-app/pull/9020))
+- [[IOPLT-2341](https://pagopa.atlassian.net/browse/IOPLT-2341)] Stop header icons crowding at large text sizes ([#9003](https://github.com/pagopa/io-app/pull/9003))
+- [[IOPID-4341](https://pagopa.atlassian.net/browse/IOPID-4341)] replace removed HTTP signature library ([#9015](https://github.com/pagopa/io-app/pull/9015))
+
+### Refactors
+
+- [[IOPLT-2348](https://pagopa.atlassian.net/browse/IOPLT-2348)] Rename IO-prefixed components to Io PascalCase ([#9013](https://github.com/pagopa/io-app/pull/9013))
+- [[IOPLT-2334](https://pagopa.atlassian.net/browse/IOPLT-2334)] Apply `IoDsProvider` ([#8974](https://github.com/pagopa/io-app/pull/8974))
+- [[IOPID-4341](https://pagopa.atlassian.net/browse/IOPID-4341)] Refine OneIdentity login error handling ([#8933](https://github.com/pagopa/io-app/pull/8933))
+
+### ❤️ Thank You
+
+- Alessandra Lerteri @Leerti
+- Alessandro Dell'Oste @adelloste
+- Alice Di Rico @Ladirico
+- Andrea
+- Damiano Plebani
+- Emanuele Dall'Ara @LeleDallas
+
 ## 3.46.0-rc.1 (2026-12-11)
 
 ### Features
