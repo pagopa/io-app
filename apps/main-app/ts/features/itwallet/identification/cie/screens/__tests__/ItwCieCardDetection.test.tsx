@@ -26,6 +26,10 @@ jest.mock("@io-app/expo-cie", () => ({
     startReading: jest.fn().mockResolvedValue(undefined),
     startInternalAuthAndMRTDReading: jest.fn().mockResolvedValue(undefined),
     stopReading: jest.fn().mockResolvedValue(undefined)
+  },
+  CieUtils: {
+    isNfcEnabled: jest.fn(() => Promise.resolve(true)),
+    openNfcSettings: jest.fn(() => Promise.resolve(true))
   }
 }));
 
