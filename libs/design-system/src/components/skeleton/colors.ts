@@ -1,9 +1,9 @@
 import type {
-  IOColorSemantics,
-  IOComponentColor
+  IoColorSemantics,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 
-export const skeletonColors = (s: IOColorSemantics) =>
+export const skeletonColors = (s: IoColorSemantics) =>
   ({ background: s.surface.skeleton }) satisfies {
-    background: IOComponentColor<"background">;
+    background: IoComponentColor<"background">;
   };

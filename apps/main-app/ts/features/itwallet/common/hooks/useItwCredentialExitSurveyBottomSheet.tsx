@@ -1,4 +1,4 @@
-import { Body, IOButton, VStack } from "@io-app/design-system";
+import { Body, IoButton, VStack } from "@io-app/design-system";
 import { useFocusEffect, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 import { useCallback, useMemo, useRef } from "react";
@@ -71,7 +71,7 @@ export const useItwCredentialExitSurveyBottomSheet = () => {
         </Body>
         <View style={{ marginBottom: 16 }}>
           <VStack space={16}>
-            <IOButton
+            <IoButton
               fullWidth
               label={I18n.t(
                 "features.itWallet.feedback.credentialExit.bottomSheet.primaryAction"
@@ -85,7 +85,7 @@ export const useItwCredentialExitSurveyBottomSheet = () => {
               variant="solid"
             />
             <View style={{ flexDirection: "row", justifyContent: "center" }}>
-              <IOButton
+              <IoButton
                 label={I18n.t(
                   "features.itWallet.feedback.credentialExit.bottomSheet.secondaryAction"
                 )}

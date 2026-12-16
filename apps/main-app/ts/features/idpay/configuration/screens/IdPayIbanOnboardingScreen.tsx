@@ -8,7 +8,7 @@ import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
 import { useState } from "react";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { isLoadingSelector } from "../../common/machine/selectors";
 import { IdPayConfigurationMachineContext } from "../machine/provider";
 import { IbanSchema } from "../types";
@@ -28,7 +28,7 @@ export const IdPayIbanOnboardingScreen = () => {
   const isInputValid = O.isSome(iban.value) && ibanName.length > 0;
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: {
@@ -90,6 +90,6 @@ export const IdPayIbanOnboardingScreen = () => {
         body={I18n.t("idpay.configuration.iban.onboarding.bottomLabel")}
         iconName="profile"
       />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };

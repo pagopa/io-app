@@ -1,11 +1,11 @@
 import { CodeEnum } from "@io-app/api-types/generated/definitions/idpay/AutomatedCriteriaDTO";
-import { IOMarkdownLite, ModuleSummary, VSpacer } from "@io-app/design-system";
+import { IoMarkdownLite, ModuleSummary, VSpacer } from "@io-app/design-system";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
 import { Fragment, useState } from "react";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
 import { trackIDPayOnboardingPDNDAcceptance } from "../analytics";
@@ -60,7 +60,7 @@ const IdPayPDNDPrerequisitesScreen = () => {
     ),
     component: (
       <>
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={
             informativeValue ??
             I18n.t(
@@ -104,7 +104,7 @@ const IdPayPDNDPrerequisitesScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: {
@@ -147,7 +147,7 @@ const IdPayPDNDPrerequisitesScreen = () => {
         </Fragment>
       ))}
       {bottomSheet}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

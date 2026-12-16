@@ -1,5 +1,5 @@
 import {
-  IOButton,
+  IoButton,
   ListItemHeader,
   ListItemInfo,
   ListItemNav,
@@ -14,10 +14,12 @@ import { isTourCompletedSelector } from "../../../tour/store/selectors";
 import {
   itwResetEngagementScreenShown,
   itwSetDiscoverMoreCEDEnabled,
+  itwSetUpgradeCredentialsBannerLocallyEnabled,
   itwSetWhatsNewLocallyEnabled
 } from "../../common/store/actions/preferences.ts";
 import {
   itwIsDiscoverMoreCEDLocallyEnabledSelector,
+  itwIsUpgradeCredentialsBannerLocallyEnabledSelector,
   itwIsWhatsNewLocallyEnabledSelector
 } from "../../common/store/selectors/preferences";
 import { itwIsEngagementScreenShownSelector } from "../../loginEngagement/store/selectors";
@@ -36,6 +38,9 @@ export const ItwMiscSection = () => {
   const isWhatsNewLocallyEnabled = useIOSelector(
     itwIsWhatsNewLocallyEnabledSelector
   );
+  const isUpgradeCredentialsBannerLocallyEnabled = useIOSelector(
+    itwIsUpgradeCredentialsBannerLocallyEnabledSelector
+  );
 
   const isTourCompleted = useIOSelector(state =>
     isTourCompletedSelector(state, ITW_TOUR_GROUP_ID)
@@ -52,7 +57,7 @@ export const ItwMiscSection = () => {
         label="Tour status"
         value={isTourCompleted ? "COMPLETED" : "NOT COMPLETED"}
       />
-      <IOButton
+      <IoButton
         color="danger"
         disabled={!isTourCompleted}
         label="Reset tour guide status"
@@ -81,7 +86,7 @@ export const ItwMiscSection = () => {
         label="Shown to current user"
         value={isEngagementScreenShown ? "YES" : "NO"}
       />
-      <IOButton
+      <IoButton
         color="danger"
         disabled={!isEngagementScreenShown}
         label="Reset What's New visibility"
@@ -96,6 +101,15 @@ export const ItwMiscSection = () => {
           dispatch(itwSetDiscoverMoreCEDEnabled(value))
         }
         value={isDiscoverMoreCEDEnabled}
+      />
+      <ListItemHeader label="Upgrade documenti" />
+      <ListItemSwitch
+        description="Se abilitato, il banner per aggiornare i documenti viene mostrato anche con il flag remoto disattivato."
+        label="Banner aggiornamento documenti"
+        onSwitchValueChange={value =>
+          dispatch(itwSetUpgradeCredentialsBannerLocallyEnabled(value))
+        }
+        value={isUpgradeCredentialsBannerLocallyEnabled}
       />
     </View>
   );

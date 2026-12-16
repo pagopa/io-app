@@ -1,9 +1,9 @@
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback, useMemo } from "react";
 
-import { IOScrollViewActions } from "../../../components/ui/IOScrollView";
+import { IoScrollViewActions } from "../../../components/ui/IoScrollView";
 import { useIODispatch, useIOSelector } from "../../../store/hooks";
 import { isPnAppVersionSupportedSelector } from "../../../store/reducers/backendStatus/remoteConfig";
 import { useOnFirstRender } from "../../../utils/hooks/useOnFirstRender";
@@ -24,12 +24,12 @@ const usePnActivation = (serviceId: ServiceId) => {
   const isLoadingPnActivation = useIOSelector(isLoadingPnActivationSelector);
 
   const handleActivationFailure = useCallback(() => {
-    IOToast.error(I18n.t("features.pn.service.toast.error"));
+    IoToast.error(I18n.t("features.pn.service.toast.error"));
   }, []);
 
   const handleActivationSuccess = useCallback((status: boolean) => {
     if (status) {
-      IOToast.success(I18n.t("features.pn.service.toast.activated"));
+      IoToast.success(I18n.t("features.pn.service.toast.activated"));
     }
   }, []);
 
@@ -64,7 +64,7 @@ const usePnActivation = (serviceId: ServiceId) => {
 export const useSpecialCtaPn = (
   serviceId: ServiceId,
   activate = false
-): IOScrollViewActions["primary"] | undefined => {
+): IoScrollViewActions["primary"] | undefined => {
   const isPnSupported = useIOSelector(isPnAppVersionSupportedSelector);
 
   const { activationHandler, isLoadingPnActivation } =

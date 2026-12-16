@@ -1,6 +1,6 @@
-import { IOFontWeight } from "../fonts";
+import { IoFontWeight } from "../fonts";
 
-export const fontWeightsMocks: ReadonlyArray<IOFontWeight> = [
+export const fontWeightsMocks: ReadonlyArray<IoFontWeight> = [
   "Bold",
   "Semibold",
   "Regular",

@@ -1,18 +1,18 @@
 import {
   ContentWrapper,
   H6,
-  IODimensions,
+  IoDimensions,
   VStack,
   WithTestID
 } from "@io-app/design-system";
 
 import {
   AnimatedPictogram,
-  IOAnimatedPictograms
+  IoAnimatedPictograms
 } from "../../../../components/ui/AnimatedPictogram";
 
 export type EmptyListProps = WithTestID<{
-  pictogram: IOAnimatedPictograms;
+  pictogram: IoAnimatedPictograms;
   title: string;
 }>;
 
@@ -21,7 +21,7 @@ export const EmptyList = ({ pictogram, title, testID }: EmptyListProps) => (
     <VStack space={24} style={{ alignItems: "center" }}>
       <AnimatedPictogram
         name={pictogram}
-        size={IODimensions.size.pictogram.screen}
+        size={IoDimensions.size.pictogram.screen}
       />
       <H6 style={{ textAlign: "center" }}>{title}</H6>
     </VStack>

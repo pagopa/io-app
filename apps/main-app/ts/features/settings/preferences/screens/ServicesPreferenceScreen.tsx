@@ -5,7 +5,7 @@ import I18n from "i18next";
 import { ReactElement, useCallback, useEffect } from "react";
 
 import LoadingSpinnerOverlay from "../../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import {
   useIODispatch,
   useIOSelector,
@@ -112,7 +112,7 @@ const ServicesPreferenceScreen = (): ReactElement => {
 
   return (
     <LoadingSpinnerOverlay isLoading={isLoading}>
-      <IOScrollViewWithLargeHeader
+      <IoScrollViewWithLargeHeader
         description={I18n.t("services.optIn.preferences.body")}
         headerActionsProp={{ showHelp: true }}
         includeContentMargins
@@ -126,7 +126,7 @@ const ServicesPreferenceScreen = (): ReactElement => {
           onSelectMode={handleOnSelectMode}
         />
         {manualConfigBottomSheet}
-      </IOScrollViewWithLargeHeader>
+      </IoScrollViewWithLargeHeader>
     </LoadingSpinnerOverlay>
   );
 };

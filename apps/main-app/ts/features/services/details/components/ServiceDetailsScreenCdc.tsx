@@ -1,6 +1,6 @@
 import Animated, { useAnimatedRef } from "react-native-reanimated";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useFeatureColors } from "../../../../hooks/useFeatureColors";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useSpecialCtaCdc } from "../../../bonus/cdc/common/hooks/useSpecialCtaCdc";
@@ -30,12 +30,12 @@ export const ServiceDetailsScreenCdc = ({
   const actions = getServiceActionsProps(specialActionProps, ctas, onPressCta);
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={actions}
       animatedRef={animatedScrollViewRef}
       includeContentMargins={false}
     >
       {children}
-    </IOScrollView>
+    </IoScrollView>
   );
 };

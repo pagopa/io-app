@@ -1,4 +1,4 @@
-import { IOButton, IOMarkdown, VStack } from "@io-app/design-system";
+import { IoButton, IoMarkdown, VStack } from "@io-app/design-system";
 import I18n from "i18next";
 import { View } from "react-native";
 
@@ -117,9 +117,9 @@ export const useItwIssuerDynamicErrorBottomSheet = ({
     title: localizedMessage.title,
     component: (
       <VStack space={24}>
-        <IOMarkdown content={localizedMessage.description} />
+        <IoMarkdown content={localizedMessage.description} />
         {contentConfig.showDrivingLicenseExtraContent && (
-          <IOMarkdown
+          <IoMarkdown
             content={I18n.t(
               "features.itWallet.presentation.bottomSheets.mDL.expired.content"
             )}
@@ -127,7 +127,7 @@ export const useItwIssuerDynamicErrorBottomSheet = ({
         )}
         {contentConfig.actionMode === "updateAndRemove" && (
           <VStack space={16}>
-            <IOButton
+            <IoButton
               fullWidth
               label={I18n.t(
                 "features.itWallet.presentation.credentialDetails.actions.updateDigitalCredential"
@@ -136,7 +136,7 @@ export const useItwIssuerDynamicErrorBottomSheet = ({
               variant="solid"
             />
             <View style={{ alignSelf: "center" }}>
-              <IOButton
+              <IoButton
                 color="danger"
                 label={I18n.t(
                   "features.itWallet.presentation.credentialDetails.actions.removeFromWallet"
@@ -150,7 +150,7 @@ export const useItwIssuerDynamicErrorBottomSheet = ({
         )}
         {contentConfig.actionMode === "removeOnly" && (
           <View style={{ marginBottom: 16 }}>
-            <IOButton
+            <IoButton
               fullWidth
               label={I18n.t(
                 "features.itWallet.presentation.bottomSheets.mDL.invalid.cta"

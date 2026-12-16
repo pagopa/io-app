@@ -1,6 +1,6 @@
 import { ProductCategoryEnum } from "@io-app/api-types/generated/definitions/cgn/merchants/ProductCategory";
 import { ProductCategoryWithNewDiscountsCount } from "@io-app/api-types/generated/definitions/cgn/merchants/ProductCategoryWithNewDiscountsCount";
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { fireEvent } from "@testing-library/react-native";
 import I18n from "i18next";
@@ -285,7 +285,7 @@ describe("CgnMerchantCategoriesListScreen", () => {
   });
 
   it("shows a toast when categories are in error state", () => {
-    const toastSpy = jest.spyOn(IOToast, "error");
+    const toastSpy = jest.spyOn(IoToast, "error");
 
     const error: NetworkError = {
       kind: "generic",

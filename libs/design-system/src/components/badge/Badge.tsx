@@ -1,10 +1,10 @@
 import { Platform, StyleSheet, View, ViewStyle } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { WithTestID } from "../../utils/types";
-import { IOText } from "../typography";
+import { IoText } from "../typography";
 
 export type Badge = WithTestID<{
   accessible?: boolean;
@@ -28,9 +28,9 @@ const styles = StyleSheet.create({
     })
   },
   badgeStaticStyle: {
-    borderRadius: IODimensions.radius.badge,
-    paddingHorizontal: IODimensions.padding.badge.horizontal,
-    paddingVertical: IODimensions.padding.badge.vertical
+    borderRadius: IoDimensions.radius.badge,
+    paddingHorizontal: IoDimensions.padding.badge.horizontal,
+    paddingVertical: IoDimensions.padding.badge.vertical
   }
 });
 
@@ -50,9 +50,9 @@ export const Badge = ({
   const foreground = badgeColors.foreground.default;
 
   const dynamicStyle: ViewStyle = {
-    borderRadius: IODimensions.radius.badge * dynamicFontScale,
-    paddingHorizontal: IODimensions.padding.badge.horizontal * dynamicFontScale,
-    paddingVertical: IODimensions.padding.badge.vertical * dynamicFontScale
+    borderRadius: IoDimensions.radius.badge * dynamicFontScale,
+    paddingHorizontal: IoDimensions.padding.badge.horizontal * dynamicFontScale,
+    paddingVertical: IoDimensions.padding.badge.vertical * dynamicFontScale
   };
 
   return (
@@ -63,14 +63,14 @@ export const Badge = ({
         allowFontScaling ? dynamicStyle : styles.badgeStaticStyle,
         outline
           ? {
-              borderWidth: IODimensions.stroke.default,
+              borderWidth: IoDimensions.stroke.default,
               borderColor: foreground
             }
           : { backgroundColor: badgeColors.background.default }
       ]}
       testID={testID}
     >
-      <IOText
+      <IoText
         allowFontScaling={allowFontScaling}
         color={foreground}
         ellipsizeMode="tail"
@@ -85,7 +85,7 @@ export const Badge = ({
         weight={"Semibold"}
       >
         {text}
-      </IOText>
+      </IoText>
     </View>
   );
 };

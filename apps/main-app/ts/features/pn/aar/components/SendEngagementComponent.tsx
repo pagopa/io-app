@@ -1,16 +1,16 @@
 import {
   FeatureInfo,
   H3,
-  IODimensions,
-  IOMarkdownLite,
-  IOMaxFontSizeMultiplier,
+  IoDimensions,
+  IoMarkdownLite,
+  IoMaxFontSizeMultiplier,
   Pictogram,
   VSpacer
 } from "@io-app/design-system";
 import I18n from "i18next";
 import { useWindowDimensions, View } from "react-native";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useDetectSmallScreen } from "../../../../hooks/useDetectSmallScreen.ts";
 import { useIOSelector } from "../../../../store/hooks";
 import { pnPrivacyUrlsSelector } from "../../../../store/reducers/backendStatus/remoteConfig";
@@ -33,7 +33,7 @@ export const SendEngagementComponent = ({
 
   const { isDeviceScreenSmall } = useDetectSmallScreen();
   const { fontScale } = useWindowDimensions();
-  const isFontTooBig = fontScale > IOMaxFontSizeMultiplier;
+  const isFontTooBig = fontScale > IoMaxFontSizeMultiplier;
 
   const openWebUrlIfNotLoading = (url: string) => {
     if (!isLoading) {
@@ -41,7 +41,7 @@ export const SendEngagementComponent = ({
     }
   };
   return (
-    <IOScrollView
+    <IoScrollView
       actions={{
         type: "SingleButton",
         primary: {
@@ -67,7 +67,7 @@ export const SendEngagementComponent = ({
     >
       {!isDeviceScreenSmall && !isFontTooBig && (
         <View style={{ alignSelf: "center" }} testID="pictogram-test">
-          <Pictogram name="message" size={IODimensions.size.pictogram.screen} />
+          <Pictogram name="message" size={IoDimensions.size.pictogram.screen} />
         </View>
       )}
       <VSpacer size={24} />
@@ -77,7 +77,7 @@ export const SendEngagementComponent = ({
       <VSpacer size={24} />
       <FeatureInfo
         body={
-          <IOMarkdownLite
+          <IoMarkdownLite
             content={I18n.t("features.pn.aar.serviceActivation.feature1")}
           />
         }
@@ -86,7 +86,7 @@ export const SendEngagementComponent = ({
       <VSpacer size={24} />
       <FeatureInfo
         body={
-          <IOMarkdownLite
+          <IoMarkdownLite
             content={I18n.t("features.pn.aar.serviceActivation.feature2")}
           />
         }
@@ -95,20 +95,20 @@ export const SendEngagementComponent = ({
       <VSpacer size={24} />
       <FeatureInfo
         body={
-          <IOMarkdownLite
+          <IoMarkdownLite
             content={I18n.t("features.pn.aar.serviceActivation.feature3")}
           />
         }
         pictogramProps={{ name: "cardFavourite", pictogramStyle: "default" }}
       />
       <VSpacer size={32} />
-      <IOMarkdownLite
+      <IoMarkdownLite
         content={I18n.t("features.pn.aar.serviceActivation.footer", {
           privacyUrl,
           tosUrl
         })}
         onLinkPress={openWebUrlIfNotLoading}
       />
-    </IOScrollView>
+    </IoScrollView>
   );
 };

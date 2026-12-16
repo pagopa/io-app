@@ -1,30 +1,30 @@
 import { StyleSheet, View } from "react-native";
 
-import { IOColorPalette, withAlpha } from "../../core";
+import { IoColorPalette, withAlpha } from "../../core";
 import { WithTestID } from "../../utils/types";
 /* Logos */
 import LogoPaymentCardBancomatPay from "./svg/LogoPaymentCardBancomatPay";
 import LogoPaymentCardPayPal from "./svg/LogoPaymentCardPayPal";
 import { SVGCardLogoProps } from "./types";
 
-export const IOPaymentCardLogos = {
+export const IoPaymentCardLogos = {
   payPal: LogoPaymentCardPayPal,
   bancomatPay: LogoPaymentCardBancomatPay
 } as const;
 
-export type IOLogoPaymentCardType = keyof typeof IOPaymentCardLogos;
+export type IoLogoPaymentCardType = keyof typeof IoPaymentCardLogos;
 
-type IOPaymentLogos = WithTestID<{
+type IoPaymentLogos = WithTestID<{
   accessibilityLabel: string;
   align: "center" | "end" | "start";
   debugMode?: boolean;
   height?: number;
-  name: IOLogoPaymentCardType;
+  name: IoLogoPaymentCardType;
   width?: "100%" | number;
 }>;
 
 const preserveAspectRatioValues: Record<
-  IOPaymentLogos["align"],
+  IoPaymentLogos["align"],
   SVGCardLogoProps["preserveAspectRatio"]
 > = {
   start: "xMinYMin meet",
@@ -35,7 +35,7 @@ const preserveAspectRatioValues: Record<
 const styles = StyleSheet.create({
   /* Debug only, from the palette */
   debugMode: {
-    backgroundColor: withAlpha(IOColorPalette.red[500], 0.2)
+    backgroundColor: withAlpha(IoColorPalette.red[500], 0.2)
   }
 });
 
@@ -48,8 +48,8 @@ const LogoPaymentCard = ({
   testID,
   debugMode = false,
   ...props
-}: IOPaymentLogos) => {
-  const LogoElement = IOPaymentCardLogos[name];
+}: IoPaymentLogos) => {
+  const LogoElement = IoPaymentCardLogos[name];
   return (
     <View
       accessibilityLabel={accessibilityLabel}

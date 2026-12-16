@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 
@@ -90,7 +90,7 @@ const WalletPaymentFailureDetail = ({ failure }: Props) => {
       routeName
     );
     openWebUrl(CHECKOUT_ASSISTANCE_ARTICLE, () =>
-      IOToast.error(I18n.t("genericError"))
+      IoToast.error(I18n.t("genericError"))
     );
   };
 

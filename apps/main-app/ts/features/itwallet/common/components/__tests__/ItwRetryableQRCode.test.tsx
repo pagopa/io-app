@@ -1,4 +1,4 @@
-import { IOColors } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 import { render } from "@testing-library/react-native";
 
 import { findAllByStyle, withDarkTheme } from "../../../../../utils/testColors";
@@ -22,7 +22,7 @@ describe("ItwRetryableQRCode", () => {
     expect(
       findAllByStyle(toJSON(), {
         aspectRatio: 1,
-        backgroundColor: IOColors.dark.component.banner.background.neutral
+        backgroundColor: IoColors.dark.component.banner.background.neutral
       })
     ).toHaveLength(1);
   });

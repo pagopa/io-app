@@ -1,9 +1,9 @@
 import { Body, VSpacer } from "@io-app/design-system";
 
-import { IOScrollViewWithLargeHeader } from "../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../components/ui/IoScrollViewWithLargeHeader";
 
 export const DSHeaderSecondLevelWithSectionTitle = () => (
-  <IOScrollViewWithLargeHeader
+  <IoScrollViewWithLargeHeader
     includeContentMargins
     title={{
       section: "Apri una richiesta",
@@ -19,5 +19,5 @@ export const DSHeaderSecondLevelWithSectionTitle = () => (
     {[...Array(40)].map((_el, i) => (
       <Body key={`body-${i}`}>Repeated text</Body>
     ))}
-  </IOScrollViewWithLargeHeader>
+  </IoScrollViewWithLargeHeader>
 );

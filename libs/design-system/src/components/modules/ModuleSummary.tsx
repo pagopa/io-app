@@ -1,8 +1,8 @@
 import { View } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
-import { Icon, IOIcons } from "../icons";
+import { IoDimensions } from "../../core";
+import { Icon, IoIcons } from "../icons";
 import { BodySmall, H6 } from "../typography";
 import {
   PressableModuleBase,
@@ -11,7 +11,7 @@ import {
 
 type Props = {
   description?: string;
-  icon?: IOIcons;
+  icon?: IoIcons;
   label: string;
   onPress: PressableModuleBaseProps["onPress"];
 };
@@ -37,7 +37,7 @@ export const ModuleSummary = ({
           </BodySmall>
         )}
       </View>
-      <View style={{ marginLeft: IODimensions.gap.module.trailing }}>
+      <View style={{ marginLeft: IoDimensions.gap.module.trailing }}>
         <Icon
           color={moduleColors.foreground.icon.action}
           name={icon}

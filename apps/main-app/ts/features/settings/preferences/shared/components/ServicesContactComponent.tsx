@@ -1,5 +1,5 @@
 import { ServicesPreferencesModeEnum } from "@io-app/api-types/generated/definitions/identity/ServicesPreferencesMode";
-import { IOMarkdownLite, RadioGroup } from "@io-app/design-system";
+import { IoMarkdownLite, RadioGroup } from "@io-app/design-system";
 import I18n from "i18next";
 import { ReactElement, useCallback, useEffect, useState } from "react";
 
@@ -20,7 +20,7 @@ const ServicesContactComponent = (props: Props): ReactElement => {
       label: I18n.t("services.optIn.preferences.quickConfig.title"),
       id: ServicesPreferencesModeEnum.AUTO,
       description: (
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={I18n.t("services.optIn.preferences.quickConfig.body")}
           small
         />

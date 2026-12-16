@@ -1,4 +1,4 @@
-import { IOMarkdownLite } from "@io-app/design-system";
+import { IoMarkdownLite } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { LoadingSkeleton } from "../../../../components/ui/LoadingSkeleton";
@@ -6,7 +6,7 @@ import { openWebUrl } from "../../../../utils/url";
 
 export const FimsPrivacyInfo = ({ privacyUrl }: PrivacyInfoProps) =>
   privacyUrl !== undefined ? (
-    <IOMarkdownLite
+    <IoMarkdownLite
       content={I18n.t("FIMS.consentsScreen.privacy", { privacyUrl })}
       onLinkPress={openWebUrl}
     />

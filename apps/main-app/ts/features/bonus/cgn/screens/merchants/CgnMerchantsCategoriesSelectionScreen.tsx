@@ -1,6 +1,6 @@
 import {
-  IODimensions,
-  IOIcons,
+  IoDimensions,
+  IoIcons,
   TabItem,
   TabNavigation,
   VSpacer
@@ -53,7 +53,7 @@ type CgnMerchantsHomeTabParamsList = {
 type CgnMerchantsListItem = CategoryRow | MerchantsAll;
 
 type TabOption = {
-  icon: IOIcons;
+  icon: IoIcons;
   title: string;
 };
 
@@ -133,19 +133,7 @@ const CgnMerchantsCategoriesSelectionScreen = () => {
     animatedRef: animatedFlatListRef,
     transparent: true,
     supportRequest: true,
-    canGoBack: true,
-    secondAction: {
-      icon: "search",
-      testID: "search-button",
-      onPress() {
-        navigate(CGN_ROUTES.DETAILS.MAIN, {
-          screen: CGN_ROUTES.DETAILS.MERCHANTS.SEARCH
-        });
-      },
-      accessibilityLabel: I18n.t(
-        "bonus.cgn.merchantSearch.goToSearchAccessibilityLabel"
-      )
-    }
+    canGoBack: true
   });
 
   const [isPullRefresh, setIsPullRefresh] = useState(false);
@@ -154,7 +142,7 @@ const CgnMerchantsCategoriesSelectionScreen = () => {
     (refreshControlProps?.refreshing ?? false) && isPullRefresh;
   const contentContainerPaddingBottom = ListFooterComponentStyle
     ? 0
-    : IODimensions.padding.screen.default + bottom;
+    : IoDimensions.padding.screen.default + bottom;
 
   useEffect(() => {
     isRefreshingSharedValue.value = isRefreshing ? 1 : 0;
@@ -171,6 +159,11 @@ const CgnMerchantsCategoriesSelectionScreen = () => {
       <>
         <CgnAnimatedHeader
           isRefreshingValue={isRefreshingSharedValue}
+          onSearch={() =>
+            navigate(CGN_ROUTES.DETAILS.MAIN, {
+              screen: CGN_ROUTES.DETAILS.MERCHANTS.SEARCH
+            })
+          }
           pullProgress={pullProgress}
         />
         <View style={{ flexGrow: 0, flexShrink: 0 }}>

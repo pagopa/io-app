@@ -8,16 +8,16 @@ import {
 import Animated from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { useScaleAnimation } from "../../hooks";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { WithTestID } from "../../utils/types";
-import { Icon, IOIcons } from "../icons";
+import { Icon, IoIcons } from "../icons";
 import { HStack, VStack } from "../layout";
 import { Body, ButtonText } from "../typography";
 
 const { default: padding, fullWidth: paddingFullWidth } =
-  IODimensions.padding.alert;
+  IoDimensions.padding.alert;
 
 type AlertActionProps =
   | {
@@ -42,7 +42,7 @@ type AlertType = AlertActionProps & AlertProps;
 
 // COMPONENT CONFIGURATION
 
-const variantIcons: Record<NonNullable<AlertType["variant"]>, IOIcons> = {
+const variantIcons: Record<NonNullable<AlertType["variant"]>, IoIcons> = {
   error: "errorFilled",
   warning: "warningFilled",
   info: "infoFilled",
@@ -68,21 +68,21 @@ export const Alert = ({
   const paddingDefaultVariant: ViewStyle = {
     padding,
     borderRadius:
-      IODimensions.radius.alert * dynamicFontScale * spacingScaleMultiplier,
+      IoDimensions.radius.alert * dynamicFontScale * spacingScaleMultiplier,
     borderCurve: "continuous"
   };
 
   const renderMainBlock = () => (
     <HStack
       allowScaleSpacing
-      space={IODimensions.gap.alert.leading}
+      space={IoDimensions.gap.alert.leading}
       style={{ alignItems: "center" }}
     >
       <Icon
         allowFontScaling
         color={alertColors.foreground}
         name={variantIcons[variant]}
-        size={IODimensions.size.icon.alert}
+        size={IoDimensions.size.icon.alert}
       />
       {/* Sadly we don't have specific alignments style for text
       in React Native, like `text-box-trim` for CSS. So we
@@ -95,7 +95,7 @@ export const Alert = ({
           flex: 1
         }}
       >
-        <VStack allowScaleSpacing space={IODimensions.gap.alert.action}>
+        <VStack allowScaleSpacing space={IoDimensions.gap.alert.action}>
           <Body
             accessibilityRole="text"
             color={alertColors.foreground}

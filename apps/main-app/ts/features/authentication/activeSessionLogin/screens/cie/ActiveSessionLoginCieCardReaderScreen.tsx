@@ -9,8 +9,8 @@ import {
   Body,
   ContentWrapper,
   H3,
-  IOButton,
-  IOPictograms,
+  IoButton,
+  IoPictograms,
   triggerHaptic,
   useIOColors,
   VSpacer
@@ -97,7 +97,7 @@ const CIE_ALERT_MESSAGES_CONFIG = Platform.select<
   default: undefined
 });
 
-const getPictogramName = (state: ReadingState): IOPictograms => {
+const getPictogramName = (state: ReadingState): IoPictograms => {
   switch (state) {
     case ReadingState.completed:
       return "success";
@@ -376,7 +376,7 @@ const ActiveSessionLoginCieCardReaderScreen = ({
         default: (
           <View style={{ alignItems: "center" }}>
             <View>
-              <IOButton
+              <IoButton
                 label={I18n.t("global.buttons.close")}
                 onPress={navigation.popToTop}
                 variant="link"
@@ -387,7 +387,7 @@ const ActiveSessionLoginCieCardReaderScreen = ({
         ios: (
           <View style={{ alignItems: "center" }}>
             <View>
-              <IOButton
+              <IoButton
                 label={I18n.t("authentication.cie.nfc.retry")}
                 onPress={() => void startCie(cieEnv)}
                 variant="solid"
@@ -395,7 +395,7 @@ const ActiveSessionLoginCieCardReaderScreen = ({
             </View>
             <VSpacer size={24} />
             <View>
-              <IOButton
+              <IoButton
                 label={I18n.t("global.buttons.close")}
                 onPress={navigation.popToTop}
                 variant="link"
