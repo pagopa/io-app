@@ -3,9 +3,9 @@ import {
   Badge,
   BodySmall,
   H4,
-  IODimensions,
-  IODimensionScale,
-  IOSkeleton,
+  IoDimensions,
+  IoDimensionScale,
+  IoSkeleton,
   TestID,
   VSpacer
 } from "@io-app/design-system";
@@ -29,13 +29,13 @@ export type FeaturedServiceCardProps = WithTestID<{
 export const CARD_WIDTH = 210;
 
 /* Space between the `Avatar` and the content below */
-const cardSafeInnerSpace: IODimensionScale = 16;
+const cardSafeInnerSpace: IoDimensionScale = 16;
 
 const styles = StyleSheet.create({
   cardContainer: {
     flex: 1,
     width: CARD_WIDTH,
-    padding: IODimensions.padding.card,
+    padding: IoDimensions.padding.card,
     flexDirection: "column",
     alignItems: "flex-start",
     justifyContent: "space-between"
@@ -125,15 +125,15 @@ const FeaturedServiceCardSkeleton = ({ testID }: TestID) => {
       testID={`${testID}-skeleton`}
     >
       <View style={styles.cardHeader}>
-        <IOSkeleton
+        <IoSkeleton
           color={skeletonColor}
-          radius={IODimensions.radius.avatar.medium}
+          radius={IoDimensions.radius.avatar.medium}
           shape="square"
-          size={IODimensions.size.avatar.medium}
+          size={IoDimensions.size.avatar.medium}
         />
       </View>
       <View style={styles.cardTitle}>
-        <IOSkeleton
+        <IoSkeleton
           color={skeletonColor}
           height={16}
           radius={8}
@@ -141,7 +141,7 @@ const FeaturedServiceCardSkeleton = ({ testID }: TestID) => {
           width={"100%"}
         />
         <View style={{ marginTop: 10 }}>
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
             height={16}
             radius={8}
@@ -150,7 +150,7 @@ const FeaturedServiceCardSkeleton = ({ testID }: TestID) => {
           />
         </View>
         <View style={{ marginTop: 10 }}>
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
             height={8}
             radius={8}

@@ -3,8 +3,8 @@ import {
   H4,
   HStack,
   Icon,
-  IOButton,
-  IOMarkdown,
+  IoButton,
+  IoMarkdown,
   VStack
 } from "@io-app/design-system";
 import I18n from "i18next";
@@ -98,7 +98,7 @@ const ItwEidInfoBottomSheetContent = ({
 
     return (
       <VStack space={24}>
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t(
             "features.itWallet.presentation.bottomSheets.eidInfo.contentTop"
           )}
@@ -118,12 +118,12 @@ const ItwEidInfoBottomSheetContent = ({
             </Fragment>
           ))}
         </View>
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t(
             "features.itWallet.presentation.bottomSheets.eidInfo.contentBottom"
           )}
         />
-        <IOButton
+        <IoButton
           color="danger"
           fullWidth
           label={I18n.t("features.itWallet.walletRevocation.cta")}

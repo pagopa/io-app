@@ -1,7 +1,7 @@
-import { IOPictograms } from "@io-app/design-system";
+import { IoPictograms } from "@io-app/design-system";
 import I18n from "i18next";
 
-import { IOAnimatedPictograms } from "../../../../components/ui/AnimatedPictogram";
+import { IoAnimatedPictograms } from "../../../../components/ui/AnimatedPictogram";
 
 export enum AUTH_ERRORS {
   CIEID_IOS_INVALID_OPERATION_MESSAGE = "Operazione_non_valida",
@@ -22,7 +22,7 @@ export enum AUTH_ERRORS {
 }
 
 export type AuthErrorDetails = {
-  pictogram: IOAnimatedPictograms | IOPictograms;
+  pictogram: IoAnimatedPictograms | IoPictograms;
   subtitle: string;
   title: string;
 };
@@ -102,13 +102,13 @@ const getAuthErrorDetailsMap = (): { [key: string]: AuthErrorDetails } => ({
  * falling back to the generic error entry when the code is unknown or missing.
  */
 export const getAuthErrorDetails = (
-  errorCodeOrMessage?: string
+  authErrorKey?: string
 ): AuthErrorDetails => {
   const detailsByError = getAuthErrorDetailsMap();
   const genericDetails = detailsByError[AUTH_ERRORS.GENERIC_ERROR];
 
-  if (!errorCodeOrMessage) {
+  if (!authErrorKey) {
     return genericDetails;
   }
-  return detailsByError[errorCodeOrMessage] ?? genericDetails;
+  return detailsByError[authErrorKey] ?? genericDetails;
 };

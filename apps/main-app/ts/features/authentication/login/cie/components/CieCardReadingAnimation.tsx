@@ -1,6 +1,6 @@
 import {
-  IOPictograms,
-  IOPictogramSizeScale,
+  IoPictograms,
+  IoPictogramSizeScale,
   Pictogram,
   useIOColors
 } from "@io-app/design-system";
@@ -19,12 +19,12 @@ export enum ReadingState {
 
 type CieCardReadingAnimationProps = Readonly<{
   circleColor: string;
-  pictogramName: IOPictograms;
+  pictogramName: IoPictograms;
   readingState: ReadingState;
 }>;
 
 // Image dimension
-const imgSize: IOPictogramSizeScale = 180;
+const imgSize: IoPictogramSizeScale = 180;
 const progressThreshold = 60;
 const circleBorderWidth = 3;
 

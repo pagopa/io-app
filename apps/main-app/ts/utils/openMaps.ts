@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 import { Linking, Platform } from "react-native";
 
@@ -25,7 +25,7 @@ export function openMaps(
 
   if (url !== undefined) {
     Linking.openURL(url).catch(() =>
-      IOToast.error(I18n.t("openMaps.genericError"))
+      IoToast.error(I18n.t("openMaps.genericError"))
     );
   }
 }

@@ -3,21 +3,21 @@ import { GestureResponderEvent, Pressable, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { triggerHaptic } from "../../functions";
 import { useListItemAnimation } from "../../hooks";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { WithTestID } from "../../utils/types";
-import { Icon, IOIcons } from "../icons";
+import { Icon, IoIcons } from "../icons";
 import { BodySmall, H6 } from "../typography";
-import { IOListItemStyles } from "./styles";
+import { IoListItemStyles } from "./styles";
 
 export type ListItemInfoCopy = Pick<
   ComponentProps<typeof Pressable>,
   "accessibilityHint" | "accessibilityLabel"
 > &
   WithTestID<{
-    icon?: IOIcons;
+    icon?: IoIcons;
     label: string;
     numberOfLines?: number;
     onPress: (event: GestureResponderEvent) => void;
@@ -87,14 +87,14 @@ export const ListItemInfoCopy = ({
       <Animated.View
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-        style={[IOListItemStyles.listItem, backgroundAnimatedStyle]}
+        style={[IoListItemStyles.listItem, backgroundAnimatedStyle]}
       >
         <Animated.View
           style={[
-            IOListItemStyles.listItemInner,
+            IoListItemStyles.listItemInner,
             {
               columnGap:
-                IODimensions.gap.listItem.default.leading *
+                IoDimensions.gap.listItem.default.leading *
                 dynamicFontScale *
                 spacingScaleMultiplier
             },
@@ -106,7 +106,7 @@ export const ListItemInfoCopy = ({
               allowFontScaling
               color={listItemColors.foreground.icon}
               name={icon}
-              size={IODimensions.size.icon.listItem}
+              size={IoDimensions.size.icon.listItem}
             />
           )}
           <View style={{ flex: 1 }}>{listItemInfoCopyContent}</View>
@@ -114,7 +114,7 @@ export const ListItemInfoCopy = ({
             allowFontScaling
             color={foregroundColor}
             name="copy"
-            size={IODimensions.size.icon.chevron}
+            size={IoDimensions.size.icon.chevron}
           />
         </Animated.View>
       </Animated.View>

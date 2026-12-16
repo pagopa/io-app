@@ -28,10 +28,6 @@ export const itwResetEngagementScreenShown = createStandardAction(
   "ITW_RESET_ENGAGEMENT_SCREEN_SHOWN"
 )();
 
-export const itwSetPidReissuingSurveyHidden = createStandardAction(
-  "ITW_SET_PID_REISSUING_SURVEY_HIDDEN"
-)<boolean>();
-
 export const itwSetCredentialUpgradeFailed = createStandardAction(
   "ITW_SET_CREDENTIAL_UPGRADE_FAILED"
 )<ReadonlyArray<CredentialMetadata["credentialType"]>>();
@@ -63,6 +59,12 @@ export const itwSetWhatsNewLocallyEnabled = createStandardAction(
   "ITW_SET_WHATS_NEW_LOCALLY_ENABLED"
 )<boolean>();
 
+/** Local override showing the credential upgrade banner. */
+export const itwSetUpgradeCredentialsBannerLocallyEnabled =
+  createStandardAction(
+    "ITW_SET_UPGRADE_CREDENTIALS_BANNER_LOCALLY_ENABLED"
+  )<boolean>();
+
 export type ItwWalletActivationFeedbackBannerData = {
   authMethod: string;
   docStatus: "active" | "not_active";
@@ -93,7 +95,7 @@ export type ItwPreferencesActions =
   | ActionType<typeof itwSetFiscalCodeWhitelisted>
   | ActionType<typeof itwSetIdentificationMode>
   | ActionType<typeof itwSetL2Fallback>
-  | ActionType<typeof itwSetPidReissuingSurveyHidden>
   | ActionType<typeof itwSetProximityNfcLocallyEnabled>
+  | ActionType<typeof itwSetUpgradeCredentialsBannerLocallyEnabled>
   | ActionType<typeof itwSetWalletActivationFeedbackBannerData>
   | ActionType<typeof itwSetWhatsNewLocallyEnabled>;

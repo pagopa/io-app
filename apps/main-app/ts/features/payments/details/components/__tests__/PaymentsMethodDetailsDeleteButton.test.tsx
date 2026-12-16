@@ -3,7 +3,7 @@ import { PaymentMethodManagementTypeEnum } from "@io-app/api-types/generated/def
 import { PaymentMethodStatusEnum } from "@io-app/api-types/generated/definitions/pagopa/walletv3/PaymentMethodStatus";
 import { WalletInfo } from "@io-app/api-types/generated/definitions/pagopa/walletv3/WalletInfo";
 import { WalletStatusEnum } from "@io-app/api-types/generated/definitions/pagopa/walletv3/WalletStatus";
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { fireEvent, render } from "@testing-library/react-native";
 import I18n from "i18next";
@@ -43,7 +43,7 @@ jest.mock("@io-app/design-system", () => {
   const actual = jest.requireActual("@io-app/design-system");
   return {
     ...actual,
-    IOToast: {
+    IoToast: {
       success: jest.fn(),
       error: jest.fn()
     }
@@ -226,7 +226,7 @@ describe("PaymentsMethodDetailsDeleteButton", () => {
     const dispatched = mockDispatch.mock.calls[0][0];
     dispatched.payload.onSuccess();
 
-    expect(IOToast.success).toHaveBeenCalledWith(
+    expect(IoToast.success).toHaveBeenCalledWith(
       I18n.t("wallet.delete.successful")
     );
     expect(
@@ -245,7 +245,7 @@ describe("PaymentsMethodDetailsDeleteButton", () => {
 
     dispatched.payload.onFailure();
 
-    expect(IOToast.error).toHaveBeenCalledWith(I18n.t("wallet.delete.failed"));
+    expect(IoToast.error).toHaveBeenCalledWith(I18n.t("wallet.delete.failed"));
     expect(
       analytics.trackWalletPaymentRemoveMethodFailure
     ).toHaveBeenCalledWith({

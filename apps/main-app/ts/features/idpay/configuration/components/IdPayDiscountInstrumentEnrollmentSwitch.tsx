@@ -4,7 +4,7 @@ import {
 } from "@io-app/api-types/generated/definitions/idpay/InstrumentDTO";
 import {
   Badge,
-  IOIcons,
+  IoIcons,
   ListItemSwitch,
   SwitchAction
 } from "@io-app/design-system";
@@ -33,7 +33,7 @@ type ValidInstrumentType =
 
 const getInstrumentPaymentMethodIcon = (
   paymentType: InstrumentTypeEnum
-): IOIcons => {
+): IoIcons => {
   switch (paymentType) {
     case InstrumentTypeEnum.IDPAYCODE:
       return "fiscalCodeIndividual";

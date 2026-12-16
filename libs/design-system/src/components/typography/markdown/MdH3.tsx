@@ -1,8 +1,8 @@
 import { useIOColors } from "../../../context";
-import { IOTypography } from "../../../core";
-import { IOText, IOTextProps, TypographicStyleProps } from "../IOText";
+import { IoTypography } from "../../../core";
+import { IoText, IoTextProps, TypographicStyleProps } from "../IoText";
 
-const { mdH3: mdH3Style } = IOTypography;
+const { mdH3: mdH3Style } = IoTypography;
 
 /** `MdH3` typographic style */
 export const MdH3 = ({
@@ -11,11 +11,11 @@ export const MdH3 = ({
 }: TypographicStyleProps) => {
   const typographyColors = useIOColors().component.typography;
 
-  const MdH3Props: IOTextProps = {
+  const MdH3Props: IoTextProps = {
     ...props,
     ...mdH3Style,
     color: customColor ?? typographyColors.mdH3
   };
 
-  return <IOText {...MdH3Props}>{props.children}</IOText>;
+  return <IoText {...MdH3Props}>{props.children}</IoText>;
 };

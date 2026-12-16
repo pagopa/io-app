@@ -1,13 +1,13 @@
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import { Divider, IODimensions, VSpacer } from "@io-app/design-system";
+import { Divider, IoDimensions, VSpacer } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { StackActions } from "@react-navigation/native";
 import I18n from "i18next";
 import { ComponentProps, useEffect, useState } from "react";
 import { FlatList } from "react-native";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
@@ -107,7 +107,7 @@ const FciQtspClausesScreen = () => {
   const renderClausesFields = () => (
     <FlatList
       contentContainerStyle={{
-        paddingHorizontal: IODimensions.padding.screen.default
+        paddingHorizontal: IoDimensions.padding.screen.default
       }}
       data={qtspClausesSelector}
       ItemSeparatorComponent={() => <Divider />}
@@ -138,7 +138,7 @@ const FciQtspClausesScreen = () => {
     />
   );
 
-  const actions: ComponentProps<typeof IOScrollView>["actions"] = {
+  const actions: ComponentProps<typeof IoScrollView>["actions"] = {
     type: "TwoButtons",
     primary: {
       disabled: clausesChecked !== qtspClausesSelector.length,
@@ -159,7 +159,7 @@ const FciQtspClausesScreen = () => {
   };
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={actions}
       description={I18n.t("features.fci.qtspTos.subTitle")}
       headerActionsProp={{ showHelp: true }}
@@ -171,7 +171,7 @@ const FciQtspClausesScreen = () => {
       {renderClausesFields()}
       {fciAbortSignature}
       {fciCheckService}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 export default FciQtspClausesScreen;

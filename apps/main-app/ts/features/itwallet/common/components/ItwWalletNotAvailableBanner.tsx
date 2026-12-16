@@ -1,7 +1,7 @@
 import {
   BodySmall,
   Icon,
-  IODimensions,
+  IoDimensions,
   useIOColors
 } from "@io-app/design-system";
 import I18n from "i18next";
@@ -55,11 +55,11 @@ export const ItwWalletNotAvailableBanner = withWalletCategoryFilter(
 
 const styles = StyleSheet.create({
   bannerContainer: {
-    padding: IODimensions.padding.banner,
+    padding: IoDimensions.padding.banner,
     marginVertical: 8,
-    borderRadius: IODimensions.radius.banner,
+    borderRadius: IoDimensions.radius.banner,
     alignItems: "center",
-    gap: IODimensions.gap.banner.leading
+    gap: IoDimensions.gap.banner.leading
   },
   textCenter: {
     textAlign: "center"

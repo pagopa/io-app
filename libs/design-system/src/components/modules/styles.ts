@@ -1,10 +1,10 @@
 import { StyleSheet } from "react-native";
 
-import { IODimensions } from "../../core/tokens";
+import { IoDimensions } from "../../core/tokens";
 
-const { padding, radius, stroke } = IODimensions;
+const { padding, radius, stroke } = IoDimensions;
 
-export const IOModuleStyles = StyleSheet.create({
+export const IoModuleStyles = StyleSheet.create({
   button: {
     borderWidth: stroke.default,
     borderRadius: radius.module,

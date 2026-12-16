@@ -1,4 +1,4 @@
-import { IOButton, IOMarkdownLite, VStack } from "@io-app/design-system";
+import { IoButton, IoMarkdownLite, VStack } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
 import { useCallback, useRef } from "react";
@@ -31,13 +31,13 @@ export const useSendActivationBottomSheet = () => {
     ),
     component: (
       <VStack space={24}>
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={I18n.t(
             "features.pn.loginEngagement.send.activationBottomSheet.content",
             { privacyUrl: privacy, tosUrl: tos }
           )}
         />
-        <IOButton
+        <IoButton
           label={I18n.t(
             "features.pn.loginEngagement.send.activationBottomSheet.action"
           )}

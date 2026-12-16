@@ -146,10 +146,13 @@ jest.mock("@io-app/expo-pdf-high-res-generator", () => ({
 
 jest.mock("@io-app/expo-nfc-antenna-info", () => ({
   getNfcAntennaInfo: jest.fn(),
+  getNfcAntennaPosition: jest
+    .fn()
+    .mockResolvedValue({ position: "top", confidence: "low" }),
   isHceSupported: jest.fn()
 }));
 
-jest.mock("@io-app/expo-switch-access", () => ({
+jest.mock("../../libs/design-system/src/native/switchAccess", () => ({
   isSwitchAccessEnabled: () => Promise.resolve(false)
 }));
 
@@ -267,8 +270,8 @@ jest.mock("@io-app/design-system", () => {
   const { Text } = require("react-native");
   return {
     ...actual,
-    IOMarkdown: ({ content }) => React.createElement(Text, null, content),
-    IOMarkdownLite: ({ content }) => React.createElement(Text, null, content)
+    IoMarkdown: ({ content }) => React.createElement(Text, null, content),
+    IoMarkdownLite: ({ content }) => React.createElement(Text, null, content)
   };
 });
 

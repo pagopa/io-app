@@ -1,21 +1,36 @@
-import { Body, IOButton, IODimensions, Pictogram } from "@io-app/design-system";
+import { Body, IoButton, IoDimensions, Pictogram } from "@io-app/design-system";
+import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
+import { useCallback } from "react";
 import { StyleSheet, View } from "react-native";
 
 import ItwDeckImage from "../../../../img/features/itWallet/brand/itw_deck_wallet.svg";
+import { useCurrentRouteName } from "../../../navigation/NavigationService";
 import { useIONavigation } from "../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../store/hooks";
-import { trackWalletAdd } from "../../itwallet/analytics";
+import {
+  trackItwDiscoveryNewUser,
+  trackWalletAdd
+} from "../../itwallet/analytics";
 import { PoweredByItWalletText } from "../../itwallet/common/components/PoweredByItWalletText";
 import { itwIsL3EnabledSelector } from "../../itwallet/common/store/selectors";
 import { ITW_ROUTES } from "../../itwallet/navigation/routes";
 
 const WalletEmptyScreenContent = () => {
   const navigation = useIONavigation();
+  const currentRouteName = useCurrentRouteName();
   const isItWalletEnabled = useIOSelector(itwIsL3EnabledSelector);
 
+  useFocusEffect(
+    useCallback(() => {
+      if (isItWalletEnabled) {
+        trackItwDiscoveryNewUser();
+      }
+    }, [isItWalletEnabled])
+  );
+
   const handleAddToWalletButtonPress = () => {
-    trackWalletAdd();
+    trackWalletAdd("main_cta");
     if (isItWalletEnabled) {
       navigation.navigate(ITW_ROUTES.MAIN, {
         screen: ITW_ROUTES.DISCOVERY.INFO,
@@ -24,7 +39,8 @@ const WalletEmptyScreenContent = () => {
       return;
     }
     navigation.navigate(ITW_ROUTES.MAIN, {
-      screen: ITW_ROUTES.ONBOARDING
+      screen: ITW_ROUTES.ONBOARDING,
+      params: { entryPoint: currentRouteName }
     });
   };
 
@@ -40,7 +56,7 @@ const WalletEmptyScreenContent = () => {
         <Body style={styles.text} weight="Regular">
           {I18n.t("features.wallet.home.screen.emptyMessage")}
         </Body>
-        <IOButton
+        <IoButton
           fullWidth
           label={I18n.t("features.wallet.home.screen.cta")}
           onPress={handleAddToWalletButtonPress}
@@ -57,7 +73,7 @@ const WalletEmptyScreenContent = () => {
       <Body style={styles.text} weight="Regular">
         {I18n.t("features.wallet.home.screen.legacy.emptyMessage")}
       </Body>
-      <IOButton
+      <IoButton
         fullWidth
         icon="addSmall"
         iconPosition="end"
@@ -73,7 +89,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     gap: 24,
-    paddingHorizontal: IODimensions.padding.screen.default,
+    paddingHorizontal: IoDimensions.padding.screen.default,
     justifyContent: "center",
     alignItems: "center"
   },

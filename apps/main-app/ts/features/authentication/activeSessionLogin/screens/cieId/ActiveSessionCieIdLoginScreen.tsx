@@ -13,6 +13,7 @@ import {
 import { useHeaderSecondLevel } from "../../../../../hooks/useHeaderSecondLevel";
 import { useIONavigation } from "../../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../../store/hooks";
+import { unknownToString } from "../../../../../utils/errors";
 import { useLollipopLoginSource } from "../../../../lollipop/hooks/useLollipopLoginSource";
 import { trackLoginFailure } from "../../../common/analytics";
 import { trackLoginSpidError } from "../../../common/analytics/spidAnalytics";
@@ -27,6 +28,10 @@ import {
   defaultUserAgent,
   WHITELISTED_DOMAINS
 } from "../../../common/utils/cie";
+import {
+  getLoginFailureErrorInfo,
+  LoginFailure
+} from "../../../common/utils/loginFailure";
 import { LoadingOverlay } from "../../../login/cie/shared/LoadingSpinnerOverlay";
 import { cieEnvSelector } from "../../../login/cie/store/selectors";
 import {
@@ -117,18 +122,20 @@ const ActiveSessionCieIdLoginScreen = () => {
     useLollipopLoginSource(navigateToCieIdAuthenticationError, loginUri);
 
   const handleLoginFailure = useCallback(
-    (code?: string, message?: string) => {
-      if (code !== AUTH_ERRORS.ERROR_1004) {
+    (failure: LoginFailure) => {
+      const { errorCodeOrMessage, errorCode, errorMessage } =
+        getLoginFailureErrorInfo(failure);
+      if (errorCode !== AUTH_ERRORS.ERROR_1004) {
         dispatch(activeSessionLoginFailure());
       }
       trackLoginFailure({
-        reason: `login failure with code ${code || message || "n/a"}`,
+        reason: failure.reason,
         idp: "cieid",
         flow: "reauth"
       });
-      trackLoginSpidError(code || message, {
+      trackLoginSpidError(errorCodeOrMessage, {
         idp: IdpCIE_ID.id,
-        ...(message ? { "error message": message } : {}),
+        "error message": errorMessage,
         flow: "reauth"
       });
       // `replace` drops the failed login screen, so retrying mounts a new
@@ -137,7 +144,7 @@ const ActiveSessionCieIdLoginScreen = () => {
       // params list.
       navigation.dispatch(
         StackActions.replace(AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN, {
-          errorCodeOrMessage: code || message,
+          failure,
           authMethod: "CIE_ID",
           authLevel: AUTH_LEVELS.L2
         })
@@ -164,9 +171,17 @@ const ActiveSessionCieIdLoginScreen = () => {
                 // And we extract the error message and show it in an alert
                 const [, errorMessage] =
                   continueUrl.split(CIE_ID_ERROR_MESSAGE);
-                handleLoginFailure(errorMessage);
+                handleLoginFailure({
+                  kind: "cieIdApp",
+                  details: { errorMessage },
+                  reason: `CieID app failure with message (${errorMessage || "n/a"})`
+                });
               } else {
-                handleLoginFailure();
+                handleLoginFailure({
+                  kind: "cieIdApp",
+                  details: {},
+                  reason: "CieID app failure"
+                });
               }
             } else {
               checkIfUrlIsWhitelisted(continueUrl);
@@ -190,15 +205,27 @@ const ActiveSessionCieIdLoginScreen = () => {
     (url: string) => {
       if (Platform.OS === "ios") {
         // TODO: error tracking opening url https://pagopa.atlassian.net/browse/IOPID-2079
-        Linking.openURL(
-          `CIEID://${url}&sourceApp=${IO_LOGIN_CIE_SOURCE_APP}`
-        ).catch(handleLoginFailure);
+        const cieIdAppUrl = `CIEID://${url}&sourceApp=${IO_LOGIN_CIE_SOURCE_APP}`;
+        Linking.openURL(cieIdAppUrl).catch((error: unknown) => {
+          handleLoginFailure({
+            kind: "idpAppNotOpened",
+            details: { url: cieIdAppUrl },
+            reason: unknownToString(error)
+          });
+        });
       } else {
         openCieIdApp(
           url,
           result => {
             if (result.id === "ERROR") {
-              handleLoginFailure(result.code);
+              handleLoginFailure({
+                kind: "cieIdApp",
+                details: {
+                  errorCode: result.code,
+                  cause: result.message
+                },
+                reason: `CieID app failure with code (${result.code}) caused by ${result.message ?? "n/a"}`
+              });
             } else {
               checkIfUrlIsWhitelisted(result.url);
             }

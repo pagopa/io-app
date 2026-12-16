@@ -1,7 +1,7 @@
 import { View } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 
 type StepperProps = {
   currentStep: number;
@@ -12,13 +12,13 @@ export const Stepper = ({ steps, currentStep }: StepperProps) => {
   const stepperColors = useIOColors().component.stepper;
 
   return (
-    <View style={{ paddingHorizontal: IODimensions.padding.screen.default }}>
+    <View style={{ paddingHorizontal: IoDimensions.padding.screen.default }}>
       <View
         style={{
           flex: 1,
           flexDirection: "row",
           justifyContent: "space-between",
-          gap: IODimensions.gap.stepper.items
+          gap: IoDimensions.gap.stepper.items
         }}
       >
         {[...Array(steps)].map((_, i) => (
@@ -26,13 +26,13 @@ export const Stepper = ({ steps, currentStep }: StepperProps) => {
             key={i}
             style={{
               /* Rounded ends */
-              borderRadius: IODimensions.stroke.stepper,
+              borderRadius: IoDimensions.stroke.stepper,
               borderCurve: "continuous",
               borderBottomColor:
                 i > currentStep - 1
                   ? stepperColors.default
                   : stepperColors.active,
-              borderBottomWidth: IODimensions.stroke.stepper,
+              borderBottomWidth: IoDimensions.stroke.stepper,
               flex: 1
             }}
           />

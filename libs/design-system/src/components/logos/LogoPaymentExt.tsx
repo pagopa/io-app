@@ -15,7 +15,7 @@ import LogoPaymentExtVisa from "./svg/LogoPaymentExtVisa";
 import LogoPaymentExtVisaElectron from "./svg/LogoPaymentExtVisaElectron";
 import LogoPaymentExtVPay from "./svg/LogoPaymentExtVPay";
 
-export const IOPaymentExtLogos = {
+export const IoPaymentExtLogos = {
   maestro: LogoPaymentExtMaestro,
   mastercard: LogoPaymentExtMastercard,
   visa: LogoPaymentExtVisa,
@@ -33,15 +33,15 @@ export const IOPaymentExtLogos = {
   applePay: LogoPaymentExtApplePay
 } as const;
 
-export type IOLogoPaymentExtType = keyof typeof IOPaymentExtLogos;
+export type IoLogoPaymentExtType = keyof typeof IoPaymentExtLogos;
 
-type IOPaymentLogos = {
-  name: IOLogoPaymentExtType;
+type IoPaymentLogos = {
+  name: IoLogoPaymentExtType;
   size?: "100%" | number;
 };
 
-const LogoPaymentExt = ({ name, size = 24, ...props }: IOPaymentLogos) => {
-  const LogoElement = IOPaymentExtLogos[name];
+const LogoPaymentExt = ({ name, size = 24, ...props }: IoPaymentLogos) => {
+  const LogoElement = IoPaymentExtLogos[name];
   return <LogoElement {...props} size={size} />;
 };
 

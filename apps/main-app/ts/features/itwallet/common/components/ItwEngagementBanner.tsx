@@ -2,7 +2,7 @@ import {
   BodySmall,
   H4,
   IconButton,
-  IOButton,
+  IoButton,
   VSpacer,
   VStack,
   WithTestID
@@ -13,9 +13,9 @@ import { ComponentProps, useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 
 import ItWalletDeck from "../../../../../img/features/itWallet/brand/itw_deck_engagement.svg";
-import IOMarkdown from "../../../../components/IOMarkdown";
-import { getTxtNodeKey } from "../../../../components/IOMarkdown/renderRules";
-import { Renderer } from "../../../../components/IOMarkdown/types";
+import IoMarkdown from "../../../../components/IoMarkdown";
+import { getTxtNodeKey } from "../../../../components/IoMarkdown/renderRules";
+import { Renderer } from "../../../../components/IoMarkdown/types";
 import { ItwBrandedBox } from "./ItwBrandedBox";
 import { PoweredByItWalletText } from "./PoweredByItWalletText";
 
@@ -96,12 +96,12 @@ export const ItwEngagementBanner = ({
             )}
           </View>
           <View style={styles.content}>
-            <IOMarkdown content={description} rules={markdownRules} />
+            <IoMarkdown content={description} rules={markdownRules} />
           </View>
           <PoweredByItWalletText />
         </VStack>
         <VSpacer size={8} />
-        <IOButton
+        <IoButton
           color="primary"
           label={action}
           onPress={onPress}

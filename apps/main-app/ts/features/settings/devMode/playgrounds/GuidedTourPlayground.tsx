@@ -1,7 +1,7 @@
 import {
   Body,
   H6,
-  IOButton,
+  IoButton,
   useIOColors,
   VSpacer
 } from "@io-app/design-system";
@@ -14,7 +14,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { GuidedTour } from "../../../tour/components/GuidedTour";
 import { useTourContext } from "../../../tour/components/TourProvider";
@@ -77,12 +77,12 @@ export const GuidedTourPlayground = () => {
   ]);
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       animatedRef={scrollRef}
       includeContentMargins
       title={{ label: "Guided Tour Playground" }}
     >
-      <IOButton
+      <IoButton
         label="Start Tour"
         onPress={() =>
           dispatch(startTourAction({ groupId: PLAYGROUND_GROUP_ID }))
@@ -90,7 +90,7 @@ export const GuidedTourPlayground = () => {
         variant="solid"
       />
       <VSpacer size={8} />
-      <IOButton
+      <IoButton
         color="danger"
         label="Reset Completed State"
         onPress={() =>
@@ -124,7 +124,7 @@ export const GuidedTourPlayground = () => {
         index={2}
         title="Action Button"
       >
-        <IOButton
+        <IoButton
           color="primary"
           label="Sample Action"
           onPress={() => undefined}
@@ -181,7 +181,7 @@ export const GuidedTourPlayground = () => {
       </GuidedTour>
 
       <VSpacer size={48} />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

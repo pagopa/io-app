@@ -1,4 +1,4 @@
-import { IOButton, IOMarkdown, VStack } from "@io-app/design-system";
+import { IoButton, IoMarkdown, VStack } from "@io-app/design-system";
 import I18n from "i18next";
 import { View } from "react-native";
 
@@ -63,10 +63,10 @@ export const useItwExpiredDocumentBottomSheet = ({
     title: localizedMessage.title,
     component: (
       <VStack space={24}>
-        <IOMarkdown content={localizedMessage.description} />
+        <IoMarkdown content={localizedMessage.description} />
         {actionsShown ? (
           <VStack space={16}>
-            <IOButton
+            <IoButton
               fullWidth
               label={I18n.t(
                 "features.itWallet.presentation.credentialDetails.actions.updateDigitalCredential"
@@ -75,7 +75,7 @@ export const useItwExpiredDocumentBottomSheet = ({
               variant="solid"
             />
             <View style={{ alignSelf: "center" }}>
-              <IOButton
+              <IoButton
                 color="danger"
                 label={I18n.t(
                   "features.itWallet.presentation.credentialDetails.actions.removeFromWallet"
@@ -88,7 +88,7 @@ export const useItwExpiredDocumentBottomSheet = ({
           </VStack>
         ) : (
           <View style={{ marginBottom: 16 }}>
-            <IOButton
+            <IoButton
               fullWidth
               label={I18n.t(
                 "features.itWallet.presentation.bottomSheets.generic.expired.cta"

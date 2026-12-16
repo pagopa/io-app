@@ -6,7 +6,7 @@
 import {
   ContentWrapper,
   HeaderSecondLevel,
-  IOButton,
+  IoButton,
   VSpacer
 } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
@@ -105,7 +105,7 @@ export const ActiveSessionLandingScreen = () => {
 
       <SectionStatusComponent sectionKey={"login"} />
       <ContentWrapper>
-        <IOButton
+        <IoButton
           color={isCiePreprod ? "danger" : "primary"}
           fullWidth
           icon="cie"
@@ -116,7 +116,7 @@ export const ActiveSessionLandingScreen = () => {
         />
         <VSpacer size={SPACE_BETWEEN_BUTTONS} />
 
-        <IOButton
+        <IoButton
           color="primary"
           fullWidth
           icon="spid"

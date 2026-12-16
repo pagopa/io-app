@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
@@ -111,7 +111,7 @@ const createActionsImplementation = (
   };
 
   const showUpdateIbanToast = () => {
-    IOToast.success(I18n.t(`idpay.configuration.iban.updateToast`));
+    IoToast.success(I18n.t(`idpay.configuration.iban.updateToast`));
   };
 
   const showFailureToast = (args: { context: Context.Context }) => {
@@ -120,7 +120,7 @@ const createActionsImplementation = (
       InitiativeFailure.decode,
       O.fromEither,
       O.map(getFailureMessage),
-      O.map(IOToast.error)
+      O.map(IoToast.error)
     );
   };
 

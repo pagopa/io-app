@@ -1,10 +1,10 @@
 import type {
-  IOColorSemantics,
-  IOComponentColor,
+  IoColorSemantics,
+  IoComponentColor,
   Named
 } from "../../core/tokens/colors/semantic";
 
-export const moduleColors = (s: IOColorSemantics) =>
+export const moduleColors = (s: IoColorSemantics) =>
   ({
     border: s.stroke.default,
     foreground: {
@@ -18,6 +18,6 @@ export const moduleColors = (s: IOColorSemantics) =>
       action: s.text.content.action
     }
   }) satisfies {
-    border: IOComponentColor<"stroke">;
-    foreground: Named<IOComponentColor<"foreground">>;
+    border: IoComponentColor<"stroke">;
+    foreground: Named<IoComponentColor<"foreground">>;
   };

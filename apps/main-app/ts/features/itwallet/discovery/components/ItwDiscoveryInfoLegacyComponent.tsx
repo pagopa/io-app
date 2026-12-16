@@ -4,8 +4,8 @@ import { useCallback } from "react";
 import { StyleSheet } from "react-native";
 
 import { AnimatedImage } from "../../../../components/AnimatedImage.tsx";
-import IOMarkdown from "../../../../components/IOMarkdown/index.tsx";
-import { IOScrollView } from "../../../../components/ui/IOScrollView.tsx";
+import IoMarkdown from "../../../../components/IoMarkdown/index.tsx";
+import { IoScrollView } from "../../../../components/ui/IoScrollView.tsx";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel.tsx";
 import { useIOSelector } from "../../../../store/hooks.ts";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender.ts";
@@ -82,7 +82,7 @@ export const ItwDiscoveryInfoLegacyComponent = () => {
   }, [machineRef, mixPanelCredentialDetails]);
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={{
         type: "SingleButton",
         primary: {
@@ -104,18 +104,18 @@ export const ItwDiscoveryInfoLegacyComponent = () => {
       <ContentWrapper>
         <H1>{I18n.t("features.itWallet.discovery.screen.legacy.title")}</H1>
         <VSpacer size={24} />
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t("features.itWallet.discovery.screen.legacy.content")}
         />
         <VSpacer size={24} />
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t("features.itWallet.discovery.screen.legacy.tos", {
             tos_url
           })}
           rules={generateItwIOMarkdownRules({ linkCallback: trackOpenItwTos })}
         />
       </ContentWrapper>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 
