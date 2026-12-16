@@ -6,7 +6,7 @@ Reference tier: every color the Design System can use.
 Components never read it directly: semantic tokens do.
 */
 
-export const IOColorPalette = tagColors<IOPaletteColor>()({
+export const IoColorPalette = tagColors<IoPaletteColor>()({
   greyscale: {
     white: "#FFFFFF",
     50: "#F4F5F8",
@@ -91,52 +91,52 @@ export const IOColorPalette = tagColors<IOPaletteColor>()({
 const opacityScale = [
   0, 0.1, 0.15, 0.2, 0.35, 0.5, 0.6, 0.7, 0.85, 0.9
 ] as const;
-export type IOOpacity = (typeof opacityScale)[number];
+export type IoOpacity = (typeof opacityScale)[number];
 
 /* Named values of Figma `Color/Opacity`: each one a single value of the scale */
 const namedOpacity = {
   /* Disabled elements, and disabled colors with `withAlpha` */
   disabled: 0.5
-} as const satisfies Record<string, IOOpacity>;
+} as const satisfies Record<string, IoOpacity>;
 
 /* The opacity ramp, and its named values */
-export const IOOpacity = { scale: opacityScale, ...namedOpacity } as const;
+export const IoOpacity = { scale: opacityScale, ...namedOpacity } as const;
 
 declare const origin: unique symbol;
 declare const role: unique symbol;
 
 /* The component role a semantic token can fill: `background`, `foreground` or a stroke (`border`) */
-export type IOColorRole = "background" | "foreground" | "stroke";
+export type IoColorRole = "background" | "foreground" | "stroke";
 
 /* One of our colors: declared once, then referenced by name */
-export type IOColorValue = IOCustomColor | IOPaletteColor | IOTranslucentColor;
+export type IoColorValue = IoCustomColor | IoPaletteColor | IoTranslucentColor;
 
 /* A color outside the palette, declared in a module-level constant */
-export type IOCustomColor = `#${string}`;
+export type IoCustomColor = `#${string}`;
 
 /* Hex values the palette declares: alpha comes from `withAlpha` */
-export type IOHexColors = {
-  readonly [key: string]: `#${string}` | IOHexColors;
+export type IoHexColors = {
+  readonly [key: string]: `#${string}` | IoHexColors;
 };
 
-/* A color of `IOColorPalette` */
-export type IOPaletteColor = IOColor<"palette">;
+/* A color of `IoColorPalette` */
+export type IoPaletteColor = IoColor<"palette">;
 
 /* A semantic token, tagged with its role: a background token can't color a foreground */
-export type IORoleColor<R extends IOColorRole> = IOTokenColor & {
+export type IoRoleColor<R extends IoColorRole> = IoTokenColor & {
   readonly [role]: R;
 };
 
 /* Same shape as `T`, every color tagged as `C` */
-export type IOTaggedColors<T, C> = {
-  readonly [K in keyof T]: T[K] extends string ? C : IOTaggedColors<T[K], C>;
+export type IoTaggedColors<T, C> = {
+  readonly [K in keyof T]: T[K] extends string ? C : IoTaggedColors<T[K], C>;
 };
 
 /* A color only the palette or `withAlpha` can produce: a written string isn't one */
-export type IOTokenColor = IOPaletteColor | IOTranslucentColor;
+export type IoTokenColor = IoPaletteColor | IoTranslucentColor;
 
 /* A palette or custom color with an alpha from the scale: only `withAlpha` creates it */
-export type IOTranslucentColor = IOColor<"translucent">;
+export type IoTranslucentColor = IoColor<"translucent">;
 
 /* A color string, tagged with where it was declared */
-type IOColor<Origin extends string> = string & { readonly [origin]: Origin };
+type IoColor<Origin extends string> = string & { readonly [origin]: Origin };

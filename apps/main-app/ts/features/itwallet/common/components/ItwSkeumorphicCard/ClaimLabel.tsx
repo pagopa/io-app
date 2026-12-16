@@ -1,4 +1,4 @@
-import { IOFontWeight, makeFontStyleObject } from "@io-app/design-system";
+import { IoFontWeight, makeFontStyleObject } from "@io-app/design-system";
 import { FunctionComponent, PropsWithChildren, useContext } from "react";
 import { Text, TextStyle, useWindowDimensions } from "react-native";
 
@@ -9,7 +9,7 @@ import { CardWidthContext } from "./CardWidthContext";
 
 export type ClaimLabelProps = {
   fontSize?: number;
-  fontWeight?: IOFontWeight;
+  fontWeight?: IoFontWeight;
   hidden?: boolean;
   textTransform?: TextStyle["textTransform"];
 };

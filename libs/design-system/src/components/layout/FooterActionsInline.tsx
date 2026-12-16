@@ -2,9 +2,9 @@ import { PropsWithChildren } from "react";
 import { ColorValue, LayoutChangeEvent, StyleSheet, View } from "react-native";
 
 import { useIOColors, useIOThemeContext } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { WithTestID } from "../../utils/types";
-import { IOButton, IOButtonBlockSpecificProps } from "../buttons";
+import { IoButton, IoButtonBlockSpecificProps } from "../buttons";
 import { useBottomMargins } from "./hooks/useBottomMargins";
 import { footerBoxShadow } from "./styles";
 
@@ -22,24 +22,24 @@ export type FooterActionsInlineMeasurements = {
 
 type FooterActionsInline = WithTestID<
   PropsWithChildren<{
-    endAction: IOButtonBlockProps;
+    endAction: IoButtonBlockProps;
     /* Don't include safe area insets */
     excludeSafeAreaMargins?: boolean;
     /* Fixed at the bottom of the screen */
     fixed?: boolean;
     onMeasure?: (measurements: FooterActionsInlineMeasurements) => void;
-    startAction: IOButtonBlockProps;
+    startAction: IoButtonBlockProps;
   }>
 >;
 
-type IOButtonBlockProps = Omit<
-  IOButtonBlockSpecificProps,
+type IoButtonBlockProps = Omit<
+  IoButtonBlockSpecificProps,
   "fullWidth" | "variant"
 >;
 
 const styles = StyleSheet.create({
   buttonContainer: {
-    paddingHorizontal: IODimensions.padding.screen.default,
+    paddingHorizontal: IoDimensions.padding.screen.default,
     width: "100%",
     flexShrink: 0
   },
@@ -62,7 +62,7 @@ export const FooterActionsInline = ({
 
   const { bottomMargin } = useBottomMargins(false, excludeSafeAreaMargins);
 
-  const topSpacing = fixed ? IODimensions.padding.footer.vertical : 0;
+  const topSpacing = fixed ? IoDimensions.padding.footer.vertical : 0;
 
   /* Background color should be app main background
      (both light and dark themes) */
@@ -73,7 +73,7 @@ export const FooterActionsInline = ({
     /* Height of the safe bottom area, applied to the ScrollView:
        Actions + Screen end margin */
     const safeBottomAreaHeight =
-      bottomMargin + height + IODimensions.padding.screen.end;
+      bottomMargin + height + IoDimensions.padding.screen.end;
     onMeasure?.({ safeBottomAreaHeight });
   };
 
@@ -91,7 +91,7 @@ export const FooterActionsInline = ({
               backgroundColor: HEADER_BG_COLOR,
               boxShadow: [footerBoxShadow]
             }
-          : { marginTop: IODimensions.padding.screen.end },
+          : { marginTop: IoDimensions.padding.screen.end },
         /* Apply bottom border only on dark theme, only if fixed */
         themeType === "dark" &&
           fixed && {
@@ -109,14 +109,14 @@ export const FooterActionsInline = ({
         <View
           style={{
             flexDirection: "row",
-            gap: IODimensions.gap.footer.actions
+            gap: IoDimensions.gap.footer.actions
           }}
         >
           <View style={styles.buttonWrapper}>
-            <IOButton fullWidth variant="outline" {...startAction} />
+            <IoButton fullWidth variant="outline" {...startAction} />
           </View>
           <View style={styles.buttonWrapper}>
-            <IOButton fullWidth variant="solid" {...endAction} />
+            <IoButton fullWidth variant="solid" {...endAction} />
           </View>
         </View>
       </View>

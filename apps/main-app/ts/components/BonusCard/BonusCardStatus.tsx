@@ -1,4 +1,4 @@
-import { IOSkeleton } from "@io-app/design-system";
+import { IoSkeleton } from "@io-app/design-system";
 import { ReactNode } from "react";
 import { ColorValue, StyleSheet, View } from "react-native";
 
@@ -31,7 +31,7 @@ const BonusCardStatusSkeleton = ({
   skeletonColor
 }: Pick<LoadingProps, "skeletonColor">) => (
   <View style={styles.container} testID="BonusCardStatusSkeletonTestID">
-    <IOSkeleton
+    <IoSkeleton
       color={skeletonColor}
       height={16}
       radius={16}

@@ -4,20 +4,20 @@ import { StyleSheet, TouchableWithoutFeedback, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions, withAlpha } from "../../core";
+import { IoDimensions, withAlpha } from "../../core";
 import { useAccordionAnimation } from "../../hooks/useAccordionAnimation";
-import { Icon, IOIcons } from "../icons/Icon";
+import { Icon, IoIcons } from "../icons/Icon";
 import { HStack } from "../layout";
 import { Body, H6 } from "../typography";
 
 export type AccordionItem = {
   accessibilityLabel?: string;
   body: ReactNode | string;
-  icon?: IOIcons;
+  icon?: IoIcons;
   title: string;
 };
 
-const accordionPadding = IODimensions.padding.accordion;
+const accordionPadding = IoDimensions.padding.accordion;
 
 export const AccordionItem = ({
   title,
@@ -55,14 +55,14 @@ export const AccordionItem = ({
       >
         <View style={styles.textContainer}>
           <HStack
-            space={IODimensions.gap.accordion.leading}
+            space={IoDimensions.gap.accordion.leading}
             style={{ alignItems: "center", flexShrink: 1 }}
           >
             {icon && (
               <Icon
                 color={accordionColors.foreground.icon}
                 name={icon}
-                size={IODimensions.size.icon.accordion}
+                size={IoDimensions.size.icon.accordion}
               />
             )}
             <View
@@ -77,7 +77,7 @@ export const AccordionItem = ({
             <Icon
               color={accordionColors.foreground.chevron}
               name="chevronBottom"
-              size={IODimensions.size.icon.chevron}
+              size={IoDimensions.size.icon.chevron}
             />
           </Animated.View>
         </View>
@@ -116,13 +116,13 @@ export const AccordionItem = ({
 
 const styles = StyleSheet.create({
   accordionWrapper: {
-    borderWidth: IODimensions.stroke.default,
-    borderRadius: IODimensions.radius.accordion,
+    borderWidth: IoDimensions.stroke.default,
+    borderRadius: IoDimensions.radius.accordion,
     borderCurve: "continuous"
   },
   textContainer: {
     padding: accordionPadding,
-    columnGap: IODimensions.gap.accordion.trailing,
+    columnGap: IoDimensions.gap.accordion.trailing,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between"

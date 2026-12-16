@@ -1,6 +1,6 @@
 import type { RenderResult } from "@testing-library/react-native";
 
-import { IOThemeContextProvider } from "@io-app/design-system";
+import { IoThemeContextProvider } from "@io-app/design-system";
 import { ComponentType } from "react";
 import { StyleSheet } from "react-native";
 
@@ -12,9 +12,9 @@ export const withDarkTheme = <P extends object>(
   Component: ComponentType<P>
 ) => {
   const DarkThemed = (props: P) => (
-    <IOThemeContextProvider theme="dark">
+    <IoThemeContextProvider theme="dark">
       <Component {...props} />
-    </IOThemeContextProvider>
+    </IoThemeContextProvider>
   );
   return DarkThemed;
 };

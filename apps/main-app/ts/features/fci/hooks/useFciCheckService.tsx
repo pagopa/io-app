@@ -1,5 +1,5 @@
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import { Body, ContentWrapper, IOButton, VSpacer } from "@io-app/design-system";
+import { Body, ContentWrapper, IoButton, VSpacer } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import I18n from "i18next";
 
@@ -73,7 +73,7 @@ export const useFciCheckService = () => {
     footer: (
       <ContentWrapper>
         <VSpacer size={16} />
-        <IOButton
+        <IoButton
           fullWidth
           label={I18n.t("features.fci.checkService.confirm")}
           onPress={handleConfirm}

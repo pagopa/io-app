@@ -30,9 +30,9 @@ import {
 import { defaultUserAgent } from "../../../common/utils/cie";
 import { LoginType } from "../../../common/utils/index";
 import {
-  getWebViewFailureData,
-  LoginFailureData
-} from "../../../common/utils/loginErrorDebugInfo";
+  getWebViewFailure,
+  LoginFailure
+} from "../../../common/utils/loginFailure";
 import { cieEnvSelector } from "../store/selectors";
 import { getCieIdpId } from "../utils";
 
@@ -69,7 +69,7 @@ export type OneIdentityCieAuthenticationWebViewProps = {
 };
 
 type WebViewState =
-  | { failureData: LoginFailureData; status: "failure" }
+  | { failure: LoginFailure; status: "failure" }
   | { status: "authenticating" };
 
 export const OneIdentityCieAuthenticationWebView = ({
@@ -90,9 +90,13 @@ export const OneIdentityCieAuthenticationWebView = ({
     status: "authenticating"
   });
 
-  const handleFailure = useCallback((failureData: LoginFailureData) => {
-    setWebViewState({ status: "failure", failureData });
-    trackLoginError("cie", new Error(failureData.reason));
+  const handleFailure = useCallback((failure: LoginFailure) => {
+    trackLoginError("cie", new Error(failure.reason));
+  }, []);
+
+  const handleLoginFailure = useCallback((failure: LoginFailure) => {
+    setWebViewState({ status: "failure", failure });
+    trackLoginError("cie", new Error(failure.reason));
   }, []);
 
   const {
@@ -112,21 +116,17 @@ export const OneIdentityCieAuthenticationWebView = ({
   });
 
   const handleLoadEnd = (event: WebViewErrorEvent | WebViewNavigationEvent) => {
-    const title = event.nativeEvent.title;
+    const { title, url } = event.nativeEvent;
 
     if (isErrorPage(title)) {
-      handleFailure({ reason: title });
+      handleLoginFailure({
+        kind: "cieErrorPage",
+        details: { title, url },
+        reason: title
+      });
       return;
     }
   };
-
-  const handleLoginFailure = useCallback(
-    (code?: string, message?: string) => {
-      const reason = `Login failed with code (${code}) and message (${message})`;
-      handleFailure({ reason });
-    },
-    [handleFailure]
-  );
 
   const handleShouldStartLoadWithRequest = useCallback(
     (event: WebViewNavigation): boolean => {
@@ -166,18 +166,11 @@ export const OneIdentityCieAuthenticationWebView = ({
     ]
   );
 
-  const handleError = useCallback(
+  const handleWebViewError = useCallback(
     (event: WebViewErrorEvent | WebViewHttpErrorEvent): void => {
-      trackLoginError("cie", event);
-      const nativeEvent = event.nativeEvent;
-      const reason =
-        "statusCode" in nativeEvent
-          ? `HTTP error ${nativeEvent.statusCode} on ${nativeEvent.url}`
-          : `WebView error on ${nativeEvent.url}`;
-
-      handleFailure({ ...getWebViewFailureData(event), reason });
+      handleLoginFailure(getWebViewFailure(event));
     },
-    [handleFailure]
+    [handleLoginFailure]
   );
 
   const handleRetry = useCallback(() => {
@@ -193,10 +186,10 @@ export const OneIdentityCieAuthenticationWebView = ({
   // authenticating
   const debugInfo = useMemo(() => {
     if (webViewState.status === "failure") {
-      return webViewState.failureData;
+      return webViewState.failure;
     }
     if (loginSourceState.status === "failure") {
-      return { reason: loginSourceState.error };
+      return loginSourceState.failure;
     }
     return {};
   }, [webViewState, loginSourceState]);
@@ -250,8 +243,8 @@ export const OneIdentityCieAuthenticationWebView = ({
           androidCameraAccessDisabled={true}
           androidMicrophoneAccessDisabled={true}
           javaScriptEnabled={true}
-          onError={handleError}
-          onHttpError={handleError}
+          onError={handleWebViewError}
+          onHttpError={handleWebViewError}
           onLoadEnd={handleLoadEnd}
           onShouldStartLoadWithRequest={handleShouldStartLoadWithRequest}
           source={loginSourceState.webviewSource}

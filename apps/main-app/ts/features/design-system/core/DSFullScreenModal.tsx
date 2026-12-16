@@ -2,8 +2,8 @@ import {
   Body,
   ContentWrapper,
   H4,
-  IOColorPalette,
-  IODimensions,
+  IoColorPalette,
+  IoDimensions,
   useIOColors,
   withAlpha
 } from "@io-app/design-system";
@@ -27,7 +27,7 @@ export const DSFullScreenModal = () => {
       <ScrollView
         contentContainerStyle={{
           backgroundColor: colors.background.default,
-          paddingVertical: IODimensions.padding.screen.default
+          paddingVertical: IoDimensions.padding.screen.default
         }}
       >
         {/* This extra View is required because ScrollView
@@ -48,21 +48,21 @@ export const DSFullScreenModal = () => {
           position: "absolute",
           bottom: 0,
           width: "100%",
-          paddingHorizontal: IODimensions.padding.screen.default,
-          backgroundColor: withAlpha(IOColorPalette.blueIO[500], 0.7),
+          paddingHorizontal: IoDimensions.padding.screen.default,
+          backgroundColor: withAlpha(IoColorPalette.blueIO[500], 0.7),
           paddingBottom: insets.bottom
         }}
       >
         <View
           style={{
-            backgroundColor: withAlpha(IOColorPalette.greyscale.black, 0.5),
+            backgroundColor: withAlpha(IoColorPalette.greyscale.black, 0.5),
             height: bottomBarHeight,
             width: "100%",
             alignItems: "center",
             justifyContent: "center"
           }}
         >
-          <Text style={{ color: IOColorPalette.greyscale.white }}>
+          <Text style={{ color: IoColorPalette.greyscale.white }}>
             Fixed component
           </Text>
         </View>

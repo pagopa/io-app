@@ -1,14 +1,14 @@
 import {
   FeatureInfo,
   H6,
-  IOMarkdownLite,
+  IoMarkdownLite,
   VSpacer
 } from "@io-app/design-system";
 import { StackActions } from "@react-navigation/native";
 import I18n from "i18next";
 import { View } from "react-native";
 
-import { IOScrollViewCentredContent } from "../../../../../components/ui/IOScrollViewCentredContent";
+import { IoScrollViewCentredContent } from "../../../../../components/ui/IoScrollViewCentredContent";
 import { useIONavigation } from "../../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../../store/hooks";
 import { absolutePortalLinksSelector } from "../../../../../store/reducers/backendStatus/remoteConfig";
@@ -34,7 +34,7 @@ const UnlockAccessComponent = (props: UnlockAccessProps) => {
 
   const ModalContent = () => (
     <View testID="modal-view-test">
-      <IOMarkdownLite
+      <IoMarkdownLite
         content={I18n.t("authentication.unlockmodal.description")}
       />
       <VSpacer size={24} />
@@ -56,7 +56,7 @@ const UnlockAccessComponent = (props: UnlockAccessProps) => {
       <VSpacer size={16} />
       <FeatureInfo
         body={
-          <IOMarkdownLite
+          <IoMarkdownLite
             content={I18n.t("authentication.unlockmodal.listitem3")}
           />
         }
@@ -85,7 +85,7 @@ const UnlockAccessComponent = (props: UnlockAccessProps) => {
 
   return (
     <>
-      <IOScrollViewCentredContent
+      <IoScrollViewCentredContent
         actions={{
           type: "TwoButtons",
           primary: {

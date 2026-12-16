@@ -1,10 +1,10 @@
 import {
   H3,
   HStack,
-  IOButton,
-  IODimensions,
-  IOText,
-  IOTypography,
+  IoButton,
+  IoDimensions,
+  IoText,
+  IoTypography,
   LabelMini,
   useIOColors,
   VStack
@@ -18,7 +18,7 @@ import { DesignSystemScreen } from "../components/DesignSystemScreen";
 
 /* Typographic style `AnimatedNumericText` renders its value with, so the
    static text it's compared against matches it */
-const { h1 } = IOTypography;
+const { h1 } = IoTypography;
 
 const TOTAL_SECONDS = 60;
 const TICK_INTERVAL_MS = 1000;
@@ -27,7 +27,7 @@ const AMOUNT_STEP_IN_CENTS = 1250;
 
 /** Neutral block the sample values are rendered on */
 const blockStyle: ViewStyle = {
-  borderRadius: IODimensions.radius.banner,
+  borderRadius: IoDimensions.radius.banner,
   paddingHorizontal: 20,
   paddingVertical: 16,
   borderWidth: 1
@@ -94,14 +94,14 @@ export const DSAnimatedNumericText = () => {
               <HStack space={16}>
                 <VStack space={4} style={halfStyle}>
                   <LabelMini weight="Regular">Baseline</LabelMini>
-                  <IOText
+                  <IoText
                     color={colors.text.content.default}
                     size={h1.size}
                     style={{ opacity: 0.5 }}
                     weight={h1.weight}
                   >
                     {formatAsTimer(secondsLeft)}
-                  </IOText>
+                  </IoText>
                 </VStack>
                 <VStack space={4} style={halfStyle}>
                   <LabelMini weight="Regular">Animated</LabelMini>
@@ -116,7 +116,7 @@ export const DSAnimatedNumericText = () => {
             </View>
             <HStack space={8}>
               <View style={{ flex: 1 }}>
-                <IOButton
+                <IoButton
                   fullWidth
                   label="Reset"
                   onPress={reset}
@@ -124,7 +124,7 @@ export const DSAnimatedNumericText = () => {
                 />
               </View>
               <View style={{ flex: 1 }}>
-                <IOButton
+                <IoButton
                   fullWidth
                   label={isRunning ? "Pause" : "Start"}
                   onPress={() => setIsRunning(running => !running)}
@@ -147,14 +147,14 @@ export const DSAnimatedNumericText = () => {
               <HStack space={16}>
                 <VStack space={4} style={halfStyle}>
                   <LabelMini weight="Regular">Baseline</LabelMini>
-                  <IOText
+                  <IoText
                     color={colors.text.content.default}
                     size={h1.size}
                     style={{ opacity: 0.5 }}
                     weight={h1.weight}
                   >
                     {formatAsAmount(amountInCents)}
-                  </IOText>
+                  </IoText>
                 </VStack>
                 <VStack space={4} style={halfStyle}>
                   <LabelMini weight="Regular">Animated</LabelMini>
@@ -170,7 +170,7 @@ export const DSAnimatedNumericText = () => {
             </View>
             <HStack space={8}>
               <View style={{ flex: 1 }}>
-                <IOButton
+                <IoButton
                   fullWidth
                   label={`− ${formatAsAmount(AMOUNT_STEP_IN_CENTS)}`}
                   onPress={() => changeAmount(-AMOUNT_STEP_IN_CENTS)}
@@ -178,7 +178,7 @@ export const DSAnimatedNumericText = () => {
                 />
               </View>
               <View style={{ flex: 1 }}>
-                <IOButton
+                <IoButton
                   fullWidth
                   label={`+ ${formatAsAmount(AMOUNT_STEP_IN_CENTS)}`}
                   onPress={() => changeAmount(AMOUNT_STEP_IN_CENTS)}

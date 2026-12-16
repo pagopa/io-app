@@ -1,10 +1,10 @@
 import type {
-  IOColorSemantics,
-  IOComponentColor,
+  IoColorSemantics,
+  IoComponentColor,
   Named
 } from "../../core/tokens/colors/semantic";
 
-export const accordionColors = (s: IOColorSemantics) =>
+export const accordionColors = (s: IoColorSemantics) =>
   ({
     background: s.surface.default,
     border: s.stroke.default,
@@ -14,7 +14,7 @@ export const accordionColors = (s: IOColorSemantics) =>
       chevron: s.icon.action
     }
   }) satisfies {
-    background: IOComponentColor<"background">;
-    border: IOComponentColor<"stroke">;
-    foreground: Named<IOComponentColor<"foreground">>;
+    background: IoComponentColor<"background">;
+    border: IoComponentColor<"stroke">;
+    foreground: Named<IoComponentColor<"foreground">>;
   };

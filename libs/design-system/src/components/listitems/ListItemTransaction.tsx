@@ -2,7 +2,7 @@ import { isValidElement, ReactNode } from "react";
 import { ImageURISource, View } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOTypography } from "../../core";
+import { IoDimensions, IoTypography } from "../../core";
 import { WithTestID } from "../../utils/types";
 import { isImageUri } from "../../utils/url";
 import { Avatar } from "../avatar/Avatar";
@@ -10,14 +10,14 @@ import { Badge } from "../badge/Badge";
 import { LogoPaymentWithFallback } from "../common/LogoPaymentWithFallback";
 import { Icon } from "../icons";
 import { HStack, VStack } from "../layout";
-import { IOLogoPaymentType } from "../logos";
-import { IOSkeleton } from "../skeleton";
+import { IoLogoPaymentType } from "../logos";
+import { IoSkeleton } from "../skeleton";
 import { BodySmall, H6 } from "../typography";
 import {
   PressableListItemBase,
   PressableListItemBaseProps
 } from "./PressableListItemBase";
-import { IOListItemStyles } from "./styles";
+import { IoListItemStyles } from "./styles";
 
 export type ListItemTransaction = WithTestID<
   PressableListItemBaseProps & {
@@ -35,7 +35,7 @@ export type ListItemTransaction = WithTestID<
     /**
      * A logo that will be displayed on the left of the list item.
      *
-     * Must be a {@link IOLogoPaymentType} or an {@link ImageURISource} or an
+     * Must be a {@link IoLogoPaymentType} or an {@link ImageURISource} or an
      * {@link Icon}.
      */
     paymentLogoIcon?: ListItemTransactionLogo;
@@ -67,7 +67,7 @@ export type ListItemTransactionBadge = {
 
 export type ListItemTransactionLogo =
   | ImageURISource
-  | IOLogoPaymentType
+  | IoLogoPaymentType
   | ReactNode;
 
 const ListItemTransactionContent = ({
@@ -99,7 +99,7 @@ const ListItemTransactionContent = ({
     <>
       <HStack
         allowScaleSpacing
-        space={IODimensions.gap.listItem.default.leading}
+        space={IoDimensions.gap.listItem.default.leading}
         style={{ alignItems: "center", flexShrink: 1 }}
       >
         {/* eslint-disable-next-line @typescript-eslint/strict-boolean-expressions -- ReactNode: "" and false mean nothing to render */}
@@ -107,7 +107,7 @@ const ListItemTransactionContent = ({
           <View
             style={{
               // Avatar size, the largest graphic: keeps every logo aligned
-              width: IODimensions.size.avatar.small,
+              width: IoDimensions.size.avatar.small,
               alignItems: "center"
             }}
           >
@@ -130,7 +130,7 @@ const ListItemTransactionContent = ({
         </View>
       </HStack>
       <HStack
-        space={IODimensions.gap.listItem.transaction.chevron}
+        space={IoDimensions.gap.listItem.transaction.chevron}
         style={{ alignItems: "center" }}
       >
         {badge ? (
@@ -149,7 +149,7 @@ const ListItemTransactionContent = ({
             allowFontScaling
             color={interactiveColor}
             name="chevronRightListItem"
-            size={IODimensions.size.icon.chevron}
+            size={IoDimensions.size.icon.chevron}
           />
         )}
       </HStack>
@@ -170,8 +170,8 @@ const StartComponent = ({
   }
   return (
     <LogoPaymentWithFallback
-      brand={logoIcon as IOLogoPaymentType}
-      size={IODimensions.size.icon.listItem}
+      brand={logoIcon as IoLogoPaymentType}
+      size={IoDimensions.size.icon.listItem}
     />
   );
 };
@@ -225,13 +225,13 @@ export const ListItemTransaction = ({
       <View
         accessibilityLabel={accessibilityLabel}
         accessible={accessible}
-        style={IOListItemStyles.listItem}
+        style={IoListItemStyles.listItem}
         testID={testID}
       >
         <View
           style={[
-            IOListItemStyles.listItemInner,
-            { columnGap: IODimensions.gap.listItem.default.leading }
+            IoListItemStyles.listItemInner,
+            { columnGap: IoDimensions.gap.listItem.default.leading }
           ]}
         >
           <ListItemTransactionContent {...contentProps} />
@@ -248,34 +248,34 @@ const ListItemTransactionSkeleton = ({
     accessibilityLabel={loadingAccessibilityLabel}
     accessibilityState={{ busy: true }}
     accessible={true}
-    style={IOListItemStyles.listItem}
+    style={IoListItemStyles.listItem}
   >
-    <View style={IOListItemStyles.listItemInner}>
-      <View style={{ marginRight: IODimensions.gap.listItem.default.leading }}>
-        <IOSkeleton
-          radius={IODimensions.radius.avatar.small}
+    <View style={IoListItemStyles.listItemInner}>
+      <View style={{ marginRight: IoDimensions.gap.listItem.default.leading }}>
+        <IoSkeleton
+          radius={IoDimensions.radius.avatar.small}
           shape="square"
-          size={IODimensions.size.avatar.small}
+          size={IoDimensions.size.avatar.small}
         />
       </View>
-      <VStack space={IODimensions.gap.skeleton.items} style={{ flexGrow: 1 }}>
-        <IOSkeleton
-          height={IOTypography.h6.size}
-          radius={IODimensions.radius.skeleton.text}
+      <VStack space={IoDimensions.gap.skeleton.items} style={{ flexGrow: 1 }}>
+        <IoSkeleton
+          height={IoTypography.h6.size}
+          radius={IoDimensions.radius.skeleton.text}
           shape="rectangle"
           width="30%"
         />
-        <IOSkeleton
-          height={IOTypography.bodySmall.size}
-          radius={IODimensions.radius.skeleton.text}
+        <IoSkeleton
+          height={IoTypography.bodySmall.size}
+          radius={IoDimensions.radius.skeleton.text}
           shape="rectangle"
           width="50%"
         />
       </VStack>
-      <View style={{ marginLeft: IODimensions.gap.listItem.default.leading }}>
-        <IOSkeleton
-          height={IOTypography.h6.lineHeight}
-          radius={IODimensions.radius.skeleton.text}
+      <View style={{ marginLeft: IoDimensions.gap.listItem.default.leading }}>
+        <IoSkeleton
+          height={IoTypography.h6.lineHeight}
+          radius={IoDimensions.radius.skeleton.text}
           shape="rectangle"
           // About a typical amount + Chevron
           width={70}

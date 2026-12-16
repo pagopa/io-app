@@ -1,5 +1,5 @@
 import { InitiativeDTO } from "@io-app/api-types/generated/definitions/idpay/InitiativeDTO";
-import { IOSkeleton, ListItemHeader, ListItemNav } from "@io-app/design-system";
+import { IoSkeleton, ListItemHeader, ListItemNav } from "@io-app/design-system";
 import { useNavigation } from "@react-navigation/core";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
@@ -53,7 +53,7 @@ const IdPayInitiativeDiscountSettingsComponent = (props: Props) => {
             "idpay.initiative.details.initiativeDetailsScreen.configured.settings.associatedPaymentMethods"
           )}
           description={
-            <IOSkeleton height={21} radius={4} shape="rectangle" width={100} />
+            <IoSkeleton height={21} radius={4} shape="rectangle" width={100} />
           }
           label={I18n.t(
             "idpay.initiative.details.initiativeDetailsScreen.configured.settings.associatedPaymentMethods"

@@ -1,0 +1,148 @@
+import {
+  BodySmall,
+  Divider,
+  H2,
+  HeaderSecondLevel,
+  IoMarkdownLite,
+  useIOColors,
+  VSpacer
+} from "@io-app/design-system";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import I18n from "i18next";
+import { ComponentProps, createRef, JSX, useCallback, useState } from "react";
+import { LayoutChangeEvent, View } from "react-native";
+
+import { useHeaderProps } from "../../hooks/useHeaderProps";
+import { setAccessibilityFocus } from "../../utils/accessibility";
+import { IoListView } from "./IoListView";
+import { IoScrollViewWithLargeHeader } from "./IoScrollViewWithLargeHeader";
+
+type Props<T> = ComponentProps<typeof IoListView<T>> &
+  ComponentProps<typeof IoScrollViewWithLargeHeader> & {
+    subtitle?: string;
+  };
+
+/**
+ * Special `IoListView` screen with a large title that is hidden by a transition
+ * when the user scrolls. It also handles the contextual help and the FAQ. Use
+ * of LargeHeader naming is due to similar behavior offered by the native iOS
+ * API.
+ */
+export const IoListViewWithLargeHeader = <T,>({
+  ref,
+  renderItem,
+  data,
+  keyExtractor,
+  title,
+  description,
+  subtitle,
+  actions,
+  goBack,
+  canGoback = true,
+  ignoreSafeAreaMargin = false,
+  refreshControlProps,
+  includeContentMargins = true,
+  headerActionsProp = {},
+  excludeEndContentMargin,
+  skeleton,
+  ListHeaderComponent,
+  ListFooterComponent,
+  ListEmptyComponent,
+  testID,
+  ignoreAccessibilityCheck = false,
+  loading
+}: Props<T>): JSX.Element => {
+  const [titleHeight, setTitleHeight] = useState(0);
+
+  const navigation = useNavigation();
+  const colors = useIOColors();
+
+  const getTitleHeight = (event: LayoutChangeEvent) => {
+    const { height } = event.nativeEvent.layout;
+    setTitleHeight(height);
+  };
+
+  const headerPropsWithoutGoBack = {
+    title: title.label,
+    ...headerActionsProp
+  };
+
+  const headerProps: ComponentProps<typeof HeaderSecondLevel> = {
+    ignoreSafeAreaMargin,
+    ignoreAccessibilityCheck,
+    ...useHeaderProps(
+      canGoback
+        ? {
+            ...headerPropsWithoutGoBack,
+            backAccessibilityLabel: I18n.t("global.buttons.back"),
+            goBack: goBack ?? navigation.goBack
+          }
+        : headerPropsWithoutGoBack
+    )
+  };
+
+  const titleRef = createRef<View>();
+
+  useFocusEffect(
+    useCallback(() => setAccessibilityFocus(titleRef), [titleRef])
+  );
+
+  return (
+    <IoListView<T>
+      actions={actions}
+      data={data}
+      excludeEndContentMargin={excludeEndContentMargin}
+      headerConfig={headerProps}
+      includeContentMargins={includeContentMargins}
+      ItemSeparatorComponent={Divider}
+      keyExtractor={keyExtractor}
+      ListEmptyComponent={ListEmptyComponent}
+      ListFooterComponent={ListFooterComponent}
+      ListHeaderComponent={
+        <>
+          <View onLayout={getTitleHeight}>
+            {title.section && (
+              <BodySmall color={colors.text.content.tertiary} weight="Semibold">
+                {title.section}
+              </BodySmall>
+            )}
+            <H2
+              accessibilityLabel={title.accessibilityLabel ?? title.label}
+              accessibilityRole="header"
+              color={colors.text.heading.default}
+              ref={ref ?? titleRef}
+              testID={title?.testID}
+            >
+              {title.label}
+            </H2>
+          </View>
+
+          {description && (
+            <>
+              <VSpacer size={16} />
+              <IoMarkdownLite content={description} />
+            </>
+          )}
+          {subtitle && (
+            <>
+              <VSpacer size={8} />
+              <IoMarkdownLite content={subtitle} />
+            </>
+          )}
+          {ListHeaderComponent && (
+            <>
+              <VSpacer size={16} />
+              {ListHeaderComponent}
+            </>
+          )}
+        </>
+      }
+      loading={loading}
+      refreshControlProps={refreshControlProps}
+      renderItem={renderItem}
+      skeleton={skeleton}
+      snapOffset={titleHeight}
+      testID={testID}
+    />
+  );
+};

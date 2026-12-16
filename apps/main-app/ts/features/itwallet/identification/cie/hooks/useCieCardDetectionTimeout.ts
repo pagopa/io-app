@@ -1,4 +1,4 @@
-import { CieManager } from "@pagopa/io-react-native-cie";
+import { CieManager } from "@io-app/expo-cie";
 import { useActorRef, useSelector } from "@xstate/react";
 import I18n from "i18next";
 import { useCallback, useEffect, useRef } from "react";

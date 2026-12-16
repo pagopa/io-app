@@ -20,10 +20,10 @@ jest.mock("../../../../../store/hooks", () => ({
 
 // Mock the useIOAlertVisible hook
 jest.mock(
-  "../../../../../components/StatusMessages/IOAlertVisibleContext",
+  "../../../../../components/StatusMessages/IoAlertVisibleContext",
   () => ({
     ...jest.requireActual(
-      "../../../../../components/StatusMessages/IOAlertVisibleContext"
+      "../../../../../components/StatusMessages/IoAlertVisibleContext"
     ),
     useIOAlertVisible: () => ({
       isAlertVisible: false,

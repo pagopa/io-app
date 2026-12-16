@@ -15,7 +15,7 @@ const TosWebviewErrorComponent = ({
   handleRetry
 }: TosWebviewErrorComponentProps) => (
   <>
-    {/* TODO: We should consider replacing this with `IOSCrollView` */}
+    {/* TODO: We should consider replacing this with `IoSCrollView` */}
     <ContentWrapper
       style={{
         flex: 1,

@@ -5,7 +5,7 @@ import { sequenceS } from "fp-ts/lib/Apply";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
@@ -72,10 +72,10 @@ const IdPayBeneficiaryDetailsScreen = () => {
   });
 
   return (
-    <IOScrollView>
+    <IoScrollView>
       <VSpacer size={16} />
       {content}
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

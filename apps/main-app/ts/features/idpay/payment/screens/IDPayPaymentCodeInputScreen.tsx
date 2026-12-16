@@ -7,7 +7,7 @@ import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
 import { useState } from "react";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIOSelector } from "../../../../store/hooks";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
 import { isLoadingSelector } from "../../common/machine/selectors";
@@ -74,7 +74,7 @@ const IDPayPaymentCodeInputScreen = () => {
     );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: {
@@ -114,7 +114,7 @@ const IDPayPaymentCodeInputScreen = () => {
         }}
         value={inputState.value ?? ""}
       />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

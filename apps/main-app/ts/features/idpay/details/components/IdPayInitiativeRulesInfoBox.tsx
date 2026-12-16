@@ -1,8 +1,8 @@
 import {
   Body,
   H6,
-  IOButton,
-  IOSkeleton,
+  IoButton,
+  IoSkeleton,
   useIOColors,
   VSpacer,
   VStack
@@ -10,7 +10,7 @@ import {
 import I18n from "i18next";
 import { StyleSheet, View } from "react-native";
 
-import IOMarkdown from "../../../../components/IOMarkdown";
+import IoMarkdown from "../../../../components/IoMarkdown";
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
 import { markdownToPlainText } from "../../../../utils/markdown";
 import { isAndroid } from "../../../../utils/platform";
@@ -26,7 +26,7 @@ const IdPayInitiativeRulesInfoBox = (props: Props) => {
   const { bottomSheet, present } = useIOBottomSheetModal({
     component: (
       <>
-        <IOMarkdown content={content} />
+        <IoMarkdown content={content} />
         {isAndroid && <VSpacer size={24} />}
       </>
     ),
@@ -49,7 +49,7 @@ const IdPayInitiativeRulesInfoBox = (props: Props) => {
         </Body>
         <VSpacer size={16} />
         <View style={{ flexDirection: "row" }}>
-          <IOButton
+          <IoButton
             icon="categLearning"
             iconPosition="end"
             label={I18n.t(
@@ -71,11 +71,11 @@ const IdPayInitiativeRulesInfoBoxSkeleton = () => {
 
   return (
     <View style={[styles.infoBox, { borderColor: colors.stroke.divider }]}>
-      <IOSkeleton height={24} radius={4} shape="rectangle" width={"40%"} />
+      <IoSkeleton height={24} radius={4} shape="rectangle" width={"40%"} />
       <VSpacer size={16} />
       <VStack space={4}>
         {Array.from({ length: 4 }).map((_, i) => (
-          <IOSkeleton
+          <IoSkeleton
             height={16}
             key={i}
             radius={4}

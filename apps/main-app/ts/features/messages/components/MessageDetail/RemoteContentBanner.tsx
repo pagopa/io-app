@@ -1,4 +1,4 @@
-import { Banner, IOMarkdownLite, VSpacer } from "@io-app/design-system";
+import { Banner, IoMarkdownLite, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
@@ -7,7 +7,7 @@ import { trackRemoteContentInfo } from "../../analytics";
 export const RemoteContentBanner = () => {
   const { present, bottomSheet } = useIOBottomSheetModal({
     component: (
-      <IOMarkdownLite content={I18n.t("messageDetails.bottomSheet.body")} />
+      <IoMarkdownLite content={I18n.t("messageDetails.bottomSheet.body")} />
     ),
     title: I18n.t("messageDetails.bottomSheet.title")
   });

@@ -1,4 +1,4 @@
-import { IOButtonProps } from "@io-app/design-system";
+import { IoButtonProps } from "@io-app/design-system";
 import { type NfcAntennaPosition } from "@io-app/expo-nfc-antenna-info";
 import I18n from "i18next";
 import { useEffect, useState } from "react";
@@ -252,7 +252,7 @@ export const ItwCieCardReadProgressContent = (
     default: "android" as const
   });
 
-  const cancelAction: IOButtonProps = {
+  const cancelAction: IoButtonProps = {
     variant: "link",
     label: I18n.t("global.buttons.cancel"),
     onPress: () => {

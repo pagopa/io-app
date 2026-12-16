@@ -1,9 +1,9 @@
 import {
   ContentWrapper,
   Divider,
-  IOButton,
-  IODimensions,
-  IOToast,
+  IoButton,
+  IoDimensions,
+  IoToast,
   ListItemHeader,
   ListItemInfo,
   VSpacer
@@ -15,7 +15,7 @@ import I18n from "i18next";
 import { ComponentProps } from "react";
 import { FlatList, ListRenderItemInfo, Platform } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../components/ui/IoScrollViewWithLargeHeader";
 import { zendeskPrivacyUrl } from "../../../config";
 import {
   AppParamsList,
@@ -102,7 +102,7 @@ const ZendeskAskSeeReportsPermissions = (props: Props) => {
   );
 
   const buttonConf: ComponentProps<
-    typeof IOScrollViewWithLargeHeader
+    typeof IoScrollViewWithLargeHeader
   >["actions"] = {
     type: "SingleButton",
     primary: {
@@ -118,7 +118,7 @@ const ZendeskAskSeeReportsPermissions = (props: Props) => {
   };
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={buttonConf}
       description={I18n.t("support.askPermissions.listBody")}
       ignoreSafeAreaMargin={Platform.OS === "ios"}
@@ -129,12 +129,12 @@ const ZendeskAskSeeReportsPermissions = (props: Props) => {
       }}
     >
       <ContentWrapper>
-        <IOButton
+        <IoButton
           accessibilityRole="link"
           label={I18n.t("support.askPermissions.privacyLink")}
           onPress={() => {
             openWebUrl(zendeskPrivacyUrl, () =>
-              IOToast.error(I18n.t("global.jserror.title"))
+              IoToast.error(I18n.t("global.jserror.title"))
             );
           }}
           variant="link"
@@ -145,7 +145,7 @@ const ZendeskAskSeeReportsPermissions = (props: Props) => {
 
       <FlatList
         contentContainerStyle={{
-          paddingHorizontal: IODimensions.padding.screen.default
+          paddingHorizontal: IoDimensions.padding.screen.default
         }}
         data={items}
         ItemSeparatorComponent={() => <Divider />}
@@ -156,7 +156,7 @@ const ZendeskAskSeeReportsPermissions = (props: Props) => {
         renderItem={renderPermissionItem}
         scrollEnabled={false}
       />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

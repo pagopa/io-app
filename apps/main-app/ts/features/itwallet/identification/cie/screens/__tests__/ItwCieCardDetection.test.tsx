@@ -1,5 +1,5 @@
+import { CieManager } from "@io-app/expo-cie";
 import { getNfcAntennaPosition } from "@io-app/expo-nfc-antenna-info";
-import { CieManager } from "@pagopa/io-react-native-cie";
 import { act, cleanup, fireEvent } from "@testing-library/react-native";
 import { DeviceEventEmitter, Platform } from "react-native";
 import configureMockStore from "redux-mock-store";
@@ -17,7 +17,7 @@ jest.mock("react-native-webview", () => {
   return (props: object) => <View {...props} testID="idp-webview" />;
 });
 
-jest.mock("@pagopa/io-react-native-cie", () => ({
+jest.mock("@io-app/expo-cie", () => ({
   CieManager: {
     addListener: jest.fn(() => jest.fn()),
     setAlertMessage: jest.fn(),

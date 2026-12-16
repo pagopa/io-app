@@ -28,7 +28,7 @@ const fonts = {
   })
 } as const;
 
-export type IOFontFamily = keyof typeof fonts;
+export type IoFontFamily = keyof typeof fonts;
 
 /*
  * Font Sizes
@@ -37,7 +37,7 @@ const fontSizes = [12, 14, 16, 18, 20, 22, 26, 28, 32] as const;
 const fontSizesLegacy = [17, 28, 31, 35] as const;
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used as type
 const allFontSizes = [...new Set([...fontSizes, ...fontSizesLegacy])];
-export type IOFontSize = (typeof allFontSizes)[number];
+export type IoFontSize = (typeof allFontSizes)[number];
 
 /*
  * Font Weights
@@ -52,17 +52,17 @@ const weights = [
   "Bold",
   "Black"
 ] as const;
-export type IOFontWeight = (typeof weights)[number];
+export type IoFontWeight = (typeof weights)[number];
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used as type
 const weightValues = ["200", "300", "400", "500", "600", "700", "900"] as const;
-export type IOFontWeightNumeric = (typeof weightValues)[number];
+export type IoFontWeightNumeric = (typeof weightValues)[number];
 
 /**
  * Mapping between the nominal description of the weight (also the postfix used
  * on Android) and the numeric value used on iOS
  */
-export const fontWeights: Record<IOFontWeight, IOFontWeightNumeric> = {
+export const fontWeights: Record<IoFontWeight, IoFontWeightNumeric> = {
   Thin: "200",
   Light: "300",
   Regular: "400",
@@ -76,10 +76,10 @@ type FontStyleObject = {
   boldEnabled?: boolean;
   /* We also accept `string` because Android needs a composed
   fontFamily name, like `TitilliumSansPro-Regular` */
-  fontFamily: IOFontFamily | string;
-  fontSize: IOFontSize | number;
+  fontFamily: IoFontFamily | string;
+  fontSize: IoFontSize | number;
   fontStyle?: TextStyle["fontStyle"];
-  fontWeight?: IOFontWeightNumeric;
+  fontWeight?: IoFontWeightNumeric;
   lineHeight?: TextStyle["lineHeight"];
 };
 
@@ -89,7 +89,7 @@ For example, if I set it to `Regular`, the function
 should return `Medium`, and so on. If I set it to the last `FontWeight`
 value, the function will return the same value.
 */
-export const getBolderFontWeight = (weight: IOFontWeight): IOFontWeight => {
+export const getBolderFontWeight = (weight: IoFontWeight): IoFontWeight => {
   const currentWeight = weights.indexOf(weight);
   return currentWeight === weights.length - 1
     ? weight
@@ -104,8 +104,8 @@ export const getBolderFontWeight = (weight: IOFontWeight): IOFontWeight => {
  * @param isItalic
  */
 export const makeFontFamilyName = (
-  font: IOFontFamily,
-  weight: IOFontWeight = defaultWeight,
+  font: IoFontFamily,
+  weight: IoFontWeight = defaultWeight,
   fontStyle: TextStyle["fontStyle"] = "normal"
 ): string =>
   Platform.select({
@@ -122,7 +122,7 @@ export const makeFontFamilyName = (
  * weight. The other families need no table: `Titillio` names its faces after
  * the weight token and `FiraCode` embeds a single one.
  */
-const sansProFaces: Record<IOFontWeight, [normal: string, italic: string]> = {
+const sansProFaces: Record<IoFontWeight, [normal: string, italic: string]> = {
   Thin: ["Th", "ThIt"],
   Light: ["Lt", "LtIt"],
   Regular: ["Rg", "It"],
@@ -133,8 +133,8 @@ const sansProFaces: Record<IOFontWeight, [normal: string, italic: string]> = {
 };
 
 const faceName: Record<
-  IOFontFamily,
-  (weight: IOFontWeight, italic: boolean) => string
+  IoFontFamily,
+  (weight: IoFontWeight, italic: boolean) => string
 > = {
   FiraCode: () => "Medium",
   /* No `Medium` face is embedded, in any family */
@@ -152,16 +152,16 @@ const faceName: Record<
  * @param fontStyle
  */
 export const makeFontPostScriptName = (
-  font: IOFontFamily,
-  weight: IOFontWeight = defaultWeight,
+  font: IoFontFamily,
+  weight: IoFontWeight = defaultWeight,
   fontStyle: TextStyle["fontStyle"] = "normal"
 ): string => `${font}-${faceName[font](weight, fontStyle === "italic")}`;
 
-/** Default `IOText` typography style */
-const defaultFont: IOFontFamily = "TitilliumSansPro";
-const defaultWeight: IOFontWeight = "Regular";
-const defaultFontSize: IOFontSize = 16;
-export const IOMaxFontSizeMultiplier = 1.5;
+/** Default `IoText` typography style */
+const defaultFont: IoFontFamily = "TitilliumSansPro";
+const defaultWeight: IoFontWeight = "Regular";
+const defaultFontSize: IoFontSize = 16;
+export const IoMaxFontSizeMultiplier = 1.5;
 
 /**
  * Return a {@link FontStyleObject} with the fields filled based on the platform
@@ -175,14 +175,14 @@ export const IOMaxFontSizeMultiplier = 1.5;
 
 export const makeFontStyleObject = (
   size: number = defaultFontSize,
-  font: IOFontFamily = defaultFont,
+  font: IoFontFamily = defaultFont,
   lineHeight: TextStyle["lineHeight"],
-  weight: IOFontWeight = defaultWeight,
+  weight: IoFontWeight = defaultWeight,
   fontStyle: TextStyle["fontStyle"] = "normal",
   boldEnabled = false
 ): FontStyleObject => {
   /* If bold text is currently enabled, we select the next
-     available `IOFontWeight` value */
+     available `IoFontWeight` value */
   const dynamicWeight = boldEnabled ? getBolderFontWeight(weight) : weight;
 
   return Platform.select({

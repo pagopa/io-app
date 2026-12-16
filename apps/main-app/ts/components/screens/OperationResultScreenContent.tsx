@@ -1,10 +1,10 @@
 import {
   H3,
-  IOButton,
-  IOButtonProps,
-  IODimensions,
-  IOMarkdownLite,
-  IOPictograms,
+  IoButton,
+  IoButtonProps,
+  IoDimensions,
+  IoMarkdownLite,
+  IoPictograms,
   Pictogram,
   VSpacer,
   WithTestID
@@ -21,12 +21,12 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
   AnimatedPictogram,
-  IOAnimatedPictograms,
-  IOAnimatedPictogramsAssets
+  IoAnimatedPictograms,
+  IoAnimatedPictogramsAssets
 } from "../ui/AnimatedPictogram";
 
 type ButtonProps = Pick<
-  IOButtonProps,
+  IoButtonProps,
   | "accessibilityLabel"
   | "color"
   | "icon"
@@ -41,7 +41,7 @@ type OperationResultScreenContentProps = WithTestID<{
   disableAnimatedPictogram?: boolean;
   isHeaderVisible?: boolean;
   onSubtitleLinkPress?: (url: string) => void;
-  pictogram: IOAnimatedPictograms | IOPictograms;
+  pictogram: IoAnimatedPictograms | IoPictograms;
   ref?: Ref<View>;
   secondaryAction?: ButtonProps;
   subtitle?: string;
@@ -51,8 +51,8 @@ type OperationResultScreenContentProps = WithTestID<{
 
 /** Check if a pictogram has an animated version or not */
 const hasAnimatedVersion = (
-  pictogram: IOAnimatedPictograms | IOPictograms
-): pictogram is IOAnimatedPictograms => pictogram in IOAnimatedPictogramsAssets;
+  pictogram: IoAnimatedPictograms | IoPictograms
+): pictogram is IoAnimatedPictograms => pictogram in IoAnimatedPictogramsAssets;
 
 const OperationResultScreenContent = ({
   ref,
@@ -92,12 +92,12 @@ const OperationResultScreenContent = ({
             {isAnimatedPictogram ? (
               <AnimatedPictogram
                 name={pictogram}
-                size={IODimensions.size.pictogram.screen}
+                size={IoDimensions.size.pictogram.screen}
               />
             ) : (
               <Pictogram
-                name={pictogram as IOPictograms}
-                size={IODimensions.size.pictogram.screen}
+                name={pictogram as IoPictograms}
+                size={IoDimensions.size.pictogram.screen}
               />
             )}
             <VSpacer size={24} />
@@ -110,7 +110,7 @@ const OperationResultScreenContent = ({
         {subtitle && (
           <>
             <VSpacer size={8} />
-            <IOMarkdownLite
+            <IoMarkdownLite
               content={subtitle}
               onLinkPress={onSubtitleLinkPress}
               textAlign="center"
@@ -121,7 +121,7 @@ const OperationResultScreenContent = ({
           <View style={{ alignItems: "center" }}>
             <VSpacer size={24} />
             <View>
-              <IOButton variant="solid" {...action} />
+              <IoButton variant="solid" {...action} />
             </View>
           </View>
         )}
@@ -129,7 +129,7 @@ const OperationResultScreenContent = ({
           <View style={{ alignItems: "center" }}>
             <VSpacer size={24} />
             <View>
-              <IOButton variant="link" {...secondaryAction} />
+              <IoButton variant="link" {...secondaryAction} />
             </View>
           </View>
         )}
@@ -146,8 +146,8 @@ const styles = StyleSheet.create({
     alignItems: "stretch",
     justifyContent: "center",
     alignContent: "center",
-    paddingHorizontal: IODimensions.padding.screen.centred,
-    paddingVertical: IODimensions.padding.screen.default
+    paddingHorizontal: IoDimensions.padding.screen.centred,
+    paddingVertical: IoDimensions.padding.screen.default
   },
   wrapperAndroid: {
     flexGrow: 1,

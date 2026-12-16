@@ -1,10 +1,10 @@
 import {
   Badge,
   H3,
-  IOButton,
-  IOButtonProps,
-  IODimensions,
-  IOPictograms,
+  IoButton,
+  IoButtonProps,
+  IoDimensions,
+  IoPictograms,
   Pictogram,
   VStack,
   WithTestID
@@ -15,7 +15,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
   AnimatedPictogram,
-  IOAnimatedPictograms
+  IoAnimatedPictograms
 } from "../ui/AnimatedPictogram";
 
 export type WhatsNewScreenContentProps = WithTestID<
@@ -28,8 +28,8 @@ export type WhatsNewScreenContentProps = WithTestID<
   }
 >;
 
-type ButtonProps<ExtraProps extends keyof IOButtonProps | never = never> = Pick<
-  IOButtonProps,
+type ButtonProps<ExtraProps extends keyof IoButtonProps | never = never> = Pick<
+  IoButtonProps,
   "accessibilityLabel" | "icon" | "label" | "onPress" | "testID" | ExtraProps
 >;
 
@@ -37,12 +37,12 @@ type GraphicAssetProps =
   | {
       enableAnimatedPictogram: true;
       loop?: AnimatedPictogram["loop"];
-      pictogram: IOAnimatedPictograms;
+      pictogram: IoAnimatedPictograms;
     }
   | {
       enableAnimatedPictogram?: false;
       loop?: never;
-      pictogram?: IOPictograms;
+      pictogram?: IoPictograms;
     };
 
 export const WhatsNewScreenContent = ({
@@ -70,12 +70,12 @@ export const WhatsNewScreenContent = ({
               <AnimatedPictogram
                 loop={loop}
                 name={pictogram}
-                size={IODimensions.size.pictogram.screen}
+                size={IoDimensions.size.pictogram.screen}
               />
             ) : (
               <Pictogram
                 name={pictogram}
-                size={IODimensions.size.pictogram.screen}
+                size={IoDimensions.size.pictogram.screen}
               />
             )}
           </View>
@@ -97,12 +97,12 @@ export const WhatsNewScreenContent = ({
           <VStack space={16}>
             {action && (
               <View style={styles.centeredItems}>
-                <IOButton variant="solid" {...action} />
+                <IoButton variant="solid" {...action} />
               </View>
             )}
             {secondaryAction && (
               <View style={{ alignSelf: "center" }}>
-                <IOButton variant="link" {...secondaryAction} />
+                <IoButton variant="link" {...secondaryAction} />
               </View>
             )}
           </VStack>
@@ -114,7 +114,7 @@ export const WhatsNewScreenContent = ({
 
 const styles = StyleSheet.create({
   mainStack: {
-    padding: IODimensions.padding.screen.default
+    padding: IoDimensions.padding.screen.default
   },
   container: {
     flexGrow: 1,

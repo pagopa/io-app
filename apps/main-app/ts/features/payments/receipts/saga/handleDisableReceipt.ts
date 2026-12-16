@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import * as E from "fp-ts/lib/Either";
 import I18n from "i18next";
@@ -32,7 +32,7 @@ export function* handleDisableReceipt(
   const paymentsAnalyticsData = yield* select(paymentAnalyticsDataSelector);
 
   const handleHideReceiptFailure = () => {
-    IOToast.error(
+    IoToast.error(
       I18n.t("features.payments.transactions.receipt.delete.failed")
     );
 
@@ -45,7 +45,7 @@ export function* handleDisableReceipt(
   };
 
   const handleHideReceiptSuccess = () => {
-    IOToast.success(
+    IoToast.success(
       I18n.t("features.payments.transactions.receipt.delete.successful")
     );
     analytics.trackHideReceiptSuccess({
