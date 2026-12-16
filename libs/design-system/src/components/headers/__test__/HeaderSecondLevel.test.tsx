@@ -1,0 +1,58 @@
+import { AccessibilityInfo } from "react-native";
+import { type Metrics, SafeAreaProvider } from "react-native-safe-area-context";
+
+import { renderWithExperimentalEnabledContextProvider } from "../../../utils/testing";
+import { HeaderSecondLevel } from "../HeaderSecondLevel";
+
+const safeAreaMetrics: Metrics = {
+  frame: { x: 0, y: 0, width: 390, height: 844 },
+  insets: { top: 47, left: 0, right: 0, bottom: 34 }
+};
+
+const renderHeader = (ignoreAccessibilityCheck: boolean) =>
+  renderWithExperimentalEnabledContextProvider(
+    <SafeAreaProvider initialMetrics={safeAreaMetrics}>
+      <HeaderSecondLevel
+        backAccessibilityLabel="Indietro"
+        firstAction={{
+          accessibilityLabel: "Aiuto contestuale",
+          icon: "help",
+          onPress: jest.fn()
+        }}
+        goBack={jest.fn()}
+        ignoreAccessibilityCheck={ignoreAccessibilityCheck}
+        title="Carta giovani nazionale"
+        type="singleAction"
+      />
+    </SafeAreaProvider>
+  );
+
+describe("HeaderSecondLevel", () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it("does not focus the title when accessibility focus checks are ignored", () => {
+    const setAccessibilityFocusSpy = jest.spyOn(
+      AccessibilityInfo,
+      "setAccessibilityFocus"
+    );
+
+    const { getByRole } = renderHeader(true);
+
+    expect(setAccessibilityFocusSpy).not.toHaveBeenCalled();
+    expect(getByRole("button", { name: "Indietro" })).toBeTruthy();
+    expect(getByRole("button", { name: "Aiuto contestuale" })).toBeTruthy();
+  });
+
+  it("continues focusing the title when accessibility focus checks are enabled", () => {
+    const setAccessibilityFocusSpy = jest.spyOn(
+      AccessibilityInfo,
+      "setAccessibilityFocus"
+    );
+
+    renderHeader(false);
+
+    expect(setAccessibilityFocusSpy).toHaveBeenCalled();
+  });
+});
