@@ -131,7 +131,7 @@ PODS:
     - ExpoModulesCore
   - ExpoStoreReview (55.0.18):
     - ExpoModulesCore
-  - ExpoSwitchAccess (1.0.0):
+  - ExpoSwitchAccess (10.1.0):
     - ExpoModulesCore
   - ExpoTaskManager (55.0.16):
     - ExpoModulesCore
@@ -216,7 +216,7 @@ PODS:
     - React-Core
   - MultiplatformBleAdapter (0.2.0)
   - OpenSSL-Universal (3.6.2000)
-  - pagopa-io-react-native-integrity (1.0.0):
+  - pagopa-io-react-native-integrity (1.1.0):
     - boost
     - DoubleConversion
     - fast_float
@@ -3790,7 +3790,7 @@ DEPENDENCIES:
   - ExpoScreenCapture (from `../../../node_modules/expo-screen-capture/ios`)
   - ExpoSharing (from `../../../node_modules/expo-sharing/ios`)
   - ExpoStoreReview (from `../../../node_modules/expo-store-review/ios`)
-  - ExpoSwitchAccess (from `../../../libs/expo-switch-access/ios`)
+  - ExpoSwitchAccess (from `../../../libs/design-system/ios`)
   - ExpoTaskManager (from `../../../node_modules/expo-task-manager/ios`)
   - "ExpoUI (from `../../../node_modules/@expo/ui/ios`)"
   - ExpoWebBrowser (from `../../../node_modules/expo-web-browser/ios`)
@@ -4003,7 +4003,7 @@ EXTERNAL SOURCES:
   ExpoStoreReview:
     :path: "../../../node_modules/expo-store-review/ios"
   ExpoSwitchAccess:
-    :path: "../../../libs/expo-switch-access/ios"
+    :path: "../../../libs/design-system/ios"
   ExpoTaskManager:
     :path: "../../../node_modules/expo-task-manager/ios"
   ExpoUI:
@@ -4277,7 +4277,7 @@ SPEC CHECKSUMS:
   ExpoScreenCapture: aefcd749919380ee0b4d59bb60c1a150aac201c6
   ExpoSharing: 40cd8fd65209bc35adc710ff7e42dd35913d2a0f
   ExpoStoreReview: 660b3f001bc09d41a3f3c277b1e0f10337bf9ea8
-  ExpoSwitchAccess: a6de797b1cfcafd0bf15c8d927007b3afd30d1f2
+  ExpoSwitchAccess: 3388bc321a43b90e374e6f329792214a026b1de4
   ExpoTaskManager: a288a5a5eab33009b1fb7a413ba47ef7eac23fba
   ExpoUI: 3d10642147c44f94a4557f1defe2efd3244349af
   ExpoWebBrowser: 93992534927ba810f67e3171f6acf862c7098674
@@ -4294,7 +4294,7 @@ SPEC CHECKSUMS:
   MixpanelReactNative: 1f0d8718b2be7174f719ed5db8e8f75d7975dea4
   MultiplatformBleAdapter: b1fddd0d499b96b607e00f0faa8e60648343dc1d
   OpenSSL-Universal: ecee7b138fa75a74ecf00d7ffd248fb584739b9e
-  pagopa-io-react-native-integrity: c96d85212859750bcc3901501ef27d05475f8476
+  pagopa-io-react-native-integrity: bc655b621e1ee74a65205166398e517b609bc3df
   pagopa-io-react-native-jwt: a5231b3f09cb69b54abd76dac34e1bddff596fe2
   pagopa-io-react-native-secure-storage: 64dcc5dff82ec5ce136d7904bc076d70db157dec
   Pulsar: b74a2333a1f655d04a8bc144a7273cb7ffdf7122
