@@ -12,12 +12,12 @@ const oneIdentityRemoteConfigSelector = (state: GlobalState) =>
 /**
  * Retrieves the remote rollout percentage (0-100) for the OneIdentity login.
  *
- * Defaults to `0` (disabled) if the remote configuration is not yet loaded or
+ * Defaults to `100` (enabled) if the remote configuration is not yet loaded or
  * if the field is missing.
  */
 export const oneIdentityRolloutPercentageSelector = (state: GlobalState) => {
   const oneIdentityConfig = oneIdentityRemoteConfigSelector(state);
-  return oneIdentityConfig?.rolloutPercentage ?? 0;
+  return oneIdentityConfig?.rolloutPercentage ?? 100;
 };
 
 /**
@@ -106,6 +106,18 @@ export const oneIdentityIdpsUrlSelector =
  */
 export const oneIdentityIdpFriendlyNamesUrlSelector =
   makeOneIdentityEnvFieldSelector("idpFriendlyNamesUrl");
+
+const SMpt4RemoteConfigSelector = (state: GlobalState) =>
+  O.toUndefined(remoteConfigSelector(state))?.SMpt4;
+
+/**
+ * Retrieves the remote rollout percentage (0-100) for SMpt4.
+ *
+ * Defaults to `100` (enabled) if the remote configuration is not yet loaded or
+ * if the field is missing.
+ */
+export const SMpt4RolloutPercentageSelector = (state: GlobalState) =>
+  SMpt4RemoteConfigSelector(state)?.rolloutPercentage ?? 100;
 
 export const testable = isTestEnv
   ? {
