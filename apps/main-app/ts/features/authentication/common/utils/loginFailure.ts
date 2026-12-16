@@ -1,7 +1,4 @@
-import {
-  CieIdErrorMessage,
-  CieIdModuleErrorCodes
-} from "@pagopa/io-react-native-cieid";
+import { CieIdErrorMessage, CieIdModuleErrorCodes } from "@io-app/expo-cieid";
 import { Event as CieEvent } from "@pagopa/react-native-cie";
 import {
   WebViewErrorEvent,
