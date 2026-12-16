@@ -5,12 +5,12 @@ import {
   HStack,
   IconButton,
   IconButtonSolid,
-  IOButton,
-  IOButtonColor,
-  IOButtonVariant,
-  IOColorPalette,
-  IOColors,
-  IOIcons,
+  IoButton,
+  IoButtonColor,
+  IoButtonVariant,
+  IoColorPalette,
+  IoColors,
+  IoIcons,
   ListItemSwitch,
   VSpacer,
   VStack,
@@ -24,14 +24,14 @@ import { DSComponentViewerBox } from "../components/DSComponentViewerBox";
 
 const styles = StyleSheet.create({
   primaryBlock: {
-    backgroundColor: IOColors.light.background.accent,
+    backgroundColor: IoColors.light.background.accent,
     padding: 16,
     borderRadius: 16
   },
   neutralBlock: {
     borderWidth: 1,
-    borderColor: withAlpha(IOColorPalette.greyscale.black, 0.1),
-    backgroundColor: IOColorPalette.greyscale.white,
+    borderColor: withAlpha(IoColorPalette.greyscale.black, 0.1),
+    backgroundColor: IoColorPalette.greyscale.white,
     padding: 16,
     borderRadius: 16
   }
@@ -41,14 +41,14 @@ const onButtonPress = () => {
   Alert.alert("Alert", "Action triggered");
 };
 
-const buttonColors: Array<IOButtonColor> = ["primary", "danger", "contrast"];
+const buttonColors: Array<IoButtonColor> = ["primary", "danger", "contrast"];
 
-const buttonVariants: Array<Extract<IOButtonVariant, "outline" | "solid">> = [
+const buttonVariants: Array<Extract<IoButtonVariant, "outline" | "solid">> = [
   "solid",
   "outline"
 ];
 
-const colorsIconMap: Record<IOButtonColor, IOIcons> = {
+const colorsIconMap: Record<IoButtonColor, IoIcons> = {
   primary: "qrCode",
   danger: "trashcan",
   contrast: "add"
@@ -66,7 +66,7 @@ export const DSButtons = () => (
   <DesignSystemScreen title={"Buttons"}>
     <VStack space={sectionMargin}>
       <VStack space={sectionTitleMargin}>
-        <H2>IOButton</H2>
+        <H2>IoButton</H2>
         {renderSolidOutlineButton()}
         <VSpacer size={buttonBlockMargin} />
         {renderLinkButton()}
@@ -96,7 +96,7 @@ const renderSolidOutlineButton = () => (
             const isContrast = color === "contrast";
 
             const buttonLabel = `${capitalize(variant)} button`;
-            const titleComponentViewerBox = `IOButton · ${capitalize(
+            const titleComponentViewerBox = `IoButton · ${capitalize(
               variant
             )} variant, ${color} color`;
 
@@ -112,14 +112,14 @@ const renderSolidOutlineButton = () => (
                         space={buttonBlockInnerSpacing}
                         style={{ alignItems: "flex-start" }}
                       >
-                        <IOButton
+                        <IoButton
                           accessibilityHint="Tap to trigger test alert"
                           color={color}
                           label={buttonLabel}
                           onPress={onButtonPress}
                           variant={variant}
                         />
-                        <IOButton
+                        <IoButton
                           accessibilityHint="Tap to trigger test alert"
                           color={color}
                           icon={colorsIconMap[color]}
@@ -127,7 +127,7 @@ const renderSolidOutlineButton = () => (
                           onPress={onButtonPress}
                           variant={variant}
                         />
-                        <IOButton
+                        <IoButton
                           accessibilityHint="Tap to trigger test alert"
                           color={color}
                           icon={colorsIconMap[color]}
@@ -137,7 +137,7 @@ const renderSolidOutlineButton = () => (
                           variant={variant}
                         />
                         <View style={{ alignSelf: "center" }}>
-                          <IOButton
+                          <IoButton
                             accessibilityHint="Tap to trigger test alert"
                             color={color}
                             label={`${buttonLabel} (centered)`}
@@ -153,7 +153,7 @@ const renderSolidOutlineButton = () => (
                     >
                       {/* Let's force `alignItems: "flex-start"` to
                       test if `fullWidth`is managed correctly */}
-                      <IOButton
+                      <IoButton
                         accessibilityHint="Tap to trigger test alert"
                         color={color}
                         fullWidth
@@ -167,7 +167,7 @@ const renderSolidOutlineButton = () => (
                       name={`${titleComponentViewerBox}, loading state`}
                     >
                       {isContrast ? (
-                        <IOButton
+                        <IoButton
                           accessibilityHint="Tap to trigger test alert"
                           color="contrast"
                           fullWidth
@@ -188,7 +188,7 @@ const renderSolidOutlineButton = () => (
                         space={buttonBlockInnerSpacing}
                         style={{ alignItems: "flex-start" }}
                       >
-                        <IOButton
+                        <IoButton
                           accessibilityHint="Tap to trigger test alert"
                           color={color}
                           disabled
@@ -196,7 +196,7 @@ const renderSolidOutlineButton = () => (
                           onPress={onButtonPress}
                           variant={variant}
                         />
-                        <IOButton
+                        <IoButton
                           accessibilityHint="Tap to trigger test alert"
                           color={color}
                           disabled
@@ -222,15 +222,15 @@ const LoadingButtonExample = ({
   variant,
   color
 }: {
-  color: IOButtonColor;
-  variant: Extract<IOButtonVariant, "outline" | "solid">;
+  color: IoButtonColor;
+  variant: Extract<IoButtonVariant, "outline" | "solid">;
 }) => {
   const [isEnabled, setIsEnabled] = useState(false);
   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
 
   return (
     <>
-      <IOButton
+      <IoButton
         accessibilityHint="Tap to trigger test alert"
         color={color}
         fullWidth
@@ -263,17 +263,17 @@ const renderLinkButton = () => (
                 <VStack space={buttonBlockMargin}>
                   <DSComponentViewerBox
                     colorMode={isContrast ? "dark" : undefined}
-                    name={`IOButton · Link variant, ${color} color`}
+                    name={`IoButton · Link variant, ${color} color`}
                   >
                     <VStack space={buttonBlockInnerSpacing}>
-                      <IOButton
+                      <IoButton
                         accessibilityHint="Tap to trigger test alert"
                         color={color}
                         label={"Link button"}
                         onPress={onButtonPress}
                         variant="link"
                       />
-                      <IOButton
+                      <IoButton
                         accessibilityHint="Tap to trigger test alert"
                         color={color}
                         icon="starEmpty"
@@ -281,7 +281,7 @@ const renderLinkButton = () => (
                         onPress={onButtonPress}
                         variant="link"
                       />
-                      <IOButton
+                      <IoButton
                         accessibilityHint="Tap to trigger test alert"
                         color={color}
                         icon="starEmpty"
@@ -291,7 +291,7 @@ const renderLinkButton = () => (
                         variant="link"
                       />
                       <View style={{ alignSelf: "center" }}>
-                        <IOButton
+                        <IoButton
                           accessibilityHint="Tap to trigger test alert"
                           color={color}
                           label={"Link button (centered)"}
@@ -303,10 +303,10 @@ const renderLinkButton = () => (
                   </DSComponentViewerBox>
                   <DSComponentViewerBox
                     colorMode={isContrast ? "dark" : undefined}
-                    name="IOButton · Link variant, stress test"
+                    name="IoButton · Link variant, stress test"
                   >
                     <View style={{ alignSelf: "center" }}>
-                      <IOButton
+                      <IoButton
                         accessibilityHint="Tap to trigger test alert"
                         color={color}
                         label={
@@ -322,10 +322,10 @@ const renderLinkButton = () => (
                   </DSComponentViewerBox>
                   <DSComponentViewerBox
                     colorMode={isContrast ? "dark" : undefined}
-                    name={`IOButton · Link variant, ${color} color, disabled`}
+                    name={`IoButton · Link variant, ${color} color, disabled`}
                   >
                     <VStack space={buttonBlockInnerSpacing}>
-                      <IOButton
+                      <IoButton
                         accessibilityHint="Tap to trigger test alert"
                         color={color}
                         disabled
@@ -333,7 +333,7 @@ const renderLinkButton = () => (
                         onPress={onButtonPress}
                         variant="link"
                       />
-                      <IOButton
+                      <IoButton
                         accessibilityHint="Tap to trigger test alert"
                         color={color}
                         disabled

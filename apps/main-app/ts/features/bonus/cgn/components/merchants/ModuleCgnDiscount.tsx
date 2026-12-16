@@ -5,8 +5,8 @@ import {
   H6,
   HStack,
   Icon,
-  IODimensions,
-  IOModuleStyles,
+  IoDimensions,
+  IoModuleStyles,
   Tag,
   useScaleAnimation,
   VStack
@@ -68,7 +68,7 @@ export const ModuleCgnDiscount = ({ onPress, discount }: ModuleCgnDiscount) => {
     >
       <Animated.View
         style={[
-          IOModuleStyles.button,
+          IoModuleStyles.button,
           discount.isNew
             ? colors.discountModule.new
             : colors.discountModule.default,
@@ -116,7 +116,7 @@ export const ModuleCgnDiscount = ({ onPress, discount }: ModuleCgnDiscount) => {
           <Icon
             color={colors.discountModule.chevron}
             name="chevronRightListItem"
-            size={IODimensions.size.icon.chevron}
+            size={IoDimensions.size.icon.chevron}
           />
         </View>
       </Animated.View>

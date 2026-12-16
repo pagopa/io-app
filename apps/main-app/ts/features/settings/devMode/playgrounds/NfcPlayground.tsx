@@ -12,7 +12,7 @@ import { useState } from "react";
 import { Platform, View } from "react-native";
 
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useDebugInfo } from "../../../../hooks/useDebugInfo";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
@@ -29,24 +29,24 @@ export const NfcPlayground = () => {
 
   if (Platform.OS === "ios") {
     return (
-      <IOScrollView centerContent={true}>
+      <IoScrollView centerContent={true}>
         <OperationResultScreenContent
           pictogram="accessDenied"
           subtitle="NFC information is not accessible on iOS devices."
           title="Not available on iOS"
         />
-      </IOScrollView>
+      </IoScrollView>
     );
   }
 
   return (
-    <IOScrollView>
+    <IoScrollView>
       <VStack space={16}>
         <AntennaPosition />
         <HostCardEmulationInfo />
         <AntennaInfo />
       </VStack>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

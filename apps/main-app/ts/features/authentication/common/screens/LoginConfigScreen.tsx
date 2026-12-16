@@ -3,7 +3,7 @@ import { useIsFocused } from "@react-navigation/native";
 import I18n from "i18next";
 import { useState } from "react";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { LoginConfigScreenContent } from "../components/LoginConfigScreenContent";
 
 const PIN_LENGTH = 6;
@@ -29,7 +29,7 @@ export const LoginConfigScreen = () => {
   };
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       includeContentMargins
       // eslint-disable-next-line i18next/no-literal-string
       title={{ label: "Login Settings" }}
@@ -56,6 +56,6 @@ export const LoginConfigScreen = () => {
       ) : (
         <LoginConfigScreenContent />
       )}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };

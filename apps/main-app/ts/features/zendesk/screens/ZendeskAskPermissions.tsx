@@ -1,9 +1,9 @@
 import {
   ContentWrapper,
   Divider,
-  IOButton,
-  IODimensions,
-  IOToast,
+  IoButton,
+  IoDimensions,
+  IoToast,
   ListItemHeader,
   ListItemInfo,
   VSpacer
@@ -17,7 +17,7 @@ import { ComponentProps, useCallback, useEffect } from "react";
 import { FlatList, ListRenderItemInfo, Platform } from "react-native";
 
 import LoadingSpinnerOverlay from "../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../components/ui/IoScrollViewWithLargeHeader";
 import { zendeskPrivacyUrl } from "../../../config";
 import { useHeaderSecondLevel } from "../../../hooks/useHeaderSecondLevel";
 import { mixpanelTrack } from "../../../mixpanel";
@@ -327,7 +327,7 @@ const ZendeskAskPermissions = () => {
       undefined,
       constNull,
       () => {
-        IOToast.warning(
+        IoToast.warning(
           I18n.t("support.askPermissions.toast.emailClientNotFound", {
             emailAddress: anonymousAssistanceAddress
           })
@@ -369,7 +369,7 @@ const ZendeskAskPermissions = () => {
   };
 
   const buttonConf: ComponentProps<
-    typeof IOScrollViewWithLargeHeader
+    typeof IoScrollViewWithLargeHeader
   >["actions"] = {
     type: "TwoButtons",
     primary: {
@@ -413,7 +413,7 @@ const ZendeskAskPermissions = () => {
   }
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={buttonConf}
       description={I18n.t("support.askPermissions.body")}
       /* Avoid status bar overlapping on Android */
@@ -425,12 +425,12 @@ const ZendeskAskPermissions = () => {
       }}
     >
       <ContentWrapper>
-        <IOButton
+        <IoButton
           accessibilityRole="link"
           label={I18n.t("support.askPermissions.privacyLink")}
           onPress={() => {
             openWebUrl(zendeskPrivacyUrl, () =>
-              IOToast.error(I18n.t("global.jserror.title"))
+              IoToast.error(I18n.t("global.jserror.title"))
             );
           }}
           variant="link"
@@ -441,7 +441,7 @@ const ZendeskAskPermissions = () => {
 
       <FlatList
         contentContainerStyle={{
-          paddingHorizontal: IODimensions.padding.screen.default
+          paddingHorizontal: IoDimensions.padding.screen.default
         }}
         data={items}
         ItemSeparatorComponent={() => <Divider />}
@@ -452,7 +452,7 @@ const ZendeskAskPermissions = () => {
         renderItem={renderPermissionItem}
         scrollEnabled={false}
       />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

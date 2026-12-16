@@ -1,7 +1,7 @@
 import {
   BodySmall,
   ContentWrapper,
-  IOMarkdownLite,
+  IoMarkdownLite,
   ListItemAction,
   useIOColors,
   useIOToast,
@@ -12,7 +12,7 @@ import I18n from "i18next";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { Alert, AlertButton } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../../components/ui/IoScrollViewWithLargeHeader";
 import {
   IOStackNavigationRouteProps,
   useIONavigation
@@ -159,7 +159,7 @@ export const ItwConsentManagementDetailScreen = ({ route }: Props) => {
   const savedAtDescription = getConsentSavedAtDescription(consent.savedAt);
 
   return (
-    <IOScrollViewWithLargeHeader title={{ label: relyingParty }}>
+    <IoScrollViewWithLargeHeader title={{ label: relyingParty }}>
       <ContentWrapper>
         <VStack space={24}>
           {savedAtDescription && (
@@ -167,7 +167,7 @@ export const ItwConsentManagementDetailScreen = ({ route }: Props) => {
               {savedAtDescription}
             </BodySmall>
           )}
-          <IOMarkdownLite
+          <IoMarkdownLite
             content={I18n.t(
               "features.itWallet.presentation.proximity.consentManagement.detail.message",
               { relyingParty }
@@ -192,6 +192,6 @@ export const ItwConsentManagementDetailScreen = ({ route }: Props) => {
           />
         </VStack>
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };

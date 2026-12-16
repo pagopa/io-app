@@ -6,9 +6,9 @@ import {
   Body,
   ContentWrapper,
   H1,
-  IOButton,
-  IODimensions,
-  IOToast,
+  IoButton,
+  IoDimensions,
+  IoToast,
   TextInputValidation,
   VSpacer
 } from "@io-app/design-system";
@@ -74,7 +74,7 @@ import {
 const ContinueButton = (props: { onContinue: () => void }) => (
   <>
     <ContentWrapper>
-      <IOButton
+      <IoButton
         fullWidth
         label={I18n.t("global.buttons.continue")}
         onPress={props.onContinue}
@@ -155,7 +155,7 @@ const EmailInsertScreen = () => {
     if (isProfileEmailAlreadyTaken) {
       trackEmailEditing(editingFlow);
       if (isFirstOnboarding) {
-        IOToast.info(
+        IoToast.info(
           I18n.t("email.newinsert.alert.title", {
             email: pipe(
               optionEmail,
@@ -428,7 +428,7 @@ const EmailInsertScreen = () => {
             ]
           );
         } else {
-          IOToast.error(I18n.t("email.edit.upsert_ko"));
+          IoToast.error(I18n.t("email.edit.upsert_ko"));
         }
         // display a toast with error
       } else if (pot.isSome(profile) && !pot.isUpdating(profile)) {
@@ -569,7 +569,7 @@ const EmailInsertScreen = () => {
             behavior={Platform.OS === "android" ? undefined : "padding"}
             keyboardVerticalOffset={Platform.select({
               ios: 110 + 16,
-              android: IODimensions.padding.screen.default
+              android: IoDimensions.padding.screen.default
             })}
           >
             <ContinueButton onContinue={continueOnPress} />

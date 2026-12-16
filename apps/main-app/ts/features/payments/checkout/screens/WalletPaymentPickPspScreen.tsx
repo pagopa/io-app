@@ -15,7 +15,7 @@ import I18n from "i18next";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Animated, { LinearTransition } from "react-native-reanimated";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { formatNumberCentsToAmount } from "../../../../utils/stringBuilder";
@@ -193,7 +193,7 @@ const WalletPaymentPickPspScreen = () => {
   );
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={
         canContinue
           ? {
@@ -226,7 +226,7 @@ const WalletPaymentPickPspScreen = () => {
         {isLoading && <WalletPspListSkeleton />}
       </Animated.View>
       {sortPspBottomSheet}
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

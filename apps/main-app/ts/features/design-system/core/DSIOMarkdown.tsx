@@ -1,4 +1,4 @@
-import { IOMarkdown } from "@io-app/design-system";
+import { IoMarkdown } from "@io-app/design-system";
 
 import { DesignSystemScreen } from "../components/DesignSystemScreen";
 
@@ -55,7 +55,7 @@ Vivamus lacinia odio vitae vestibulum vestibulum. Cras venenatis euismod malesua
 `;
 
 export const DSIOMarkdown = () => (
-  <DesignSystemScreen title="IOMarkdown">
-    <IOMarkdown content={MARKDOWN} />
+  <DesignSystemScreen title="IoMarkdown">
+    <IoMarkdown content={MARKDOWN} />
   </DesignSystemScreen>
 );

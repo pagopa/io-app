@@ -5,10 +5,10 @@ import {
   ContentWrapper,
   H2,
   Icon,
-  IOButton,
-  IOSkeleton,
-  IOText,
-  IOTypography,
+  IoButton,
+  IoSkeleton,
+  IoText,
+  IoTypography,
   useIOColors,
   VSpacer
 } from "@io-app/design-system";
@@ -69,22 +69,22 @@ export const useIDPayStaticCodeModal = (
 
   const StaticCodeSkeleton = () => (
     <View testID="idpay-static-code-skeleton">
-      <IOSkeleton
-        height={IOTypography.h2.size}
+      <IoSkeleton
+        height={IoTypography.h2.size}
         radius={4}
         shape="rectangle"
         width="80%"
       />
       <VSpacer size={16} />
-      <IOSkeleton
-        height={IOTypography.body.size}
+      <IoSkeleton
+        height={IoTypography.body.size}
         radius={4}
         shape="rectangle"
         width="100%"
       />
       <VSpacer size={8} />
-      <IOSkeleton
-        height={IOTypography.body.size}
+      <IoSkeleton
+        height={IoTypography.body.size}
         radius={4}
         shape="rectangle"
         width="75%"
@@ -92,11 +92,11 @@ export const useIDPayStaticCodeModal = (
       <VSpacer size={24} />
       <View style={barcodeContainerStyle}>
         <IconPlaceholder />
-        <IOSkeleton height={120} radius={4} shape="rectangle" width="100%" />
+        <IoSkeleton height={120} radius={4} shape="rectangle" width="100%" />
         <VSpacer size={12} />
         <View style={{ alignItems: "center" }}>
-          <IOSkeleton
-            height={IOTypography.h3.size}
+          <IoSkeleton
+            height={IoTypography.h3.size}
             radius={4}
             shape="rectangle"
             width="50%"
@@ -124,15 +124,15 @@ export const useIDPayStaticCodeModal = (
         <IconPlaceholder />
         <Barcode format="CODE128" value={barcode.trxCode} />
         <View style={{ alignItems: "center" }}>
-          <IOText
+          <IoText
             color={colors.text.content.default}
             font="FiraCode"
-            lineHeight={IOTypography.h3.lineHeight}
-            size={IOTypography.h3.size}
+            lineHeight={IoTypography.h3.lineHeight}
+            size={IoTypography.h3.size}
             weight="Medium"
           >
             {barcode.trxCode}
-          </IOText>
+          </IoText>
         </View>
         <VSpacer size={32} />
       </View>
@@ -199,7 +199,7 @@ export const useIDPayStaticCodeModal = (
         () => null,
         barcode => (
           <ContentWrapper>
-            <IOButton
+            <IoButton
               fullWidth
               label={I18n.t(
                 "idpay.initiative.beneficiaryDetails.staticCodeModal.footer"

@@ -3,7 +3,7 @@ import { useNavigation } from "@react-navigation/native";
 import I18n from "i18next";
 import { ComponentProps, useCallback, useLayoutEffect, useMemo } from "react";
 
-import { useIOAlertVisible } from "../components/StatusMessages/IOAlertVisibleContext";
+import { useIOAlertVisible } from "../components/StatusMessages/IoAlertVisibleContext";
 import { useOfflineToastGuard } from "./useOfflineToastGuard.ts";
 import { useStartSupportRequest } from "./useStartSupportRequest";
 

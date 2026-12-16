@@ -1,15 +1,15 @@
 import { ReactNode, Ref } from "react";
 import { View, ViewProps, ViewStyle } from "react-native";
 
-import type { IOScreenPadding } from "../../core";
+import type { IoScreenPadding } from "../../core";
 
-import { IODimensions } from "../../core/tokens";
+import { IoDimensions } from "../../core/tokens";
 import { WithTestID } from "../../utils/types";
 
-type IOContentWrapperProps = WithTestID<
+type IoContentWrapperProps = WithTestID<
   Omit<ViewProps, "style"> & {
     children: ReactNode;
-    margin?: IOScreenPadding;
+    margin?: IoScreenPadding;
     ref?: Ref<View>;
     style?: Omit<
       ViewStyle,
@@ -22,16 +22,16 @@ type IOContentWrapperProps = WithTestID<
  * `ContentWrapper` is the main wrapper of the application. It automatically
  * sets side margins, depending on the size value
  *
- * @param {IOContentWrapper} margin
+ * @param {IoContentWrapper} margin
  */
 export const ContentWrapper = ({
-  margin = IODimensions.padding.screen.default,
+  margin = IoDimensions.padding.screen.default,
   style,
   children,
   testID,
   ref,
   ...rest
-}: IOContentWrapperProps) => (
+}: IoContentWrapperProps) => (
   <View
     ref={ref}
     style={{

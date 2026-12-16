@@ -14,7 +14,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import cieCanEducationalSource from "../../../../../img/features/pn/cieCanEducational.png";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useHardwareBackButtonWhenFocused } from "../../../../hooks/useHardwareBackButton";
 import { IOStackNavigationRouteProps } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
@@ -167,7 +167,7 @@ export const SendAarCieCanInsertionScreen = ({
         keyboardVerticalOffset={headerHeight}
         style={{ flex: 1 }}
       >
-        <IOScrollViewWithLargeHeader
+        <IoScrollViewWithLargeHeader
           alwaysBounceVertical={false}
           description={I18n.t(
             "features.pn.aar.flow.cieCanInsertion.description"
@@ -202,7 +202,7 @@ export const SendAarCieCanInsertionScreen = ({
             secret
             value={can}
           />
-        </IOScrollViewWithLargeHeader>
+        </IoScrollViewWithLargeHeader>
       </KeyboardAvoidingView>
       {bottomSheet}
     </SafeAreaView>

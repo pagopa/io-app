@@ -4,7 +4,7 @@ import { SvgCssUri } from "react-native-svg/css";
 
 import { Icon } from "../../components/icons";
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { addCacheTimestampToUri } from "../../utils/image";
 import avatarSearchPlaceholder from "./placeholder/avatar-placeholder.png";
 
@@ -16,7 +16,7 @@ type Avatar = {
 const styles = StyleSheet.create({
   avatarWrapper: {
     overflow: "hidden",
-    borderWidth: IODimensions.stroke.default,
+    borderWidth: IoDimensions.stroke.default,
     borderCurve: "continuous"
   },
   avatarInnerWrapper: {
@@ -72,9 +72,9 @@ export const Avatar = ({ logoUri, size }: Avatar) => {
     setImageSource(undefined);
   };
 
-  const avatarSize = IODimensions.size.avatar[size];
-  const avatarPadding = IODimensions.padding.avatar[size];
-  const avatarRadius = IODimensions.radius.avatar[size];
+  const avatarSize = IoDimensions.size.avatar[size];
+  const avatarPadding = IoDimensions.padding.avatar[size];
+  const avatarRadius = IoDimensions.radius.avatar[size];
 
   return (
     <View
@@ -148,9 +148,9 @@ export const AvatarSearch = memo(
     const avatarColors = useIOColors().component.avatar;
 
     // Visual attributes
-    const avatarSize = IODimensions.size.avatar.small;
-    const borderRadius = IODimensions.radius.avatar.small;
-    const internalSpace = IODimensions.padding.avatar.small.logo;
+    const avatarSize = IoDimensions.size.avatar.small;
+    const borderRadius = IoDimensions.radius.avatar.small;
+    const internalSpace = IoDimensions.padding.avatar.small.logo;
     const innerRadius = borderRadius - internalSpace;
     const defaultPlaceholder = defaultSource ?? avatarSearchPlaceholder;
     const imageUri =

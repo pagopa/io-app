@@ -1,4 +1,4 @@
-import { IODimensions, IOToast } from "@io-app/design-system";
+import { IoDimensions, IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 import { useRef } from "react";
 
@@ -33,7 +33,7 @@ const CdcBonusRequestInformationTos = () => {
 
   const onStartCdcFlow = () => {
     if (!ctaConfig?.url) {
-      IOToast.error(I18n.t("global.genericError"));
+      IoToast.error(I18n.t("global.genericError"));
       return;
     }
     const url = new URL(ctaConfig.url);
@@ -51,7 +51,7 @@ const CdcBonusRequestInformationTos = () => {
       imageStyle={{
         aspectRatio: 2,
         resizeMode: "contain",
-        marginHorizontal: IODimensions.padding.screen.default
+        marginHorizontal: IoDimensions.padding.screen.default
       }}
       onConfirm={onStartCdcFlow}
       primaryCtaText={I18n.t("global.buttons.continue")}

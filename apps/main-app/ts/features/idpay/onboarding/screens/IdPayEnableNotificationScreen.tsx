@@ -1,4 +1,4 @@
-import { Badge, IOToast, VSpacer } from "@io-app/design-system";
+import { Badge, IoToast, VSpacer } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
@@ -50,7 +50,7 @@ const IdPayEnableNotificationScreen = () => {
         trackIDPayOnboardingNotificationSuccess({
           initiativeId
         });
-        IOToast.success(I18n.t("idpay.onboarding.enableNotification.success"));
+        IoToast.success(I18n.t("idpay.onboarding.enableNotification.success"));
       }
     }, [isPushNotificationEnabled, machine, initiativeId])
   );

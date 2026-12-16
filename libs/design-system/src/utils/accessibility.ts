@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AccessibilityInfo, Platform, useWindowDimensions } from "react-native";
 
-import { IOMaxFontSizeMultiplier } from "./fonts";
+import { IoMaxFontSizeMultiplier } from "./fonts";
 
 /**
  * Query whether a bold text is currently enabled. The result is true when bold
@@ -58,7 +58,7 @@ export const useScreenReaderEnabled = () => {
 
 /**
  * Returns a font size multiplier based on the font scale of the device, but
- * limited to the `IOMaxFontSizeMultiplier` value.
+ * limited to the `IoMaxFontSizeMultiplier` value.
  *
  * @returns Number
  */
@@ -71,11 +71,11 @@ export const useIOFontDynamicScale = (): {
 
   const hugeFontEnabled = fontScale >= 1.35;
 
-  const dynamicFontScale = Math.min(fontScale, IOMaxFontSizeMultiplier);
+  const dynamicFontScale = Math.min(fontScale, IoMaxFontSizeMultiplier);
   /* We make the spacing dynamic based on the font scale, but we multiply
     this value to limit the amount of scaling applied to the spacing */
   const spacingScaleMultiplier =
-    dynamicFontScale <= IOMaxFontSizeMultiplier ? 1 : 0.8;
+    dynamicFontScale <= IoMaxFontSizeMultiplier ? 1 : 0.8;
 
   return {
     hugeFontEnabled,

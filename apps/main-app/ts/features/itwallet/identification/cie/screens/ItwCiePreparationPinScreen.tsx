@@ -1,4 +1,4 @@
-import { IOButton } from "@io-app/design-system";
+import { IoButton } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
 import { useCallback } from "react";
@@ -56,7 +56,7 @@ export const ItwCiePreparationPinScreen = () => {
       }
       title={I18n.t(`features.itWallet.identification.cie.prepare.pin.title`)}
     >
-      <IOButton
+      <IoButton
         label={I18n.t(
           `features.itWallet.identification.cie.prepare.pin.buttonLink`
         )}

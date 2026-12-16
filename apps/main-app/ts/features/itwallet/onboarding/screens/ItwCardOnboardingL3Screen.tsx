@@ -5,8 +5,8 @@ import {
   ContentWrapper,
   Divider,
   H6,
-  IOButton,
-  IODimensions,
+  IoButton,
+  IoDimensions,
   ListItemHeader,
   ModuleCredential,
   TabItem,
@@ -20,7 +20,7 @@ import { clamp, partition } from "lodash";
 import { useCallback, useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useOfflineToastGuard } from "../../../../hooks/useOfflineToastGuard";
 import {
   IOStackNavigationRouteProps,
@@ -100,7 +100,7 @@ const ItwCardOnboardingL3Screen = ({ route }: Props) => {
   useFocusEffect(trackShowCredentialsList);
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       headerActionsProp={{ showHelp: true }}
       title={{
         label: I18n.t("features.wallet.onboarding.title")
@@ -131,7 +131,7 @@ const ItwCardOnboardingL3Screen = ({ route }: Props) => {
         {page === 0 && <ItwCredentialOnboardingSection />}
         {page === 1 && <OtherCardsOnboardingSection />}
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 
@@ -254,7 +254,7 @@ const ItwCredentialOnboardingSection = () => {
         {shouldShowRestrictedAction ? (
           <>
             <Divider />
-            <IOButton
+            <IoButton
               accessibilityLabel={I18n.t(
                 "features.wallet.onboarding.cta.addRestricted"
               )}
@@ -373,9 +373,9 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingVertical: IODimensions.padding.listItem.default.vertical,
-    paddingHorizontal: IODimensions.padding.listItem.default.horizontal,
-    marginHorizontal: -IODimensions.padding.listItem.default.horizontal
+    paddingVertical: IoDimensions.padding.listItem.default.vertical,
+    paddingHorizontal: IoDimensions.padding.listItem.default.horizontal,
+    marginHorizontal: -IoDimensions.padding.listItem.default.horizontal
   }
 });
 

@@ -1,13 +1,13 @@
 import {
   ContentWrapper,
-  IOButton,
+  IoButton,
   useIOToast,
   VSpacer
 } from "@io-app/design-system";
 import I18n from "i18next";
 
-import { IOScrollViewActions } from "../../../../../../components/ui/IOScrollView";
-import { IOScrollViewWithLargeHeader } from "../../../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewActions } from "../../../../../../components/ui/IoScrollView";
+import { IoScrollViewWithLargeHeader } from "../../../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIONavigation } from "../../../../../../navigation/params/AppParamsList";
 import { useIOSelector, useIOStore } from "../../../../../../store/hooks";
 import { useOnFirstRender } from "../../../../../../utils/hooks/useOnFirstRender";
@@ -38,7 +38,7 @@ const CieIdWizard = () => {
     void trackCieIdWizardScreen(flow);
   });
 
-  const screenActions = (): IOScrollViewActions => ({
+  const screenActions = (): IoScrollViewActions => ({
     type: "TwoButtons",
     primary: {
       testID: "cie-id-wizard-login-with-cie-id",
@@ -63,7 +63,7 @@ const CieIdWizard = () => {
   });
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={screenActions()}
       description={I18n.t("authentication.wizards.cie_id_wizard.description")}
       title={{
@@ -73,7 +73,7 @@ const CieIdWizard = () => {
     >
       <ContentWrapper>
         <VSpacer size={12} />
-        <IOButton
+        <IoButton
           label={I18n.t("authentication.wizards.cie_id_wizard.link")}
           onPress={() => {
             openWebUrl(CIE_ID_LINK, () => {
@@ -84,7 +84,7 @@ const CieIdWizard = () => {
           variant="link"
         />
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

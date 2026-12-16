@@ -1,8 +1,8 @@
 import {
   Body,
   H4,
-  IOColorPalette,
-  IODimensions,
+  IoColorPalette,
+  IoDimensions,
   useIOColors,
   VStack,
   withAlpha
@@ -22,7 +22,7 @@ export const DSSafeAreaCentered = () => {
     <SafeAreaView
       style={{
         flexGrow: 1,
-        backgroundColor: IOColorPalette.red[100],
+        backgroundColor: IoColorPalette.red[100],
         paddingBottom: fixedBottomBarHeight
       }}
     >
@@ -41,7 +41,7 @@ export const DSSafeAreaCentered = () => {
       >
         <VStack
           space={24}
-          style={{ padding: IODimensions.padding.screen.default }}
+          style={{ padding: IoDimensions.padding.screen.default }}
         >
           <H4>Start</H4>
           <Body>Single text</Body>
@@ -55,8 +55,8 @@ export const DSSafeAreaCentered = () => {
           position: "absolute",
           width: "100%",
           paddingBottom: insets.bottom,
-          paddingHorizontal: IODimensions.padding.screen.default,
-          backgroundColor: withAlpha(IOColorPalette.blueIO[500], 0.5)
+          paddingHorizontal: IoDimensions.padding.screen.default,
+          backgroundColor: withAlpha(IoColorPalette.blueIO[500], 0.5)
         }}
       >
         <View
@@ -66,10 +66,10 @@ export const DSSafeAreaCentered = () => {
             justifyContent: "center",
             height: fixedBottomBarHeight,
             width: "100%",
-            backgroundColor: withAlpha(IOColorPalette.greyscale.black, 0.8)
+            backgroundColor: withAlpha(IoColorPalette.greyscale.black, 0.8)
           }}
         >
-          <Text style={{ color: IOColorPalette.greyscale.white }}>
+          <Text style={{ color: IoColorPalette.greyscale.white }}>
             Fixed component
           </Text>
         </View>

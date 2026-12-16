@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { GlobalState } from "../../../../store/reducers/types";
@@ -34,6 +34,6 @@ export type MachineStore = {
  * Toast surface used by IT Wallet machines. Providers can pass the full
  * `useIOToast()` result.
  */
-export type MachineToast = Pick<IOToast, "error" | "success">;
+export type MachineToast = Pick<IoToast, "error" | "success">;
 
 type IONavigation = ReturnType<typeof useIONavigation>;

@@ -3,9 +3,9 @@ import I18n from "i18next";
 import { useEffect } from "react";
 
 import {
-  IOScrollView,
-  IOScrollViewActions
-} from "../../../../components/ui/IOScrollView";
+  IoScrollView,
+  IoScrollViewActions
+} from "../../../../components/ui/IoScrollView";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
@@ -33,7 +33,7 @@ const OfflineWalletScreenContent = () => {
 
   const isProximityenabled = useIOSelector(isItwProximityEnabledSelector);
 
-  const proximityActionProps: IOScrollViewActions["primary"] | undefined =
+  const proximityActionProps: IoScrollViewActions["primary"] | undefined =
     isProximityenabled
       ? {
           label: I18n.t("features.itWallet.presentation.ctas.present"),
@@ -61,7 +61,7 @@ const OfflineWalletScreenContent = () => {
         ignoreSafeAreaMargin={true}
         title={I18n.t("wallet.wallet")}
       />
-      <IOScrollView
+      <IoScrollView
         actions={
           proximityActionProps
             ? { type: "SingleButton", primary: proximityActionProps }
@@ -70,7 +70,7 @@ const OfflineWalletScreenContent = () => {
         excludeSafeAreaMargins={true}
       >
         <ItwWalletCardsContainer />
-      </IOScrollView>
+      </IoScrollView>
     </>
   );
 };

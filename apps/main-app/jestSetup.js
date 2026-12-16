@@ -265,8 +265,8 @@ jest.mock("@io-app/design-system", () => {
   const { Text } = require("react-native");
   return {
     ...actual,
-    IOMarkdown: ({ content }) => React.createElement(Text, null, content),
-    IOMarkdownLite: ({ content }) => React.createElement(Text, null, content)
+    IoMarkdown: ({ content }) => React.createElement(Text, null, content),
+    IoMarkdownLite: ({ content }) => React.createElement(Text, null, content)
   };
 });
 

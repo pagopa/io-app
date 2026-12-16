@@ -1,7 +1,7 @@
 import {
   HeaderActionProps,
   HeaderSecondLevel,
-  IOIcons
+  IoIcons
 } from "@io-app/design-system";
 import I18n from "i18next";
 import { ComponentProps, useMemo } from "react";
@@ -82,7 +82,7 @@ export const useHeaderProps = ({
     };
 
     const baseHelpAction = {
-      icon: "help" as IOIcons,
+      icon: "help" as IoIcons,
       accessibilityLabel: I18n.t(
         "global.accessibility.contextualHelp.open.label"
       ),
