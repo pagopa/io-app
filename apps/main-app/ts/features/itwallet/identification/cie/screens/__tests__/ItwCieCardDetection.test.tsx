@@ -1,5 +1,5 @@
+import { CieManager } from "@io-app/expo-cie";
 import { getNfcAntennaPosition } from "@io-app/expo-nfc-antenna-info";
-import { CieManager } from "@pagopa/io-react-native-cie";
 import { act, cleanup, fireEvent } from "@testing-library/react-native";
 import { DeviceEventEmitter, Platform } from "react-native";
 import configureMockStore from "redux-mock-store";
