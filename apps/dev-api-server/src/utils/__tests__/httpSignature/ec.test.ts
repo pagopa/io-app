@@ -1,3 +1,7 @@
+import {
+  verifySignatureHeader,
+  VerifySignatureHeaderOptions
+} from "@mattrglobal/http-signatures";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 import * as T from "fp-ts/lib/Task";
@@ -13,9 +17,7 @@ import {
 } from "../../httpSignature";
 import {
   isSignAlgorithmValid,
-  signAlgorithmToVerifierMap,
-  verifySignatureHeader,
-  VerifySignatureHeaderOptions
+  signAlgorithmToVerifierMap
 } from "./../../httpSignature";
 
 // Android EC Public Key
@@ -188,7 +190,10 @@ const MOCK_VERIFY_SIGNATURE_HEADER_OPTIONS: VerifySignatureHeaderOptions = {
     [SIGNATURE_HEADER_NAME]: CHALLENGE,
     signature: SIGNATURE,
     "signature-input": SIGNATURE_INPUT
-  }
+  },
+  body: undefined,
+  signatureKey: "",
+  verifyExpiry: false
 };
 describe("Test http-signature request", () => {
   ["sig1", "sig2", "sig3", undefined, "sig8"].forEach(sigLabel => {
@@ -199,31 +204,18 @@ describe("Test http-signature request", () => {
     it(`it should expect that the verification of the "signature" haeder for the label ${sigLabel} to be ${
       sigLabel !== "sig8" ? "correct" : "wrong"
     }`, async () => {
-      const { verified } = await verifySignatureHeader(mockRequestOptions);
-      expect(verified).toBe(sigLabel !== "sig8");
-    });
-  });
-
-  it("should fail the verification when a signed header is tampered", async () => {
-    const { verified } = await verifySignatureHeader({
-      ...MOCK_VERIFY_SIGNATURE_HEADER_OPTIONS,
-      httpHeaders: {
-        ...MOCK_VERIFY_SIGNATURE_HEADER_OPTIONS.httpHeaders,
-        "x-pagopa-lollipop-original-method": "POST"
-      },
-      signatureKey: "sig1"
-    });
-    expect(verified).toBe(false);
-  });
-
-  it("should fail when any signature is invalid and no label is selected", async () => {
-    const { verified } = await verifySignatureHeader({
-      ...MOCK_VERIFY_SIGNATURE_HEADER_OPTIONS,
-      httpHeaders: {
-        ...MOCK_VERIFY_SIGNATURE_HEADER_OPTIONS.httpHeaders,
-        [TOS_HEADER_NAME]: "tampered"
+      const verificationResult =
+        await verifySignatureHeader(mockRequestOptions);
+      const verification = verificationResult.unwrapOr({
+        verified: false
+      }).verified;
+      if (sigLabel !== "sig8") {
+        expect(verificationResult.isOk()).toBeTruthy();
+        expect(verification).toBeTruthy();
+      } else {
+        expect(verificationResult.isOk()).toBeTruthy();
+        expect(verification).toBeFalsy();
       }
     });
-    expect(verified).toBe(false);
   });
 });

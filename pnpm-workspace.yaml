@@ -34,6 +34,7 @@ patchedDependencies:
   react-native-screens@4.16.0: patches/react-native-screens@4.16.0.patch
 
 allowBuilds:
+  "@mattrglobal/http-signatures": false
   "@shopify/react-native-skia": true
   "@swc/core": true
   cbor-extract: true
@@ -96,4 +97,3 @@ minimumReleaseAgeExclude:
   - "@pagopa/io-react-native-wallet@3.9.1"
   - "@pagopa/io-react-native-iso18013@0.9.1"
   - "@pagopa/io-react-native-integrity@1.1.0"
-  - "@pagopa/io-react-native-cieid@0.6.0"
