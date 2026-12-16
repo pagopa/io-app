@@ -43,6 +43,21 @@ cd apps/main-app/ios && bundle exec pod install
 
 The module requires a native app build and is not available in Expo Go.
 
+## Vendored CIE SDK
+
+The native CIE SDK sources are maintained here instead of being resolved from CocoaPods or Maven:
+
+- iOS: [`cie-sdk-ios` 0.1.21](https://github.com/pagopa/cie-sdk-ios/tree/0.1.21), built locally as an XCFramework during `pod install`.
+- Android: [`cie-sdk-android` v0.1.11](https://github.com/pagopa/cie-sdk-android/tree/v0.1.11), compiled as part of this Expo module.
+
+To rebuild the iOS XCFramework after changing its source, run from the SDK directory:
+
+```sh
+cd libs/expo-cie/ios/CieSDK && bash .build.sh true
+```
+
+The generated `.archives` directory is ignored; CocoaPods builds it automatically when it is missing.
+
 ## Native Requirements
 
 ### Android

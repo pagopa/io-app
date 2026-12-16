@@ -1,6 +1,5 @@
 PODS:
   - boost (1.84.0)
-  - CieSDK (0.1.21)
   - DoubleConversion (1.1.6)
   - EXApplication (55.0.17):
     - ExpoModulesCore
@@ -53,7 +52,6 @@ PODS:
   - ExpoCalendar (55.0.17):
     - ExpoModulesCore
   - ExpoCie (1.3.6):
-    - CieSDK (~> 0.1.21)
     - ExpoModulesCore
   - ExpoClipboard (55.0.15):
     - ExpoModulesCore
@@ -3914,7 +3912,6 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
-    - CieSDK
     - JOSESwift
     - Mixpanel-swift
     - MultiplatformBleAdapter
@@ -4244,7 +4241,6 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
-  CieSDK: 832ee98a89d0fc79c1a429c6ad8f31a056741d59
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
   EXApplication: 62f11f3b27bbeb132b4fceaa4e7275dd0fd39cb7
   EXConstants: dadbeba983acc30f855a919658a2b34fbd86615d
@@ -4254,7 +4250,7 @@ SPEC CHECKSUMS:
   ExpoBackgroundTask: 2c988fa88705c72b07f0e60d5661d566df611980
   ExpoBrightness: 6080760e05eb3dcd9765024472d4c78a50f3b201
   ExpoCalendar: a3a1a208327305361637b6127390e7b61c62bba5
-  ExpoCie: 2a5e17385f304e06571bc64c30800e6f758db7ee
+  ExpoCie: fefb4a74e03d5495ee3d47ad5923f8d4655e1897
   ExpoClipboard: 0e4b587fc6b5c5996b4ad4e5804d509e90aa6c75
   ExpoCrypto: d32dc6c9e951c966e6390f74873ebaf2851d779f
   ExpoDevice: a574891cc954723e53062a2d69ec55f6d8196641
@@ -4416,6 +4412,6 @@ SPEC CHECKSUMS:
   ZendeskSupportSDK: ae9d470360e00f2e0694cad4b118a80af018e8ef
   ZXingObjC: 8898711ab495761b2dbbdec76d90164a6d7e14c5
 
-PODFILE CHECKSUM: 73ed5be548709a6701157d889c9fd9063afa8bd7
+PODFILE CHECKSUM: 7d91b44c09270f5193693cbf8b2a8f04cbdd9272
 
 COCOAPODS: 1.15.2

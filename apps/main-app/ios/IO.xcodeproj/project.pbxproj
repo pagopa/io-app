@@ -459,7 +459,7 @@
 			);
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-IO/Pods-IO-frameworks.sh",
-				"${PODS_XCFRAMEWORKS_BUILD_DIR}/CieSDK/CieSDK.framework/CieSDK",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ExpoCie/CieSDK.framework/CieSDK",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/OpenSSL-Universal/OpenSSL.framework/OpenSSL",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskAnswerBotProvidersSDK/AnswerBotProvidersSDK.framework/AnswerBotProvidersSDK",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ZendeskAnswerBotSDK/AnswerBotSDK.framework/AnswerBotSDK",
