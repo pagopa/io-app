@@ -1,4 +1,4 @@
-import { H3, H6, IOSkeleton, useIOColors } from "@io-app/design-system";
+import { H3, H6, IoSkeleton, useIOColors } from "@io-app/design-system";
 import I18n from "i18next";
 import { View } from "react-native";
 
@@ -26,7 +26,7 @@ export const ReceiptTotalAmount = ({ totalAmount, loading }: Props) => {
       </H6>
       {loading && (
         <View testID="loader">
-          <IOSkeleton height={34} radius={8} shape="rectangle" width={72} />
+          <IoSkeleton height={34} radius={8} shape="rectangle" width={72} />
         </View>
       )}
       {!loading && totalAmount && (

@@ -1,12 +1,12 @@
-import type { IOTokenColor } from "../../core/tokens/colors/palette";
+import type { IoTokenColor } from "../../core/tokens/colors/palette";
 import type {
-  IOColorSemantics,
-  IOComponentColors
+  IoColorSemantics,
+  IoComponentColors
 } from "../../core/tokens/colors/semantic";
 import type { TagIconColor } from "./Tag";
 
 /* One look for every variant: only the icon color changes */
-export const tagColors = (s: IOColorSemantics) =>
+export const tagColors = (s: IoColorSemantics) =>
   ({
     background: { default: s.surface.default },
     border: { default: s.stroke.default },
@@ -21,6 +21,6 @@ export const tagColors = (s: IOColorSemantics) =>
       grey: s.icon.default,
       lightGrey: s.icon.decorative
     }
-  }) satisfies IOComponentColors & {
-    icon: Record<TagIconColor, IOTokenColor>;
+  }) satisfies IoComponentColors & {
+    icon: Record<TagIconColor, IoTokenColor>;
   };

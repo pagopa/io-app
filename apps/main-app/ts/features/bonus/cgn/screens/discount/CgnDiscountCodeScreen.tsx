@@ -15,7 +15,7 @@ import Barcode from "react-native-barcode-builder";
 
 import { isReady } from "../../../../../common/model/RemoteValue";
 import { OperationResultScreenContent } from "../../../../../components/screens/OperationResultScreenContent";
-import { IOScrollView } from "../../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../../components/ui/IoScrollView";
 import { useIONavigation } from "../../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../../store/hooks";
 import { clipboardSetStringWithFeedback } from "../../../../../utils/clipboard";
@@ -106,7 +106,7 @@ const CgnDiscountCodeScreen = () => {
   if (discountCode) {
     return (
       <>
-        <IOScrollView
+        <IoScrollView
           headerConfig={{
             title: I18n.t(`bonus.cgn.merchantDetail.discount.title`),
             ignoreSafeAreaMargin: Platform.OS === "ios",
@@ -156,7 +156,7 @@ const CgnDiscountCodeScreen = () => {
               </>
             )}
           </View>
-        </IOScrollView>
+        </IoScrollView>
         <FooterActions
           actions={{
             type: "SingleButton",

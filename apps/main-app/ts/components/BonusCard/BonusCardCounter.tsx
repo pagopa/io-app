@@ -1,7 +1,7 @@
 import {
   H3,
-  IOSkeleton,
-  IOTokenColor,
+  IoSkeleton,
+  IoTokenColor,
   LabelMini,
   VSpacer
 } from "@io-app/design-system";
@@ -36,7 +36,7 @@ type BaseProps = {
 
 type BonusCardCounterProps = BonusCardCounter & {
   /** The card's text color */
-  labelColor: IOTokenColor;
+  labelColor: IoTokenColor;
 };
 
 type CounterType = "Value" | "ValueWithProgress";
@@ -133,7 +133,7 @@ const BonusCardCounterSkeleton = ({
     style={[styles.container, { alignItems: "center" }]}
     testID="BonusCardCounterSkeletonTestID"
   >
-    <IOSkeleton
+    <IoSkeleton
       color={skeletonColor}
       height={16}
       radius={16}
@@ -141,7 +141,7 @@ const BonusCardCounterSkeleton = ({
       width={64}
     />
     <VSpacer size={8} />
-    <IOSkeleton
+    <IoSkeleton
       color={skeletonColor}
       height={24}
       radius={24}
@@ -151,7 +151,7 @@ const BonusCardCounterSkeleton = ({
     {type === "ValueWithProgress" && (
       <>
         <VSpacer size={8} />
-        <IOSkeleton
+        <IoSkeleton
           color={skeletonColor}
           height={6}
           radius={8}

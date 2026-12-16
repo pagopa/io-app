@@ -1,7 +1,7 @@
 import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 
-import { IOScrollViewCentredContent } from "../../../../components/ui/IOScrollViewCentredContent";
+import { IoScrollViewCentredContent } from "../../../../components/ui/IoScrollViewCentredContent";
 import { shufflePinPadOnPayment } from "../../../../config";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import {
@@ -86,7 +86,7 @@ const IdPayCodeOnboardingScreen = () => {
 
   return (
     <>
-      <IOScrollViewCentredContent
+      <IoScrollViewCentredContent
         actions={{
           type: "TwoButtons",
           primary: {

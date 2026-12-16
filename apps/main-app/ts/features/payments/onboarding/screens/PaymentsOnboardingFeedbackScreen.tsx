@@ -1,4 +1,4 @@
-import { IOPictograms } from "@io-app/design-system";
+import { IoPictograms } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
@@ -7,8 +7,8 @@ import { View } from "react-native";
 
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
 import {
-  IOAnimatedPictograms,
-  IOAnimatedPictogramsAssets
+  IoAnimatedPictograms,
+  IoAnimatedPictogramsAssets
 } from "../../../../components/ui/AnimatedPictogram";
 import { updateMixpanelProfileProperties } from "../../../../mixpanelConfig/profileProperties";
 import {
@@ -51,7 +51,7 @@ type PaymentsOnboardingFeedbackScreenRouteProps = RouteProp<
 
 const pictogramByOutcome: Record<
   WalletOnboardingOutcome,
-  IOAnimatedPictograms | IOPictograms
+  IoAnimatedPictograms | IoPictograms
 > = {
   [WalletOnboardingOutcomeEnum.SUCCESS]: "success",
   [WalletOnboardingOutcomeEnum.GENERIC_ERROR]: "umbrella",
@@ -281,17 +281,17 @@ const PaymentsOnboardingFeedbackScreen = () => {
     return undefined;
   };
 
-  const hasAnimation = (value: IOAnimatedPictograms | IOPictograms): boolean =>
-    value in IOAnimatedPictogramsAssets;
+  const hasAnimation = (value: IoAnimatedPictograms | IoPictograms): boolean =>
+    value in IoAnimatedPictogramsAssets;
 
   const animationProps = hasAnimation(pictogramByOutcome[outcome])
     ? {
         enableAnimatedPictogram: true as const,
         loop: pictogramByOutcome[outcome] === "umbrella",
-        pictogram: pictogramByOutcome[outcome] as IOAnimatedPictograms
+        pictogram: pictogramByOutcome[outcome] as IoAnimatedPictograms
       }
     : {
-        pictogram: pictogramByOutcome[outcome] as IOPictograms,
+        pictogram: pictogramByOutcome[outcome] as IoPictograms,
         enableAnimatedPictogram: false as const,
         loop: undefined
       };

@@ -6,7 +6,7 @@ import { Alert, Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import cieCanEducationalSource from "../../../../../img/features/pn/cieCanEducational.png";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useHardwareBackButtonWhenFocused } from "../../../../hooks/useHardwareBackButton";
 import { IOStackNavigationRouteProps } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
@@ -107,7 +107,7 @@ export const SendAarCanEducationalScreen = ({
 
   return (
     <SafeAreaView edges={["bottom"]} style={{ flex: 1 }}>
-      <IOScrollViewWithLargeHeader
+      <IoScrollViewWithLargeHeader
         actions={{
           type: "SingleButton",
           primary: {
@@ -137,7 +137,7 @@ export const SendAarCanEducationalScreen = ({
             aspectRatio
           }}
         />
-      </IOScrollViewWithLargeHeader>
+      </IoScrollViewWithLargeHeader>
     </SafeAreaView>
   );
 };

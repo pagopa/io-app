@@ -1,4 +1,4 @@
-import { Divider, HSpacer, IOSkeleton, VSpacer } from "@io-app/design-system";
+import { Divider, HSpacer, IoSkeleton, VSpacer } from "@io-app/design-system";
 import { View } from "react-native";
 
 export const WalletPspListSkeleton = () => (
@@ -25,11 +25,11 @@ const PspSkeleton = ({ showFeatured }: PspSkeletonProps) => (
     }}
   >
     <View style={{ flex: 1 }}>
-      <IOSkeleton height={16} radius={4} shape="rectangle" width="50%" />
+      <IoSkeleton height={16} radius={4} shape="rectangle" width="50%" />
       {showFeatured && (
         <>
           <VSpacer size={8} />
-          <IOSkeleton height={16} radius={4} shape="rectangle" width="40%" />
+          <IoSkeleton height={16} radius={4} shape="rectangle" width="40%" />
         </>
       )}
     </View>
@@ -40,9 +40,9 @@ const PspSkeleton = ({ showFeatured }: PspSkeletonProps) => (
         alignItems: "center"
       }}
     >
-      <IOSkeleton height={16} radius={4} shape="rectangle" width={26} />
+      <IoSkeleton height={16} radius={4} shape="rectangle" width={26} />
       <HSpacer size={8} />
-      <IOSkeleton height={24} radius={20} shape="rectangle" width={26} />
+      <IoSkeleton height={24} radius={20} shape="rectangle" width={26} />
     </View>
   </View>
 );

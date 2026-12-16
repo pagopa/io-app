@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 
-import { IODimensions } from "../../../core/tokens";
+import { IoDimensions } from "../../../core/tokens";
 
 export const iconButtonSolidStyles = StyleSheet.create({
   button: {
@@ -8,8 +8,8 @@ export const iconButtonSolidStyles = StyleSheet.create({
     justifyContent: "center"
   },
   size: {
-    width: IODimensions.size.iconButton.large,
-    height: IODimensions.size.iconButton.large,
-    borderRadius: IODimensions.size.iconButton.large
+    width: IoDimensions.size.iconButton.large,
+    height: IoDimensions.size.iconButton.large,
+    borderRadius: IoDimensions.size.iconButton.large
   }
 });

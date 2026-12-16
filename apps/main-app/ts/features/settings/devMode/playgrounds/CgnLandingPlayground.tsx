@@ -1,7 +1,7 @@
 import {
   ContentWrapper,
   FooterActionsInline,
-  IODimensions,
+  IoDimensions,
   TextInput,
   useFooterActionsInlineMeasurements,
   VSpacer,
@@ -70,7 +70,7 @@ const CgnLandingPlayground = () => {
           flex: 1,
           marginBottom:
             footerActionsInlineMeasurements.safeBottomAreaHeight -
-            IODimensions.padding.screen.end
+            IoDimensions.padding.screen.end
         }}
       >
         {source && (

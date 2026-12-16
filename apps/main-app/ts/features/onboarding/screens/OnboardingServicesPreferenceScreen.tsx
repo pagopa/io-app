@@ -10,7 +10,7 @@ import I18n from "i18next";
 import { ReactElement, useCallback, useEffect, useState } from "react";
 
 import LoadingSpinnerOverlay from "../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../components/ui/IoScrollViewWithLargeHeader";
 import {
   IOStackNavigationRouteProps,
   useIONavigation
@@ -173,7 +173,7 @@ const OnboardingServicesPreferenceScreen = (props: Props): ReactElement => {
   const showBadge = !isFirstOnboarding;
   return (
     <LoadingSpinnerOverlay isLoading={isLoading}>
-      <IOScrollViewWithLargeHeader
+      <IoScrollViewWithLargeHeader
         actions={{
           type: "SingleButton",
           primary: {
@@ -204,7 +204,7 @@ const OnboardingServicesPreferenceScreen = (props: Props): ReactElement => {
           />
         </ContentWrapper>
         {manualConfigBottomSheet}
-      </IOScrollViewWithLargeHeader>
+      </IoScrollViewWithLargeHeader>
     </LoadingSpinnerOverlay>
   );
 };

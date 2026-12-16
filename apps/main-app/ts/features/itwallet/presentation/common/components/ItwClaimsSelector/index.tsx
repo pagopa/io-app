@@ -1,7 +1,7 @@
 import {
   Divider,
   Icon,
-  IODimensions,
+  IoDimensions,
   useAccordionAnimation,
   useIOThemeContext
 } from "@io-app/design-system";
@@ -21,7 +21,7 @@ import { ClaimItem } from "./ClaimItem";
 const COLLAPSED_RADIUS_THRESHOLD = 0.001;
 
 // Border width offset to ensure gradient fits within the border curves
-const COLLAPSIBLE_BORDER = IODimensions.stroke.default;
+const COLLAPSIBLE_BORDER = IoDimensions.stroke.default;
 
 type Props = {
   /** Accessibilty */
@@ -100,11 +100,11 @@ export const ItwClaimsSelector = ({
      */
     const bottomRadius =
       progress.value < COLLAPSED_RADIUS_THRESHOLD
-        ? IODimensions.radius.accordion
+        ? IoDimensions.radius.accordion
         : 0;
     return {
-      borderTopLeftRadius: IODimensions.radius.accordion - COLLAPSIBLE_BORDER,
-      borderTopRightRadius: IODimensions.radius.accordion - COLLAPSIBLE_BORDER,
+      borderTopLeftRadius: IoDimensions.radius.accordion - COLLAPSIBLE_BORDER,
+      borderTopRightRadius: IoDimensions.radius.accordion - COLLAPSIBLE_BORDER,
       borderBottomLeftRadius: bottomRadius - COLLAPSIBLE_BORDER,
       borderBottomRightRadius: bottomRadius - COLLAPSIBLE_BORDER,
       overflow: "hidden"

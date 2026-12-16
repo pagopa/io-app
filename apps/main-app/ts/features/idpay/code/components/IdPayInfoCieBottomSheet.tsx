@@ -3,7 +3,7 @@ import I18n from "i18next";
 import { View } from "react-native";
 
 import {
-  IOBottomSheetModal,
+  IoBottomSheetModal,
   useIOBottomSheetModal
 } from "../../../../utils/hooks/bottomSheet";
 
@@ -12,7 +12,7 @@ import {
  * sheet containing detailed information about how the CIE (Carta d'Identità
  * Elettronica) payment authorization works.
  */
-const useIdPayInfoCieBottomSheet = (): IOBottomSheetModal => {
+const useIdPayInfoCieBottomSheet = (): IoBottomSheetModal => {
   const getModalContent = () => (
     <View>
       <FeatureInfo

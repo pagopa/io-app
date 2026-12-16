@@ -9,14 +9,14 @@ import {
 import { SvgProps } from "react-native-svg";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IORoleColor, IOTypography } from "../../core";
+import { IoDimensions, IoRoleColor, IoTypography } from "../../core";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { WithTestID } from "../../utils/types";
 import { Badge } from "../badge";
-import { Icon, IOIcons } from "../icons";
+import { Icon, IoIcons } from "../icons";
 import { HStack, VStack } from "../layout";
 import { LoadingSpinner } from "../loadingSpinner";
-import { IOSkeleton } from "../skeleton";
+import { IoSkeleton } from "../skeleton";
 import { BodySmall, LabelMini } from "../typography";
 import { ModuleStatic } from "./ModuleStatic";
 import {
@@ -27,16 +27,16 @@ type BaseProps = ImageProps &
   PressableModuleBaseProps & {
     badge?: Badge;
     /* A semantic token: it has a value in both modes */
-    iconColor?: IORoleColor<"foreground">;
+    iconColor?: IoRoleColor<"foreground">;
     isFetching?: boolean;
     isLoading?: false;
-    rightIcon?: IOIcons;
+    rightIcon?: IoIcons;
     subtitle?: string;
     title: string;
   };
 
 type ImageProps =
-  | { icon: IOIcons; image?: never }
+  | { icon: IoIcons; image?: never }
   | {
       icon?: never;
       image: ImageSourcePropType | ImageURISource | ReactElement<SvgProps>;
@@ -81,7 +81,7 @@ export const ModuleNavigationAlt = (
     <Icon
       color={iconColor}
       name={icon}
-      size={IODimensions.size.icon.module.large}
+      size={IoDimensions.size.icon.module.large}
     />
   );
 
@@ -118,7 +118,7 @@ export const ModuleNavigationAlt = (
         <Icon
           color={moduleColors.foreground.icon.action}
           name={rightIcon ?? "chevronRightListItem"}
-          size={IODimensions.size.icon.chevron}
+          size={IoDimensions.size.icon.chevron}
           testID={testID ? `${testID}_icon` : undefined}
         />
       );
@@ -129,11 +129,11 @@ export const ModuleNavigationAlt = (
   return (
     <PressableModuleBase {...pressableProps} onPress={onPress} testID={testID}>
       <HStack
-        space={IODimensions.gap.module.trailing}
+        space={IoDimensions.gap.module.trailing}
         style={{ alignItems: "center" }}
       >
         <HStack
-          space={IODimensions.gap.module.leading}
+          space={IoDimensions.gap.module.leading}
           style={{ alignItems: "center", flexGrow: 1, flexShrink: 1 }}
         >
           {!hugeFontEnabled && (
@@ -141,8 +141,8 @@ export const ModuleNavigationAlt = (
               style={{
                 alignItems: "center",
                 justifyContent: "center",
-                width: IODimensions.size.module.graphic,
-                height: IODimensions.size.module.graphic
+                width: IoDimensions.size.module.graphic,
+                height: IoDimensions.size.module.graphic
               }}
             >
               {iconComponent ?? imageComponent()}
@@ -150,7 +150,7 @@ export const ModuleNavigationAlt = (
           )}
 
           <VStack
-            space={IODimensions.gap.module.topElement}
+            space={IoDimensions.gap.module.topElement}
             style={{ flexShrink: 1, alignItems: "flex-start" }}
           >
             {badge ? <Badge {...badge} /> : null}
@@ -189,27 +189,27 @@ const ModuleNavigationAltSkeleton = ({
     accessible={true}
     startBlock={
       <HStack
-        space={IODimensions.gap.module.leading}
+        space={IoDimensions.gap.module.leading}
         style={{ alignItems: "center", flexGrow: 1, flexShrink: 1 }}
       >
-        <IOSkeleton
-          radius={IODimensions.radius.skeleton.graphic}
+        <IoSkeleton
+          radius={IoDimensions.radius.skeleton.graphic}
           shape="square"
-          size={IODimensions.size.module.graphic}
+          size={IoDimensions.size.module.graphic}
         />
         <VStack
-          space={IODimensions.gap.skeleton.items}
+          space={IoDimensions.gap.skeleton.items}
           style={{ flexGrow: 1, flexShrink: 1 }}
         >
-          <IOSkeleton
-            height={IOTypography.bodySmall.size}
-            radius={IODimensions.radius.skeleton.text}
+          <IoSkeleton
+            height={IoTypography.bodySmall.size}
+            radius={IoDimensions.radius.skeleton.text}
             shape="rectangle"
             width="40%"
           />
-          <IOSkeleton
-            height={IOTypography.labelMini.size}
-            radius={IODimensions.radius.skeleton.text}
+          <IoSkeleton
+            height={IoTypography.labelMini.size}
+            radius={IoDimensions.radius.skeleton.text}
             shape="rectangle"
             width="65%"
           />
@@ -221,8 +221,8 @@ const ModuleNavigationAltSkeleton = ({
 
 const styles = StyleSheet.create({
   image: {
-    width: IODimensions.size.module.graphic,
-    height: IODimensions.size.module.graphic,
+    width: IoDimensions.size.module.graphic,
+    height: IoDimensions.size.module.graphic,
     resizeMode: "contain"
   }
 });

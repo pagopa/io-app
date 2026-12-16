@@ -1,8 +1,8 @@
 import {
   Divider,
-  IODimensions,
-  IOListItemStyles,
-  IOSkeleton,
+  IoDimensions,
+  IoListItemStyles,
+  IoSkeleton,
   VSpacer
 } from "@io-app/design-system";
 import { Fragment } from "react";
@@ -32,7 +32,7 @@ export const ServiceListSkeleton = ({
     {sectionTitleShown && (
       <>
         <VSpacer size={16} />
-        <IOSkeleton height={16} radius={8} shape="rectangle" width={62} />
+        <IoSkeleton height={16} radius={8} shape="rectangle" width={62} />
         <VSpacer size={16} />
       </>
     )}
@@ -48,21 +48,21 @@ export const ServiceListSkeleton = ({
 const ServiceListItemSkeleton = ({
   avatarShown = true
 }: Pick<ServiceListSkeletonProps, "avatarShown">) => (
-  <View style={IOListItemStyles.listItem}>
-    <View style={IOListItemStyles.listItemInner}>
+  <View style={IoListItemStyles.listItem}>
+    <View style={IoListItemStyles.listItemInner}>
       {avatarShown && (
         <View
-          style={{ marginRight: IODimensions.gap.listItem.default.leading }}
+          style={{ marginRight: IoDimensions.gap.listItem.default.leading }}
         >
-          <IOSkeleton
-            radius={IODimensions.radius.avatar.small}
+          <IoSkeleton
+            radius={IoDimensions.radius.avatar.small}
             shape="square"
-            size={IODimensions.size.avatar.small}
+            size={IoDimensions.size.avatar.small}
           />
         </View>
       )}
       <View style={{ flex: 1 }}>
-        <IOSkeleton height={16} radius={8} shape="rectangle" width={"60%"} />
+        <IoSkeleton height={16} radius={8} shape="rectangle" width={"60%"} />
       </View>
     </View>
   </View>

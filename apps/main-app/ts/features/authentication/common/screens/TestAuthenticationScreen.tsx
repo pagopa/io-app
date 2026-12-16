@@ -18,12 +18,12 @@ import I18n from "i18next";
 import { useCallback, useState } from "react";
 import { View } from "react-native";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { isMixpanelEnabled } from "../../../../store/reducers/persistedPreferences";
 import { getAppVersion } from "../../../../utils/appVersion";
-import { handleRegenerateEphemeralKey } from "../../../lollipop";
+import { regenerateEphemeralKey } from "../../../lollipop";
 import { ephemeralKeyTagSelector } from "../../../lollipop/store/reducers/lollipop";
 import { testLoginCleanUp, testLoginRequest } from "../../common/store/actions";
 import { testLoginSelector } from "../store/reducers/testLogin";
@@ -114,8 +114,7 @@ const TestAuthenticationScreen = () => {
         O.some(ephemeralKeyTag),
         O.map((keyTag: string) =>
           TE.tryCatch(
-            () =>
-              handleRegenerateEphemeralKey(keyTag, mixpanelEnabled, dispatch),
+            () => regenerateEphemeralKey(keyTag, mixpanelEnabled, dispatch),
             E.toError
           )
         ),
@@ -153,7 +152,7 @@ const TestAuthenticationScreen = () => {
   });
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={{
         type: "SingleButton",
         primary: {
@@ -199,7 +198,7 @@ const TestAuthenticationScreen = () => {
       {isLoading && <LoadingView />}
       {isError && ErrorView(loginState.errorMessage)}
       {isSuccessful && SuccessfulView()}
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 
