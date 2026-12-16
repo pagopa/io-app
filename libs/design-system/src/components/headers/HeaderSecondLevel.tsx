@@ -136,6 +136,16 @@ const styles = StyleSheet.create({
   }
 });
 
+const getIsTitleAccessible = (
+  title: string,
+  ignoreAccessibilityCheck: boolean
+) => !!title.trim() && !ignoreAccessibilityCheck;
+
+const getInitialAccessibilityImportance = (
+  isTitleAccessible: boolean
+): "no-hide-descendants" | "yes" =>
+  isTitleAccessible ? "yes" : "no-hide-descendants";
+
 /**
  * HeaderSecondLevel component is used to display the header on pages on the
  * second level of navigation.
@@ -172,7 +182,10 @@ export const HeaderSecondLevel = ({
   const colors = useIOColors();
   const headerColors = colors.component.header;
   const insets = useSafeAreaInsets();
-  const isTitleAccessible = useMemo(() => !!title.trim(), [title]);
+  const isTitleAccessible = useMemo(
+    () => getIsTitleAccessible(title, ignoreAccessibilityCheck),
+    [ignoreAccessibilityCheck, title]
+  );
   const paddingTop = useSharedValue(ignoreSafeAreaMargin ? 0 : insets.top);
 
   // If the variant is not set, set a fallback color
@@ -201,7 +214,7 @@ export const HeaderSecondLevel = ({
   const borderColorTransparentState = withAlpha(borderColorSolidState, 0);
 
   useLayoutEffect(() => {
-    if (isTitleAccessible && !ignoreAccessibilityCheck) {
+    if (isTitleAccessible) {
       const reactNode = findNodeHandle(titleRef.current);
       if (reactNode !== null) {
         AccessibilityInfo.setAccessibilityFocus(reactNode);
@@ -268,7 +281,7 @@ export const HeaderSecondLevel = ({
 
   const [importantForAccessibility, setImportantForAccessibility] = useState<
     "no-hide-descendants" | "yes"
-  >("yes");
+  >(getInitialAccessibilityImportance(isTitleAccessible));
 
   // Updates accessibility state based on scroll position.
   useAnimatedReaction(
