@@ -1,8 +1,8 @@
+import { NfcError, NfcEvent } from "@io-app/expo-cie";
 import {
   CieIdErrorMessage,
   CieIdModuleErrorCodes
 } from "@pagopa/io-react-native-cieid";
-import { Event as CieEvent } from "@pagopa/react-native-cie";
 import {
   WebViewErrorEvent,
   WebViewHttpErrorEvent
@@ -12,7 +12,10 @@ import {
  * An event of the CIE SDK. `"Function not supported"` is sent by the iOS SDK
  * but missing from its typings.
  */
-export type CieSdkEvent = "Function not supported" | CieEvent["event"];
+export type CieSdkEvent =
+  | "Function not supported"
+  | NfcError["name"]
+  | NfcEvent["name"];
 
 export type LoginFailure = {
   [K in LoginFailureKind]: {

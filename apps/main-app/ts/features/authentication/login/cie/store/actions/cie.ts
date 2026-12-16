@@ -1,4 +1,5 @@
-import { Event as CEvent } from "@pagopa/react-native-cie";
+import type { CieError, NfcError } from "@io-app/expo-cie";
+
 /** Action types and action creator related to authentication by CIE */
 import {
   ActionType,
@@ -23,10 +24,8 @@ export const nfcIsEnabled = createAsyncAction(
 export type CieAuthenticationErrorPayload = {
   cieDescription?: string;
   flow: LoginType;
-  reason: CieAuthenticationErrorReason;
+  reason: CieError["code"] | NfcError["name"];
 };
-
-export type CieAuthenticationErrorReason = "GENERIC" | CEvent["event"];
 
 export const cieAuthenticationError = createStandardAction(
   "CIE_AUTHENTICATION_ERROR"

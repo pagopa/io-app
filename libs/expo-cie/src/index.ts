@@ -21,3 +21,5 @@ export type {
   NfcEvent,
   ResultEncoding
 } from "./manager/types";
+
+export { isNfcError } from "./manager/utils";

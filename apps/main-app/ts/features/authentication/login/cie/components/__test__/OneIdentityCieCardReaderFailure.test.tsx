@@ -1,19 +1,10 @@
+import type { NfcError } from "@io-app/expo-cie";
+
 import { render, screen } from "@testing-library/react-native";
+import I18n from "i18next";
 
-import {
-  CieSdkEvent,
-  LoginFailureOf
-} from "../../../../common/utils/loginFailure";
 import { OneIdentityCieCardReaderFailure } from "../OneIdentityCieCardReaderFailure";
-
-const cieCardFailure = (
-  event: CieSdkEvent,
-  attemptsLeft: number
-): LoginFailureOf<"cieCard"> => ({
-  kind: "cieCard",
-  details: { attemptsLeft, event },
-  reason: "a reason"
-});
+import { OneIdentityCieCardReaderProgressContentProps } from "../OneIdentityCieCardReaderProgressContent";
 
 const mockUseDebugInfo = jest.fn();
 jest.mock("../../../../../../hooks/useDebugInfo", () => ({
@@ -64,6 +55,17 @@ jest.mock("../../screens/CieWrongCardScreen", () => ({
   }
 }));
 
+jest.mock("../OneIdentityCieCardReaderProgressContent", () => ({
+  OneIdentityCieCardReaderProgressContent: (props: Record<string, unknown>) => {
+    const React = require("react");
+    const { View } = require("react-native");
+    return React.createElement(View, {
+      testID: "ProgressContent",
+      ...props
+    });
+  }
+}));
+
 jest.mock("../CieWrongPin", () => ({
   CieWrongPin: (props: { remainingCount: number }) => {
     const React = require("react");
@@ -81,66 +83,104 @@ jest.mock("../CieWrongPin", () => ({
   }
 }));
 
+const actions = {
+  onCancel: jest.fn(),
+  onRetry: jest.fn()
+};
+
 describe("OneIdentityCieCardReaderFailure", () => {
-  it.each<[CieSdkEvent, string]>([
-    ["Function not supported", "CieWrongCardScreen"],
-    ["ON_TAG_DISCOVERED_NOT_CIE", "CieWrongCardScreen"],
-    ["TAG_ERROR_NFC_NOT_SUPPORTED", "CieWrongCardScreen"],
+  it.each<[NfcError["name"], string]>([
+    ["NOT_A_CIE", "CieWrongCardScreen"],
     ["AUTHENTICATION_ERROR", "CieUnexpectedErrorScreen"],
-    ["ON_NO_INTERNET_CONNECTION", "CieUnexpectedErrorScreen"],
+    ["GENERIC_ERROR", "CieUnexpectedErrorScreen"],
+    ["NO_INTERNET_CONNECTION", "CieUnexpectedErrorScreen"],
     ["CERTIFICATE_EXPIRED", "CieExpiredOrInvalidScreen"],
     ["CERTIFICATE_REVOKED", "CieExpiredOrInvalidScreen"],
-    ["EXTENDED_APDU_NOT_SUPPORTED", "CieExtendedApduNotSupportedScreen"]
+    ["APDU_ERROR", "CieExtendedApduNotSupportedScreen"]
   ])(
-    "should render the expected screen when failure.event is %s",
+    "should render the expected screen when failure.name is %s",
     (event, expectedTestId) => {
       render(
-        <OneIdentityCieCardReaderFailure failure={cieCardFailure(event, 0)} />
+        <OneIdentityCieCardReaderFailure
+          failure={{ name: event } as NfcError}
+          {...actions}
+        />
       );
       expect(screen.getByTestId(expectedTestId)).toBeTruthy();
     }
   );
 
-  it("should render CieWrongPin with remainingCount 0 when the card pin is locked", () => {
+  it("should render CieWrongPin with remainingCount 0 when the card pin is blocked", () => {
     render(
       <OneIdentityCieCardReaderFailure
-        failure={cieCardFailure("ON_CARD_PIN_LOCKED", 3)}
+        failure={{ name: "CARD_BLOCKED" }}
+        {...actions}
       />
     );
     const wrongPinElement = screen.getByTestId("CieWrongPin");
     expect(wrongPinElement.props.remainingCount).toBe(0);
   });
 
-  it.each<CieSdkEvent>(["ON_PIN_ERROR", "PIN Locked"])(
-    "should render CieWrongPin with the failure's attemptsLeft when failure.event is %s",
-    event => {
-      render(
-        <OneIdentityCieCardReaderFailure failure={cieCardFailure(event, 2)} />
-      );
-      const wrongPinElement = screen.getByTestId("CieWrongPin");
-      expect(wrongPinElement.props.remainingCount).toBe(2);
-    }
-  );
+  it("should render CieWrongPin with the failure's attemptsLeft when the PIN is wrong", () => {
+    render(
+      <OneIdentityCieCardReaderFailure
+        failure={{ name: "WRONG_PIN", attemptsLeft: 2 }}
+        {...actions}
+      />
+    );
+    const wrongPinElement = screen.getByTestId("CieWrongPin");
+    expect(wrongPinElement.props.remainingCount).toBe(2);
+  });
 
-  it.each<{ event: CieSdkEvent; name: string }>([
-    { name: "a wrong PIN", event: "ON_PIN_ERROR" },
-    { name: "a wrong card", event: "ON_TAG_DISCOVERED_NOT_CIE" },
-    { name: "an expired card", event: "CERTIFICATE_EXPIRED" },
-    { name: "an unhandled event", event: "Transmission Error" }
-  ])("should set the failure event as debug data on $name", ({ event }) => {
-    const failure = cieCardFailure(event, 1);
-
-    render(<OneIdentityCieCardReaderFailure failure={failure} />);
+  it.each<{ failure: NfcError; name: string }>([
+    { name: "a wrong PIN", failure: { name: "WRONG_PIN", attemptsLeft: 1 } },
+    { name: "a wrong card", failure: { name: "NOT_A_CIE" } },
+    { name: "an expired card", failure: { name: "CERTIFICATE_EXPIRED" } },
+    { name: "a lost tag", failure: { name: "TAG_LOST" } }
+  ])("should set the failure event as debug data on $name", ({ failure }) => {
+    render(<OneIdentityCieCardReaderFailure failure={failure} {...actions} />);
 
     expect(mockUseDebugInfo).toHaveBeenLastCalledWith({ failure });
   });
 
-  it("should render nothing for an unhandled failure event", () => {
-    const { toJSON } = render(
+  it("should render the card-lost copy when the tag is lost", () => {
+    render(
       <OneIdentityCieCardReaderFailure
-        failure={cieCardFailure("Transmission Error", 0)}
+        failure={{ name: "TAG_LOST" }}
+        {...actions}
       />
     );
-    expect(toJSON()).toBeNull();
+
+    const props = screen.getByTestId("ProgressContent")
+      .props as OneIdentityCieCardReaderProgressContentProps;
+
+    expect(props.status).toBe("error");
+    expect(props.title).toBe(
+      I18n.t("authentication.cie.card.error.readerCardLostTitle")
+    );
+    expect(props.primaryAction?.onPress).toBe(actions.onRetry);
+    expect(props.secondaryAction?.onPress).toBe(actions.onCancel);
+  });
+
+  it.each(["CANCELLED_BY_USER", "WRONG_CAN"] as const)(
+    "should render the unexpected error screen when the failure is %s",
+    name => {
+      render(
+        <OneIdentityCieCardReaderFailure failure={{ name }} {...actions} />
+      );
+
+      expect(screen.getByTestId("CieUnexpectedErrorScreen")).toBeTruthy();
+    }
+  );
+
+  it("should render the unexpected error screen for a native module error", () => {
+    render(
+      <OneIdentityCieCardReaderFailure
+        failure={{ code: "INVALID_AUTH_URL", message: "Auth URL is invalid" }}
+        {...actions}
+      />
+    );
+
+    expect(screen.getByTestId("CieUnexpectedErrorScreen")).toBeTruthy();
   });
 });
