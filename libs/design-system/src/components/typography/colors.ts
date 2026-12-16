@@ -1,11 +1,11 @@
-import type { IOTypography } from "../../core/IOTypography";
+import type { IoTypography } from "../../core/IoTypography";
 import type {
-  IOColorSemantics,
-  IOComponentColor
+  IoColorSemantics,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 
 /* Keyed by style, not grouped: a consumer reads `typography.h1`, and one style can change color alone */
-export const typographyColors = (s: IOColorSemantics) =>
+export const typographyColors = (s: IoColorSemantics) =>
   ({
     hero: s.text.heading.default,
     h1: s.text.heading.default,
@@ -26,4 +26,4 @@ export const typographyColors = (s: IOColorSemantics) =>
     buttonText: s.foreground.action.primary.default,
     /* Any style rendered `asLink` */
     link: s.text.content.action
-  }) satisfies Record<"link" | IOTypography, IOComponentColor<"foreground">>;
+  }) satisfies Record<"link" | IoTypography, IoComponentColor<"foreground">>;

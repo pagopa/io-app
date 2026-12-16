@@ -1,4 +1,4 @@
-import { IOColorPalette } from "@io-app/design-system";
+import { IoColorPalette } from "@io-app/design-system";
 import { Canvas } from "@shopify/react-native-skia";
 import { memo } from "react";
 import { ImageRequireSource, StyleSheet, View } from "react-native";
@@ -35,7 +35,7 @@ export const SkiaCardBackground = memo(
         style={[
           StyleSheet.absoluteFill,
           // Card artwork: same in both modes
-          { backgroundColor: IOColorPalette.greyscale.white }
+          { backgroundColor: IoColorPalette.greyscale.white }
         ]}
         testID="itwCredentialCardSkiaBackgroundTestID"
       >

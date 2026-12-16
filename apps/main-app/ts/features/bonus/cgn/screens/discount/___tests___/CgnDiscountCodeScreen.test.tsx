@@ -1,5 +1,5 @@
 import { OtpCode } from "@io-app/api-types/generated/definitions/cgn/OtpCode";
-import { IOColors } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 import { fireEvent } from "@testing-library/react-native";
 import { createStore } from "redux";
 
@@ -134,7 +134,7 @@ describe("CgnDiscountCodeScreen", () => {
 
     expect(
       findAllByStyle(toJSON(), {
-        borderColor: IOColors.dark.stroke.default,
+        borderColor: IoColors.dark.stroke.default,
         borderWidth: 1
       })
     ).toHaveLength(1);

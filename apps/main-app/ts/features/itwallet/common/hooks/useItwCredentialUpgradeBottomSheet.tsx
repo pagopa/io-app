@@ -3,7 +3,7 @@ import I18n from "i18next";
 import { useCallback, useState } from "react";
 import { View } from "react-native";
 
-import { renderActionButtons } from "../../../../components/ui/IOScrollView";
+import { renderActionButtons } from "../../../../components/ui/IoScrollView";
 import { useOfflineToastGuard } from "../../../../hooks/useOfflineToastGuard";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";

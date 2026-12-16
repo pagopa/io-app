@@ -1,7 +1,7 @@
 import {
   FooterActions,
   FooterActionsInline,
-  IOToast,
+  IoToast,
   useIOColors
 } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
@@ -46,7 +46,7 @@ const renderFooter = (url: string, filePath: string) => {
         undefined,
         false
       )().catch(_ => {
-        IOToast.error(I18n.t("messagePDFPreview.errors.sharing"));
+        IoToast.error(I18n.t("messagePDFPreview.errors.sharing"));
       });
     }
   };
@@ -66,14 +66,14 @@ const renderFooter = (url: string, filePath: string) => {
         FciDownloadPreviewDirectoryPath + "/" + getFileNameFromUrl(url)
       )
         .then(_ => {
-          IOToast.success(
+          IoToast.success(
             I18n.t("messagePDFPreview.savedAtLocation", {
               name: "attachment.displayName"
             })
           );
         })
         .catch(_ => {
-          IOToast.error(I18n.t("messagePDFPreview.errors.saving"));
+          IoToast.error(I18n.t("messagePDFPreview.errors.saving"));
         });
     }
   };

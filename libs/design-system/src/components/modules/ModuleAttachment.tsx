@@ -2,13 +2,13 @@ import { useCallback } from "react";
 import { GestureResponderEvent, PressableProps } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOTypography } from "../../core";
+import { IoDimensions, IoTypography } from "../../core";
 import { WithTestID } from "../../utils/types";
 import { Badge } from "../badge";
 import { Icon } from "../icons";
 import { HStack, VStack } from "../layout";
 import { LoadingSpinner } from "../loadingSpinner";
-import { IOSkeleton } from "../skeleton";
+import { IoSkeleton } from "../skeleton";
 import { Body } from "../typography";
 import { ModuleStatic } from "./ModuleStatic";
 import { PressableModuleBase } from "./PressableModuleBase";
@@ -42,11 +42,11 @@ const ModuleAttachmentContent = ({
 
   return (
     <HStack
-      space={IODimensions.gap.module.trailing}
+      space={IoDimensions.gap.module.trailing}
       style={{ alignItems: "center" }}
     >
       <VStack
-        space={IODimensions.gap.module.description}
+        space={IoDimensions.gap.module.description}
         style={{ alignItems: "flex-start", flexShrink: 1, flexGrow: 1 }}
       >
         <Body
@@ -66,7 +66,7 @@ const ModuleAttachmentContent = ({
         <Icon
           color={moduleColors.foreground.icon.action}
           name="chevronRightListItem"
-          size={IODimensions.size.icon.chevron}
+          size={IoDimensions.size.icon.chevron}
         />
       )}
     </HStack>
@@ -159,18 +159,18 @@ const ModuleAttachmentSkeleton = ({
     accessible={true}
     startBlock={
       <VStack
-        space={IODimensions.gap.module.description}
+        space={IoDimensions.gap.module.description}
         style={{ flexGrow: 1, flexShrink: 1 }}
       >
-        <IOSkeleton
-          height={IOTypography.body.size}
-          radius={IODimensions.radius.skeleton.text}
+        <IoSkeleton
+          height={IoTypography.body.size}
+          radius={IoDimensions.radius.skeleton.text}
           shape="rectangle"
           width="35%"
         />
-        <IOSkeleton
-          height={IODimensions.height.badge}
-          radius={IODimensions.radius.badge}
+        <IoSkeleton
+          height={IoDimensions.height.badge}
+          radius={IoDimensions.radius.badge}
           shape="rectangle"
           // About a three-letter badge (PDF, DOC, etc…)
           width={42}

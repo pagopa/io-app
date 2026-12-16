@@ -1,4 +1,4 @@
-import { IOThemeContextProvider } from "@io-app/design-system";
+import { IoThemeContextProvider } from "@io-app/design-system";
 import { fireEvent, render } from "@testing-library/react-native";
 import I18n from "i18next";
 import { Keyboard } from "react-native";
@@ -52,9 +52,9 @@ describe("SearchScreen", () => {
           insets: { bottom: 0, left: 0, right: 0, top: 0 }
         }}
       >
-        <IOThemeContextProvider theme="light">
+        <IoThemeContextProvider theme="light">
           <SearchScreen />
-        </IOThemeContextProvider>
+        </IoThemeContextProvider>
       </SafeAreaProvider>
     );
 

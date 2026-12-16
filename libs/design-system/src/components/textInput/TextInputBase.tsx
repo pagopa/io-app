@@ -27,16 +27,16 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { useIOColors, useIONewTypeface } from "../../context";
-import { IODimensions, IOOpacity, withAlpha } from "../../core";
+import { IoDimensions, IoOpacity, withAlpha } from "../../core";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import {
-  IOFontSize,
-  IOMaxFontSizeMultiplier,
+  IoFontSize,
+  IoMaxFontSizeMultiplier,
   makeFontStyleObject
 } from "../../utils/fonts";
 import { getInputPropsByType, RNTextInputProps } from "../../utils/textInput";
 import { InputType, WithTestID } from "../../utils/types";
-import { Icon, IOIcons } from "../icons";
+import { Icon, IoIcons } from "../icons";
 import { HSpacer } from "../layout";
 import { BodySmall } from "../typography";
 
@@ -49,7 +49,7 @@ type InputTextProps = WithTestID<{
   bottomMessage?: string;
   counterLimit?: number;
   disabled?: boolean;
-  icon?: IOIcons;
+  icon?: IoIcons;
   // autoFocus?: boolean; --- Ignore since this bug is open https://github.com/react-navigation/react-navigation/issues/11643 ---
   /**
    * Optional external ref to the underlying React Native `TextInput`. When
@@ -70,17 +70,17 @@ type InputTextProps = WithTestID<{
   value: string;
 }>;
 
-const inputMarginTop = IODimensions.padding.textInput.floatingLabel;
-const inputHeight = IODimensions.height.textInput;
-const inputPaddingHorizontal = IODimensions.padding.textInput.horizontal;
-const inputPaddingVertical = IODimensions.padding.textInput.vertical;
-const inputRadius = IODimensions.radius.textInput;
+const inputMarginTop = IoDimensions.padding.textInput.floatingLabel;
+const inputHeight = IoDimensions.height.textInput;
+const inputPaddingHorizontal = IoDimensions.padding.textInput.horizontal;
+const inputPaddingVertical = IoDimensions.padding.textInput.vertical;
+const inputRadius = IoDimensions.radius.textInput;
 const inputTransitionDuration = 250;
 const inputLabelScaleFactor = 0.75; /* 16pt becomes 12pt */
-const inputLabelFontSize: IOFontSize = 16;
-const inputRightElementMargin = IODimensions.gap.textInput.trailing;
-const iconSize = IODimensions.size.icon.textInput;
-const iconMargin = IODimensions.gap.textInput.leading;
+const inputLabelFontSize: IoFontSize = 16;
+const inputRightElementMargin = IoDimensions.gap.textInput.trailing;
+const iconSize = IoDimensions.size.icon.textInput;
+const iconMargin = IoDimensions.gap.textInput.leading;
 
 const styles = StyleSheet.create({
   textInput: {
@@ -93,13 +93,13 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill,
     borderRadius: inputRadius,
     borderCurve: "continuous",
-    borderWidth: IODimensions.stroke.textInput.default
+    borderWidth: IoDimensions.stroke.textInput.default
   },
   textInputInnerBorder: {
     ...StyleSheet.absoluteFill,
     borderRadius: inputRadius,
     borderCurve: "continuous",
-    borderWidth: IODimensions.stroke.textInput.focused
+    borderWidth: IoDimensions.stroke.textInput.focused
   },
   textInputStyle: {
     flexGrow: 1,
@@ -296,7 +296,7 @@ export const TextInputBase = ({
         },
         {
           translateY: withTiming(
-            enableTransition ? -IODimensions.offset.textInput.floatingLabel : 0,
+            enableTransition ? -IoDimensions.offset.textInput.floatingLabel : 0,
             easingConf
           )
         },
@@ -417,7 +417,7 @@ export const TextInputBase = ({
         importantForAccessibility="no"
         onPress={onTextInputPress}
         style={[
-          inputStatus === "disabled" ? { opacity: IOOpacity.disabled } : {},
+          inputStatus === "disabled" ? { opacity: IoOpacity.disabled } : {},
           styles.textInput,
           {
             paddingHorizontal:
@@ -471,7 +471,7 @@ export const TextInputBase = ({
           disableFullscreenUI={true}
           editable={!disabled}
           importantForAccessibility="yes"
-          maxFontSizeMultiplier={IOMaxFontSizeMultiplier}
+          maxFontSizeMultiplier={IoMaxFontSizeMultiplier}
           maxLength={adjustedMaxLength}
           onBlur={onBlurHandler}
           onChangeText={onChangeTextHandler}
@@ -522,7 +522,7 @@ export const TextInputBase = ({
             accessibilityElementsHidden={true}
             accessible={false}
             importantForAccessibility="no-hide-descendants"
-            maxFontSizeMultiplier={IOMaxFontSizeMultiplier}
+            maxFontSizeMultiplier={IoMaxFontSizeMultiplier}
             numberOfLines={1}
             onLayout={getLabelWidth}
             style={[

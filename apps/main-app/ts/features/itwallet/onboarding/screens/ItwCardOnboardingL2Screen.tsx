@@ -1,9 +1,9 @@
-import { Divider, IOButton, IODimensions, VStack } from "@io-app/design-system";
+import { Divider, IoButton, IoDimensions, VStack } from "@io-app/design-system";
 import { RouteProp, useFocusEffect, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 import { StyleSheet, View } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIOSelector } from "../../../../store/hooks";
 import { trackShowCredentialsList } from "../../analytics";
 import { isL2Credential } from "../../common/utils/itwCredentialUtils.ts";
@@ -21,7 +21,7 @@ const ItwCardOnboardingL2Screen = () => {
   useFocusEffect(trackShowCredentialsList);
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t(
         "features.itWallet.onboarding.restrictedMode.description"
       )}
@@ -33,7 +33,7 @@ const ItwCardOnboardingL2Screen = () => {
       <View style={styles.wrapper}>
         <ItwL2CredentialOnboardingSection />
       </View>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 
@@ -63,7 +63,7 @@ const ItwL2CredentialOnboardingSection = () => {
           />
         </AsyncCredentialsCatalogue>
         <Divider />
-        <IOButton
+        <IoButton
           accessibilityLabel={I18n.t("features.wallet.onboarding.cta.addBonus")}
           label={I18n.t("features.wallet.onboarding.cta.addBonus")}
           numberOfLines={2}
@@ -84,7 +84,7 @@ const ItwL2CredentialOnboardingSection = () => {
 const styles = StyleSheet.create({
   wrapper: {
     paddingVertical: 16,
-    paddingHorizontal: IODimensions.padding.screen.default,
+    paddingHorizontal: IoDimensions.padding.screen.default,
     gap: 16
   }
 });

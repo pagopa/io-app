@@ -1,7 +1,7 @@
 import {
   H4,
   HapticType,
-  IOButton,
+  IoButton,
   triggerHaptic,
   VStack
 } from "@io-app/design-system";
@@ -26,7 +26,7 @@ export const DSHapticFeedback = () => (
       <H4>Feedback</H4>
       <VStack space={16}>
         {hapticFeedbacks.map(feedback => (
-          <IOButton
+          <IoButton
             fullWidth
             key={feedback}
             label={feedback}

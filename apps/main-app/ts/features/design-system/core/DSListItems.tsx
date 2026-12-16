@@ -4,7 +4,7 @@ import {
   H4,
   H6,
   Icon,
-  IOColorPalette,
+  IoColorPalette,
   ListItemAction,
   ListItemHeader,
   ListItemInfo,
@@ -718,7 +718,7 @@ const renderListItemTransaction = () => (
         description="This one has a custom icon on the left"
         label="Custom icon"
         onPress={onButtonPress}
-        paymentLogoIcon={<Icon color={IOColorPalette.red[500]} name="notice" />}
+        paymentLogoIcon={<Icon color={IoColorPalette.red[500]} name="notice" />}
         transaction={{
           amount: "",
           amountAccessibilityLabel: ""

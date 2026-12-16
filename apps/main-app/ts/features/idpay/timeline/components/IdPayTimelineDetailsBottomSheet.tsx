@@ -5,8 +5,8 @@ import { OperationTypeEnum as TransactionOperationTypeEnum } from "@io-app/api-t
 import { ChannelEnum } from "@io-app/api-types/generated/definitions/idpay/TransactionOperationDTO";
 import {
   H6,
-  IODimensions,
-  IOSkeleton,
+  IoDimensions,
+  IoSkeleton,
   Pictogram,
   VSpacer
 } from "@io-app/design-system";
@@ -22,7 +22,7 @@ import { View } from "react-native";
 
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import {
-  IOBottomSheetModal,
+  IoBottomSheetModal,
   useIOBottomSheetModal
 } from "../../../../utils/hooks/bottomSheet";
 import { idpayTimelineDetailsSelector } from "../store";
@@ -54,7 +54,7 @@ const getOperationDetailsTitle = (type: OperationWithDetailsType): string => {
 };
 
 type IdPayTimelineDetailsBottomSheetModal = Omit<
-  IOBottomSheetModal,
+  IoBottomSheetModal,
   "present"
 > & {
   present: (operation: OperationListDTO) => void;
@@ -155,7 +155,7 @@ const useIdPayTimelineDetailsBottomSheet = (
 };
 
 const TitleSkeleton = () => (
-  <IOSkeleton height={20} radius={4} shape="rectangle" width={100} />
+  <IoSkeleton height={20} radius={4} shape="rectangle" width={100} />
 );
 
 const ContentSkeleton = () => (
@@ -163,8 +163,8 @@ const ContentSkeleton = () => (
     {Array.from({ length: 6 }).map((_, i) => (
       <View key={i} style={{ paddingVertical: 8 }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-          <IOSkeleton height={21} radius={4} shape="rectangle" width={100} />
-          <IOSkeleton height={21} radius={4} shape="rectangle" width={150} />
+          <IoSkeleton height={21} radius={4} shape="rectangle" width={100} />
+          <IoSkeleton height={21} radius={4} shape="rectangle" width={150} />
         </View>
       </View>
     ))}
@@ -175,7 +175,7 @@ const ErrorComponent = () => (
   <View
     style={{ paddingTop: 16, justifyContent: "center", alignItems: "center" }}
   >
-    <Pictogram name="attention" size={IODimensions.size.pictogram.inline} />
+    <Pictogram name="attention" size={IoDimensions.size.pictogram.inline} />
     <VSpacer size={16} />
     <H6>{I18n.t("idpay.initiative.operationDetails.errorBody")}</H6>
   </View>

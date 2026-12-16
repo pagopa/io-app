@@ -3,15 +3,15 @@ import {
   H6,
   HSpacer,
   Icon,
-  IODimensionScale,
+  IoDimensionScale,
   useIOColors
 } from "@io-app/design-system";
 import I18n from "i18next";
 import { StyleSheet, View } from "react-native";
 
-const notificationMarginVertical: IODimensionScale = 4;
-const notificationPaddingVertical: IODimensionScale = 8;
-const notificationPaddingHorizontal: IODimensionScale = 24;
+const notificationMarginVertical: IoDimensionScale = 4;
+const notificationPaddingVertical: IoDimensionScale = 8;
+const notificationPaddingHorizontal: IoDimensionScale = 24;
 
 const styles = StyleSheet.create({
   notification: {

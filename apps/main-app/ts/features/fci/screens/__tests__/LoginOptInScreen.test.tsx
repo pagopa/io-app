@@ -33,8 +33,8 @@ jest.mock("@io-app/design-system", () => {
   const actual = jest.requireActual("@io-app/design-system");
   return {
     ...actual,
-    IOToast: {
-      ...actual.IOToast,
+    IoToast: {
+      ...actual.IoToast,
       error: jest.fn(() => mockToastError())
     }
   };

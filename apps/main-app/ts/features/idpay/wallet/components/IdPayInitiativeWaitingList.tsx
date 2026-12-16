@@ -4,7 +4,7 @@ import {
 } from "@io-app/api-types/generated/definitions/idpay/UserOnboardingStatusDTO";
 import {
   Divider,
-  IOMarkdown,
+  IoMarkdown,
   ListItemHeader,
   ListItemInfo,
   VSpacer
@@ -38,9 +38,9 @@ export const IdPayInitiativeWaitingList = () => {
   const { bottomSheet, present } = useIOBottomSheetModal({
     component: (
       <>
-        {/* TODO: Use `IOMarkdown` with custom headers,
+        {/* TODO: Use `IoMarkdown` with custom headers,
         such as the ones used in Messages */}
-        <IOMarkdown content={bottomSheetContent.content} />
+        <IoMarkdown content={bottomSheetContent.content} />
         {isAndroid && <VSpacer size={24} />}
       </>
     ),

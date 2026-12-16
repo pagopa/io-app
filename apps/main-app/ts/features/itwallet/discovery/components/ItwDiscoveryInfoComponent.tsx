@@ -8,9 +8,9 @@ import {
   H4,
   HStack,
   Icon,
-  IOIcons,
-  IOMarkdownLite,
-  IOToast,
+  IoIcons,
+  IoMarkdownLite,
+  IoToast,
   useIOColors,
   useIOThemeContext,
   VSpacer,
@@ -26,7 +26,7 @@ import Feature3Image from "../../../../../img/features/itWallet/discovery/featur
 import Feature4Image from "../../../../../img/features/itWallet/discovery/feature_4.svg";
 import Feature5Image from "../../../../../img/features/itWallet/discovery/feature_5.svg";
 import { AnimatedImage } from "../../../../components/AnimatedImage.tsx";
-import IOMarkdown from "../../../../components/IOMarkdown/index.tsx";
+import IoMarkdown from "../../../../components/IoMarkdown/index.tsx";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel.tsx";
 import { useIOSelector } from "../../../../store/hooks.ts";
 import { ITW_PRIVACY_URL, ITW_TOS_URL } from "../../../../urls.ts";
@@ -95,7 +95,7 @@ export const ItwDiscoveryInfoComponent = ({
 
   const handlePrivacyAndTosLinkPress = useCallback((url: string) => {
     trackOpenItwTos();
-    openWebUrl(url, () => IOToast.error(I18n.t("global.jserror.title")));
+    openWebUrl(url, () => IoToast.error(I18n.t("global.jserror.title")));
   }, []);
 
   const {
@@ -240,7 +240,7 @@ export const ItwDiscoveryInfoComponent = ({
               />
             </VStack>
             <VSpacer size={32} />
-            <IOMarkdownLite
+            <IoMarkdownLite
               content={I18n.t(
                 "features.itWallet.discovery.screen.itw.privacyAndTos",
                 { privacyUrl: ITW_PRIVACY_URL, tosUrl: ITW_TOS_URL }
@@ -294,7 +294,7 @@ const FeatureBlock = (props: {
 
 const DetailBlock = (props: {
   content: string;
-  icon: IOIcons;
+  icon: IoIcons;
   title: string;
 }) => {
   const colors = useIOColors();
@@ -305,7 +305,7 @@ const DetailBlock = (props: {
         <H4>{props.title}</H4>
         <Icon color={colors.icon.action} name={props.icon} size={24} />
       </View>
-      <IOMarkdown content={props.content} />
+      <IoMarkdown content={props.content} />
     </VStack>
   );
 };

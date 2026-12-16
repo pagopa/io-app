@@ -9,8 +9,8 @@ import {
   Alert,
   ContentWrapper,
   H4,
-  IOColors,
-  IOToast,
+  IoColors,
+  IoToast,
   VSpacer,
   VStack
 } from "@io-app/design-system";
@@ -28,7 +28,7 @@ import {
 } from "../../../../components/BonusCard";
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
 import SectionStatusComponent from "../../../../components/SectionStatus";
-import { IOScrollViewActions } from "../../../../components/ui/IOScrollView";
+import { IoScrollViewActions } from "../../../../components/ui/IoScrollView";
 import { useFeatureColors } from "../../../../hooks/useFeatureColors";
 import { useHardwareBackButton } from "../../../../hooks/useHardwareBackButton";
 import { IOStackNavigationProp } from "../../../../navigation/params/AppParamsList";
@@ -79,8 +79,8 @@ function getLogoUris(card: Card | undefined, eycaDetails: EycaDetailsState) {
 }
 
 const cgnCardColors: NonNullable<BonusScreenComponentProps["cardColors"]> = {
-  light: cgnColors(IOColors.light, "light").detailCard,
-  dark: cgnColors(IOColors.dark, "dark").detailCard
+  light: cgnColors(IoColors.light, "light").detailCard,
+  dark: cgnColors(IoColors.dark, "dark").detailCard
 };
 
 /** Screen to display all the information about the active CGN */
@@ -158,7 +158,7 @@ const CgnDetailScreen = (): ReactElement => {
     navigation.navigate(CGN_ROUTES.DETAILS.MERCHANTS.CATEGORIES);
   };
 
-  const footerActions: IOScrollViewActions | undefined = (() => {
+  const footerActions: IoScrollViewActions | undefined = (() => {
     if (showDiscoverCta) {
       const primary = {
         label: canDisplayEycaDetails
@@ -174,7 +174,7 @@ const CgnDetailScreen = (): ReactElement => {
         ),
         onPress: () =>
           openWebUrl(eycaDiscountPage, () =>
-            IOToast.error(I18n.t("bonus.cgn.generic.linkError"))
+            IoToast.error(I18n.t("bonus.cgn.generic.linkError"))
           )
       };
 
