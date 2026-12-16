@@ -1,7 +1,7 @@
 import { UserDataProcessingChoiceEnum } from "@io-app/api-types/generated/definitions/identity/UserDataProcessingChoice";
 import {
   ContentWrapper,
-  IOMarkdown,
+  IoMarkdown,
   useIOToast,
   VSpacer
 } from "@io-app/design-system";
@@ -10,7 +10,7 @@ import I18n from "i18next";
 import { useCallback, useEffect } from "react";
 import { AccessibilityInfo } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { isScreenReaderEnabledSelector } from "../../../../store/reducers/preferences";
@@ -91,7 +91,7 @@ const DownloadProfileDataScreen = () => {
   }, [navigate]);
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: {
@@ -110,12 +110,12 @@ const DownloadProfileDataScreen = () => {
     >
       <VSpacer size={8} />
       <ContentWrapper>
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t("profile.main.privacy.exportData.detail.body")}
           onLinkPress={handleNavigateToProfilePrivacy}
         />
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

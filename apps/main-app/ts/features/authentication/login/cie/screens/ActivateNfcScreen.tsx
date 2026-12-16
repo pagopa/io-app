@@ -5,7 +5,7 @@ import I18n from "i18next";
 import { useCallback } from "react";
 import { Alert } from "react-native";
 
-import { IOScrollViewWithListItems } from "../../../../../components/ui/IOScrollViewWithListItems";
+import { IoScrollViewWithListItems } from "../../../../../components/ui/IoScrollViewWithListItems";
 import { useIOSelector } from "../../../../../store/hooks";
 import useActiveSessionLoginNavigation from "../../../activeSessionLogin/utils/useActiveSessionLoginNavigation";
 import { AUTHENTICATION_ROUTES } from "../../../common/navigation/routes";
@@ -74,7 +74,7 @@ const ActivateNfcScreen = () => {
   ];
 
   return (
-    <IOScrollViewWithListItems
+    <IoScrollViewWithListItems
       actions={{
         type: "TwoButtons",
         primary: {

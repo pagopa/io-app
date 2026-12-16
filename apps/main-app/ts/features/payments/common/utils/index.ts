@@ -4,8 +4,8 @@ import { Bundle } from "@io-app/api-types/generated/definitions/pagopa/ecommerce
 import { WalletApplicationStatusEnum } from "@io-app/api-types/generated/definitions/pagopa/walletv3/WalletApplicationStatus";
 import { WalletInfo } from "@io-app/api-types/generated/definitions/pagopa/walletv3/WalletInfo";
 import {
-  IOLogoPaymentType,
-  IOPaymentLogos,
+  IoLogoPaymentType,
+  IoPaymentLogos,
   ListItemTransactionBadge
 } from "@io-app/design-system";
 import { pipe } from "fp-ts/lib/function";
@@ -145,7 +145,7 @@ export const getPaymentCardPropsFromWalletInfo = (
 
 export const getPaymentLogoFromWalletDetails = (
   details: UIWalletInfoDetails
-): IOLogoPaymentType | undefined => {
+): IoLogoPaymentType | undefined => {
   if (details.maskedEmail !== undefined) {
     return "payPal";
   } else if (details.maskedNumber !== undefined) {
@@ -154,9 +154,9 @@ export const getPaymentLogoFromWalletDetails = (
     return pipe(
       details.brand,
       O.fromNullable,
-      O.chain(findFirstCaseInsensitive(IOPaymentLogos)),
+      O.chain(findFirstCaseInsensitive(IoPaymentLogos)),
       // eslint-disable-next-line @typescript-eslint/no-shadow
-      O.map(([logoName, _]) => logoName as IOLogoPaymentType),
+      O.map(([logoName, _]) => logoName as IoLogoPaymentType),
       O.toUndefined
     );
   }

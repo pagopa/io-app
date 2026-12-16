@@ -2,8 +2,8 @@ import {
   Body,
   ContentWrapper,
   H4,
-  IOButton,
-  IODimensions,
+  IoButton,
+  IoDimensions,
   useIOColors,
   VSpacer
 } from "@io-app/design-system";
@@ -43,7 +43,7 @@ export const NativeSheetFitToContents = () => {
       <VSpacer size={8} />
       <ShortContent />
       <VSpacer size={16} />
-      <IOButton
+      <IoButton
         fullWidth
         label="Dismiss"
         onPress={() => navigation.goBack()}
@@ -65,7 +65,7 @@ export const NativeSheetHalf = () => {
         <VSpacer size={8} />
         <ShortContent />
         <VSpacer size={16} />
-        <IOButton
+        <IoButton
           fullWidth
           label="Dismiss"
           onPress={() => navigation.goBack()}
@@ -88,7 +88,7 @@ export const NativeSheetTwoDetents = () => {
         <VSpacer size={8} />
         <ShortContent />
         <VSpacer size={16} />
-        <IOButton
+        <IoButton
           fullWidth
           label="Dismiss"
           onPress={() => navigation.goBack()}
@@ -111,8 +111,8 @@ export const NativeSheetLongContent = () => {
         <H4 color={colors.text.heading.default}>Long scrollable content</H4>
         <VSpacer size={8} />
         <LongContent />
-        <VSpacer size={IODimensions.padding.screen.default} />
-        <IOButton
+        <VSpacer size={IoDimensions.padding.screen.default} />
+        <IoButton
           fullWidth
           label="Dismiss"
           onPress={() => navigation.goBack()}
@@ -137,8 +137,8 @@ export const NativeSheetLongContentFit = () => {
         </H4>
         <VSpacer size={8} />
         <LongContent />
-        <VSpacer size={IODimensions.padding.screen.default} />
-        <IOButton
+        <VSpacer size={IoDimensions.padding.screen.default} />
+        <IoButton
           fullWidth
           label="Dismiss"
           onPress={() => navigation.goBack()}

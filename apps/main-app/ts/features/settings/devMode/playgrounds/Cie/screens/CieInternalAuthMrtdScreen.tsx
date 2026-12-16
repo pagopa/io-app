@@ -1,5 +1,5 @@
 import {
-  IOButton,
+  IoButton,
   ListItemHeader,
   ListItemSwitch,
   OTPInput,
@@ -221,7 +221,7 @@ export const CieInternalAuthMrtdScreen = () => {
           />
         </View>
         <VSpacer size={16} />
-        <IOButton
+        <IoButton
           disabled={
             !selectedChallenge ||
             selectedChallenge.length === 0 ||
@@ -238,7 +238,7 @@ export const CieInternalAuthMrtdScreen = () => {
         {useSENDChallenge && (
           <>
             <VSpacer size={8} />
-            <IOButton
+            <IoButton
               disabled={aar.trim().length === 0}
               label="Request SEND Challenge"
               loading={isRequestingSENDMandate}

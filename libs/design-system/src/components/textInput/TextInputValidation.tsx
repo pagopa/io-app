@@ -11,14 +11,14 @@ import { AccessibilityInfo, TextInput, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IOTokenColor } from "../../core";
+import { IoTokenColor } from "../../core";
 import {
   enterTransitionInputIcon,
   exitTransitionInputIcon
-} from "../../core/IOTransitions";
+} from "../../core/IoTransitions";
 import { triggerHaptic } from "../../functions";
 import { TextInputValidationRefProps } from "../../utils/types";
-import { Icon, IOIcons, IOIconSizeScale } from "../icons";
+import { Icon, IoIcons, IoIconSizeScale } from "../icons";
 import { TextInputBase } from "./TextInputBase";
 
 export type ValidationWithOptions = { errorMessage: string; isValid: boolean };
@@ -70,7 +70,7 @@ function isValidationWithOptions(
   );
 }
 
-const feedbackIconSize: IOIconSizeScale = 24;
+const feedbackIconSize: IoIconSizeScale = 24;
 
 export const TextInputValidation = ({
   onValidate,
@@ -147,7 +147,7 @@ export const TextInputValidation = ({
 
   const feedbackIconAttrMap: Record<
     string,
-    { color: IOTokenColor; name: IOIcons }
+    { color: IoTokenColor; name: IoIcons }
   > = useMemo(
     () => ({
       valid: {

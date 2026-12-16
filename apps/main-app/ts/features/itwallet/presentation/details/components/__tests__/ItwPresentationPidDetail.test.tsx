@@ -2,6 +2,7 @@ import { fireEvent } from "@testing-library/react-native";
 import I18n from "i18next";
 import { createStore } from "redux";
 
+import * as Mixpanel from "../../../../../../mixpanel";
 import { applicationChangeState } from "../../../../../../store/actions/application.ts";
 import { appReducer } from "../../../../../../store/reducers";
 import { GlobalState } from "../../../../../../store/reducers/types.ts";
@@ -24,6 +25,7 @@ describe("ItwPresentationPidDetail", () => {
   it.each([{ name: "expiry_date" }, { name: "date_of_expiry" }])(
     "should open and dismiss the expiration info for $name",
     ({ name }) => {
+      const track = jest.spyOn(Mixpanel, "mixpanelTrack").mockImplementation();
       const title = I18n.t(
         "features.itWallet.presentation.itWalletId.expirationDateInfo.title"
       );
@@ -65,6 +67,16 @@ describe("ItwPresentationPidDetail", () => {
         )
       );
       expect(dismiss).toHaveBeenCalledTimes(1);
+      expect(
+        track.mock.calls.filter(
+          ([event]) => event === "ITW_CREDENTIAL_EXPIRING_DATE_INFO"
+        )
+      ).toEqual([
+        [
+          "ITW_CREDENTIAL_EXPIRING_DATE_INFO",
+          expect.objectContaining({ credential_screen_type: "detail" })
+        ]
+      ]);
     }
   );
 

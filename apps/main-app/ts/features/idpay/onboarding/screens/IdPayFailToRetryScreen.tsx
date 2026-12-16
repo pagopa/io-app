@@ -1,5 +1,5 @@
 /* eslint-disable functional/immutable-data */
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { Millisecond } from "@pagopa/ts-commons/lib/units";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
@@ -155,7 +155,7 @@ const IngressScreenBlockingError = memo(() => {
       initiativeId
     });
 
-    openWebUrl(websiteUrl, () => IOToast.error(I18n.t("genericError")));
+    openWebUrl(websiteUrl, () => IoToast.error(I18n.t("genericError")));
   };
 
   return (

@@ -9,8 +9,8 @@ import {
   Body,
   ContentWrapper,
   H3,
-  IOButton,
-  IOPictograms,
+  IoButton,
+  IoPictograms,
   triggerHaptic,
   useIOColors,
   VSpacer
@@ -94,7 +94,7 @@ type SetErrorParameter = {
   navigation?: () => void;
 };
 
-const getPictogramName = (state: ReadingState): IOPictograms => {
+const getPictogramName = (state: ReadingState): IoPictograms => {
   switch (state) {
     case ReadingState.completed:
       return "success";
@@ -456,7 +456,7 @@ const CieCardReaderScreen = () => {
     default: (
       <View style={{ alignItems: "center" }}>
         <View>
-          <IOButton
+          <IoButton
             label={I18n.t("global.buttons.close")}
             onPress={handleCancel}
             variant="link"
@@ -467,7 +467,7 @@ const CieCardReaderScreen = () => {
     ios: (
       <View style={{ alignItems: "center" }}>
         <View>
-          <IOButton
+          <IoButton
             label={I18n.t("authentication.cie.nfc.retry")}
             onPress={() => void startCieiOS(cieEnv)}
             variant="solid"
@@ -475,7 +475,7 @@ const CieCardReaderScreen = () => {
         </View>
         <VSpacer size={24} />
         <View>
-          <IOButton
+          <IoButton
             label={I18n.t("global.buttons.close")}
             onPress={handleCancel}
             variant="link"

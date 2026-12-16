@@ -1,6 +1,6 @@
 import {
   ContentWrapper,
-  IODimensionScale,
+  IoDimensionScale,
   VSpacer,
   VStack
 } from "@io-app/design-system";
@@ -108,7 +108,7 @@ const CardContainer = ({
   </View>
 );
 
-const cardPaddingHorizontal: IODimensionScale = 16;
+const cardPaddingHorizontal: IoDimensionScale = 16;
 
 const styles = StyleSheet.create({
   cardContainer: {

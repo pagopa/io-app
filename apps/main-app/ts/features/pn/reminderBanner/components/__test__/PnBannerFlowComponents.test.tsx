@@ -2,7 +2,7 @@ import { fireEvent, RenderAPI } from "@testing-library/react-native";
 import * as React from "react";
 import { createStore } from "redux";
 
-import { IOScrollViewActions } from "../../../../../components/ui/IOScrollView";
+import { IoScrollViewActions } from "../../../../../components/ui/IoScrollView";
 import { useIONavigation } from "../../../../../navigation/params/AppParamsList";
 import ROUTES from "../../../../../navigation/routes";
 import { applicationChangeState } from "../../../../../store/actions/application";
@@ -185,7 +185,7 @@ describe("PnBannerFlowComponents", () => {
 
 const getMockScrollViewActions = (
   onPress = jest.fn()
-): IOScrollViewActions => ({
+): IoScrollViewActions => ({
   primary: {
     label: "A_LABEL",
     onPress,

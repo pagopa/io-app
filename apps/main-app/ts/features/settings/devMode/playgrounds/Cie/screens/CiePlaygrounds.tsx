@@ -10,7 +10,7 @@ import { CieLogger, CieUtils } from "@io-app/expo-cie";
 import { Fragment, useCallback, useState } from "react";
 import { Platform } from "react-native";
 
-import { IOScrollView } from "../../../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../../../components/ui/IoScrollView";
 import { useAppStateActive } from "../../../../../../hooks/useAppStateActive";
 import { useHeaderSecondLevel } from "../../../../../../hooks/useHeaderSecondLevel";
 import { useCieNavigation } from "../navigation/CiePlaygroundsNavigator";
@@ -99,7 +99,7 @@ export const CiePlaygrounds = () => {
   ];
 
   return (
-    <IOScrollView>
+    <IoScrollView>
       <ListItemHeader label="Device info" />
       {infos.map((info, index) => (
         <Fragment key={`home-screen-info-fragment-${info.label}-${index}`}>
@@ -145,6 +145,6 @@ export const CiePlaygrounds = () => {
           </>
         )}
       </VStack>
-    </IOScrollView>
+    </IoScrollView>
   );
 };

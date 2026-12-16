@@ -1,4 +1,4 @@
-import { IOColorPalette } from "@io-app/design-system";
+import { IoColorPalette } from "@io-app/design-system";
 import { memo } from "react";
 import {
   Image,
@@ -140,8 +140,8 @@ const legacyCredentialGradientColors: { [type: string]: Array<string> } = {
 };
 
 const LEGACY_DEFAULT_GRADIENT_COLORS = [
-  IOColorPalette.greyscale[100],
-  IOColorPalette.greyscale[200]
+  IoColorPalette.greyscale[100],
+  IoColorPalette.greyscale[200]
 ];
 
 /** CSS angle of the gradient line from the top-left to the bottom-right corner */
@@ -229,13 +229,13 @@ const styles = StyleSheet.create({
   },
   // Card artwork: same in both modes
   base: {
-    backgroundColor: IOColorPalette.greyscale.white
+    backgroundColor: IoColorPalette.greyscale.white
   },
   softLight: {
     mixBlendMode: "soft-light"
   },
   legacyGradientContainer: {
-    backgroundColor: IOColorPalette.greyscale[100]
+    backgroundColor: IoColorPalette.greyscale[100]
   },
   legacyGradient: {
     borderRadius: LEGACY_GRADIENT_BORDER_RADIUS,
@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
     opacity: LEGACY_FADED_OPACITY
   },
   legacyGrayscaleBlend: {
-    backgroundColor: IOColorPalette.greyscale.white,
+    backgroundColor: IoColorPalette.greyscale.white,
     mixBlendMode: "color"
   },
   legacyGrayscaleFilter: {

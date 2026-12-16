@@ -3,9 +3,9 @@ import {
   AvatarSearchProps,
   ContentWrapper,
   Divider,
-  IODimensions,
-  IODimensionScale,
-  IOToast,
+  IoDimensions,
+  IoDimensionScale,
+  IoToast,
   ListItemHeader,
   SearchInput,
   SearchInputRef
@@ -33,7 +33,7 @@ import { getLogoForInstitution } from "../../common/utils";
 import { useInstitutionsFetcher } from "../hooks/useInstitutionsFetcher";
 import { searchPaginatedInstitutionsGet } from "../store/actions";
 
-const INPUT_PADDING: IODimensionScale = 16;
+const INPUT_PADDING: IoDimensionScale = 16;
 const MIN_QUERY_LENGTH = 3;
 
 type InstitutionListItemComponentProps = {
@@ -100,7 +100,7 @@ export const SearchScreen = () => {
 
   useEffect(() => {
     if (isError) {
-      IOToast.error(I18n.t("global.genericError"));
+      IoToast.error(I18n.t("global.genericError"));
     }
   }, [isError]);
 
@@ -240,7 +240,7 @@ export const SearchScreen = () => {
         contentContainerStyle={{
           flexGrow: 1,
           paddingBottom: insets.bottom,
-          paddingHorizontal: IODimensions.padding.screen.default
+          paddingHorizontal: IoDimensions.padding.screen.default
         }}
         data={data?.institutions}
         ItemSeparatorComponent={Divider}

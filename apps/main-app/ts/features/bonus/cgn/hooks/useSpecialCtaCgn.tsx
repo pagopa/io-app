@@ -1,5 +1,5 @@
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { Alert } from "react-native";
@@ -8,7 +8,7 @@ import {
   fold,
   isLoading as isRemoteLoading
 } from "../../../../common/model/RemoteValue";
-import { IOScrollViewActions } from "../../../../components/ui/IOScrollView";
+import { IoScrollViewActions } from "../../../../components/ui/IoScrollView";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { isCGNEnabledSelector } from "../../../../store/reducers/backendStatus/remoteConfig";
 import * as analytics from "../../../services/common/analytics";
@@ -36,10 +36,10 @@ const useCgnActivation = (serviceId: ServiceId) => {
         () => null,
         () => null,
         () => {
-          IOToast.success(I18n.t("bonus.cgn.activation.deactivate.toast"));
+          IoToast.success(I18n.t("bonus.cgn.activation.deactivate.toast"));
           dispatch(loadServicePreference.request(serviceId));
         },
-        () => IOToast.error(I18n.t("wallet.delete.failed"))
+        () => IoToast.error(I18n.t("wallet.delete.failed"))
       );
     }
     isFirstRender.current = false;
@@ -91,7 +91,7 @@ const useCgnActivation = (serviceId: ServiceId) => {
  */
 export const useSpecialCtaCgn = (
   serviceId: ServiceId
-): IOScrollViewActions["primary"] | undefined => {
+): IoScrollViewActions["primary"] | undefined => {
   const isCgnEnabled = useIOSelector(isCGNEnabledSelector);
 
   const { isLoadingCgnActivation, subscribeHandler, unsubscribeHandler } =

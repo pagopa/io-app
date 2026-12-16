@@ -62,9 +62,9 @@ const DEFAULT_IDPAY_API_BASEURL =
 const DEFAULT_IDPAY_API_UAT_BASEURL =
   "https://api-io.uat.cstar.pagopa.it" as NonEmptyString;
 
-const DEFAULT_IDPAY_API_VERSION = "v2.9.1" as NonEmptyString;
+const DEFAULT_IDPAY_API_VERSION = "v1" as NonEmptyString;
 
-const DEFAULT_IDPAY_API_UAT_VERSION = "v2.9.1" as NonEmptyString;
+const DEFAULT_IDPAY_API_UAT_VERSION = "v1" as NonEmptyString;
 // #endregion
 
 export const environment = Config.ENVIRONMENT;

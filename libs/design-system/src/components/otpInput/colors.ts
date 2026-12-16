@@ -1,15 +1,15 @@
 import type { ComponentProps } from "react";
 
 import type {
-  IOColorSemantics,
-  IOComponentColor
+  IoColorSemantics,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 import type { BoxedInput } from "./BoxedInput";
 
 type BoxStatus = ComponentProps<typeof BoxedInput>["status"];
 
 /* Box by status; `foreground` is the digit, or the dot of a secret value, in every status */
-export const otpInputColors = (s: IOColorSemantics) =>
+export const otpInputColors = (s: IoColorSemantics) =>
   ({
     box: {
       default: { border: s.stroke.input },
@@ -22,10 +22,10 @@ export const otpInputColors = (s: IOColorSemantics) =>
     box: Record<
       BoxStatus,
       {
-        background?: IOComponentColor<"background">;
-        border: IOComponentColor<"stroke">;
+        background?: IoComponentColor<"background">;
+        border: IoComponentColor<"stroke">;
       }
     >;
-    foreground: IOComponentColor<"foreground">;
-    helper: { error: IOComponentColor<"foreground"> };
+    foreground: IoComponentColor<"foreground">;
+    helper: { error: IoComponentColor<"foreground"> };
   };

@@ -4,7 +4,7 @@ import { Divider, H6, ListItemInfoCopy } from "@io-app/design-system";
 import { RouteProp, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { clipboardSetStringWithFeedback } from "../../../../utils/clipboard";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
 import { PaymentListItemInfo } from "../../common/components/PaymentListItemInfo";
@@ -43,7 +43,7 @@ const ReceiptCartItemDetailsScreen = () => {
   });
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       includeContentMargins
       testID="cart-item-details-scroll-view"
       title={{
@@ -106,7 +106,7 @@ const ReceiptCartItemDetailsScreen = () => {
           value={cartItem.payee?.taxCode}
         />
       )}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

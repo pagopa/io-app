@@ -1,4 +1,4 @@
-import { Divider } from "@io-app/design-system";
+import { Divider, ListItemInfo } from "@io-app/design-system";
 import { memo } from "react";
 import { View } from "react-native";
 
@@ -9,6 +9,7 @@ import { CredentialMetadata } from "../../common/utils/itwTypesUtils";
 
 type ItwCredentialClaimsListProps = {
   data: CredentialMetadata;
+  expirationDateEndElement?: ListItemInfo["endElement"];
   releaserVisible?: boolean;
 };
 
@@ -18,11 +19,14 @@ type ItwCredentialClaimsListProps = {
  * passed.
  *
  * @param data - The {@link CredentialMetadata} of the credential.
+ * @param expirationDateEndElement - An optional action beside the expiration
+ *   date.
  * @param releaserVisible - If true, the releaser metadata is shown at the end
  *   of the list (default: true).
  */
 const ItwCredentialPreviewClaimsList = ({
   data,
+  expirationDateEndElement,
   releaserVisible = true
 }: ItwCredentialClaimsListProps) => {
   const claims = parseClaims(data.parsedCredential, {
@@ -43,6 +47,7 @@ const ItwCredentialPreviewClaimsList = ({
           <ItwCredentialClaim
             claim={elem}
             credentialType={credentialType}
+            endElement={expirationDateEndElement}
             hidden={false}
             isPreview={true}
           />

@@ -1,5 +1,5 @@
 import {
-  IOButton,
+  IoButton,
   ListItemHeader,
   ListItemSwitch,
   OTPInput,
@@ -151,7 +151,7 @@ export const CieMrtdScreen = () => {
           />
         </View>
         <VSpacer size={16} />
-        <IOButton
+        <IoButton
           disabled={can.length < CAN_PIN_LENGTH}
           label={status === "reading" ? "Stop" : "Start reading"}
           onPress={() =>

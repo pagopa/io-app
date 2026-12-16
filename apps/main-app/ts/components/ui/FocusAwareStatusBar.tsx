@@ -1,7 +1,7 @@
 import { useIsFocused } from "@react-navigation/native";
 import { StatusBar, StatusBarProps } from "react-native";
 
-import { useIOAlertVisible } from "../StatusMessages/IOAlertVisibleContext";
+import { useIOAlertVisible } from "../StatusMessages/IoAlertVisibleContext";
 
 /**
  * A component that renders the status bar only when the screen is focused. This

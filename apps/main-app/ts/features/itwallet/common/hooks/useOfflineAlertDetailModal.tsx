@@ -1,4 +1,4 @@
-import { IOButton, IOMarkdown, VStack } from "@io-app/design-system";
+import { IoButton, IoMarkdown, VStack } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback } from "react";
 
@@ -66,7 +66,7 @@ const getOfflineModalLocales = (reason: OfflineModalAccessReason) => {
  * The modal includes:
  *
  * - A title based on the specific offline reason
- * - Detailed explanation content rendered via IOMarkdown
+ * - Detailed explanation content rendered via IoMarkdown
  * - A button to attempt app restart when connectivity is restored
  *
  * When the restart button is pressed:
@@ -110,8 +110,8 @@ export const useOfflineAlertDetailModal = (
     title: locales.title,
     component: (
       <VStack space={24}>
-        <IOMarkdown content={locales.content} />
-        <IOButton
+        <IoMarkdown content={locales.content} />
+        <IoButton
           label={locales.footerAction}
           onPress={handlePressModalAction}
           variant="solid"

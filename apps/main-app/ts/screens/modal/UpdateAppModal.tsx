@@ -5,7 +5,7 @@
 
 import {
   Dismissable,
-  IODimensions,
+  IoDimensions,
   ToastNotification,
   useIOColors
 } from "@io-app/design-system";
@@ -101,8 +101,8 @@ const UpdateAppModal: FC = () => {
 const styles = StyleSheet.create({
   alertContainer: {
     position: "absolute",
-    right: IODimensions.padding.screen.default,
-    left: IODimensions.padding.screen.default,
+    right: IoDimensions.padding.screen.default,
+    left: IoDimensions.padding.screen.default,
     zIndex: 1000
   }
 });

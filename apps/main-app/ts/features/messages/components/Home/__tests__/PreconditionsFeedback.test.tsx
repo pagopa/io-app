@@ -8,7 +8,7 @@ import { PreconditionsFeedback } from "../PreconditionsFeedback";
 
 jest.mock("../../../../../components/ui/AnimatedPictogram", () => ({
   AnimatedPictogram: () => null,
-  IOAnimatedPictogramsAssets: {}
+  IoAnimatedPictogramsAssets: {}
 }));
 
 describe("PreconditionsFeedback", () => {

@@ -1,4 +1,4 @@
-import { Body, IOMarkdown, VSpacer } from "@io-app/design-system";
+import { Body, IoMarkdown, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback } from "react";
 import { View } from "react-native";
@@ -20,7 +20,7 @@ export const useCieInfoBottomSheet = () => {
   const bottomSheet = useIOBottomSheetModal({
     component: (
       <View>
-        <IOMarkdown content={I18n.t("bottomSheets.ciePin.content")} />
+        <IoMarkdown content={I18n.t("bottomSheets.ciePin.content")} />
         <VSpacer size={24} />
         <Body asLink onPress={handlePress} weight="Semibold">
           {I18n.t("authentication.cie.pin.bottomSheetCTA")}

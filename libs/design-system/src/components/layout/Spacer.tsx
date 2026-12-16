@@ -1,31 +1,31 @@
 import { useMemo } from "react";
 import { View } from "react-native";
 
-import { IOColorPalette, IOSpace, withAlpha } from "../../core";
+import { IoColorPalette, IoSpace, withAlpha } from "../../core";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 
 type BaseSpacerProps = {
   allowScaleSpacing?: boolean;
   orientation: "horizontal" | "vertical";
-  size: IOSpace;
+  size: IoSpace;
 };
 
 type SpacerProps = {
   allowScaleSpacing?: boolean;
-  size?: IOSpace;
+  size?: IoSpace;
 };
 
-const DEFAULT_SIZE: IOSpace = 16;
+const DEFAULT_SIZE: IoSpace = 16;
 
 /* Debug Mode */
 const debugMode = false;
-const debugBg = withAlpha(IOColorPalette.red[600], 0.2);
+const debugBg = withAlpha(IoColorPalette.red[600], 0.2);
 
 /**
  * Native `Spacer` component
  *
  * @param {string} orientation
- * @param {IOSpace} size
+ * @param {IoSpace} size
  */
 const Spacer = ({ allowScaleSpacing, orientation, size }: BaseSpacerProps) => {
   const { dynamicFontScale, spacingScaleMultiplier } = useIOFontDynamicScale();
@@ -61,7 +61,7 @@ const Spacer = ({ allowScaleSpacing, orientation, size }: BaseSpacerProps) => {
 /**
  * Horizontal spacer component
  *
- * @param {IOSpace} size
+ * @param {IoSpace} size
  */
 export const HSpacer = ({ size = DEFAULT_SIZE }: SpacerProps) => (
   <Spacer orientation={"horizontal"} size={size} />
@@ -69,7 +69,7 @@ export const HSpacer = ({ size = DEFAULT_SIZE }: SpacerProps) => (
 /**
  * Vertical spacer component
  *
- * @param {IOSpace} size
+ * @param {IoSpace} size
  */
 export const VSpacer = ({ size = DEFAULT_SIZE }: SpacerProps) => (
   <Spacer orientation={"vertical"} size={size} />

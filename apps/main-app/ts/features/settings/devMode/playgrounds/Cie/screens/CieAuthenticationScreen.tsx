@@ -1,5 +1,5 @@
 import {
-  IOButton,
+  IoButton,
   ListItemHeader,
   OTPInput,
   VSpacer
@@ -229,7 +229,7 @@ export const CieAuthenticationScreen = () => {
           />
         </View>
         <VSpacer size={16} />
-        <IOButton
+        <IoButton
           disabled={code.length !== 8}
           label={status === "reading" ? "Stop reading" : "Start reading"}
           onPress={() =>

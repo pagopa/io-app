@@ -21,6 +21,14 @@ const uninitializedMixpanelTrackingQueue = new Map<
   EnqueuedMixpanelEvent
 >();
 
+const retiredNfcSuperProperties = [
+  "NFC_ANTENNA_HAS_DEVICE_INFO",
+  "NFC_AVAILABLE_ANTENNAS",
+  "NFC_ANTENNA_READ_FAILURE",
+  "NFC_HAS_HCE_SUPPORT",
+  "NFC_HCE_READ_FAILURE"
+] as const;
+
 /** Initialize mixpanel at start */
 export const initializeMixPanel = async (state: GlobalState) => {
   if (mixpanel !== undefined) {
@@ -32,6 +40,10 @@ export const initializeMixPanel = async (state: GlobalState) => {
     trackAutomaticEvents
   );
   await privateInstance.init(undefined, undefined, mixpanelUrl);
+  // Super properties persist across upgrades, even after their collector is removed.
+  for (const property of retiredNfcSuperProperties) {
+    privateInstance.unregisterSuperProperty(property);
+  }
   mixpanel = privateInstance;
 
   // On app first open

@@ -14,12 +14,12 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOOpacity, IOSpringValues } from "../../core";
+import { IoDimensions, IoOpacity, IoSpringValues } from "../../core";
 import { triggerHaptic } from "../../functions";
 import { useScaleAnimation } from "../../hooks";
 import { WithTestID } from "../../utils/types";
-import { Icon, IOIcons } from "../icons";
-import { IOText } from "../typography";
+import { Icon, IoIcons } from "../icons";
+import { IoText } from "../typography";
 
 export type TabItem = WithTestID<{
   accessibilityHint?: string;
@@ -28,8 +28,8 @@ export type TabItem = WithTestID<{
   color?: TabItemColor;
   disabled?: boolean;
   // Icons
-  icon?: IOIcons;
-  iconSelected?: IOIcons;
+  icon?: IoIcons;
+  iconSelected?: IoIcons;
   label: string;
   // Events
   onPress?: (event: GestureResponderEvent) => void;
@@ -71,7 +71,7 @@ const TabItem = ({
   const foregroundColor = tabColors.foreground[itemState];
 
   const selectedStateTransition = useDerivedValue(() =>
-    withSpring(selected ? 1 : 0, IOSpringValues.selection)
+    withSpring(selected ? 1 : 0, IoSpringValues.selection)
   );
 
   // Interpolate animation values from `pressed` values
@@ -119,23 +119,23 @@ const TabItem = ({
       <Animated.View
         style={[
           styles.container,
-          { columnGap: IODimensions.gap.tab.icon },
-          border != null && { borderWidth: IODimensions.stroke.default },
+          { columnGap: IoDimensions.gap.tab.icon },
+          border != null && { borderWidth: IoDimensions.stroke.default },
           !disabled && !reducedMotion && scaleAnimatedStyle,
           animatedStyle,
-          disabled && { opacity: IOOpacity.disabled }
+          disabled && { opacity: IoOpacity.disabled }
         ]}
       >
         {activeIcon && (
           <Icon
             color={foregroundColor}
             name={activeIcon}
-            size={IODimensions.size.icon.tab}
+            size={IoDimensions.size.icon.tab}
           />
         )}
-        <IOText color={foregroundColor} size={14} weight="Semibold">
+        <IoText color={foregroundColor} size={14} weight="Semibold">
           {label}
-        </IOText>
+        </IoText>
       </Animated.View>
     </Pressable>
   );
@@ -145,9 +145,9 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: IODimensions.padding.tab.horizontal,
-    paddingVertical: IODimensions.padding.tab.vertical,
-    borderRadius: IODimensions.radius.tab,
+    paddingHorizontal: IoDimensions.padding.tab.horizontal,
+    paddingVertical: IoDimensions.padding.tab.vertical,
+    borderRadius: IoDimensions.radius.tab,
     borderCurve: "continuous",
     justifyContent: "center",
     alignSelf: "flex-start"

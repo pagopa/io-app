@@ -50,7 +50,7 @@ const ALL_TYPES = new Set<string>([
   "text"
 ]);
 
-/** The types disabled when using IOMarkdownLite. */
+/** The types disabled when using IoMarkdownLite. */
 export const LITE_DISABLED_TYPES: ReadonlyArray<MarkdownNodeType> = [
   "heading1",
   "heading2",

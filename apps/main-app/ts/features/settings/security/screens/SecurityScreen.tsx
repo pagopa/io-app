@@ -1,14 +1,14 @@
 import {
   ContentWrapper,
   Divider,
-  IOToast,
+  IoToast,
   ListItemNav,
   ListItemSwitch
 } from "@io-app/design-system";
 import I18n from "i18next";
 import { ReactElement, useCallback, useEffect, useState } from "react";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { shufflePinPadOnPayment } from "../../../../config";
 import { mixpanelTrack } from "../../../../mixpanel";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
@@ -124,7 +124,7 @@ const SecurityScreen = (): ReactElement => {
           setFingerprintPreference(biometricPreference);
         },
         _ =>
-          IOToast.error(
+          IoToast.error(
             I18n.t(
               "profile.security.list.biometric_recognition.needed_to_disable"
             )
@@ -146,7 +146,7 @@ const SecurityScreen = (): ReactElement => {
   }, [navigation]);
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t("profile.security.subtitle")}
       headerActionsProp={{ showHelp: true }}
       title={{
@@ -204,7 +204,7 @@ const SecurityScreen = (): ReactElement => {
           </>
         )}
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

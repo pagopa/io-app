@@ -1,5 +1,5 @@
 import {
-  IOButton,
+  IoButton,
   ListItemSwitch,
   TextInput,
   VSpacer
@@ -152,7 +152,7 @@ export const CieInternalAuthScreen = () => {
           />
         </View>
         <VSpacer size={16} />
-        <IOButton
+        <IoButton
           disabled={challenge.length === 0}
           label={status === "reading" ? "Stop" : "Start sign"}
           onPress={() =>

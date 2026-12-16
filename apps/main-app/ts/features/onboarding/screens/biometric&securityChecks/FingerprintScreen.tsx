@@ -2,7 +2,7 @@ import { Banner, Body, H2, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 import { ComponentProps, useMemo } from "react";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { preferenceFingerprintIsEnabledSaveSuccess } from "../../../../store/actions/persistedPreferences";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
@@ -20,7 +20,7 @@ import {
 import { useOnboardingAbortAlert } from "../../hooks/useOnboardingAbortAlert";
 import { trackBiometricActivationEducationalScreen } from "./analytics";
 
-type IOScrollViewActions = ComponentProps<typeof IOScrollView>["actions"];
+type IoScrollViewActions = ComponentProps<typeof IoScrollView>["actions"];
 
 /**
  * A screen to show, if the fingerprint is supported by the device, the
@@ -43,7 +43,7 @@ const FingerprintScreen = () => {
     supportRequest: true
   });
 
-  const actions = useMemo<IOScrollViewActions>(
+  const actions = useMemo<IoScrollViewActions>(
     () => ({
       type: "TwoButtons",
       primary: {
@@ -94,7 +94,7 @@ const FingerprintScreen = () => {
   );
 
   return (
-    <IOScrollView actions={actions}>
+    <IoScrollView actions={actions}>
       <H2>{I18n.t("onboarding.biometric.available.title")}</H2>
       <VSpacer size={16} />
       <Body>{I18n.t("onboarding.biometric.available.body.text")}</Body>
@@ -104,7 +104,7 @@ const FingerprintScreen = () => {
         content={I18n.t("onboarding.biometric.available.settings")}
         pictogramName="settings"
       />
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 
