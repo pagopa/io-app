@@ -1,3 +1,28 @@
+## 3.46.0-rc.3 (2026-12-16)
+
+### Features
+
+- **IT-Wallet:** [[SIW-4420](https://pagopa.atlassian.net/browse/SIW-4420)] Updated icon for credential screen CTA ([#9006](https://github.com/pagopa/io-app/pull/9006))
+- **IT-Wallet:** [[SIW-5689](https://pagopa.atlassian.net/browse/SIW-5689)] Rename documents section in the credentials catalogue and remove "Part of IT-Wallet" badge ([#9011](https://github.com/pagopa/io-app/pull/9011))
+
+### Refactors
+
+- [[IOPLT-2155](https://pagopa.atlassian.net/browse/IOPLT-2155)] Migrates to `@io-app/expo-cie` ([#8706](https://github.com/pagopa/io-app/pull/8706))
+- [[IOPLT-2156](https://pagopa.atlassian.net/browse/IOPLT-2156)] Migrates to `@io-app/expo-cieid` ([#8714](https://github.com/pagopa/io-app/pull/8714))
+
+### Chores
+
+- [[IOPID-4341](https://pagopa.atlassian.net/browse/IOPID-4341)] Revert "fix: [[IOPID-4341](https://pagopa.atlassian.net/browse/IOPID-4341)] replace removed HTTP signature library" ([#9023](https://github.com/pagopa/io-app/pull/9023))
+
+### ❤️ Thank You
+
+- Alessandro Dell'Oste @adelloste
+- Andrea
+- Emanuele Dall'Ara @LeleDallas
+- Federico Mastrini @mastro993
+- MonicaRungi-EY
+- Riccardo Sacco @riccardosacco99
+
 ## 3.46.0-rc.2 (2026-12-15)
 
 ### Bug Fixes
