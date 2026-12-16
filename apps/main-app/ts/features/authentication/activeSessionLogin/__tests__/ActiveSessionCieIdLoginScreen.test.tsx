@@ -41,11 +41,6 @@ jest.mock("@react-navigation/native", () => {
   };
 });
 
-jest.mock("@pagopa/io-react-native-cieid", () => ({
-  ...jest.requireActual("@pagopa/io-react-native-cieid"),
-  openCieIdApp: jest.fn()
-}));
-
 jest.mock("react-redux", () => ({
   ...jest.requireActual("react-redux"),
   useDispatch: () => mockDispatch
