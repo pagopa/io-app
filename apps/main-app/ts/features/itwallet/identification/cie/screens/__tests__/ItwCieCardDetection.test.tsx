@@ -17,7 +17,7 @@ jest.mock("react-native-webview", () => {
   return (props: object) => <View {...props} testID="idp-webview" />;
 });
 
-jest.mock("@pagopa/io-react-native-cie", () => ({
+jest.mock("@io-app/expo-cie", () => ({
   CieManager: {
     addListener: jest.fn(() => jest.fn()),
     setAlertMessage: jest.fn(),
