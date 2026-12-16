@@ -52,6 +52,8 @@ PODS:
     - ExpoModulesCore
   - ExpoCalendar (55.0.17):
     - ExpoModulesCore
+  - ExpoCieId (1.0.0):
+    - ExpoModulesCore
   - ExpoClipboard (55.0.15):
     - ExpoModulesCore
   - ExpoCrypto (1.0.0):
@@ -129,7 +131,7 @@ PODS:
     - ExpoModulesCore
   - ExpoStoreReview (55.0.18):
     - ExpoModulesCore
-  - ExpoSwitchAccess (10.0.1):
+  - ExpoSwitchAccess (10.1.0):
     - ExpoModulesCore
   - ExpoTaskManager (55.0.16):
     - ExpoModulesCore
@@ -214,34 +216,6 @@ PODS:
     - React-Core
   - MultiplatformBleAdapter (0.2.0)
   - OpenSSL-Universal (3.6.2000)
-  - pagopa-io-react-native-cieid (0.6.0):
-    - boost
-    - DoubleConversion
-    - fast_float
-    - fmt
-    - glog
-    - hermes-engine
-    - RCT-Folly
-    - RCT-Folly/Fabric
-    - RCTRequired
-    - RCTTypeSafety
-    - React-Core
-    - React-debug
-    - React-Fabric
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/bridging
-    - ReactCommon/turbomodule/core
-    - SocketRocket
-    - Yoga
   - pagopa-io-react-native-integrity (1.1.0):
     - boost
     - DoubleConversion
@@ -3793,6 +3767,7 @@ DEPENDENCIES:
   - ExpoBackgroundTask (from `../../../node_modules/expo-background-task/ios`)
   - ExpoBrightness (from `../../../node_modules/expo-brightness/ios`)
   - ExpoCalendar (from `../../../node_modules/expo-calendar/ios`)
+  - ExpoCieId (from `../../../libs/expo-cieid/ios`)
   - ExpoClipboard (from `../../../node_modules/expo-clipboard/ios`)
   - ExpoCrypto (from `../../../libs/expo-crypto/ios`)
   - ExpoDevice (from `../../../node_modules/expo-device/ios`)
@@ -3828,7 +3803,6 @@ DEPENDENCIES:
   - "IoReactNativeIso18013 (from `../../../node_modules/@pagopa/io-react-native-iso18013`)"
   - jail-monkey (from `../../../node_modules/jail-monkey`)
   - MixpanelReactNative (from `../../../node_modules/mixpanel-react-native`)
-  - "pagopa-io-react-native-cieid (from `../../../node_modules/@pagopa/io-react-native-cieid`)"
   - "pagopa-io-react-native-integrity (from `../../../node_modules/@pagopa/io-react-native-integrity`)"
   - "pagopa-io-react-native-jwt (from `../../../node_modules/@pagopa/io-react-native-jwt`)"
   - "pagopa-io-react-native-secure-storage (from `../../../node_modules/@pagopa/io-react-native-secure-storage`)"
@@ -3982,6 +3956,8 @@ EXTERNAL SOURCES:
     :path: "../../../node_modules/expo-brightness/ios"
   ExpoCalendar:
     :path: "../../../node_modules/expo-calendar/ios"
+  ExpoCieId:
+    :path: "../../../libs/expo-cieid/ios"
   ExpoClipboard:
     :path: "../../../node_modules/expo-clipboard/ios"
   ExpoCrypto:
@@ -4053,8 +4029,6 @@ EXTERNAL SOURCES:
     :path: "../../../node_modules/jail-monkey"
   MixpanelReactNative:
     :path: "../../../node_modules/mixpanel-react-native"
-  pagopa-io-react-native-cieid:
-    :path: "../../../node_modules/@pagopa/io-react-native-cieid"
   pagopa-io-react-native-integrity:
     :path: "../../../node_modules/@pagopa/io-react-native-integrity"
   pagopa-io-react-native-jwt:
@@ -4280,6 +4254,7 @@ SPEC CHECKSUMS:
   ExpoBackgroundTask: 2c988fa88705c72b07f0e60d5661d566df611980
   ExpoBrightness: 6080760e05eb3dcd9765024472d4c78a50f3b201
   ExpoCalendar: a3a1a208327305361637b6127390e7b61c62bba5
+  ExpoCieId: 182713d1fd8c87f8edc3cb4cbc1fec893aa7accf
   ExpoClipboard: 0e4b587fc6b5c5996b4ad4e5804d509e90aa6c75
   ExpoCrypto: d32dc6c9e951c966e6390f74873ebaf2851d779f
   ExpoDevice: a574891cc954723e53062a2d69ec55f6d8196641
@@ -4302,7 +4277,7 @@ SPEC CHECKSUMS:
   ExpoScreenCapture: aefcd749919380ee0b4d59bb60c1a150aac201c6
   ExpoSharing: 40cd8fd65209bc35adc710ff7e42dd35913d2a0f
   ExpoStoreReview: 660b3f001bc09d41a3f3c277b1e0f10337bf9ea8
-  ExpoSwitchAccess: e80705d02a45bcacf58e76d185d7cf3d8b458983
+  ExpoSwitchAccess: 3388bc321a43b90e374e6f329792214a026b1de4
   ExpoTaskManager: a288a5a5eab33009b1fb7a413ba47ef7eac23fba
   ExpoUI: 3d10642147c44f94a4557f1defe2efd3244349af
   ExpoWebBrowser: 93992534927ba810f67e3171f6acf862c7098674
@@ -4319,7 +4294,6 @@ SPEC CHECKSUMS:
   MixpanelReactNative: 1f0d8718b2be7174f719ed5db8e8f75d7975dea4
   MultiplatformBleAdapter: b1fddd0d499b96b607e00f0faa8e60648343dc1d
   OpenSSL-Universal: ecee7b138fa75a74ecf00d7ffd248fb584739b9e
-  pagopa-io-react-native-cieid: 63784e10541a12320a6fb6f05a11f6c17e4fd117
   pagopa-io-react-native-integrity: bc655b621e1ee74a65205166398e517b609bc3df
   pagopa-io-react-native-jwt: a5231b3f09cb69b54abd76dac34e1bddff596fe2
   pagopa-io-react-native-secure-storage: 64dcc5dff82ec5ce136d7904bc076d70db157dec
