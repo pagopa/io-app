@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  packages: read # Required by pnpm install to fetch GitHub Packages dependencies
   id-token: write # Required for OIDC
 concurrency:
   group: publish-libraries-npm-${{ github.ref }}
