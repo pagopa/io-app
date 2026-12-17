@@ -28,15 +28,20 @@ export const DocSuIOEngagementBanner = () => {
   }
   return (
     <Banner
-      action={I18n.t("features.itWallet.engagementBanner.l2_banner.cta")}
+      action={I18n.t("features.itWallet.engagementBanner.l2_banner.cta", {
+        ns: "remote"
+      })}
       color="neutral"
       content={I18n.t(
-        "features.itWallet.engagementBanner.l2_banner.description"
+        "features.itWallet.engagementBanner.l2_banner.description",
+        { ns: "remote" }
       )}
       onPress={guardedHandleOnPress}
       pictogramName="cardAdd"
       testID="itwWalletL2BannerTestID"
-      title={I18n.t("features.itWallet.engagementBanner.l2_banner.title")}
+      title={I18n.t("features.itWallet.engagementBanner.l2_banner.title", {
+        ns: "remote"
+      })}
     />
   );
 };
