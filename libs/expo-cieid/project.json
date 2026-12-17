@@ -10,16 +10,9 @@
         "command": "pnpm --filter @io-app/expo-cieid run tsc-noemit"
       }
     },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "options": {
-        "jestConfig": "libs/expo-cieid/jest.config.cjs"
-      }
-    },
     "lint": {
-      "executor": "@nx/eslint:lint",
       "options": {
-        "lintFilePatterns": ["libs/expo-cieid/**/*.ts"]
+        "args": ["libs/expo-cieid/**/*.ts"]
       }
     }
   }

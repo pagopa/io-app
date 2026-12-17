@@ -1,4 +1,5 @@
 import { VersionInfo } from "@io-app/api-types/generated/definitions/content/VersionInfo";
+import { createMockTask } from "@redux-saga/testing-utils";
 import * as O from "fp-ts/lib/Option";
 import { testSaga } from "redux-saga-test-plan";
 
@@ -53,8 +54,10 @@ import {
   testWaitForNavigatorServiceInitialization
 } from "../startup";
 import { checkAppHistoryVersionSaga } from "../startup/appVersionHistorySaga";
+import { loadRemoteLocalesSaga } from "../startup/loadRemoteLocalesSaga";
 
 const aSessionToken = "mock-session-token";
+const aRemoteLocalesTask = createMockTask();
 const aSessionInfo = {
   spidLevel: "https://www.spid.gov.it/SpidL2",
   walletToken: "wallet_token",
@@ -130,6 +133,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchSessionRefreshInOfflineSaga)
       .next()
+      .fork(loadRemoteLocalesSaga)
+      .next(aRemoteLocalesTask)
       .select(remoteConfigSelector)
       .next(O.some({}))
       .select(versionInfoDataSelector)
@@ -137,6 +142,8 @@ describe("initializeApplicationSaga", () => {
       .select(isAppSupportedSelector)
       .next(true)
       .select(isBlockingScreenSelector)
+      .next()
+      .join(aRemoteLocalesTask)
       .next()
       .select(sessionTokenSelector)
       .next(aSessionToken)
@@ -187,6 +194,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchSessionRefreshInOfflineSaga)
       .next()
+      .fork(loadRemoteLocalesSaga)
+      .next(aRemoteLocalesTask)
       .select(remoteConfigSelector)
       .next(O.some({}))
       .select(versionInfoDataSelector)
@@ -194,6 +203,8 @@ describe("initializeApplicationSaga", () => {
       .select(isAppSupportedSelector)
       .next(true)
       .select(isBlockingScreenSelector)
+      .next()
+      .join(aRemoteLocalesTask)
       .next()
       .select(sessionTokenSelector)
       .next(aSessionToken)
@@ -240,6 +251,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchSessionRefreshInOfflineSaga)
       .next()
+      .fork(loadRemoteLocalesSaga)
+      .next(aRemoteLocalesTask)
       .select(remoteConfigSelector)
       .next(O.some({}))
       .select(versionInfoDataSelector)
@@ -247,6 +260,8 @@ describe("initializeApplicationSaga", () => {
       .select(isAppSupportedSelector)
       .next(true)
       .select(isBlockingScreenSelector)
+      .next()
+      .join(aRemoteLocalesTask)
       .next()
       .select(sessionTokenSelector)
       .next(aSessionToken)
@@ -298,6 +313,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchSessionRefreshInOfflineSaga)
       .next()
+      .fork(loadRemoteLocalesSaga)
+      .next(aRemoteLocalesTask)
       .select(remoteConfigSelector)
       .next(O.some({}))
       .select(versionInfoDataSelector)
@@ -305,6 +322,8 @@ describe("initializeApplicationSaga", () => {
       .select(isAppSupportedSelector)
       .next(true)
       .select(isBlockingScreenSelector)
+      .next()
+      .join(aRemoteLocalesTask)
       .next()
       .select(sessionTokenSelector)
       .next(aSessionToken)
@@ -367,6 +386,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchSessionRefreshInOfflineSaga)
       .next()
+      .fork(loadRemoteLocalesSaga)
+      .next(aRemoteLocalesTask)
       .select(remoteConfigSelector)
       .next(O.some({}))
       .select(versionInfoDataSelector)
@@ -374,6 +395,8 @@ describe("initializeApplicationSaga", () => {
       .select(isAppSupportedSelector)
       .next(true)
       .select(isBlockingScreenSelector)
+      .next()
+      .join(aRemoteLocalesTask)
       .next()
       .select(sessionTokenSelector)
       .next(aSessionToken)
@@ -423,6 +446,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchSessionRefreshInOfflineSaga)
       .next()
+      .fork(loadRemoteLocalesSaga)
+      .next(aRemoteLocalesTask)
       .select(remoteConfigSelector)
       .next(O.some({}))
       .select(versionInfoDataSelector)
@@ -430,6 +455,8 @@ describe("initializeApplicationSaga", () => {
       .select(isAppSupportedSelector)
       .next(true)
       .select(isBlockingScreenSelector)
+      .next()
+      .join(aRemoteLocalesTask)
       .next()
       .select(sessionTokenSelector)
       .next(aSessionToken)
@@ -485,6 +512,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchSessionRefreshInOfflineSaga)
       .next()
+      .fork(loadRemoteLocalesSaga)
+      .next(aRemoteLocalesTask)
       .select(remoteConfigSelector)
       .next(O.some({}))
       .select(versionInfoDataSelector)
@@ -492,6 +521,8 @@ describe("initializeApplicationSaga", () => {
       .select(isAppSupportedSelector)
       .next(true)
       .select(isBlockingScreenSelector)
+      .next()
+      .join(aRemoteLocalesTask)
       .next()
       .select(sessionTokenSelector)
       .next(aSessionToken)
