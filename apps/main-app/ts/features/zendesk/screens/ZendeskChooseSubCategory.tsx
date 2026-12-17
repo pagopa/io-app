@@ -3,7 +3,7 @@ import {
   Banner,
   ContentWrapper,
   Divider,
-  IODimensions,
+  IoDimensions,
   ListItemNav,
   useIOToast,
   VSpacer
@@ -11,7 +11,7 @@ import {
 import I18n from "i18next";
 import { FlatList, ListRenderItemInfo, Platform } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../components/ui/IoScrollViewWithLargeHeader";
 import { IOStackNavigationRouteProps } from "../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../store/hooks";
 import { trackHelpCenterCtaTapped } from "../../../utils/analytics";
@@ -97,7 +97,7 @@ const ZendeskChooseSubCategory = (props: Props) => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       ignoreSafeAreaMargin={Platform.OS === "ios" ? true : false}
       testID={"ZendeskChooseCategory"}
       title={{
@@ -135,7 +135,7 @@ const ZendeskChooseSubCategory = (props: Props) => {
       )}
       <FlatList
         contentContainerStyle={{
-          paddingHorizontal: IODimensions.padding.screen.default
+          paddingHorizontal: IoDimensions.padding.screen.default
         }}
         data={subCategories}
         ItemSeparatorComponent={Divider}
@@ -143,7 +143,7 @@ const ZendeskChooseSubCategory = (props: Props) => {
         renderItem={renderItem}
         scrollEnabled={false}
       />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

@@ -1,7 +1,7 @@
 import { Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { IODimensions } from "../../../core";
+import { IoDimensions } from "../../../core";
 
 export const useBottomMargins = (
   withSecondaryAction = false,
@@ -20,14 +20,14 @@ export const useBottomMargins = (
      from sticking to the bottom. */
   const bottomMargin =
     !needSafeAreaMargin || excludeSafeAreaMargins
-      ? IODimensions.padding.footer.bottom
+      ? IoDimensions.padding.footer.bottom
       : insets.bottom + androidInsetMargin;
 
   /* When the secondary action is visible, add extra margin
      to avoid little space from iPhone bottom handle */
   const extraBottomMargin =
     withSecondaryAction && needSafeAreaMargin
-      ? IODimensions.padding.footer.homeIndicator
+      ? IoDimensions.padding.footer.homeIndicator
       : 0;
 
   return { bottomMargin, extraBottomMargin };

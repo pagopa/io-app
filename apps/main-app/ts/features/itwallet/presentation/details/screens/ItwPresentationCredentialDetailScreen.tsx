@@ -1,6 +1,6 @@
 import {
   ContentWrapper,
-  IOButton,
+  IoButton,
   Optional,
   VStack
 } from "@io-app/design-system";
@@ -343,8 +343,8 @@ export const ItwPresentationCredentialDetail = ({
       <View style={{ paddingVertical: 16 }}>
         {showInlineCta && (
           <View style={{ alignSelf: "center", paddingVertical: 8 }}>
-            <IOButton
-              icon="creditCard"
+            <IoButton
+              icon="fiscalCodeIndividual"
               iconPosition="start"
               label={I18n.t(
                 "features.itWallet.presentation.credentialDetails.openCardDocument"

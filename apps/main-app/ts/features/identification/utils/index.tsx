@@ -3,9 +3,9 @@ import { TxtParagraphNode } from "@textlint/ast-node-types";
 import I18n from "i18next";
 import { BackHandler, Platform, View } from "react-native";
 
-import IOMarkdown from "../../../components/IOMarkdown";
-import { getTxtNodeKey } from "../../../components/IOMarkdown/renderRules";
-import { Renderer } from "../../../components/IOMarkdown/types";
+import IoMarkdown from "../../../components/IoMarkdown";
+import { getTxtNodeKey } from "../../../components/IoMarkdown/renderRules";
+import { Renderer } from "../../../components/IoMarkdown/types";
 import { IdentificationBackActionType } from "../store/reducers";
 
 export const FAIL_ATTEMPTS_TO_SHOW_ALERT = 4;
@@ -76,7 +76,7 @@ export const IdentificationInstructionsComponent = (props: {
       accessible
       style={{ flexDirection: "row" }}
     >
-      <IOMarkdown
+      <IoMarkdown
         content={I18n.t("identification.instructions.useUnlockCode")}
         rules={generatePragraphRule()}
       />
@@ -96,7 +96,7 @@ export const IdentificationInstructionsComponent = (props: {
           accessible
           style={{ flexDirection: "row" }}
         >
-          <IOMarkdown
+          <IoMarkdown
             content={I18n.t(
               "identification.instructions.useFingerPrintOrUnlockCode"
             )}
@@ -111,7 +111,7 @@ export const IdentificationInstructionsComponent = (props: {
           accessible
           style={{ flexDirection: "row" }}
         >
-          <IOMarkdown
+          <IoMarkdown
             content={I18n.t(
               "identification.instructions.useFaceIdOrUnlockCode"
             )}

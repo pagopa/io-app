@@ -1,7 +1,7 @@
 import {
   ContentWrapper,
   Divider,
-  IODimensions,
+  IoDimensions,
   ListItemAction,
   ListItemNav,
   useIOToast,
@@ -29,7 +29,7 @@ import {
 } from "react-native";
 
 import AppVersion from "../../../../components/AppVersion";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { LightModalContext } from "../../../../components/ui/LightModal";
 import { useTabItemPressWhenScreenActive } from "../../../../hooks/useTabItemPressWhenScreenActive";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
@@ -259,7 +259,7 @@ const ProfileMainScreenFC = () => {
       <VSpacer size={16} />
       <FlatList
         contentContainerStyle={{
-          paddingHorizontal: IODimensions.padding.screen.default
+          paddingHorizontal: IoDimensions.padding.screen.default
         }}
         data={profileNavListItems}
         ItemSeparatorComponent={Divider}
@@ -275,7 +275,9 @@ const ProfileMainScreenFC = () => {
             icon="message"
             label={feedbackLabel}
             onPress={() => {
-              void openAuthSessionAsync(surveyUrl);
+              void openAuthSessionAsync(surveyUrl, undefined, {
+                preferEphemeralSession: true
+              });
             }}
             testID="feedbackButton"
             variant="primary"
@@ -327,7 +329,7 @@ const ProfileMainScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       headerActionsProp={{ showHelp: true }}
       testID="ProfileMainScreen"
       title={{
@@ -335,7 +337,7 @@ const ProfileMainScreen = () => {
       }}
     >
       <ProfileMainScreenFC />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

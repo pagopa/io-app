@@ -1,12 +1,12 @@
-import { AnimatedIcon, IONavIcons } from "@io-app/design-system";
+import { AnimatedIcon, IoNavIcons } from "@io-app/design-system";
 import { memo } from "react";
 import { ColorValue, View } from "react-native";
 
 type TabIconComponent = {
   color?: ColorValue;
   focused: boolean;
-  iconName: IONavIcons;
-  iconNameFocused: IONavIcons;
+  iconName: IoNavIcons;
+  iconNameFocused: IoNavIcons;
 };
 
 /** Generic tab icon with badge indicator */

@@ -6,20 +6,23 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { useIOColors } from "../../../context";
-import { IOColors, IOOpacity } from "../../../core";
+import { IoColors, IoDimensions, IoOpacity } from "../../../core";
 import { useScaleAnimation } from "../../../hooks";
+import { useIOFontDynamicScale } from "../../../utils/accessibility";
 import { WithTestID } from "../../../utils/types";
 import {
   AnimatedIcon,
   AnimatedIconWithColorTransition,
-  IOIcons,
-  IOIconSizeScale
+  IoIcons,
+  IoIconSizeScale
 } from "../../icons";
 import { iconButtonStyles } from "./styles";
 
 export type IconButton = WithTestID<{
   accessibilityHint?: string;
   accessibilityLabel: string;
+  /** Scales the button box with the font, like its icon. */
+  allowScaleSize?: boolean;
   color?: "contrast" | "neutral" | "primary";
   disabled?: boolean;
   /**
@@ -27,8 +30,8 @@ export type IconButton = WithTestID<{
    * animation's commits reset the sliding card's transform, causing a flash.
    */
   disablePressAnimation?: boolean;
-  icon: IOIcons;
-  iconSize?: IOIconSizeScale;
+  icon: IoIcons;
+  iconSize?: IoIconSizeScale;
   onPress: (event: GestureResponderEvent) => void;
   persistentColorMode?: boolean;
 }>;
@@ -43,16 +46,19 @@ export const IconButton = ({
   onPress,
   accessibilityLabel,
   accessibilityHint,
-  testID
+  testID,
+  allowScaleSize = false
 }: IconButton) => {
   const colors = useIOColors();
+  const { dynamicFontScale } = useIOFontDynamicScale();
+  const scaledSize = IoDimensions.size.iconButton.small * dynamicFontScale;
   const { progress, onPressIn, onPressOut, scaleAnimatedStyle } =
     useScaleAnimation("exaggerated");
   const reducedMotion = useReducedMotion();
 
   /* Legacy behavior: only `neutral` keeps the light colors */
   const iconColors = (
-    persistentColorMode && color === "neutral" ? IOColors.light : colors
+    persistentColorMode && color === "neutral" ? IoColors.light : colors
   ).component.iconButton[color].foreground;
 
   // Animate the <Icon> color prop
@@ -88,10 +94,12 @@ export const IconButton = ({
         pointerEvents="none"
         style={[
           iconButtonStyles.button,
-          iconButtonStyles.size,
+          allowScaleSize
+            ? { width: scaledSize, height: scaledSize }
+            : iconButtonStyles.size,
           // TODO: split into `disabled && { opacity }` when snapshots can be updated (folded to avoid churn)
           disabled
-            ? { opacity: IOOpacity.disabled }
+            ? { opacity: IoOpacity.disabled }
             : !reducedMotion && scaleAnimatedStyle
         ]}
       >

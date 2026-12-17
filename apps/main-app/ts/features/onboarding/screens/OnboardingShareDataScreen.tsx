@@ -2,8 +2,8 @@ import { Banner, ContentWrapper, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 import { ReactElement, useCallback, useMemo } from "react";
 
-import { IOScrollViewActions } from "../../../components/ui/IOScrollView";
-import { IOScrollViewWithLargeHeader } from "../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewActions } from "../../../components/ui/IoScrollView";
+import { IoScrollViewWithLargeHeader } from "../../../components/ui/IoScrollViewWithLargeHeader";
 import { setMixpanelEnabled } from "../../../store/actions/mixpanel";
 import { useIODispatch, useIOSelector, useIOStore } from "../../../store/hooks";
 import { getFlowType } from "../../../utils/analytics";
@@ -51,7 +51,7 @@ const OnboardingShareDataScreen = (): ReactElement => {
     present();
   }, [flow, present]);
 
-  const actions = useMemo<IOScrollViewActions>(
+  const actions = useMemo<IoScrollViewActions>(
     () => ({
       type: "TwoButtons",
       secondary: {
@@ -83,7 +83,7 @@ const OnboardingShareDataScreen = (): ReactElement => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={actions}
       description={I18n.t("profile.main.privacy.shareData.screen.description")}
       goBack={showAlert}
@@ -109,7 +109,7 @@ const OnboardingShareDataScreen = (): ReactElement => {
       </ContentWrapper>
       <VSpacer size={16} />
       {bottomSheet}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

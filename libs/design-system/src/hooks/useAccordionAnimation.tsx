@@ -7,7 +7,7 @@ import {
   withSpring
 } from "react-native-reanimated";
 
-import { IODimensions, IOSpringValues } from "../core";
+import { IoDimensions, IoSpringValues } from "../core";
 
 type Params = {
   defaultExpanded?: boolean;
@@ -33,7 +33,7 @@ export const useAccordionAnimation = ({
         {
           rotate: withSpring(
             expanded ? "180deg" : "0deg",
-            IOSpringValues.accordion
+            IoSpringValues.accordion
           )
         }
       ]
@@ -58,7 +58,7 @@ export const useAccordionAnimation = ({
     const nextHeight = expanded ? bodyHeight.value : 0;
     return {
       height: animationEnabled.value
-        ? withSpring(nextHeight, IOSpringValues.accordion)
+        ? withSpring(nextHeight, IoSpringValues.accordion)
         : nextHeight
     };
   });
@@ -72,7 +72,7 @@ export const useAccordionAnimation = ({
   const progress = useDerivedValue(() => {
     const to = expanded ? 1 : 0;
     return animationEnabled.value
-      ? withSpring(to, IOSpringValues.accordion)
+      ? withSpring(to, IoSpringValues.accordion)
       : to;
   }, [expanded]);
 
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   },
   accordionBodyContainer: {
     position: "absolute",
-    padding: IODimensions.padding.accordion,
+    padding: IoDimensions.padding.accordion,
     width: "100%",
     paddingTop: 0
   }

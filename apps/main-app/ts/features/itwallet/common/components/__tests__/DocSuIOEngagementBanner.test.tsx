@@ -1,12 +1,14 @@
 import { fireEvent } from "@testing-library/react-native";
 import configureMockStore from "redux-mock-store";
 
+import * as NavigationService from "../../../../../navigation/NavigationService";
 import ROUTES from "../../../../../navigation/routes";
 import { applicationChangeState } from "../../../../../store/actions/application";
 import { appReducer } from "../../../../../store/reducers";
 import { GlobalState } from "../../../../../store/reducers/types";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
 import * as connectivitySelectors from "../../../../connectivity/store/selectors";
+import * as itwAnalytics from "../../../analytics";
 import * as credentialsSelectors from "../../../credentials/store/selectors";
 import * as lifecycleSelectors from "../../../lifecycle/store/selectors";
 import { ITW_ROUTES } from "../../../navigation/routes";
@@ -26,6 +28,10 @@ jest.mock("@react-navigation/native", () => ({
 describe("DocSuIOEngagementBanner", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    jest
+      .spyOn(NavigationService, "useCurrentRouteName")
+      .mockReturnValue(ROUTES.WALLET_HOME);
+    jest.spyOn(itwAnalytics, "trackWalletAdd").mockImplementation(jest.fn());
     jest
       .spyOn(connectivitySelectors, "isConnectedSelector")
       .mockReturnValue(true);
@@ -72,8 +78,10 @@ describe("DocSuIOEngagementBanner", () => {
       fireEvent.press(getByTestId("itwWalletL2BannerTestID"));
 
       expect(mockNavigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
-        screen: expected
+        screen: expected,
+        params: { entryPoint: ROUTES.WALLET_HOME }
       });
+      expect(itwAnalytics.trackWalletAdd).toHaveBeenCalledWith("main_cta");
     }
   );
 

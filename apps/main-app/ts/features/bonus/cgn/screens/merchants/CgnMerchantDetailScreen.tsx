@@ -4,9 +4,9 @@ import {
   ContentWrapper,
   Divider,
   H1,
-  IODimensions,
-  IOSkeleton,
-  IOToast,
+  IoDimensions,
+  IoSkeleton,
+  IoToast,
   ListItemAction,
   ListItemHeader,
   ListItemInfo,
@@ -26,7 +26,7 @@ import {
 } from "react-native-safe-area-context";
 
 import { isReady } from "../../../../../common/model/RemoteValue";
-import { IOScrollView } from "../../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../../hooks/useHeaderSecondLevel";
 import { useIODispatch, useIOSelector } from "../../../../../store/hooks";
 import { setAccessibilityFocus } from "../../../../../utils/accessibility";
@@ -66,7 +66,7 @@ const CgnMerchantDetailScreen = () => {
   const paddingBottom: number = useMemo(
     () =>
       safeAreaInsets.bottom === 0
-        ? IODimensions.padding.screen.default
+        ? IoDimensions.padding.screen.default
         : safeAreaInsets.bottom,
     [safeAreaInsets]
   );
@@ -87,7 +87,7 @@ const CgnMerchantDetailScreen = () => {
   const handlePressMerchantWebsite = (websiteUrl?: string) => {
     if (websiteUrl !== undefined) {
       openWebUrl(websiteUrl, () =>
-        IOToast.error(I18n.t("bonus.cgn.generic.linkError"))
+        IoToast.error(I18n.t("bonus.cgn.generic.linkError"))
       );
     }
   };
@@ -99,7 +99,7 @@ const CgnMerchantDetailScreen = () => {
   const getTitleHeight = (event: LayoutChangeEvent) => {
     const { height } = event.nativeEvent.layout;
     if (titleHeight === 0) {
-      setTitleHeight(height - safeAreaInsets.top - IODimensions.height.header);
+      setTitleHeight(height - safeAreaInsets.top - IoDimensions.height.header);
     }
   };
 
@@ -209,26 +209,26 @@ const CgnMerchantDetailScreen = () => {
 // ------------------------ render utils
 
 const CgnMerchantDetailScreenSkeleton = () => (
-  <IOScrollView>
-    <IOSkeleton
+  <IoScrollView>
+    <IoSkeleton
       height={210}
       radius={styles.merchantImage.borderRadius}
       shape="rectangle"
       width="100%"
     />
     <VSpacer size={24} />
-    <IOSkeleton height={24} radius={4} shape="rectangle" width="100%" />
+    <IoSkeleton height={24} radius={4} shape="rectangle" width="100%" />
     <VSpacer size={16} />
-    <IOSkeleton height={24} radius={4} shape="rectangle" width="50%" />
+    <IoSkeleton height={24} radius={4} shape="rectangle" width="50%" />
     <VSpacer size={48} />
-    <IOSkeleton height={16} radius={4} shape="rectangle" width="100%" />
+    <IoSkeleton height={16} radius={4} shape="rectangle" width="100%" />
     <VSpacer size={24} />
-    <IOSkeleton height={170} radius={8} shape="rectangle" width="100%" />
+    <IoSkeleton height={170} radius={8} shape="rectangle" width="100%" />
     <VSpacer size={8} />
-    <IOSkeleton height={170} radius={8} shape="rectangle" width="100%" />
+    <IoSkeleton height={170} radius={8} shape="rectangle" width="100%" />
     <VSpacer size={24} />
     <ListItemHeader label="" />
-  </IOScrollView>
+  </IoScrollView>
 );
 
 // ------------------------ styles - consts - export

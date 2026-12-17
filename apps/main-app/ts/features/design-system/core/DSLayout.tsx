@@ -6,7 +6,7 @@ import {
   H2,
   H6,
   HStack,
-  IODimensions,
+  IoDimensions,
   useIOColors,
   VStack
 } from "@io-app/design-system";
@@ -42,7 +42,7 @@ const Grid = () => {
       </ContentWrapper>
 
       <VStack space={16}>
-        {IODimensions.padding.screen.scale.map((value, i) => (
+        {IoDimensions.padding.screen.scale.map((value, i) => (
           <View
             key={`${value}-${i}`}
             style={{
@@ -85,7 +85,7 @@ const Spacing = () => (
 
         {/* Vertical */}
         <VStack space={16}>
-          {IODimensions.gap.scale.map((spacerEntry, i) => (
+          {IoDimensions.gap.scale.map((spacerEntry, i) => (
             <DSSpacerViewerBox
               key={`${spacerEntry}-${i}-vertical`}
               orientation="vertical"
@@ -101,7 +101,7 @@ const Spacing = () => (
 
         {/* Horizontal */}
         <HStack space={8}>
-          {IODimensions.gap.scale.map((spacerEntry, i) => (
+          {IoDimensions.gap.scale.map((spacerEntry, i) => (
             <DSSpacerViewerBox
               key={`${spacerEntry}-${i}-horizontal`}
               orientation="horizontal"

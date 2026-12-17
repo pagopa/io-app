@@ -2,7 +2,7 @@ import {
   Body,
   ContentWrapper,
   ForceScrollDownView,
-  IODimensions,
+  IoDimensions,
   useIOColors,
   VStack
 } from "@io-app/design-system";
@@ -17,7 +17,7 @@ export const DSForceScrollDownViewCustomSlot = () => {
     <ForceScrollDownView
       buttonAccessibilityLabel="Scroll to bottom"
       contentContainerStyle={{
-        paddingTop: IODimensions.padding.screen.default
+        paddingTop: IoDimensions.padding.screen.default
       }}
       threshold={CUSTOM_SLOT_HEIGHT}
     >

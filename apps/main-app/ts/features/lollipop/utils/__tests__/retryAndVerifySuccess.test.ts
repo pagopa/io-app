@@ -22,9 +22,11 @@ jest.mock("../..", () => {
   const actualModule = jest.requireActual("../..");
   return {
     ...actualModule,
-    handleRegenerateEphemeralKey: jest
+    regenerateEphemeralKey: jest
       .fn()
-      .mockResolvedValue(jwkPublicKey as PublicKey)
+      .mockResolvedValue(
+        jest.requireActual("neverthrow").ok(jwkPublicKey as PublicKey)
+      )
   };
 });
 jest.mock("@io-app/login-utils", () => ({

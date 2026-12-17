@@ -3,18 +3,18 @@ import { GestureResponderEvent, Image, Pressable, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IORoleColor } from "../../core";
+import { IoDimensions, IoRoleColor } from "../../core";
 import { triggerHaptic } from "../../functions";
 import { useListItemAnimation } from "../../hooks";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { WithTestID } from "../../utils/types";
 import { Avatar } from "../avatar";
 import { Badge } from "../badge";
-import { Icon, IOIcons } from "../icons";
+import { Icon, IoIcons } from "../icons";
 import { HSpacer, VSpacer } from "../layout";
 import { LoadingSpinner } from "../loadingSpinner";
 import { BodySmall, Caption, H6 } from "../typography";
-import { IOListItemStyles } from "./styles";
+import { IoListItemStyles } from "./styles";
 
 export type ListItemNav = ListItemNavGraphicProps & ListItemNavPartialProps;
 
@@ -27,9 +27,9 @@ export type ListItemNavGraphicProps =
     }
   | {
       avatarProps?: never;
-      icon: IOIcons;
+      icon: IoIcons;
       /* A semantic token: it has a value in both modes */
-      iconColor?: IORoleColor<"foreground">;
+      iconColor?: IoRoleColor<"foreground">;
       paymentLogoUri?: never;
     }
   | {
@@ -104,7 +104,7 @@ export const ListItemNav = ({
               <View style={{ alignSelf: "flex-start" }}>
                 <Badge {...topElement.badgeProps} />
               </View>
-              <VSpacer size={IODimensions.gap.listItem.default.topElement} />
+              <VSpacer size={IoDimensions.gap.listItem.default.topElement} />
             </>
           )}
           {topElement.dateValue && (
@@ -114,14 +114,14 @@ export const ListItemNav = ({
                   allowFontScaling
                   color={listItemColors.foreground.icon}
                   name="calendar"
-                  size={IODimensions.size.icon.caption}
+                  size={IoDimensions.size.icon.caption}
                 />
-                <HSpacer size={IODimensions.gap.listItem.default.caption} />
+                <HSpacer size={IoDimensions.gap.listItem.default.caption} />
                 <Caption color={listItemColors.foreground.caption}>
                   {topElement.dateValue}
                 </Caption>
               </View>
-              <VSpacer size={IODimensions.gap.listItem.default.topElement} />
+              <VSpacer size={IoDimensions.gap.listItem.default.topElement} />
             </>
           )}
         </>
@@ -176,10 +176,10 @@ export const ListItemNav = ({
       testID={testID}
     >
       <Animated.View
-        style={[IOListItemStyles.listItem, backgroundAnimatedStyle]}
+        style={[IoListItemStyles.listItem, backgroundAnimatedStyle]}
       >
         <Animated.View
-          style={[IOListItemStyles.listItemInner, scaleAnimatedStyle]}
+          style={[IoListItemStyles.listItemInner, scaleAnimatedStyle]}
         >
           {/* Possibile graphical assets
           - Icon
@@ -192,11 +192,11 @@ export const ListItemNav = ({
                 allowFontScaling
                 color={defaultIconColor}
                 name={icon}
-                size={IODimensions.size.icon.listItem}
+                size={IoDimensions.size.icon.listItem}
               />
               <HSpacer
                 allowScaleSpacing
-                size={IODimensions.gap.listItem.default.leading}
+                size={IoDimensions.gap.listItem.default.leading}
               />
             </>
           )}
@@ -206,13 +206,13 @@ export const ListItemNav = ({
                 accessibilityIgnoresInvertColors
                 source={{ uri: paymentLogoUri }}
                 style={{
-                  width: IODimensions.size.icon.listItem * dynamicFontScale,
-                  height: IODimensions.size.icon.listItem * dynamicFontScale
+                  width: IoDimensions.size.icon.listItem * dynamicFontScale,
+                  height: IoDimensions.size.icon.listItem * dynamicFontScale
                 }}
               />
               <HSpacer
                 allowScaleSpacing
-                size={IODimensions.gap.listItem.default.leading}
+                size={IoDimensions.gap.listItem.default.leading}
               />
             </>
           )}
@@ -221,7 +221,7 @@ export const ListItemNav = ({
               <Avatar size="small" {...avatar} />
               <HSpacer
                 allowScaleSpacing
-                size={IODimensions.gap.listItem.default.leading}
+                size={IoDimensions.gap.listItem.default.leading}
               />
             </>
           )}
@@ -237,7 +237,7 @@ export const ListItemNav = ({
               allowFontScaling
               color={listItemColors.foreground.action.primary}
               name="chevronRightListItem"
-              size={IODimensions.size.icon.chevron}
+              size={IoDimensions.size.icon.chevron}
             />
           )}
         </Animated.View>

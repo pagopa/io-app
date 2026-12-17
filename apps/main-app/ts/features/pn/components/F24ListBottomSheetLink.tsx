@@ -1,6 +1,6 @@
 import { ThirdPartyAttachment } from "@io-app/api-types/generated/definitions/communication/ThirdPartyAttachment";
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import { IOButton } from "@io-app/design-system";
+import { IoButton } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { useIODispatch } from "../../../store/hooks";
@@ -56,7 +56,7 @@ export const F24ListBottomSheetLink = ({
   });
   return (
     <>
-      <IOButton
+      <IoButton
         label={I18n.t("features.pn.details.f24Section.showAll")}
         onPress={() => {
           trackPNShowF24(sendOpeningSource, sendUserType);

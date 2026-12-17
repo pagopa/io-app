@@ -1,8 +1,8 @@
-import { FeatureInfo, IODimensions, VSpacer } from "@io-app/design-system";
+import { FeatureInfo, IoDimensions, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 import { useEffect } from "react";
 
-import { IOScrollViewCentredContent } from "../../../../../components/ui/IOScrollViewCentredContent";
+import { IoScrollViewCentredContent } from "../../../../../components/ui/IoScrollViewCentredContent";
 import { useIONavigation } from "../../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../../store/hooks";
 import { sendAarInAppDelegationUrlSelector } from "../../../../../store/reducers/backendStatus/remoteConfig";
@@ -33,7 +33,7 @@ export const SendAarNfcNotSupportedComponent = () => {
   );
 
   return (
-    <IOScrollViewCentredContent
+    <IoScrollViewCentredContent
       actions={{
         type: "SingleButton",
         primary: {
@@ -47,7 +47,7 @@ export const SendAarNfcNotSupportedComponent = () => {
         }
       }}
       contentContainerStyle={{
-        paddingHorizontal: IODimensions.padding.screen.centred
+        paddingHorizontal: IoDimensions.padding.screen.centred
       }}
       description={I18n.t(
         "features.pn.aar.flow.delegated.nfcNotSupported.body"
@@ -74,6 +74,6 @@ export const SendAarNfcNotSupportedComponent = () => {
       <FeatureInfo body={featureInfoText[0]} iconName="contactless" />
       <VSpacer size={24} />
       <FeatureInfo body={featureInfoText[1]} iconName="history" />
-    </IOScrollViewCentredContent>
+    </IoScrollViewCentredContent>
   );
 };

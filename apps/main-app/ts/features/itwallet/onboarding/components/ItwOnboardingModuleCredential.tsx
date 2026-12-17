@@ -1,4 +1,4 @@
-import { Badge, IOIcons, ModuleCredential } from "@io-app/design-system";
+import { Badge, IoIcons, ModuleCredential } from "@io-app/design-system";
 import I18n from "i18next";
 import { memo, useMemo } from "react";
 
@@ -9,18 +9,21 @@ import { CredentialType } from "../../common/utils/itwMocksUtils";
 type Props = {
   credentialName: string;
   isActive?: boolean;
+  /** Whether an obtained credential can be pressed, for example to open it */
+  isActivePressable?: boolean;
   isCredentialIssuancePending?: boolean;
   isDisabled?: boolean;
   isNew?: boolean;
   isRequested?: boolean;
   isSelectedCredential?: boolean;
   isUpcoming?: boolean;
+  needsUpgrade?: boolean;
   onPress: (type: string) => void;
   showIcon?: boolean;
   type: string;
 };
 
-const credentialIconByType: Record<string, IOIcons> = {
+const credentialIconByType: Record<string, IoIcons> = {
   [CredentialType.DRIVING_LICENSE]: "car",
   [CredentialType.EUROPEAN_DISABILITY_CARD]: "accessibility",
   [CredentialType.EUROPEAN_HEALTH_INSURANCE_CARD]: "healthCard",
@@ -36,17 +39,25 @@ const ItwOnboardingModuleCredential = ({
   onPress,
   showIcon = true,
   isActive,
+  isActivePressable,
   isDisabled,
   isUpcoming,
   isNew,
   isSelectedCredential,
   isCredentialIssuancePending,
   isRequested = false,
+  needsUpgrade,
   credentialName
 }: Props) => {
   const isL3Enabled = useIOSelector(itwIsL3EnabledSelector);
 
   const badge = useMemo((): Badge | undefined => {
+    if (needsUpgrade) {
+      return {
+        variant: "error",
+        text: I18n.t("features.itWallet.card.status.upgradePending")
+      };
+    }
     if (isActive) {
       return {
         variant: "success",
@@ -82,13 +93,21 @@ const ItwOnboardingModuleCredential = ({
       };
     }
     return undefined;
-  }, [isActive, isDisabled, isRequested, isUpcoming, isNew, isL3Enabled]);
+  }, [
+    needsUpgrade,
+    isActive,
+    isDisabled,
+    isRequested,
+    isUpcoming,
+    isNew,
+    isL3Enabled
+  ]);
 
   const handleOnPress = () => {
     onPress(type);
   };
 
-  const isPressable = !(isActive || isDisabled);
+  const isPressable = !isDisabled && (!isActive || isActivePressable);
 
   const baseProps = {
     testID: `${type}ModuleTestID`,
@@ -101,7 +120,7 @@ const ItwOnboardingModuleCredential = ({
   const icon = showIcon ? credentialIconByType[type] : undefined;
 
   return icon ? (
-    <ModuleCredential {...baseProps} icon={icon as IOIcons} />
+    <ModuleCredential {...baseProps} icon={icon as IoIcons} />
   ) : (
     <ModuleCredential {...baseProps} />
   );

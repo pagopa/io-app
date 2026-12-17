@@ -2,7 +2,7 @@ import { TypeEnum as ClauseType } from "@io-app/api-types/generated/definitions/
 import { DocumentToSign } from "@io-app/api-types/generated/definitions/fci/DocumentToSign";
 import {
   FooterActionsInline,
-  IODimensions,
+  IoDimensions,
   useFooterActionsInlineMeasurements,
   useIOColors
 } from "@io-app/design-system";
@@ -333,7 +333,7 @@ const FciDocumentsScreen = () => {
                 flex: 1,
                 marginBottom:
                   footerActionsInlineMeasurements.safeBottomAreaHeight -
-                  IODimensions.padding.screen.end
+                  IoDimensions.padding.screen.end
               }}
             >
               {renderPager()}

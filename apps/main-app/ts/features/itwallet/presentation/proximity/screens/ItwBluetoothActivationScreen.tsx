@@ -3,7 +3,7 @@ import I18n from "i18next";
 import { useCallback } from "react";
 import { Alert, Platform } from "react-native";
 
-import { IOScrollViewWithListItems } from "../../../../../components/ui/IOScrollViewWithListItems";
+import { IoScrollViewWithListItems } from "../../../../../components/ui/IoScrollViewWithListItems";
 import { useHardwareBackButtonWhenFocused } from "../../../../../hooks/useHardwareBackButton";
 import { useHeaderSecondLevel } from "../../../../../hooks/useHeaderSecondLevel";
 import {
@@ -71,7 +71,7 @@ export const ItwBluetoothActivationScreen = () => {
   };
 
   return (
-    <IOScrollViewWithListItems
+    <IoScrollViewWithListItems
       actions={{
         type: "TwoButtons",
         primary: {

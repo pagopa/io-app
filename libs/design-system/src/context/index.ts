@@ -1,7 +1,2 @@
-export * from "./IODSExperimentalContextProvider";
-export * from "./IONewTypefaceContextProvider";
-export {
-  IOSwitchAccessContextProvider,
-  useSwitchAccessEnabled
-} from "./IOSwitchAccessContextProvider";
-export * from "./IOThemeContextProvider";
+export * from "./IoDsContext";
+export { IoThemeContextProvider } from "./IoThemeContextProvider";

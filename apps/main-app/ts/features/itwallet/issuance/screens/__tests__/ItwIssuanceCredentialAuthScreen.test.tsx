@@ -1,4 +1,4 @@
-import { Body, IOMarkdownLite } from "@io-app/design-system";
+import { Body, IoMarkdownLite } from "@io-app/design-system";
 import { fireEvent } from "@testing-library/react-native";
 import { createStore } from "redux";
 
@@ -51,7 +51,7 @@ describe("ItwIssuanceCredentialTrustIssuerScreen", () => {
 
     const component = renderComponent();
     const paragraph = component
-      .UNSAFE_getByType(IOMarkdownLite)
+      .UNSAFE_getByType(IoMarkdownLite)
       .findByType(Body);
     const privacyLink = component.getByRole("link", {
       name: /Informativa Privacy/

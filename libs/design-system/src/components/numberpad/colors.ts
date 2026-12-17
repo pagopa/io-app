@@ -1,13 +1,13 @@
 import type {
-  IOColorSemantics,
-  IOColorStates,
-  IOComponentColor
+  IoColorSemantics,
+  IoColorStates,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 
 import { withAlpha } from "../../core/tokens/colors/utils";
 
 /* Fills are the action hue faded; `contrast` sits on `background.accent` */
-export const numberButtonColors = (s: IOColorSemantics) =>
+export const numberButtonColors = (s: IoColorSemantics) =>
   ({
     primary: {
       background: {
@@ -26,7 +26,7 @@ export const numberButtonColors = (s: IOColorSemantics) =>
   }) satisfies Record<
     "contrast" | "primary",
     {
-      background: IOColorStates<"background">;
-      foreground: IOComponentColor<"foreground">;
+      background: IoColorStates<"background">;
+      foreground: IoComponentColor<"foreground">;
     }
   >;

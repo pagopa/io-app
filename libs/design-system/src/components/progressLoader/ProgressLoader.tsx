@@ -7,7 +7,7 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IOSpringValues } from "../../core";
+import { IoSpringValues } from "../../core";
 
 export type ProgressLoader = {
   accessibilityLabel?: string;
@@ -30,7 +30,7 @@ export const ProgressLoader = ({
   useEffect(() => {
     progressWidth.value = withSpring(
       (progress / 100) * width,
-      IOSpringValues.accordion
+      IoSpringValues.accordion
     );
   }, [progressWidth, progress, width]);
 

@@ -4,8 +4,8 @@ import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
 import { ComponentProps, ReactElement } from "react";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
 import { formatFiscalCodeBirthdayAsShortFormat } from "../../../../utils/dates";
@@ -51,7 +51,7 @@ const FciDataSharingScreen = (): ReactElement => {
     trackFciUserDataShare();
   });
 
-  const actions: ComponentProps<typeof IOScrollView>["actions"] = {
+  const actions: ComponentProps<typeof IoScrollView>["actions"] = {
     testID: "FciDataSharingScreenFooterTestID",
     type: "TwoButtons",
     primary: {
@@ -70,7 +70,7 @@ const FciDataSharingScreen = (): ReactElement => {
   };
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={actions}
       description={I18n.t("features.fci.shareDataScreen.content")}
       headerActionsProp={{ showHelp: true }}
@@ -141,7 +141,7 @@ const FciDataSharingScreen = (): ReactElement => {
       )}
 
       {fciAbortSignature}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

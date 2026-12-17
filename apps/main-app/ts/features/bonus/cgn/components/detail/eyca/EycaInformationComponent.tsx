@@ -1,7 +1,7 @@
 import {
-  IOButton,
-  IOMarkdownLite,
-  IOToast,
+  IoButton,
+  IoMarkdownLite,
+  IoToast,
   VSpacer
 } from "@io-app/design-system";
 import I18n from "i18next";
@@ -21,16 +21,16 @@ const EycaInformationComponent: React.FunctionComponent = () => {
   const eycaBaseUrl = useIOSelector(getEYCABaseUrl);
   return (
     <>
-      <IOMarkdownLite
+      <IoMarkdownLite
         content={I18n.t("bonus.cgn.detail.status.eycaDescription")}
       />
       <VSpacer size={16} />
-      <IOButton
+      <IoButton
         fullWidth
         label={I18n.t("bonus.cgn.detail.cta.eyca.bottomSheet")}
         onPress={() =>
           openWebUrl(eycaBaseUrl, () =>
-            IOToast.error(I18n.t("bonus.cgn.generic.linkError"))
+            IoToast.error(I18n.t("bonus.cgn.generic.linkError"))
           )
         }
         variant="outline"

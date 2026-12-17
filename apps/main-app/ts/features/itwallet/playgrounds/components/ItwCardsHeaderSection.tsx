@@ -1,4 +1,4 @@
-import { IODimensions, ListItemHeader, VStack } from "@io-app/design-system";
+import { IoDimensions, ListItemHeader, VStack } from "@io-app/design-system";
 import { View } from "react-native";
 
 import { ItwCredentialDetailCard } from "../../common/components/ItwCredentialDetailCard";
@@ -30,7 +30,7 @@ export const ItwCardsHeaderSection = () => (
       <View key={credentialType}>
         <ListItemHeader label={getCredentialNameFromType(credentialType)} />
         <View
-          style={{ marginHorizontal: -IODimensions.padding.screen.default }}
+          style={{ marginHorizontal: -IoDimensions.padding.screen.default }}
         >
           <ItwCredentialDetailCard credentialType={credentialType}>
             <View style={{ height: 200 }} />

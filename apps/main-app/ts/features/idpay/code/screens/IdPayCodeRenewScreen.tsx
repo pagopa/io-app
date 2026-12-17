@@ -3,7 +3,7 @@ import { useNavigation } from "@react-navigation/native";
 import I18n from "i18next";
 import { Alert } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import {
   AppParamsList,
@@ -56,7 +56,7 @@ export const IdPayCodeRenewScreen = () => {
   });
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t("idpay.code.renew.screen.body")}
       headerActionsProp={{ showHelp: true }}
       includeContentMargins
@@ -75,7 +75,7 @@ export const IdPayCodeRenewScreen = () => {
         variant="danger"
       />
       {bottomSheet}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

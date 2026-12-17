@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { fireEvent, render } from "@testing-library/react-native";
 import { Alert, Pressable, Text } from "react-native";
 
@@ -15,7 +15,7 @@ import { useSpecialCtaCgn } from "../useSpecialCtaCgn";
 
 jest.mock("@io-app/design-system", () => ({
   ...jest.requireActual("@io-app/design-system"),
-  IOToast: {
+  IoToast: {
     success: jest.fn(),
     error: jest.fn()
   }
@@ -156,7 +156,7 @@ describe("useSpecialCtaCgn", () => {
   });
 
   it("shows success toast and reloads service preference after successful unsubscribe", () => {
-    const successToast = IOToast.success as jest.Mock;
+    const successToast = IoToast.success as jest.Mock;
     mockUseIOSelector.mockReset();
     mockUseIOSelector
       .mockReturnValueOnce(true)

@@ -3,7 +3,7 @@ import I18n from "i18next";
 import { useCallback, useMemo } from "react";
 import { Alert } from "react-native";
 
-import { IOScrollViewWithListItems } from "../../../../components/ui/IOScrollViewWithListItems";
+import { IoScrollViewWithListItems } from "../../../../components/ui/IoScrollViewWithListItems";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import {
   trackSendAarMandateCieNfcActivationContinue,
@@ -98,7 +98,7 @@ export const SendAarActivateNfcComponent = () => {
   );
 
   return (
-    <IOScrollViewWithListItems
+    <IoScrollViewWithListItems
       actions={{
         type: "TwoButtons",
         primary: {

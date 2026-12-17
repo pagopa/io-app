@@ -1,8 +1,8 @@
 import { StatusEnum as InstrumentStatusEnum } from "@io-app/api-types/generated/definitions/idpay/InstrumentDTO";
 import {
   Badge,
-  IOIcons,
-  IOLogoPaymentType,
+  IoIcons,
+  IoLogoPaymentType,
   ListItemSwitch
 } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
@@ -23,8 +23,8 @@ type InstrumentEnrollmentSwitchProps = {
 
 /** See @ListItemSwitch */
 type ListItemSwitchIconProps =
-  | { icon: IOIcons; paymentLogo?: never }
-  | { icon?: never; paymentLogo: IOLogoPaymentType }
+  | { icon: IoIcons; paymentLogo?: never }
+  | { icon?: never; paymentLogo: IoLogoPaymentType }
   | { icon?: never; paymentLogo?: never };
 
 /** A component to enable/disable the enrollment of an instrument */
@@ -96,7 +96,7 @@ const IdPayInstrumentEnrollmentSwitch = (
 };
 
 const cardLogoByBrand: {
-  [key in CreditCardType]: IOLogoPaymentType | undefined;
+  [key in CreditCardType]: IoLogoPaymentType | undefined;
 } = {
   MASTERCARD: "mastercard",
   VISA: "visa",

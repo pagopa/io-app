@@ -1,7 +1,7 @@
 import { TabItem, TabNavigation, VStack } from "@io-app/design-system";
 import { ReactNode, useState } from "react";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { LoginConfigScreenContent } from "../../common/components/LoginConfigScreenContent";
 import { SessionSection } from "../components/SessionSection";
@@ -40,7 +40,7 @@ export const AuthenticationPlayground = () => {
           <TabItem accessibilityLabel={label} key={label} label={label} />
         ))}
       </TabNavigation>
-      <IOScrollView>{tabs[page]?.content}</IOScrollView>
+      <IoScrollView>{tabs[page]?.content}</IoScrollView>
     </VStack>
   );
 };

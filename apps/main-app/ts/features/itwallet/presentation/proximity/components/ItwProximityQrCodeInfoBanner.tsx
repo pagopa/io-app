@@ -1,4 +1,4 @@
-import { Banner, IOToast } from "@io-app/design-system";
+import { Banner, IoToast } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
 import { useCallback, useMemo } from "react";
@@ -36,7 +36,7 @@ const ItwProximityQrCodeInfoBanner = () => {
   const handleOnPress = () => {
     trackItwBannerTap(trackBannerProperties);
     openWebUrl(HOW_DIGITAL_DOCUMENTS_VERIFICATION_WORKS, () =>
-      IOToast.error(I18n.t("global.jserror.title"))
+      IoToast.error(I18n.t("global.jserror.title"))
     );
   };
 

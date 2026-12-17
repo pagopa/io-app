@@ -1,7 +1,7 @@
 import {
   Icon,
-  IODimensions,
-  IOSkeleton,
+  IoDimensions,
+  IoSkeleton,
   LabelMini,
   VSpacer
 } from "@io-app/design-system";
@@ -142,9 +142,9 @@ const PaymentCardSmallSkeleton = ({ testID }: WithTestID<unknown>) => {
       style={[styles.card, { backgroundColor: backgroundColorDefault }]}
       testID={`${testID}-skeleton`}
     >
-      <IOSkeleton color={skeletonColor} radius={12} shape="square" size={24} />
+      <IoSkeleton color={skeletonColor} radius={12} shape="square" size={24} />
       <VSpacer size={8} />
-      <IOSkeleton
+      <IoSkeleton
         color={skeletonColor}
         height={16}
         radius={8}
@@ -165,8 +165,8 @@ const styles = StyleSheet.create({
     height: PAYMENT_CARD_SMALL_HEIGHT,
     flexBasis: PAYMENT_CARD_SMALL_WIDTH,
     flexGrow: 0,
-    borderRadius: IODimensions.radius.card,
-    padding: IODimensions.padding.card,
+    borderRadius: IoDimensions.radius.card,
+    padding: IoDimensions.padding.card,
     aspectRatio: 16 / 10
   }
 });
