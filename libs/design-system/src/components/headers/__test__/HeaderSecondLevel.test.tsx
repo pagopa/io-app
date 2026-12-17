@@ -1,4 +1,5 @@
 import { AccessibilityInfo } from "react-native";
+import { useSharedValue } from "react-native-reanimated";
 import { type Metrics, SafeAreaProvider } from "react-native-safe-area-context";
 
 import { renderWithExperimentalEnabledContextProvider } from "../../../utils/testing";
@@ -9,20 +10,43 @@ const safeAreaMetrics: Metrics = {
   insets: { top: 47, left: 0, right: 0, bottom: 34 }
 };
 
-const renderHeader = (ignoreAccessibilityCheck: boolean) =>
+const HeaderTestHarness = ({
+  hideTitleUntilScroll,
+  ignoreAccessibilityCheck
+}: {
+  hideTitleUntilScroll: boolean;
+  ignoreAccessibilityCheck: boolean;
+}) => {
+  const contentOffsetY = useSharedValue(0);
+
+  return (
+    <HeaderSecondLevel
+      backAccessibilityLabel="Indietro"
+      firstAction={{
+        accessibilityLabel: "Aiuto contestuale",
+        icon: "help",
+        onPress: jest.fn()
+      }}
+      goBack={jest.fn()}
+      ignoreAccessibilityCheck={ignoreAccessibilityCheck}
+      scrollValues={
+        hideTitleUntilScroll ? { contentOffsetY, triggerOffset: 1 } : undefined
+      }
+      title="Carta giovani nazionale"
+      type="singleAction"
+    />
+  );
+};
+
+const renderHeader = (
+  ignoreAccessibilityCheck: boolean,
+  hideTitleUntilScroll = false
+) =>
   renderWithExperimentalEnabledContextProvider(
     <SafeAreaProvider initialMetrics={safeAreaMetrics}>
-      <HeaderSecondLevel
-        backAccessibilityLabel="Indietro"
-        firstAction={{
-          accessibilityLabel: "Aiuto contestuale",
-          icon: "help",
-          onPress: jest.fn()
-        }}
-        goBack={jest.fn()}
+      <HeaderTestHarness
+        hideTitleUntilScroll={hideTitleUntilScroll}
         ignoreAccessibilityCheck={ignoreAccessibilityCheck}
-        title="Carta giovani nazionale"
-        type="singleAction"
       />
     </SafeAreaProvider>
   );
@@ -32,16 +56,34 @@ describe("HeaderSecondLevel", () => {
     jest.restoreAllMocks();
   });
 
-  it("does not focus the title when accessibility focus checks are ignored", () => {
+  it("does not focus the visible title when accessibility focus checks are ignored", () => {
     const setAccessibilityFocusSpy = jest.spyOn(
       AccessibilityInfo,
       "setAccessibilityFocus"
     );
 
-    const { getByRole, queryAllByRole } = renderHeader(true);
+    const { getByRole } = renderHeader(true);
 
     expect(setAccessibilityFocusSpy).not.toHaveBeenCalled();
-    expect(queryAllByRole("header")).toHaveLength(0);
+    expect(
+      getByRole("header", { name: "Carta giovani nazionale" })
+    ).toBeTruthy();
+    expect(getByRole("button", { name: "Indietro" })).toBeTruthy();
+    expect(getByRole("button", { name: "Aiuto contestuale" })).toBeTruthy();
+  });
+
+  it("hides the title from accessibility while it is visually hidden", () => {
+    const setAccessibilityFocusSpy = jest.spyOn(
+      AccessibilityInfo,
+      "setAccessibilityFocus"
+    );
+
+    const { getByRole, queryByRole } = renderHeader(true, true);
+
+    expect(setAccessibilityFocusSpy).not.toHaveBeenCalled();
+    expect(
+      queryByRole("header", { name: "Carta giovani nazionale" })
+    ).toBeNull();
     expect(getByRole("button", { name: "Indietro" })).toBeTruthy();
     expect(getByRole("button", { name: "Aiuto contestuale" })).toBeTruthy();
   });
