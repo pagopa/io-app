@@ -307,7 +307,7 @@ export const HeaderSecondLevel = ({
 
   return (
     <Animated.View
-      accessibilityRole="header"
+      accessible={false}
       style={[
         {
           borderBottomWidth: IoDimensions.stroke.default,
