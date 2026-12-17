@@ -88,7 +88,7 @@ describe("HeaderSecondLevel", () => {
     );
 
     const { getByRole, queryByRole, UNSAFE_getByProps } = renderHeader(
-      true,
+      false,
       true
     );
 

@@ -231,7 +231,11 @@ export const HeaderSecondLevel = ({
   const borderColorTransparentState = withAlpha(borderColorSolidState, 0);
 
   useLayoutEffect(() => {
-    if (isTitleAccessible && !ignoreAccessibilityCheck) {
+    if (
+      isTitleAccessible &&
+      isTitleInitiallyVisible &&
+      !ignoreAccessibilityCheck
+    ) {
       const reactNode = findNodeHandle(titleRef.current);
       if (reactNode !== null) {
         AccessibilityInfo.setAccessibilityFocus(reactNode);
