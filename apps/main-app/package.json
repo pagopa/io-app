@@ -11,7 +11,6 @@
     "prebuild:canary": "APP_VARIANT=canary pnpm prebuild",
     "run-ios": "NO_INTERNAL_MODULE=1 expo run:ios",
     "run-android": "expo run:android",
-    "dev-run-android": "pnpm run-android --variant debug",
     "push-hint": "echo \"To publish changes without checks run:\ngit push --no-verify --follow-tags origin $(git rev-parse --abbrev-ref HEAD)\"",
     "release-rc": "scripts/changelog/check_git_status.sh && node scripts/changelog/nx_release.js prerelease rc && pnpm push-hint",
     "release-canary": "scripts/changelog/check_git_status.sh && node scripts/changelog/nx_release.js prerelease canary && pnpm push-hint",
@@ -22,7 +21,6 @@
     "postinstall": "rn-nodeify --install path,buffer",
     "test-dev": "nx test --detectOpenHandles --coverage=false",
     "packager:clear": "rm -rf $TMPDIR/react-native-packager-cache-* && rm -rf $TMPDIR/metro-bundler-cache-*",
-    "bundle:android": "node node_modules/react-native/local-cli/cli.js bundle --platform android --dev true --entry-file index.js --bundle-output ./bundles/index.android.bundle",
     "tsc-noemit": "tsc --noemit",
     "lint": "eslint . --cache --ignore-pattern locales/it/index.json && pnpm lint-locales",
     "lint-autofix": "eslint . --fix --cache --ignore-pattern locales/it/index.json && pnpm lint-locales",
@@ -30,7 +28,6 @@
     "locale-audit": "python3 scripts/locale/locale_audit.py",
     "unused-locales": "python3 scripts/locale/find_unused_locales.py",
     "cie-ios": "./scripts/configure-cie-ios.sh",
-    "bundle:android-release": "node node_modules/react-native/local-cli/cli.js bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res/",
     "generate": "pnpm --filter @io-app/api-types run generate",
     "lollipop_checks-comment": "./scripts/toggle-comments-on-lollipop-checks.sh comment ./ts/sagas/startup.ts",
     "lollipop_checks-uncomment": "./scripts/toggle-comments-on-lollipop-checks.sh uncomment ./ts/sagas/startup.ts"
