@@ -284,8 +284,21 @@ export const navigateToCieWarningScreenAction = ({
 
 export const closeIssuanceAction = ({ context, event }: EidActionArgs) => {
   const { navigation, store } = context.deps;
+  const state = navigation.getState();
+  const { routes = [], index = 0 } = state.routes[state.index]?.state ?? {};
+  if (
+    routes[index]?.name === ITW_ROUTES.DISCOVERY.INFO &&
+    routes[index - 1]?.name === ITW_ROUTES.SETTINGS
+  ) {
+    navigation.navigate(ITW_ROUTES.MAIN, {
+      screen: ITW_ROUTES.SETTINGS,
+      pop: true
+    });
+    return;
+  }
+
   const isWalletInNavigationState = isRouteInNavigationState(
-    navigation.getState(),
+    state,
     ROUTES.WALLET_HOME
   );
 
