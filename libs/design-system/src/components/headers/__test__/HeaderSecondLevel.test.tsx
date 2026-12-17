@@ -3,7 +3,10 @@ import { useSharedValue } from "react-native-reanimated";
 import { type Metrics, SafeAreaProvider } from "react-native-safe-area-context";
 
 import { renderWithExperimentalEnabledContextProvider } from "../../../utils/testing";
-import { HeaderSecondLevel } from "../HeaderSecondLevel";
+import {
+  hasReachedTitleVisibilityThreshold,
+  HeaderSecondLevel
+} from "../HeaderSecondLevel";
 
 const safeAreaMetrics: Metrics = {
   frame: { x: 0, y: 0, width: 390, height: 844 },
@@ -100,5 +103,28 @@ describe("HeaderSecondLevel", () => {
     expect(
       getByRole("header", { name: "Carta giovani nazionale" })
     ).toBeTruthy();
+  });
+});
+
+describe("hasReachedTitleVisibilityThreshold", () => {
+  it.each([
+    {
+      name: "at a positive threshold",
+      offset: 1,
+      threshold: 1,
+      expected: true
+    },
+    {
+      name: "below a positive threshold",
+      offset: 0.9,
+      threshold: 1,
+      expected: false
+    },
+    { name: "at zero", offset: 0, threshold: 0, expected: false },
+    { name: "past zero", offset: 0.1, threshold: 0, expected: true }
+  ])("$name", ({ offset, threshold, expected }) => {
+    expect(hasReachedTitleVisibilityThreshold(offset, threshold)).toBe(
+      expected
+    );
   });
 });

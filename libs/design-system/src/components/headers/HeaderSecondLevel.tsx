@@ -149,6 +149,14 @@ const getInitialAccessibilityImportance = (
 ): "no-hide-descendants" | "yes" =>
   isTitleAccessible && isTitleInitiallyVisible ? "yes" : "no-hide-descendants";
 
+export const hasReachedTitleVisibilityThreshold = (
+  offset: number,
+  threshold: number
+) => {
+  "worklet";
+  return threshold > 0 ? offset >= threshold : offset > 0;
+};
+
 /**
  * HeaderSecondLevel component is used to display the header on pages on the
  * second level of navigation.
@@ -314,7 +322,10 @@ export const HeaderSecondLevel = ({
           : (scrollValues?.triggerOffset ?? 0);
         // Sets accessibility to "yes" when scrolled past the threshold, else hides it from screen readers.
         const newValue =
-          (currentOffset ?? 0) > offsetToCompare && isTitleAccessible
+          hasReachedTitleVisibilityThreshold(
+            currentOffset ?? 0,
+            offsetToCompare
+          ) && isTitleAccessible
             ? "yes"
             : "no-hide-descendants";
         scheduleOnRN(setImportantForAccessibility, newValue);
