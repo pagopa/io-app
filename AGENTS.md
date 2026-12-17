@@ -8,6 +8,8 @@ Run any script in `apps/main-app/package.json` as `pnpm nx run main-app:<script>
 - Before adding a user-facing string or touching `apps/main-app/locales/`, read `CODING_STANDARDS.md#i18n`: Lokalise owns every locale value, and CI rejects value edits outside Lokalise PRs.
 - Before changing authentication or session behaviour (`apps/main-app/ts/features/authentication/`, `apps/main-app/ts/features/lollipop/`), read `docs/authentication/login-flows.md`; if the change alters what it describes (flows, request parameters, session lifecycle, error handling), update the doc in the same PR.
 - Before any `git commit`, `git push`, or `gh pr create`, read `CODING_STANDARDS.md#commits-and-pull-requests`.
+- Naming: design-system and UI components, types and constants use the PascalCase `Io` prefix, never `IO` (e.g. `IoButton`, `IoScrollView`, `IoColors`, `IoColorPalette`). The same applies to the files and folders named after them (`IoScrollView.tsx`, `IoMarkdown/`). Don't rename colors (`IOBlue`, `blueIO`), acronyms in ticket IDs or comments (`IOPLT-123`), native module names (`IOCrypto`), or generated API definitions.
+- Renaming a file or folder only by casing: on macOS (case-insensitive, `core.ignorecase=true`) a plain `git mv` or editor rename may not register in git or on disk. Move it through a temporary name (`git mv IOFoo IOFoo.tmp && git mv IOFoo.tmp IoFoo`), then check that `git ls-files` and `ls` show the same casing and that no tracked path still starts with `IO` by mistake.
 - A task is complete only when `pnpm nx affected --targets=lint,oxlint,tsc-noemit` and `pnpm format` both finish with zero errors.
 
 ## Coding standards
