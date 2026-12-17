@@ -1,12 +1,12 @@
 import { GestureResponderEvent, StyleSheet, View } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOTypography } from "../../core";
+import { IoDimensions, IoTypography } from "../../core";
 import { WithTestID } from "../../utils/types";
 import { Badge } from "../badge";
 import { Icon } from "../icons";
 import { HStack, VStack } from "../layout";
-import { IOSkeleton } from "../skeleton";
+import { IoSkeleton } from "../skeleton";
 import { Body, BodySmall, H6 } from "../typography";
 import { ModuleStatic } from "./ModuleStatic";
 import { PressableModuleBase } from "./PressableModuleBase";
@@ -101,7 +101,7 @@ const ModulePaymentNoticeContent = ({
   const moduleColors = useIOColors().component.module;
 
   return (
-    <HStack space={IODimensions.gap.module.trailing}>
+    <HStack space={IoDimensions.gap.module.trailing}>
       <View style={{ flexGrow: 1, flexShrink: 1 }}>
         {title && (
           <BodySmall
@@ -132,7 +132,7 @@ const ModulePaymentNoticeContent = ({
         <Icon
           color={moduleColors.foreground.icon.action}
           name="chevronRightListItem"
-          size={IODimensions.size.icon.chevron}
+          size={IoDimensions.size.icon.chevron}
         />
       </View>
     </HStack>
@@ -187,27 +187,27 @@ const ModulePaymentNoticeSkeleton = ({
     accessibilityState={{ busy: true }}
     accessible={true}
     endBlock={
-      <IOSkeleton
-        height={IODimensions.height.badge}
-        radius={IODimensions.radius.badge}
+      <IoSkeleton
+        height={IoDimensions.height.badge}
+        radius={IoDimensions.radius.badge}
         shape="rectangle"
         width={64}
       />
     }
     startBlock={
       <VStack
-        space={IODimensions.gap.skeleton.items}
+        space={IoDimensions.gap.skeleton.items}
         style={{ flexGrow: 1, flexShrink: 1 }}
       >
-        <IOSkeleton
-          height={IOTypography.bodySmall.size}
-          radius={IODimensions.radius.skeleton.text}
+        <IoSkeleton
+          height={IoTypography.bodySmall.size}
+          radius={IoDimensions.radius.skeleton.text}
           shape="rectangle"
           width="50%"
         />
-        <IOSkeleton
-          height={IOTypography.body.size}
-          radius={IODimensions.radius.skeleton.text}
+        <IoSkeleton
+          height={IoTypography.body.size}
+          radius={IoDimensions.radius.skeleton.text}
           shape="rectangle"
           width="75%"
         />

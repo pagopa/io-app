@@ -2,7 +2,7 @@ import {
   Body,
   FooterActions,
   H4,
-  IOButton,
+  IoButton,
   useFooterActionsMeasurements,
   useIOColors,
   VStack
@@ -12,7 +12,7 @@ import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaFrame } from "react-native-safe-area-context";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 
 /**
@@ -72,7 +72,7 @@ export const BottomSheetPlayground = () => {
 
   return (
     <>
-      <IOScrollView>
+      <IoScrollView>
         <VStack space={16}>
           <Body>
             This screen renders inside the classic JS stack (not a native
@@ -80,7 +80,7 @@ export const BottomSheetPlayground = () => {
             sheet snapping, dragging and scrim behaviour in this environment.
           </Body>
 
-          <IOButton
+          <IoButton
             accessibilityLabel="Open modal sheet"
             fullWidth
             label="Open modal sheet"
@@ -88,7 +88,7 @@ export const BottomSheetPlayground = () => {
             variant="solid"
           />
 
-          <IOButton
+          <IoButton
             accessibilityLabel="Open long scrollable sheet"
             fullWidth
             label="Open long (scrollable) sheet"
@@ -96,7 +96,7 @@ export const BottomSheetPlayground = () => {
             variant="solid"
           />
 
-          <IOButton
+          <IoButton
             accessibilityLabel="Open 60 percent height sheet"
             fullWidth
             label="Open 60% sheet"
@@ -104,7 +104,7 @@ export const BottomSheetPlayground = () => {
             variant="solid"
           />
         </VStack>
-      </IOScrollView>
+      </IoScrollView>
 
       {/* Modal sheet: auto-sizes to its content height, with a scrim. */}
       <ModalBottomSheet

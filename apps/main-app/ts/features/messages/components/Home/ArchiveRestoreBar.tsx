@@ -1,4 +1,4 @@
-import { IOButton } from "@io-app/design-system";
+import { IoButton } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback, useEffect } from "react";
 import { StyleSheet, View } from "react-native";
@@ -92,7 +92,7 @@ const ArchiveRestoreCTAs = ({ category }: ArchiveRestoreCTAsProps) => {
       style={[styles.container, { paddingBottom: 8 + safeAreaInsets.bottom }]}
     >
       <View style={styles.startButtonContainer}>
-        <IOButton
+        <IoButton
           fullWidth
           label={I18n.t("global.buttons.cancel")}
           onPress={() => dispatch(resetMessageArchivingAction(undefined))}
@@ -100,7 +100,7 @@ const ArchiveRestoreCTAs = ({ category }: ArchiveRestoreCTAsProps) => {
         />
       </View>
       <View style={styles.endButtonContainer}>
-        <IOButton
+        <IoButton
           disabled={!archiveRestoreCTAEnabled}
           fullWidth
           label={

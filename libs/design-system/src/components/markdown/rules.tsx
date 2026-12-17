@@ -18,7 +18,7 @@ import { H3 } from "../typography/H3";
 import { H4 } from "../typography/H4";
 import { H5 } from "../typography/H5";
 import { H6 } from "../typography/H6";
-import { IOText } from "../typography/IOText";
+import { IoText } from "../typography/IoText";
 import { CodeBlock } from "./CodeBlock";
 import { ImageRenderer } from "./ImageRenderer";
 import {
@@ -99,7 +99,7 @@ const flattenInlineNodes = (
   }, []);
 
 /**
- * Renders a single styled segment as either a raw string or an IOText element
+ * Renders a single styled segment as either a raw string or an IoText element
  * with the appropriate props.
  */
 const renderSegment = (
@@ -114,7 +114,7 @@ const renderSegment = (
   const { bold, italic, link } = segment.style;
 
   return (
-    <IOText
+    <IoText
       key={segment.key}
       {...(bold ? { weight: "Semibold" } : {})}
       {...(italic ? { fontStyle: "italic" } : {})}
@@ -130,7 +130,7 @@ const renderSegment = (
       size={context.fontSize}
     >
       {segment.text}
-    </IOText>
+    </IoText>
   );
 };
 
@@ -208,21 +208,21 @@ const textRule: RenderRule = node => (
 );
 
 const strongRule: RenderRule = (node, renderChildren) => (
-  <IOText key={node.key} weight="Semibold">
+  <IoText key={node.key} weight="Semibold">
     {renderChildren(node.children)}
-  </IOText>
+  </IoText>
 );
 
 const emRule: RenderRule = (node, renderChildren) => (
-  <IOText fontStyle="italic" key={node.key}>
+  <IoText fontStyle="italic" key={node.key}>
     {renderChildren(node.children)}
-  </IOText>
+  </IoText>
 );
 
 const linkRule: RenderRule = (node, renderChildren, context) => {
   const href = node.attributes?.href;
   return (
-    <IOText
+    <IoText
       accessibilityRole="link"
       color={context.linkColor}
       key={node.key}
@@ -230,7 +230,7 @@ const linkRule: RenderRule = (node, renderChildren, context) => {
       textStyle={{ textDecorationLine: "underline" }}
     >
       {renderChildren(node.children)}
-    </IOText>
+    </IoText>
   );
 };
 

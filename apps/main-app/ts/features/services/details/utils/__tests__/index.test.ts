@@ -1,10 +1,10 @@
 import { GestureResponderEvent } from "react-native";
 
 import { getServiceActionsProps } from "..";
-import { IOScrollViewActions } from "../../../../../components/ui/IOScrollView";
+import { IoScrollViewActions } from "../../../../../components/ui/IoScrollView";
 import { CTA, CTAS } from "../../../../../types/LocalizedCTAs";
 
-const mockSpecialAction: IOScrollViewActions["primary"] = {
+const mockSpecialAction: IoScrollViewActions["primary"] = {
   label: "Special action",
   onPress: jest.fn()
 };

@@ -1,6 +1,6 @@
 import {
   ContentWrapper,
-  IOButton,
+  IoButton,
   NumberPad,
   Pictogram,
   VSpacer
@@ -256,7 +256,7 @@ export const PinCreation = ({ isOnboarding = false }: Props) => {
           />
           <VSpacer />
           <View style={{ alignSelf: "center" }}>
-            <IOButton
+            <IoButton
               label={I18n.t("onboarding.pin.policy.title")}
               onPress={present}
               variant="link"
@@ -267,7 +267,7 @@ export const PinCreation = ({ isOnboarding = false }: Props) => {
       </View>
       {isDevEnv && (
         <View style={{ alignSelf: "center" }}>
-          <IOButton
+          <IoButton
             label={`Enter Pin: ${defaultPin} (DevEnv Only)`}
             onPress={insertValidPin}
             variant="outline"

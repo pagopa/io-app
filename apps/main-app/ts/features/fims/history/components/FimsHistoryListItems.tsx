@@ -6,7 +6,7 @@ import {
   H6,
   HSpacer,
   Icon,
-  IOListItemStyles,
+  IoListItemStyles,
   useIOColors,
   VSpacer
 } from "@io-app/design-system";
@@ -106,6 +106,6 @@ export const FimsHistoryFailureListItem = ({
 // ------------ STYLES
 
 const defaultListItemStyles = [
-  IOListItemStyles.listItem,
+  IoListItemStyles.listItem,
   FimsHistorySharedStyles.fixedHeightListItem
 ];

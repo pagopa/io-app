@@ -1,20 +1,20 @@
-import { IODimensions, useIOColors } from "@io-app/design-system";
+import { IoDimensions, useIOColors } from "@io-app/design-system";
 import { useLinkTo } from "@react-navigation/native";
 import { memo, ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
-import IOMarkdown from "../../../../components/IOMarkdown";
+import IoMarkdown from "../../../../components/IoMarkdown";
 import { LoadingSkeleton } from "../../../../components/ui/LoadingSkeleton";
 import { trackAppCaughtError } from "../../../../utils/analytics";
 import { unknownToString } from "../../../../utils/errors";
-import { generateMessagesAndServicesRules } from "../../../common/components/IOMarkdown/customRules";
+import { generateMessagesAndServicesRules } from "../../../common/components/IoMarkdown/customRules";
 
 const styles = StyleSheet.create({
   card: {
     borderRadius: 8,
     borderCurve: "continuous",
     borderWidth: 1,
-    marginHorizontal: IODimensions.padding.screen.default,
+    marginHorizontal: IoDimensions.padding.screen.default,
     padding: 24
   }
 });
@@ -46,7 +46,7 @@ const CardWithMarkdownContent = memo(
     const linkTo = useLinkTo();
 
     const renderContent = () => (
-      <IOMarkdown
+      <IoMarkdown
         content={content}
         onError={(error, _stack) => {
           const errorString = unknownToString(error);

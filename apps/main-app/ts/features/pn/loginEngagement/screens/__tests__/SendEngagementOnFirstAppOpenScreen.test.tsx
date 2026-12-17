@@ -16,7 +16,7 @@ const mockPresentActivationBottomSheet = jest.fn();
 const mockPresentAreYouSureBottomSheet = jest.fn();
 
 jest.mock("react-redux", () => ({
-  // This mock was added to override the selector used in the `IOMarkdown` component
+  // This mock was added to override the selector used in the `IoMarkdown` component
   useSelector: jest.fn().mockReturnValue(false)
 }));
 

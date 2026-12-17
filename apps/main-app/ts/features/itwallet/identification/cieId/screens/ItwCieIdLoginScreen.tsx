@@ -1,4 +1,4 @@
-import { isCieIdAvailable } from "@pagopa/io-react-native-cieid";
+import { isCieIdAvailable } from "@io-app/expo-cieid";
 import I18n from "i18next";
 import { memo, useCallback, useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -151,7 +151,6 @@ const ItwCieIdLoginScreen = () => {
           androidCameraAccessDisabled
           androidMicrophoneAccessDisabled
           cacheEnabled={false}
-          incognito
           javaScriptEnabled
           mediaPlaybackRequiresUserAction
           onError={handleWebViewError}
@@ -178,7 +177,11 @@ const ItwCieIdLoginScreen = () => {
 
   return (
     <LoadingSpinnerOverlay
+      cancelButtonVariant="link"
       isLoading={isWebViewLoading}
+      loadingCaption={I18n.t(
+        "features.itWallet.identification.modeSelection.mode.cieId.loading"
+      )}
       loadingOpacity={1.0}
       onCancel={isAppLaunched ? dismissalDialog.show : undefined} // This should only be possible when opening CieID through the Linking module
     >

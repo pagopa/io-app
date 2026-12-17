@@ -1,6 +1,6 @@
 import {
   HStack,
-  IODimensions,
+  IoDimensions,
   ListItemHeader,
   VStack
 } from "@io-app/design-system";
@@ -55,7 +55,7 @@ export const ItwCardsSection = () => (
     <View style={{ paddingBottom: 160 }}>
       <ListItemHeader label={"Stack"} />
       <View
-        style={{ marginHorizontal: -IODimensions.padding.screen.default / 2 }}
+        style={{ marginHorizontal: -IoDimensions.padding.screen.default / 2 }}
       >
         {ALL_CREDENTIAL_TYPES.map(credentialType => (
           <ItwCredentialWalletCard
@@ -74,7 +74,7 @@ export const ItwCardsSection = () => (
         <ListItemHeader label={getCredentialNameFromType(credentialType)} />
         <ScrollView
           contentContainerStyle={{
-            paddingHorizontal: IODimensions.padding.screen.default / 2,
+            paddingHorizontal: IoDimensions.padding.screen.default / 2,
             paddingTop: 8,
             paddingBottom: 24
           }}
@@ -82,7 +82,7 @@ export const ItwCardsSection = () => (
           showsHorizontalScrollIndicator={false}
           style={{
             aspectRatio: 15 / 9,
-            marginHorizontal: -IODimensions.padding.screen.default
+            marginHorizontal: -IoDimensions.padding.screen.default
           }}
         >
           <HStack space={8}>
@@ -114,7 +114,7 @@ export const ItwCardsSection = () => (
         <ListItemHeader label={getCredentialNameFromType(credentialType)} />
         <ScrollView
           contentContainerStyle={{
-            paddingHorizontal: IODimensions.padding.screen.default,
+            paddingHorizontal: IoDimensions.padding.screen.default,
             paddingTop: 8,
             paddingBottom: 24
           }}
@@ -122,7 +122,7 @@ export const ItwCardsSection = () => (
           showsHorizontalScrollIndicator={false}
           style={{
             aspectRatio: 15 / 9,
-            marginHorizontal: -IODimensions.padding.screen.default
+            marginHorizontal: -IoDimensions.padding.screen.default
           }}
         >
           <HStack space={8}>

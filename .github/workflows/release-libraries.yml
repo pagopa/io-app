@@ -1,0 +1,103 @@
+name: Release libraries
+on:
+  workflow_dispatch:
+    inputs:
+      library:
+        description: Library to release
+        required: true
+        type: choice
+        default: "@pagopa/io-app-design-system"
+        options:
+          - "@pagopa/io-app-design-system"
+          - "@pagopa/expo-crypto"
+      releaseLevel:
+        description: Version increment
+        required: true
+        type: choice
+        default: minor
+        options:
+          - major
+          - minor
+          - patch
+permissions: {}
+concurrency:
+  group: library-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  bump:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    environment: prod
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: master
+          fetch-depth: 0
+          ssh-key: ${{ secrets.SSH_DEPLOY_KEY }}
+      - uses: ./.github/actions/setup-pnpm
+      - name: Create library release
+        id: release
+        env:
+          PACKAGE_NAME: ${{ inputs.library }}
+          RELEASE_LEVEL: ${{ inputs.releaseLevel }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ ! "$PACKAGE_NAME" =~ ^@pagopa/[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+            echo "::error::Expected a scoped @pagopa package, got '$PACKAGE_NAME'"
+            exit 1
+          fi
+          case "$RELEASE_LEVEL" in
+            major|minor|patch) ;;
+            *)
+              echo "::error::Unsupported version increment '$RELEASE_LEVEL'"
+              exit 1
+              ;;
+          esac
+
+          PACKAGE_DIR=$(pnpm --filter "$PACKAGE_NAME" --fail-if-no-match exec node -p "process.cwd()")
+          LIBRARY=${PACKAGE_DIR##*/}
+          WORKSPACE_DIR=$(pwd -P)
+          if [[ "$PACKAGE_DIR" != "$WORKSPACE_DIR/libs/$LIBRARY" || ! "$LIBRARY" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+            echo "::error::Expected one workspace library under libs/ for '$PACKAGE_NAME'"
+            exit 1
+          fi
+          RELEASE_SCRIPT=$(cd "$PACKAGE_DIR" && node -p "Boolean(require('./package.json').scripts?.release)")
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+          if [[ "$RELEASE_SCRIPT" == "true" ]]; then
+            pnpm --dir "$PACKAGE_DIR" run release "$RELEASE_LEVEL"
+          else
+            FIRST_RELEASE=()
+            EXISTING_TAGS=$(git tag --list "$LIBRARY-v[0-9]*")
+            if [[ -z "$EXISTING_TAGS" ]]; then
+              FIRST_RELEASE+=(--first-release)
+            fi
+            pnpm nx release "$RELEASE_LEVEL" --group="$LIBRARY" --skip-publish "${FIRST_RELEASE[@]}"
+          fi
+
+          VERSION=$(node -p "require('./libs/$LIBRARY/package.json').version")
+          echo "tag=$LIBRARY-v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Set the Design System release title
+        if: inputs.library == '@pagopa/io-app-design-system'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          gh release edit "$RELEASE_TAG" --title "Design System: ${RELEASE_TAG#design-system-}"
+
+      # Releases created with GITHUB_TOKEN don't trigger release workflows.
+      - name: Dispatch publishing workflows
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          STATUS=0
+          gh workflow run publish-libraries-npm.yml --ref "$RELEASE_TAG" || STATUS=1
+          gh workflow run publish-libraries-github.yml --ref "$RELEASE_TAG" || STATUS=1
+          exit "$STATUS"

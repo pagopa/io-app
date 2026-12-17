@@ -1,4 +1,4 @@
-import { IOColors } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 import { createStore } from "redux";
 
 import ROUTES from "../../../../../navigation/routes";
@@ -34,7 +34,7 @@ describe("ItwWalletNotAvailableBanner", () => {
     const { getByTestId } = renderComponent();
 
     expect(getByTestId("itwWalletNotAvailableBannerTestID")).toHaveStyle({
-      backgroundColor: IOColors.dark.component.banner.background.neutral
+      backgroundColor: IoColors.dark.component.banner.background.neutral
     });
   });
 });

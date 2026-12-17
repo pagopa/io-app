@@ -2,7 +2,7 @@ import { ComponentProps, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOOpacity } from "../../core";
+import { IoDimensions, IoOpacity } from "../../core";
 import { triggerHaptic } from "../../functions/haptic-feedback/hapticFeedback";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { H6 } from "../typography/H6";
@@ -63,7 +63,7 @@ export const RadioButtonLabel = ({
       onPress={toggleRadioButton}
       style={{
         alignSelf: "flex-start",
-        opacity: disabled ? IOOpacity.disabled : 1
+        opacity: disabled ? IoOpacity.disabled : 1
       }}
       testID="RadioButton"
     >
@@ -74,7 +74,7 @@ export const RadioButtonLabel = ({
           flexShrink: 1,
           width: "100%",
           columnGap:
-            IODimensions.gap.selection.control *
+            IoDimensions.gap.selection.control *
             dynamicFontScale *
             spacingScaleMultiplier
         }}
@@ -86,7 +86,7 @@ export const RadioButtonLabel = ({
         >
           <Radio
             checked={checked ?? toggleValue}
-            size={IODimensions.size.selection.control * dynamicFontScale}
+            size={IoDimensions.size.selection.control * dynamicFontScale}
           />
         </View>
         <H6 color={radioColors.label} style={{ flexShrink: 1 }}>

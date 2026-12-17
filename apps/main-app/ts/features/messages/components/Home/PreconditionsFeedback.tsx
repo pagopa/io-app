@@ -1,7 +1,7 @@
 import {
   BodySmall,
   H3,
-  IODimensions,
+  IoDimensions,
   useIOColors,
   VSpacer
 } from "@io-app/design-system";
@@ -9,7 +9,7 @@ import { StyleSheet, View } from "react-native";
 
 import {
   AnimatedPictogram,
-  IOAnimatedPictograms
+  IoAnimatedPictograms
 } from "../../../../components/ui/AnimatedPictogram";
 
 const styles = StyleSheet.create({
@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
 });
 
 type Props = {
-  pictogram: IOAnimatedPictograms;
+  pictogram: IoAnimatedPictograms;
   subtitle?: string;
   title: string;
 };
@@ -39,7 +39,7 @@ export const PreconditionsFeedback = ({
     <View style={styles.container}>
       <AnimatedPictogram
         name={pictogram}
-        size={IODimensions.size.pictogram.screen}
+        size={IoDimensions.size.pictogram.screen}
       />
       <VSpacer size={24} />
       <H3 color={colors.text.heading.secondary} style={{ textAlign: "center" }}>

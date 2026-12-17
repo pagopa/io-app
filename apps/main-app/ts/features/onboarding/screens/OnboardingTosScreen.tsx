@@ -8,7 +8,7 @@ import {
   Alert as AlertDS,
   ContentWrapper,
   H2,
-  IOToast,
+  IoToast,
   VSpacer
 } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
@@ -75,7 +75,7 @@ const OnboardingTosScreen = () => {
 
   useEffect(() => {
     if (hasProfileError) {
-      IOToast.error(I18n.t("global.genericError"));
+      IoToast.error(I18n.t("global.genericError"));
     }
   }, [hasProfileError]);
 

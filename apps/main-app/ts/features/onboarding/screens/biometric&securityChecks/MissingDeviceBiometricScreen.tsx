@@ -2,8 +2,8 @@ import { ListItemInfo } from "@io-app/design-system";
 import I18n from "i18next";
 import { useMemo } from "react";
 
-import { IOScrollViewActions } from "../../../../components/ui/IOScrollView";
-import { IOScrollViewWithListItems } from "../../../../components/ui/IOScrollViewWithListItems";
+import { IoScrollViewActions } from "../../../../components/ui/IoScrollView";
+import { IoScrollViewWithListItems } from "../../../../components/ui/IoScrollViewWithListItems";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { preferenceFingerprintIsEnabledSaveSuccess } from "../../../../store/actions/persistedPreferences";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
@@ -67,7 +67,7 @@ const MissingDeviceBiometricScreen = () => {
     []
   );
 
-  const actions: IOScrollViewActions = {
+  const actions: IoScrollViewActions = {
     type: "SingleButton",
     primary: {
       label: I18n.t("global.buttons.continue"),
@@ -83,7 +83,7 @@ const MissingDeviceBiometricScreen = () => {
   };
 
   return (
-    <IOScrollViewWithListItems
+    <IoScrollViewWithListItems
       actions={actions}
       listItemHeaderLabel={I18n.t(
         "onboarding.biometric.available.body.notEnrolled.label"

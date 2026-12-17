@@ -1,35 +1,35 @@
 import type { ColorValue } from "react-native";
 
 import type {
-  IOColorRole,
-  IOColorValue,
-  IOHexColors,
-  IOOpacity,
-  IORoleColor,
-  IOTaggedColors,
-  IOTranslucentColor
+  IoColorRole,
+  IoColorValue,
+  IoHexColors,
+  IoOpacity,
+  IoRoleColor,
+  IoTaggedColors,
+  IoTranslucentColor
 } from "./palette";
 
 /* Tags every color of an object with where it was declared */
 export const tagColors =
-  <C extends IOColorValue>() =>
-  <const T extends IOHexColors>(colors: T) =>
-    colors as unknown as IOTaggedColors<T, C>;
+  <C extends IoColorValue>() =>
+  <const T extends IoHexColors>(colors: T) =>
+    colors as unknown as IoTaggedColors<T, C>;
 
 /**
  * Sets the alpha channel of a color, as `rgba(r,g,b,a)`. Accepts a hex or an
  * `rgba()` color: an existing alpha is replaced, not multiplied. A token color
- * with an alpha from `IOOpacity.scale` returns a token color (a semantic one
+ * with an alpha from `IoOpacity.scale` returns a token color (a semantic one
  * keeps its role); anything else returns a plain string.
  */
-export function withAlpha<R extends IOColorRole>(
-  color: IORoleColor<R>,
-  opacity: IOOpacity
-): IORoleColor<R>;
+export function withAlpha<R extends IoColorRole>(
+  color: IoRoleColor<R>,
+  opacity: IoOpacity
+): IoRoleColor<R>;
 export function withAlpha(
-  color: IOColorValue,
-  opacity: IOOpacity
-): IOTranslucentColor;
+  color: IoColorValue,
+  opacity: IoOpacity
+): IoTranslucentColor;
 export function withAlpha(color: ColorValue, opacity?: number): string;
 export function withAlpha(color: ColorValue, opacity = 1) {
   const value = color.toString();

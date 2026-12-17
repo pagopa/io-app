@@ -1,1 +1,1 @@
-export * from "./IOSkeleton";
+export * from "./IoSkeleton";

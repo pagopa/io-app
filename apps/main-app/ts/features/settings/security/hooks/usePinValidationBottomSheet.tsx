@@ -1,4 +1,4 @@
-import { IOMarkdown, VSpacer } from "@io-app/design-system";
+import { IoMarkdown, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 import { memo } from "react";
 import { View } from "react-native";
@@ -11,7 +11,7 @@ const BottomSheetContent = memo(() => {
 
   return (
     <View>
-      <IOMarkdown content={I18n.t("onboarding.pin.policy.body")} />
+      <IoMarkdown content={I18n.t("onboarding.pin.policy.body")} />
       {bottom === 0 && <VSpacer size={16} />}
     </View>
   );

@@ -11,7 +11,7 @@ import {
 import Animated from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { triggerHaptic } from "../../functions";
 import { useErrorShakeAnimation } from "../../utils/hooks/useErrorShakeAnimation";
 import { VSpacer } from "../layout";
@@ -199,7 +199,7 @@ export const OTPInput = ({
           style={{
             flexDirection: "row",
             justifyContent: "space-between",
-            columnGap: IODimensions.gap.otpInput.items,
+            columnGap: IoDimensions.gap.otpInput.items,
             flexGrow: 1,
             zIndex: 10
           }}
@@ -220,7 +220,7 @@ export const OTPInput = ({
           ))}
         </View>
       </Pressable>
-      <VSpacer size={IODimensions.gap.otpInput.error} />
+      <VSpacer size={IoDimensions.gap.otpInput.error} />
       {hasError && errorMessage && (
         <BodySmall
           color={otpInputColors.helper.error}

@@ -2,8 +2,8 @@ import {
   Alert,
   CheckboxLabel,
   HSpacer,
-  IOButton,
-  IOColorPalette,
+  IoButton,
+  IoColorPalette,
   VSpacer
 } from "@io-app/design-system";
 import { useState } from "react";
@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     height: 120,
     borderRadius: 8,
-    borderColor: IOColorPalette.greyscale[450]
+    borderColor: IoColorPalette.greyscale[450]
   },
   column: {
     flexDirection: "column",
@@ -71,7 +71,7 @@ const LollipopPlaygroundContent = (props: Props) => {
       </View>
       <VSpacer size={16} />
       <View style={styles.row}>
-        <IOButton
+        <IoButton
           disabled={!isMessageBodySet}
           label={`Sign message${
             props.playgroundState.doSignBody ? " with body" : ""
@@ -80,7 +80,7 @@ const LollipopPlaygroundContent = (props: Props) => {
           variant="solid"
         />
         <HSpacer size={16} />
-        <IOButton
+        <IoButton
           disabled={!isMessageBodySet}
           label={"Clear"}
           onPress={() => {

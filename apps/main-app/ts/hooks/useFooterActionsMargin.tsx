@@ -1,4 +1,4 @@
-import { IODimensions } from "@io-app/design-system";
+import { IoDimensions } from "@io-app/design-system";
 import { Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -41,7 +41,7 @@ export const useFooterActionsMargin = (
      from sticking to the bottom. */
   const bottomMargin =
     !needSafeAreaMargin || excludeSafeAreaMargins
-      ? IODimensions.padding.footer.bottom
+      ? IoDimensions.padding.footer.bottom
       : insets.bottom + androidInsetMargin;
 
   return {
