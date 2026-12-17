@@ -24,10 +24,16 @@ import {
   getLoginSessionToken
 } from "../../persistence/sessionInfo";
 import app from "../../server";
-import { addApiAuthV1Prefix } from "../../utils/strings";
+import { addApiAuthV1Prefix, addApiAuthV2Prefix } from "../../utils/strings";
 import { DEFAULT_LOLLIPOP_HASH_ALGORITHM } from "../public";
 
 const request = supertest(app);
+
+/** The Session Manager endpoints served under both `v1` and `v2`. */
+const authPrefixers = [
+  { version: "v1", addAuthPrefix: addApiAuthV1Prefix },
+  { version: "v2", addAuthPrefix: addApiAuthV2Prefix }
+];
 
 const lollipopAssertionRefHeader = "x-pagopa-lollipop-assertion-ref";
 
@@ -64,10 +70,13 @@ const testForPng = async (url: string) => {
   expect(response.get("content-type")).toBe("image/png");
 };
 
-it("login should response with a welcome page", async () => {
-  const response = await request.get(addApiAuthV1Prefix("/login"));
-  expect(response.status).toBe(302);
-});
+it.each(authPrefixers)(
+  "login ($version) should response with a welcome page",
+  async ({ addAuthPrefix }) => {
+    const response = await request.get(addAuthPrefix("/login"));
+    expect(response.status).toBe(302);
+  }
+);
 
 describe("login with auth should response with a redirect url", () => {
   it.each([
@@ -108,41 +117,50 @@ describe("login with auth should response with a redirect url", () => {
   });
 });
 
-it("session should return a valid session", async () => {
-  const response = await request.get(addApiAuthV1Prefix("/session"));
-  expect(response.status).toBe(200);
-  const session = PublicSession.decode(response.body);
-  expect(E.isRight(session)).toBeTruthy();
-});
+it.each(authPrefixers)(
+  "session ($version) should return a valid session",
+  async ({ addAuthPrefix }) => {
+    const response = await request.get(addAuthPrefix("/session"));
+    expect(response.status).toBe(200);
+    const session = PublicSession.decode(response.body);
+    expect(E.isRight(session)).toBeTruthy();
+  }
+);
 
-it("test-login for LEGACY /test-login should always return sessionToken", async () => {
-  const result = await request
-    .post(addApiAuthV1Prefix("/test-login"))
-    .set("x-pagopa-lollipop-pub-key-hash-algo", "sha256")
-    .set(
-      "x-pagopa-lollipop-pub-key",
-      "eyJrdHkiOiJFQyIsInkiOiJuYkFGd0JLT3AvRnh4VHpITGgvbVdUL3NtSjllY0lxaElkK0dBemQxTFB3PSIsIngiOiJkdHhFZU5PK1B2RFdoVkM2ZnQyTFRLMlZvWHoxektpQmI4bkRyUy9sZGY4PSIsImNydiI6IlAtMjU2In0="
-    )
-    .set("x-pagopa-idp-id", "spid");
+it.each(authPrefixers)(
+  "test-login ($version) for LEGACY /test-login should always return sessionToken",
+  async ({ addAuthPrefix }) => {
+    const result = await request
+      .post(addAuthPrefix("/test-login"))
+      .set("x-pagopa-lollipop-pub-key-hash-algo", "sha256")
+      .set(
+        "x-pagopa-lollipop-pub-key",
+        "eyJrdHkiOiJFQyIsInkiOiJuYkFGd0JLT3AvRnh4VHpITGgvbVdUL3NtSjllY0lxaElkK0dBemQxTFB3PSIsIngiOiJkdHhFZU5PK1B2RFdoVkM2ZnQyTFRLMlZvWHoxektpQmI4bkRyUy9sZGY4PSIsImNydiI6IlAtMjU2In0="
+      )
+      .set("x-pagopa-idp-id", "spid");
 
-  expect(result.status).toBe(200);
-  expect(result.body).toStrictEqual({ token: getLoginSessionToken() });
-});
+    expect(result.status).toBe(200);
+    expect(result.body).toStrictEqual({ token: getLoginSessionToken() });
+  }
+);
 
-it("test-login for FL /test-login should always return sessionToken", async () => {
-  const result = await request
-    .post(addApiAuthV1Prefix("/test-login"))
-    .set("x-pagopa-lollipop-pub-key-hash-algo", "sha256")
-    .set(
-      "x-pagopa-lollipop-pub-key",
-      "eyJrdHkiOiJFQyIsInkiOiJuYkFGd0JLT3AvRnh4VHpITGgvbVdUL3NtSjllY0lxaElkK0dBemQxTFB3PSIsIngiOiJkdHhFZU5PK1B2RFdoVkM2ZnQyTFRLMlZvWHoxektpQmI4bkRyUy9sZGY4PSIsImNydiI6IlAtMjU2In0="
-    )
-    .set("x-pagopa-idp-id", "spid")
-    .set("x-pagopa-login-type", "LV");
+it.each(authPrefixers)(
+  "test-login ($version) for FL /test-login should always return sessionToken",
+  async ({ addAuthPrefix }) => {
+    const result = await request
+      .post(addAuthPrefix("/test-login"))
+      .set("x-pagopa-lollipop-pub-key-hash-algo", "sha256")
+      .set(
+        "x-pagopa-lollipop-pub-key",
+        "eyJrdHkiOiJFQyIsInkiOiJuYkFGd0JLT3AvRnh4VHpITGgvbVdUL3NtSjllY0lxaElkK0dBemQxTFB3PSIsIngiOiJkdHhFZU5PK1B2RFdoVkM2ZnQyTFRLMlZvWHoxektpQmI4bkRyUy9sZGY4PSIsImNydiI6IlAtMjU2In0="
+      )
+      .set("x-pagopa-idp-id", "spid")
+      .set("x-pagopa-login-type", "LV");
 
-  expect(result.status).toBe(200);
-  expect(result.body).toStrictEqual({ token: getLoginSessionToken() });
-});
+    expect(result.status).toBe(200);
+    expect(result.body).toStrictEqual({ token: getLoginSessionToken() });
+  }
+);
 
 describe("OneIdentity reserve", () => {
   it("should return the parameters needed to build the authorize url", async () => {
@@ -445,7 +463,10 @@ it("Reset route should response 200 and contain reset text", async () => {
   expect(response.text).toContain("<h2>reset:</h2>");
 });
 
-it("logout should response 200", async () => {
-  const response = await request.post(addApiAuthV1Prefix("/logout"));
-  expect(response.status).toBe(200);
-});
+it.each(authPrefixers)(
+  "logout ($version) should response 200",
+  async ({ addAuthPrefix }) => {
+    const response = await request.post(addAuthPrefix("/logout"));
+    expect(response.status).toBe(200);
+  }
+);
