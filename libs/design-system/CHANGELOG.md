@@ -1,28 +1,3 @@
-## 10.3.0 (2026-12-17)
-
-This was a version bump only for @pagopa/io-app-design-system to align it with other projects, there were no code changes.
-
-## 10.2.0 (2026-12-17)
-
-### Bug Fixes
-
-- [IOPLT-2341] Stop header icons crowding at large text sizes ([#9003](https://github.com/pagopa/io-app/pull/9003))
-
-### Refactors
-
-- [IOPLT-2348] Rename IO-prefixed components to Io PascalCase ([#9013](https://github.com/pagopa/io-app/pull/9013))
-- [IOPLT-2334] Apply `IoDsProvider` ([#8974](https://github.com/pagopa/io-app/pull/8974))
-
-### Chores
-
-- **IT-Wallet:** [SIW-5596] Upgrade credential banner reposition ([#8984](https://github.com/pagopa/io-app/pull/8984))
-
-### ❤️ Thank You
-
-- Damiano Plebani
-- DavideOnano @DavideOnano
-- Emanuele Dall'Ara @LeleDallas
-
 ## 10.1.0 (2026-12-07)
 
 ### Features
