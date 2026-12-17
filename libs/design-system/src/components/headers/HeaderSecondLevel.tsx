@@ -136,15 +136,18 @@ const styles = StyleSheet.create({
   }
 });
 
-const getIsTitleAccessible = (
-  title: string,
-  ignoreAccessibilityCheck: boolean
-) => !!title.trim() && !ignoreAccessibilityCheck;
+const getIsTitleAccessible = (title: string) => !!title.trim();
+
+const getIsTitleInitiallyVisible = (
+  enableDiscreteTransition: boolean,
+  hasScrollValues: boolean
+) => !enableDiscreteTransition && !hasScrollValues;
 
 const getInitialAccessibilityImportance = (
-  isTitleAccessible: boolean
+  isTitleAccessible: boolean,
+  isTitleInitiallyVisible: boolean
 ): "no-hide-descendants" | "yes" =>
-  isTitleAccessible ? "yes" : "no-hide-descendants";
+  isTitleAccessible && isTitleInitiallyVisible ? "yes" : "no-hide-descendants";
 
 /**
  * HeaderSecondLevel component is used to display the header on pages on the
@@ -182,9 +185,10 @@ export const HeaderSecondLevel = ({
   const colors = useIOColors();
   const headerColors = colors.component.header;
   const insets = useSafeAreaInsets();
-  const isTitleAccessible = useMemo(
-    () => getIsTitleAccessible(title, ignoreAccessibilityCheck),
-    [ignoreAccessibilityCheck, title]
+  const isTitleAccessible = useMemo(() => getIsTitleAccessible(title), [title]);
+  const isTitleInitiallyVisible = getIsTitleInitiallyVisible(
+    enableDiscreteTransition,
+    scrollValues !== undefined
   );
   const paddingTop = useSharedValue(ignoreSafeAreaMargin ? 0 : insets.top);
 
@@ -214,7 +218,7 @@ export const HeaderSecondLevel = ({
   const borderColorTransparentState = withAlpha(borderColorSolidState, 0);
 
   useLayoutEffect(() => {
-    if (isTitleAccessible) {
+    if (isTitleAccessible && !ignoreAccessibilityCheck) {
       const reactNode = findNodeHandle(titleRef.current);
       if (reactNode !== null) {
         AccessibilityInfo.setAccessibilityFocus(reactNode);
@@ -281,7 +285,21 @@ export const HeaderSecondLevel = ({
 
   const [importantForAccessibility, setImportantForAccessibility] = useState<
     "no-hide-descendants" | "yes"
-  >(getInitialAccessibilityImportance(isTitleAccessible));
+  >(
+    getInitialAccessibilityImportance(
+      isTitleAccessible,
+      isTitleInitiallyVisible
+    )
+  );
+
+  useEffect(() => {
+    setImportantForAccessibility(
+      getInitialAccessibilityImportance(
+        isTitleAccessible,
+        isTitleInitiallyVisible
+      )
+    );
+  }, [isTitleAccessible, isTitleInitiallyVisible]);
 
   // Updates accessibility state based on scroll position.
   useAnimatedReaction(
@@ -296,13 +314,13 @@ export const HeaderSecondLevel = ({
           : (scrollValues?.triggerOffset ?? 0);
         // Sets accessibility to "yes" when scrolled past the threshold, else hides it from screen readers.
         const newValue =
-          (currentOffset ?? 0) > offsetToCompare && !ignoreAccessibilityCheck
+          (currentOffset ?? 0) > offsetToCompare && isTitleAccessible
             ? "yes"
             : "no-hide-descendants";
         scheduleOnRN(setImportantForAccessibility, newValue);
       }
     },
-    [scrollValues, enableDiscreteTransition]
+    [scrollValues, enableDiscreteTransition, isTitleAccessible]
   );
 
   return (
