@@ -20,6 +20,7 @@ From the monorepo root, install dependencies:
 
 ```sh
 pnpm install
+pnpm nx run main-app:prebuild
 ```
 
 Expo autolinking registers the native module as `ExpoCieId` on both platforms. Rebuild the native app after installing the package. Expo Go is not supported.
