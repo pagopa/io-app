@@ -11,17 +11,17 @@ import {
 import Animated from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOTypography } from "../../core";
+import { IoDimensions, IoTypography } from "../../core";
 import { useScaleAnimation } from "../../hooks";
 import { WithTestID } from "../../utils/types";
 import { IconButton } from "../buttons";
 import { VStack } from "../layout";
-import { IOPictogramsBleed, PictogramBleed } from "../pictograms";
-import { BodySmall, H6, IOText } from "../typography";
+import { IoPictogramsBleed, PictogramBleed } from "../pictograms";
+import { BodySmall, H6, IoText } from "../typography";
 
 /* Styles */
 const closeButtonOpacity = 0.6;
-const bannerPadding = IODimensions.padding.banner;
+const bannerPadding = IoDimensions.padding.banner;
 
 const styles = StyleSheet.create({
   container: {
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     alignItems: "flex-start",
     alignContent: "center",
     padding: bannerPadding,
-    borderRadius: IODimensions.radius.banner,
+    borderRadius: IoDimensions.radius.banner,
     borderCurve: "continuous"
   },
   bleedPictogram: {
@@ -37,8 +37,8 @@ const styles = StyleSheet.create({
   },
   closeIconButton: {
     position: "absolute",
-    right: IODimensions.offset.banner.close,
-    top: IODimensions.offset.banner.close,
+    right: IoDimensions.offset.banner.close,
+    top: IoDimensions.offset.banner.close,
     opacity: closeButtonOpacity
   }
 });
@@ -85,7 +85,7 @@ type BaseBannerProps = WithTestID<{
   // A11y related props
   accessibilityLabel?: string;
   color: "neutral" | "turquoise";
-  pictogramName: IOPictogramsBleed;
+  pictogramName: IoPictogramsBleed;
   ref?: Ref<View>;
 }>;
 
@@ -157,7 +157,7 @@ export const Banner = ({
         style={{
           flex: 1,
           alignSelf: "center",
-          gap: IODimensions.gap.banner.description
+          gap: IoDimensions.gap.banner.description
         }}
       >
         <View
@@ -165,9 +165,9 @@ export const Banner = ({
           accessibilityLabel={accessibilityLabel ?? fallbackAccessibilityLabel}
           accessibilityRole="text"
           accessible={true}
-          style={{ gap: IODimensions.gap.banner.description }}
+          style={{ gap: IoDimensions.gap.banner.description }}
         >
-          <VStack space={IODimensions.gap.banner.description}>
+          <VStack space={IoDimensions.gap.banner.description}>
             {title && (
               <H6 accessible={false} color={bannerColors.foreground.title}>
                 {title}
@@ -194,7 +194,7 @@ export const Banner = ({
             onPressIn={onPressIn}
             onPressOut={onPressOut}
           >
-            <IOText
+            <IoText
               accessibilityElementsHidden={true}
               // A11y
               accessible={false}
@@ -202,18 +202,18 @@ export const Banner = ({
               ellipsizeMode="tail"
               importantForAccessibility="no-hide-descendants"
               numberOfLines={1}
-              size={IOTypography.buttonText.size}
+              size={IoTypography.buttonText.size}
               weight="Semibold"
             >
               {action}
-            </IOText>
+            </IoText>
           </Pressable>
         )}
       </View>
       <View style={[styles.bleedPictogram, { alignSelf: "center" }]}>
         <PictogramBleed
           name={pictogramName}
-          size={IODimensions.size.pictogram.banner}
+          size={IoDimensions.size.pictogram.banner}
         />
       </View>
       {onClose && labelClose && (

@@ -1,7 +1,7 @@
 import {
   H4,
-  IOButton,
-  IOToast,
+  IoButton,
+  IoToast,
   ToastNotification,
   VStack
 } from "@io-app/design-system";
@@ -18,39 +18,39 @@ export const DSToastNotifications = () => (
       <VStack space={sectionTitleMargin}>
         <H4>Events</H4>
         <VStack space={componentMargin}>
-          <IOButton
+          <IoButton
             accessibilityLabel="Error"
             fullWidth
             label="Error"
-            onPress={() => IOToast.error("Error")}
+            onPress={() => IoToast.error("Error")}
             variant="outline"
           />
-          <IOButton
+          <IoButton
             accessibilityLabel="Info"
             fullWidth
             label="Info"
-            onPress={() => IOToast.info("Info")}
+            onPress={() => IoToast.info("Info")}
             variant="outline"
           />
-          <IOButton
+          <IoButton
             accessibilityLabel="Success"
             fullWidth
             label="Success"
-            onPress={() => IOToast.success("Success")}
+            onPress={() => IoToast.success("Success")}
             variant="outline"
           />
-          <IOButton
+          <IoButton
             accessibilityLabel="Warning"
             fullWidth
             label="Warning"
-            onPress={() => IOToast.warning("Warning")}
+            onPress={() => IoToast.warning("Warning")}
             variant="outline"
           />
-          <IOButton
+          <IoButton
             accessibilityLabel="Hide all"
             fullWidth
             label="Hide all"
-            onPress={() => IOToast.hideAll()}
+            onPress={() => IoToast.hideAll()}
             variant="outline"
           />
         </VStack>

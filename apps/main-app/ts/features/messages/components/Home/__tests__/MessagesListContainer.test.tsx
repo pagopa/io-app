@@ -30,7 +30,7 @@ jest.mock("react-redux", () => ({
 // Avoid Skottie errors because the `jest` environment doesn't support it
 jest.mock("../../../../../components/ui/AnimatedPictogram", () => ({
   AnimatedPictogram: () => null,
-  IOAnimatedPictogramsAssets: {}
+  IoAnimatedPictogramsAssets: {}
 }));
 
 const emptyPage = pot.some({ page: [] });

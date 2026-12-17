@@ -5,7 +5,7 @@ import {
   H2,
   H6,
   IconButton,
-  IODimensions,
+  IoDimensions,
   ListItemInfo,
   useIOColors,
   VSpacer
@@ -35,11 +35,11 @@ const styles = StyleSheet.create({
     alignSelf: "flex-end",
     flexDirection: "row",
     paddingBottom: 18,
-    paddingRight: IODimensions.padding.screen.default,
+    paddingRight: IoDimensions.padding.screen.default,
     paddingTop: 24
   },
   listContainer: {
-    marginHorizontal: IODimensions.padding.screen.default
+    marginHorizontal: IoDimensions.padding.screen.default
   }
 });
 

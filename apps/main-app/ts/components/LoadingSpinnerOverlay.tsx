@@ -1,4 +1,10 @@
-import { H3, IOButton, useIOColors, withAlpha } from "@io-app/design-system";
+import {
+  H3,
+  IoButton,
+  IoButtonProps,
+  useIOColors,
+  withAlpha
+} from "@io-app/design-system";
 import I18n from "i18next";
 import { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
@@ -27,6 +33,7 @@ const styles = StyleSheet.create({
 });
 
 type Props = Readonly<{
+  cancelButtonVariant?: IoButtonProps["variant"];
   children?: ReactNode;
   isLoading: boolean;
   loadingCaption?: string;
@@ -36,6 +43,7 @@ type Props = Readonly<{
 
 /** A Component to display and overlay spinner conditionally */
 const LoadingSpinnerOverlay = ({
+  cancelButtonVariant = "outline",
   children,
   isLoading,
   loadingCaption,
@@ -62,11 +70,11 @@ const LoadingSpinnerOverlay = ({
             action={
               onCancel && (
                 <View style={{ alignSelf: "center" }}>
-                  <IOButton
+                  <IoButton
                     label={I18n.t("global.buttons.cancel")}
                     onPress={onCancel}
                     testID="loadingSpinnerOverlayCancelButton"
-                    variant="outline"
+                    variant={cancelButtonVariant}
                   />
                 </View>
               )

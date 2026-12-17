@@ -1,4 +1,4 @@
-import { IOMarkdown, VSpacer } from "@io-app/design-system";
+import { IoMarkdown, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
@@ -6,7 +6,7 @@ import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
 export const usePaymentOnboardingAuthErrorBottomSheet = () => {
   const getModalContent = () => (
     <>
-      <IOMarkdown
+      <IoMarkdown
         content={I18n.t(
           "wallet.onboarding.outcome.AUTH_ERROR.bottomSheet.description"
         )}

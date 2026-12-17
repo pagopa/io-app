@@ -1,4 +1,4 @@
-import { IOMarkdownLite } from "@io-app/design-system";
+import { IoMarkdownLite } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { fireEvent } from "@testing-library/react-native";
 import I18n from "i18next";
@@ -184,6 +184,6 @@ describe("PaymentsOnboardingFeedbackScreen", () => {
       WalletOnboardingOutcomeEnum.SUCCESS
     );
 
-    expect(UNSAFE_queryByType(IOMarkdownLite)).toBeNull();
+    expect(UNSAFE_queryByType(IoMarkdownLite)).toBeNull();
   });
 });

@@ -1,6 +1,6 @@
 import {
-  IOPictograms,
-  IOPictogramSizeScale,
+  IoPictograms,
+  IoPictogramSizeScale,
   Pictogram,
   useIOThemeContext
 } from "@io-app/design-system";
@@ -44,7 +44,7 @@ import waitingDark from "../../../assets/animated-pictograms/WaitingDark.json";
 import welcome from "../../../assets/animated-pictograms/Welcome.json";
 import welcomeDark from "../../../assets/animated-pictograms/WelcomeDark.json";
 
-export const IOAnimatedPictogramsAssets = {
+export const IoAnimatedPictogramsAssets = {
   waiting,
   empty,
   accessDenied,
@@ -59,8 +59,8 @@ export const IOAnimatedPictogramsAssets = {
   welcome
 } as const;
 
-export const IOAnimatedPictogramsAssetsDark: Record<
-  IOAnimatedPictograms,
+export const IoAnimatedPictogramsAssetsDark: Record<
+  IoAnimatedPictograms,
   unknown
 > = {
   waiting: waitingDark,
@@ -79,15 +79,15 @@ export const IOAnimatedPictogramsAssetsDark: Record<
 
 export type AnimatedPictogram = {
   loop?: boolean;
-  name: IOAnimatedPictograms;
-  size: IOPictogramSizeScale;
+  name: IoAnimatedPictograms;
+  size: IoPictogramSizeScale;
 };
 
-export type IOAnimatedPictograms = keyof typeof IOAnimatedPictogramsAssets;
+export type IoAnimatedPictograms = keyof typeof IoAnimatedPictogramsAssets;
 
 const pictogramsMap: Record<
-  IOAnimatedPictograms,
-  { loop: boolean; static: IOPictograms }
+  IoAnimatedPictograms,
+  { loop: boolean; static: IoPictograms }
 > = {
   welcome: { static: "hello", loop: false },
   empty: { static: "empty", loop: false },
@@ -123,14 +123,14 @@ export const AnimatedPictogram = ({ name, size, loop }: AnimatedPictogram) => {
   const themeDependentAsset = useMemo(
     () =>
       isDarkMode
-        ? IOAnimatedPictogramsAssetsDark[name]
-        : IOAnimatedPictogramsAssets[name],
+        ? IoAnimatedPictogramsAssetsDark[name]
+        : IoAnimatedPictogramsAssets[name],
     [name, isDarkMode]
   );
 
   const animation = Skia.Skottie.Make(JSON.stringify(themeDependentAsset));
 
-  const originalSizeAsset = IOAnimatedPictogramsAssets[name].w ?? size;
+  const originalSizeAsset = IoAnimatedPictogramsAssets[name].w ?? size;
 
   // See https://shopify.github.io/react-native-skia/docs/skottie
   // for reference

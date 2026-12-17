@@ -3,7 +3,7 @@ import {
   Badge,
   H3,
   HStack,
-  IODimensions,
+  IoDimensions,
   VSpacer
 } from "@io-app/design-system";
 import { Millisecond } from "@pagopa/ts-commons/lib/units";
@@ -41,7 +41,7 @@ export const CgnDiscountHeader = ({
   return (
     <View
       style={{
-        paddingHorizontal: IODimensions.padding.screen.default,
+        paddingHorizontal: IoDimensions.padding.screen.default,
         backgroundColor,
         paddingBottom: 24
       }}

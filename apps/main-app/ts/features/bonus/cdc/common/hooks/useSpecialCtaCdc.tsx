@@ -1,8 +1,8 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback, useMemo } from "react";
 
-import { IOScrollViewActions } from "../../../../../components/ui/IOScrollView";
+import { IoScrollViewActions } from "../../../../../components/ui/IoScrollView";
 import { useIOSelector } from "../../../../../store/hooks";
 import { isCdcAppVersionSupportedSelector } from "../../../../../store/reducers/backendStatus/remoteConfig";
 import { isMixpanelEnabled as isMixpanelEnabledSelector } from "../../../../../store/reducers/persistedPreferences.ts";
@@ -20,7 +20,7 @@ const useCdcGoToService = () => {
 
   const subscribeHandler = useCallback(() => {
     if (!cdcWalletConfig?.url) {
-      IOToast.error(I18n.t("global.genericError"));
+      IoToast.error(I18n.t("global.genericError"));
       return;
     }
     const url = new URL(cdcWalletConfig.url);
@@ -44,7 +44,7 @@ const useCdcGoToService = () => {
  * going to the CDC service.
  */
 export const useSpecialCtaCdc = ():
-  | IOScrollViewActions["primary"]
+  | IoScrollViewActions["primary"]
   | undefined => {
   const isCdcEnabled = useIOSelector(isCdcAppVersionSupportedSelector);
 

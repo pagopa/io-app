@@ -2,13 +2,13 @@ import {
   SelfCriteriaTextDTO,
   _typeEnum as SelfCriteriaTextTypeEnum
 } from "@io-app/api-types/generated/definitions/idpay/SelfCriteriaTextDTO";
-import { H6, IOToast, TextInput, VSpacer } from "@io-app/design-system";
+import { H6, IoToast, TextInput, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 import { useEffect, useRef, useState } from "react";
 import PagerView from "react-native-pager-view";
 
 import LoadingSpinnerOverlay from "../../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { isLoadingSelector } from "../../common/machine/selectors";
 import IdPayOnboardingStepper from "../components/IdPayOnboardingStepper";
 import { IdPayOnboardingMachineContext } from "../machine/provider";
@@ -57,7 +57,7 @@ const InputFormVerificationContent = ({
 
   const handleContinuePress = () => {
     if (!value.length) {
-      IOToast.error(
+      IoToast.error(
         I18n.t("idpay.onboarding.inputPrerequisites.emptyValueError")
       );
       return;
@@ -79,7 +79,7 @@ const InputFormVerificationContent = ({
 
   return (
     <LoadingSpinnerOverlay isLoading={isLoading}>
-      <IOScrollViewWithLargeHeader
+      <IoScrollViewWithLargeHeader
         actions={{
           type: "SingleButton",
           primary: {
@@ -107,7 +107,7 @@ const InputFormVerificationContent = ({
           value={value}
         />
         <VSpacer size={16} />
-      </IOScrollViewWithLargeHeader>
+      </IoScrollViewWithLargeHeader>
     </LoadingSpinnerOverlay>
   );
 };

@@ -1,7 +1,7 @@
 import { CartItem } from "@io-app/api-types/generated/definitions/pagopa/biz-events/CartItem";
 import {
   HStack,
-  IOSkeleton,
+  IoSkeleton,
   ListItemTransaction,
   VStack
 } from "@io-app/design-system";
@@ -57,13 +57,13 @@ const SkeletonTransactionDetailsList = () => (
   >
     <View style={{ paddingVertical: 12 }}>
       <VStack space={8} style={{ flex: 1 }}>
-        <IOSkeleton height={16} radius={4} shape="rectangle" width="90%" />
-        <IOSkeleton height={16} radius={4} shape="rectangle" width="30%" />
+        <IoSkeleton height={16} radius={4} shape="rectangle" width="90%" />
+        <IoSkeleton height={16} radius={4} shape="rectangle" width="30%" />
       </VStack>
     </View>
     <HStack space={16} style={{ alignItems: "center" }}>
-      <IOSkeleton height={16} radius={4} shape="rectangle" width={48} />
-      <IOSkeleton radius={4} shape="square" size={16} />
+      <IoSkeleton height={16} radius={4} shape="rectangle" width={48} />
+      <IoSkeleton radius={4} shape="square" size={16} />
     </HStack>
   </View>
 );

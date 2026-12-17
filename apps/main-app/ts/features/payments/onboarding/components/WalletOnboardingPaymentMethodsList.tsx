@@ -5,7 +5,7 @@ import { PaymentMethodResponse } from "@io-app/api-types/generated/definitions/p
  */
 import {
   Divider,
-  IODimensions,
+  IoDimensions,
   ListItemNav,
   VSpacer
 } from "@io-app/design-system";
@@ -74,7 +74,7 @@ const WalletOnboardingPaymentMethodsList = ({
   return (
     <FlatList
       contentContainerStyle={{
-        paddingHorizontal: IODimensions.padding.screen.default
+        paddingHorizontal: IoDimensions.padding.screen.default
       }}
       data={paymentMethods}
       ItemSeparatorComponent={() => <Divider />}

@@ -1,8 +1,8 @@
 import {
   Body,
   Divider,
-  IOButton,
-  IOColorPalette,
+  IoButton,
+  IoColorPalette,
   ListItemHeader,
   ListItemInfo,
   ListItemInfoCopy,
@@ -19,7 +19,7 @@ import {
   View
 } from "react-native";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { preferencesPnTestEnvironmentSetEnabled } from "../../../../store/actions/persistedPreferences";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
@@ -54,14 +54,14 @@ export const SendPlaygroundScreen = () => {
 
   const darkModeEnabled = Appearance.getColorScheme() === "dark";
   const bodyTextColor = darkModeEnabled
-    ? IOColorPalette.greyscale.white
-    : IOColorPalette.greyscale[850];
+    ? IoColorPalette.greyscale.white
+    : IoColorPalette.greyscale[850];
   const bodyBorderColor = darkModeEnabled
-    ? IOColorPalette.greyscale[850]
-    : IOColorPalette.greyscale[200];
+    ? IoColorPalette.greyscale[850]
+    : IoColorPalette.greyscale[200];
   const placeholderTextColor = darkModeEnabled
-    ? IOColorPalette.greyscale[450]
-    : IOColorPalette.greyscale[650];
+    ? IoColorPalette.greyscale[450]
+    : IoColorPalette.greyscale[650];
 
   const errorReasonOrUndefined = useIOSelector(sendLollipopLambdaErrorReason);
   const isSagaLoading = useIOSelector(isSendLollipopLambdaLoading);
@@ -103,7 +103,7 @@ export const SendPlaygroundScreen = () => {
     [dispatch]
   );
   return (
-    <IOScrollView>
+    <IoScrollView>
       <ListItemHeader
         label={I18n.t("features.pn.lollipopPlayground.environmentTitle")}
       />
@@ -169,13 +169,13 @@ export const SendPlaygroundScreen = () => {
               value={responseBodyStringOrUndefined ?? ""}
             />
             <VSpacer size={32} />
-            <IOButton
+            <IoButton
               label={I18n.t("features.pn.lollipopPlayground.requestGet")}
               loading={isSagaLoading}
               onPress={() => sendLollipopLambdaRequest("Get")}
             />
             <VSpacer size={8} />
-            <IOButton
+            <IoButton
               label={I18n.t("features.pn.lollipopPlayground.requestPost")}
               loading={isSagaLoading}
               onPress={() => sendLollipopLambdaRequest("Post")}
@@ -186,6 +186,6 @@ export const SendPlaygroundScreen = () => {
         </>
       )}
       <VSpacer size={16} />
-    </IOScrollView>
+    </IoScrollView>
   );
 };

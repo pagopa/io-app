@@ -2,7 +2,7 @@ import { HeaderFirstLevel } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/core";
 import { useCallback, useMemo } from "react";
 
-import { useIOAlertVisible } from "../components/StatusMessages/IOAlertVisibleContext";
+import { useIOAlertVisible } from "../components/StatusMessages/IoAlertVisibleContext";
 import { useIONavigation } from "../navigation/params/AppParamsList";
 import { MainTabParamsList } from "../navigation/params/MainTabParamsList";
 import { useHeaderFirstLevelActionPropHelp } from "./useHeaderFirstLevelActionPropHelp";

@@ -7,7 +7,7 @@ import {
 } from "@io-app/design-system";
 import I18n from "i18next";
 
-import { IOScrollViewWithLargeHeader } from "../../../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIONavigation } from "../../../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../../../store/hooks";
 import { useOnFirstRender } from "../../../../../../utils/hooks/useOnFirstRender";
@@ -40,7 +40,7 @@ const IDActivationWizard = () => {
   };
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: {
@@ -94,7 +94,7 @@ const IDActivationWizard = () => {
           variant="primary"
         />
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

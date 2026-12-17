@@ -1,14 +1,14 @@
 import {
   H4,
   Icon,
-  IOBiometricIcons,
-  IOCategoryIcons,
-  IOIcons,
-  IOIconSizeScale,
-  IOIconsNew,
-  IONavIcons,
-  IOProductIcons,
-  IOSystemIcons,
+  IoBiometricIcons,
+  IoCategoryIcons,
+  IoIcons,
+  IoIconSizeScale,
+  IoIconsNew,
+  IoNavIcons,
+  IoProductIcons,
+  IoSystemIcons,
   SVGIconProps,
   useIOColors,
   VStack
@@ -39,16 +39,16 @@ const filterIconSet = (
 
 const filteredIOIcons = filterIconSet(
   {
-    ...IONavIcons,
-    ...IOCategoryIcons,
-    ...IOProductIcons,
-    ...IOBiometricIcons,
-    ...IOSystemIcons
+    ...IoNavIcons,
+    ...IoCategoryIcons,
+    ...IoProductIcons,
+    ...IoBiometricIcons,
+    ...IoSystemIcons
   },
-  IOIcons
+  IoIcons
 );
 
-const IOIconsNewKeys = new Set(Object.keys(IOIconsNew));
+const IoIconsNewKeys = new Set(Object.keys(IoIconsNew));
 const iconGridNumColumns = 6;
 
 // Pad with empty strings so the last row is always full,
@@ -68,7 +68,7 @@ const filteredIOIconKeys = (() => {
 // Just for demo purposes
 // Once we defined a general set of icon sizes,
 // just replace the following array:
-const IOIconSizes: Array<IOIconSizeScale> = [16, 24, 32, 48];
+const IoIconSizes: Array<IoIconSizeScale> = [16, 24, 32, 48];
 
 const styles = StyleSheet.create({
   itemsWrapper: {
@@ -107,11 +107,11 @@ export const DSIcons = () => {
           <DSIconViewerBox
             fullWidth
             image={
-              <Icon color={iconColor} name={item as IOIcons} size="100%" />
+              <Icon color={iconColor} name={item as IoIcons} size="100%" />
             }
             name={item}
             size="small"
-            withDot={IOIconsNewKeys.has(item)}
+            withDot={IoIconsNewKeys.has(item)}
           />
         ) : null}
       </View>
@@ -140,12 +140,12 @@ export const DSIcons = () => {
         <VStack space={sectionTitleMargin}>
           <H4>Navigation</H4>
           <View style={styles.itemsWrapper}>
-            {Object.entries(IONavIcons).map(([iconItemName]) => (
+            {Object.entries(IoNavIcons).map(([iconItemName]) => (
               <DSIconViewerBox
                 image={
                   <Icon
                     color={colors.icon.default}
-                    name={iconItemName as IONavIcons}
+                    name={iconItemName as IoNavIcons}
                     size="100%"
                   />
                 }
@@ -161,12 +161,12 @@ export const DSIcons = () => {
         <VStack space={sectionTitleMargin}>
           <H4>Biometric</H4>
           <View style={styles.itemsWrapper}>
-            {Object.entries(IOBiometricIcons).map(([iconItemName]) => (
+            {Object.entries(IoBiometricIcons).map(([iconItemName]) => (
               <DSIconViewerBox
                 image={
                   <Icon
                     color={colors.icon.default}
-                    name={iconItemName as IOBiometricIcons}
+                    name={iconItemName as IoBiometricIcons}
                     size="100%"
                   />
                 }
@@ -182,12 +182,12 @@ export const DSIcons = () => {
         <VStack space={sectionTitleMargin}>
           <H4>Categories</H4>
           <View style={styles.itemsWrapper}>
-            {Object.entries(IOCategoryIcons).map(([iconItemName]) => (
+            {Object.entries(IoCategoryIcons).map(([iconItemName]) => (
               <DSIconViewerBox
                 image={
                   <Icon
                     color={colors.icon.default}
-                    name={iconItemName as IOCategoryIcons}
+                    name={iconItemName as IoCategoryIcons}
                     size="100%"
                   />
                 }
@@ -203,12 +203,12 @@ export const DSIcons = () => {
         <VStack space={sectionTitleMargin}>
           <H4>Product</H4>
           <View style={styles.itemsWrapper}>
-            {Object.entries(IOProductIcons).map(([iconItemName]) => (
+            {Object.entries(IoProductIcons).map(([iconItemName]) => (
               <DSIconViewerBox
                 image={
                   <Icon
                     color={colors.icon.default}
-                    name={iconItemName as IOProductIcons}
+                    name={iconItemName as IoProductIcons}
                     size="100%"
                   />
                 }
@@ -224,12 +224,12 @@ export const DSIcons = () => {
         <VStack space={sectionTitleMargin}>
           <H4>System</H4>
           <View style={styles.itemsWrapper}>
-            {Object.entries(IOSystemIcons).map(([iconItemName]) => (
+            {Object.entries(IoSystemIcons).map(([iconItemName]) => (
               <DSIconViewerBox
                 image={
                   <Icon
                     color={colors.icon.default}
-                    name={iconItemName as IOSystemIcons}
+                    name={iconItemName as IoSystemIcons}
                     size="100%"
                   />
                 }
@@ -245,7 +245,7 @@ export const DSIcons = () => {
         <VStack space={sectionTitleMargin}>
           <H4>Sizes</H4>
           <View style={styles.itemsWrapper}>
-            {IOIconSizes.map(size => (
+            {IoIconSizes.map(size => (
               <DSIconViewerBox
                 image={
                   <Icon

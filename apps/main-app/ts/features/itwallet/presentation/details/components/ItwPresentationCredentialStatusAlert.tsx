@@ -1,8 +1,8 @@
 import {
   Alert,
-  IOButton,
-  IOMarkdownLite,
-  IOToast,
+  IoButton,
+  IoMarkdownLite,
+  IoToast,
   VStack
 } from "@io-app/design-system";
 import { useRoute } from "@react-navigation/native";
@@ -433,7 +433,7 @@ const ExpiringDocumentAlert = ({
   const handleMdlCtaPress = useCallback(() => {
     onTrack("press_cta");
     openWebUrl(LICENSE_RENEWAL_URL, () =>
-      IOToast.error(I18n.t("genericError"))
+      IoToast.error(I18n.t("genericError"))
     );
   }, [onTrack]);
 
@@ -441,10 +441,10 @@ const ExpiringDocumentAlert = ({
     title: bottomSheetCopy.title,
     component: (
       <VStack space={24}>
-        <IOMarkdownLite content={bottomSheetCopy.content} />
+        <IoMarkdownLite content={bottomSheetCopy.content} />
         <View style={{ marginBottom: 16 }}>
           {isMdl ? (
-            <IOButton
+            <IoButton
               fullWidth
               label={I18n.t(
                 "features.itWallet.presentation.bottomSheets.mDL.expiring.cta"
@@ -453,7 +453,7 @@ const ExpiringDocumentAlert = ({
               variant="outline"
             />
           ) : (
-            <IOButton
+            <IoButton
               fullWidth
               label={I18n.t(
                 "features.itWallet.presentation.bottomSheets.generic.expiring.cta"
@@ -493,13 +493,13 @@ const MdlSuspendedAlert = ({
     title: I18n.t("features.itWallet.presentation.alerts.mdl.suspended.title"),
     component: (
       <VStack space={24}>
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={I18n.t(
             "features.itWallet.presentation.bottomSheets.mDL.suspended.content"
           )}
         />
         <View style={{ marginBottom: 16 }}>
-          <IOButton
+          <IoButton
             fullWidth
             label={I18n.t(
               "features.itWallet.presentation.bottomSheets.mDL.suspended.cta"

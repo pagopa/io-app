@@ -7,11 +7,11 @@ import {
   useAnimatedStyle
 } from "react-native-reanimated";
 
-import { IOScaleEffect } from "../core";
+import { IoScaleEffect } from "../core";
 import { useSpringPressProgressValue } from "../utils/hooks";
 
 export const useScaleAnimation = (
-  magnitude: IOScaleEffect = "slight"
+  magnitude: IoScaleEffect = "slight"
 ): {
   onPressIn: (event: GestureResponderEvent) => void;
   onPressOut: (event: GestureResponderEvent) => void;
@@ -22,7 +22,7 @@ export const useScaleAnimation = (
     useSpringPressProgressValue("button");
 
   // Scaling transformation applied when the button is pressed
-  const animationScaleValue = IOScaleEffect[magnitude];
+  const animationScaleValue = IoScaleEffect[magnitude];
 
   const scaleAnimatedStyle = useAnimatedStyle(() => {
     // Scale down button slightly when pressed

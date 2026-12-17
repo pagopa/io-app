@@ -1,4 +1,4 @@
-import { IODimensions } from "@io-app/design-system";
+import { IoDimensions } from "@io-app/design-system";
 import {
   createStackNavigator,
   TransitionPresets
@@ -264,7 +264,7 @@ const AuthenticationStackNavigator = () => {
           headerTitle: () => null,
           headerRight: CloseButton,
           headerStyle: {
-            height: IODimensions.height.header,
+            height: IoDimensions.height.header,
             // shadowOpacity and elevation are set to 0 to hide the shadow under the header
             elevation: 0,
             shadowOpacity: 0

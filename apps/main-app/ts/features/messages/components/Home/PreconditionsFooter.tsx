@@ -74,7 +74,7 @@ const PreconditionsFooterContent = ({
       actions={{
         type: "TwoButtons",
         primary: {
-          label: I18n.t("global.buttons.continue"),
+          label: I18n.t("messages.preconditions.continue"),
           onPress: onContinueCallback,
           testID: "message_preconditions_footer_continue"
         },

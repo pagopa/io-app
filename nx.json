@@ -29,7 +29,9 @@
       "!{projectRoot}/coverage/**",
       "!{projectRoot}/dist/**",
       "!{projectRoot}/**/Pods/**",
-      { "externalDependencies": ["typescript"] }
+      {
+        "externalDependencies": ["typescript"]
+      }
     ]
   },
   "targetDefaults": {
@@ -71,9 +73,26 @@
           "createRelease": false
         }
       },
+      "expo-crypto": {
+        "projects": ["@io-app/expo-crypto"],
+        "projectsRelationship": "independent",
+        "version": {
+          "specifierSource": "prompt",
+          "conventionalCommits": false,
+          "updateDependents": "never"
+        },
+        "releaseTag": {
+          "pattern": "expo-crypto-v{version}",
+          "checkAllBranchesWhen": true,
+          "strictPreid": true
+        },
+        "changelog": {
+          "createRelease": "github"
+        }
+      },
       "design-system": {
         "projects": ["io-app-design-system"],
-        "projectsRelationship": "fixed",
+        "projectsRelationship": "independent",
         "version": {
           "specifierSource": "prompt",
           "conventionalCommits": false,
@@ -128,7 +147,7 @@
         "refactor": {
           "semverBump": "none",
           "changelog": {
-            "hidden": true
+            "title": "Refactors"
           }
         },
         "perf": {
@@ -164,6 +183,14 @@
       "options": {
         "targetName": "oxlint"
       }
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": ["libs/expo-cieid/**/*"]
     }
   ]
 }

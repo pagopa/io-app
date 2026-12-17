@@ -4,9 +4,9 @@ import {
   ContentWrapper,
   Divider,
   HSpacer,
-  IODimensionScale,
-  IOSkeleton,
-  IOToast,
+  IoDimensionScale,
+  IoSkeleton,
+  IoToast,
   ListItemAction,
   VSpacer
 } from "@io-app/design-system";
@@ -43,8 +43,8 @@ type RenderableCategory = {
 };
 
 const CATEGORY_CARDS_PER_ROW = 2;
-const CATEGORY_CARD_SPACING: IODimensionScale = 8;
-const CATEGORY_LIST_BOTTOM_SPACING: IODimensionScale = 32;
+const CATEGORY_CARD_SPACING: IoDimensionScale = 8;
+const CATEGORY_LIST_BOTTOM_SPACING: IoDimensionScale = 32;
 const CATEGORY_CARD_SKELETON_ROWS = 3;
 const CATEGORY_CARD_SKELETON_HEIGHT = 116;
 const CATEGORY_CARD_SKELETON_RADIUS = 8;
@@ -104,7 +104,7 @@ const CgnMerchantCategoryCardsSkeleton = () => (
               <Fragment key={columnIndex}>
                 {columnIndex > 0 && <HSpacer size={CATEGORY_CARD_SPACING} />}
                 <View style={styles.cardWrapper}>
-                  <IOSkeleton
+                  <IoSkeleton
                     height={CATEGORY_CARD_SKELETON_HEIGHT}
                     radius={CATEGORY_CARD_SKELETON_RADIUS}
                     shape="rectangle"
@@ -162,7 +162,7 @@ export const CgnMerchantCategoriesListScreen = () => {
 
   useEffect(() => {
     if (isError) {
-      IOToast.error(I18n.t("global.genericError"));
+      IoToast.error(I18n.t("global.genericError"));
     }
   }, [isError]);
 

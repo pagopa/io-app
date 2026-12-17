@@ -1,7 +1,7 @@
 import {
   Icon,
-  IOColors,
-  IODimensions,
+  IoColors,
+  IoDimensions,
   useIOColors
 } from "@io-app/design-system";
 import { useCallback, useState } from "react";
@@ -19,18 +19,18 @@ type AvatarDoubleProps = {
   backgroundLogoUri?: ImageSourcePropType;
 };
 
-const avatarSize = IODimensions.size.avatar.xsmall;
-const avatarRadius = IODimensions.radius.avatar.xsmall;
-const avatarPadding = IODimensions.padding.avatar.xsmall;
+const avatarSize = IoDimensions.size.avatar.xsmall;
+const avatarRadius = IoDimensions.radius.avatar.xsmall;
+const avatarPadding = IoDimensions.padding.avatar.xsmall;
 
 const styles = StyleSheet.create({
   topContainer: {
-    height: IODimensions.size.avatar.small,
-    width: IODimensions.size.avatar.small
+    height: IoDimensions.size.avatar.small,
+    width: IoDimensions.size.avatar.small
   },
   avatarWrapper: {
     overflow: "hidden",
-    borderWidth: IODimensions.stroke.default,
+    borderWidth: IoDimensions.stroke.default,
     borderCurve: "continuous",
     position: "absolute"
   },
@@ -182,7 +182,7 @@ export const AvatarDouble = ({ backgroundLogoUri }: AvatarDoubleProps) => {
           ]}
         >
           <Icon
-            color={IOColors.light.icon.pagopa}
+            color={IoColors.light.icon.pagopa}
             name="productPagoPA"
             size={20}
           />

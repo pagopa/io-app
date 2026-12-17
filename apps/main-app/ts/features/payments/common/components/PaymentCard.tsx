@@ -1,8 +1,8 @@
 import {
   BodySmall,
   H6,
-  IODimensions,
-  IOSkeleton,
+  IoDimensions,
+  IoSkeleton,
   Tag,
   VStack,
   WithTestID
@@ -205,14 +205,14 @@ const PaymentCardSkeleton = () => {
     <View style={[styles.card, { backgroundColor, borderColor }]}>
       <View style={styles.wrapper}>
         <View style={styles.paymentInfo}>
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
             height={24}
             radius={28}
             shape="rectangle"
             width={"60%"}
           />
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
             height={24}
             radius={28}
@@ -221,14 +221,14 @@ const PaymentCardSkeleton = () => {
           />
         </View>
         <VStack space={8}>
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
             height={16}
             radius={28}
             shape="rectangle"
             width={"55%"}
           />
-          <IOSkeleton
+          <IoSkeleton
             color={skeletonColor}
             height={16}
             radius={28}
@@ -243,10 +243,10 @@ const PaymentCardSkeleton = () => {
 
 const styles = StyleSheet.create({
   card: {
-    padding: IODimensions.padding.card,
+    padding: IoDimensions.padding.card,
     paddingTop: 8,
     aspectRatio: 16 / 10,
-    borderRadius: IODimensions.radius.card,
+    borderRadius: IoDimensions.radius.card,
     borderWidth: 2,
     borderCurve: "continuous"
   },

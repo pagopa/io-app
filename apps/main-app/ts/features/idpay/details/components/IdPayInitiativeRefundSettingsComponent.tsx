@@ -3,7 +3,7 @@ import {
   StatusEnum as InitiativeStatusEnum
 } from "@io-app/api-types/generated/definitions/idpay/InitiativeDTO";
 import {
-  IOSkeleton,
+  IoSkeleton,
   ListItemHeader,
   ListItemNav,
   ListItemNavAlert
@@ -64,7 +64,7 @@ const IdPayInitiativeRefundSettingsComponent = (props: Props) => {
             "idpay.initiative.details.initiativeDetailsScreen.configured.settings.associatedPaymentMethods"
           )}
           description={
-            <IOSkeleton height={21} radius={4} shape="rectangle" width={100} />
+            <IoSkeleton height={21} radius={4} shape="rectangle" width={100} />
           }
           label={I18n.t(
             "idpay.initiative.details.initiativeDetailsScreen.configured.settings.associatedPaymentMethods"
@@ -124,7 +124,7 @@ const IdPayInitiativeRefundSettingsComponent = (props: Props) => {
             "idpay.initiative.details.initiativeDetailsScreen.configured.settings.selectedIBAN"
           )}, ${I18n.t("global.remoteStates.loading")}`}
           description={
-            <IOSkeleton height={21} radius={4} shape="rectangle" width={270} />
+            <IoSkeleton height={21} radius={4} shape="rectangle" width={270} />
           }
           label={I18n.t(
             "idpay.initiative.details.initiativeDetailsScreen.configured.settings.selectedIBAN"

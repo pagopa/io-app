@@ -1,16 +1,16 @@
 import {
   Body,
   H2,
-  IOButton,
-  IOColorPalette,
+  IoButton,
+  IoColorPalette,
   VSpacer
 } from "@io-app/design-system";
 import { Alert, View } from "react-native";
 
-import { IOScrollView } from "../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../components/ui/IoScrollView";
 
 export const DSIOScrollView = () => (
-  <IOScrollView
+  <IoScrollView
     actions={{
       type: "ThreeButtons",
       primary: {
@@ -38,11 +38,11 @@ export const DSIOScrollView = () => (
         width: "100%",
         aspectRatio: 16 / 9,
         borderRadius: 32,
-        backgroundColor: IOColorPalette.blueIO[850]
+        backgroundColor: IoColorPalette.blueIO[850]
       }}
     />
     <VSpacer />
-    <IOButton
+    <IoButton
       label="Test"
       onPress={() => Alert.alert("Test button")}
       variant="outline"
@@ -51,5 +51,5 @@ export const DSIOScrollView = () => (
       <Body key={`body-${i}`}>Repeated text</Body>
     ))}
     <H2>End</H2>
-  </IOScrollView>
+  </IoScrollView>
 );

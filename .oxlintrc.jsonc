@@ -1,5 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // PagoPA shared rules: io-app's deviations follow in `rules` and `overrides`
+  "extends": ["./node_modules/@pagopa/oxlint-config/base-jest.json"],
   "plugins": ["typescript", "unicorn", "oxc"],
   "categories": {
     "correctness": "error"
@@ -11,7 +13,123 @@
     // Covers `oxlint-disable` comments, which ESLint's eslint-comments rules never see
     "reportUnusedDisableDirectives": "warn"
   },
-  "rules": {},
+  // The preset's own ignorePatterns only match paths next to the preset file.
+  // Scripts stay out like in every project config.
+  "ignorePatterns": [
+    "**/*.js",
+    "**/*.cjs",
+    "**/*.mjs",
+    "**/generated/*",
+    "**/dist/**",
+    "**/bin/**"
+  ],
+  "rules": {
+    "typescript/array-type": ["error", { "default": "generic" }],
+
+    // Off in @react-native/eslint-config; main-app turns it on
+    "complexity": "off",
+
+    // Converting `type = {}` to `interface {}` breaks assignability to
+    // `Record<string, unknown>` — TypeScript requires an explicit index
+    // signature on interfaces, whereas type aliases satisfy it structurally.
+    // This affects analytics helpers, navigation param lists, and any other
+    // type used as a generic record argument throughout the codebase.
+    "typescript/consistent-type-definitions": "off",
+
+    // Auto-fix corrupts multi-line property values
+    "perfectionist/sort-objects": "off",
+
+    // Rules that require widespread refactoring incompatible with the current codebase
+    "max-lines-per-function": "off",
+    "typescript/no-explicit-any": "off",
+
+    // Incorrectly fires on mapped types (`[P in ...]`) — only meant for
+    // plain index signatures (`[key: string]: V`) which should use Record<K,V>
+    "typescript/consistent-indexed-object-style": "off",
+
+    // Most violations are `typesafe-actions` empty payloads
+    // (`createStandardAction("X")<void>()`, `createAsyncAction(...)<void, S, F>()`).
+    // `void` here is load-bearing: it makes the action creator callable with no
+    // argument while keeping a `payload` slot. Re-enabling requires a deliberate
+    // action-shape refactor, not a mechanical fix.
+    "typescript/no-invalid-void-type": "off"
+  },
+  "overrides": [
+    {
+      // An override, to win over the preset's own TypeScript override
+      "files": ["**/*.{ts,tsx}"],
+      "rules": {
+        // Allow `_`-prefixed throwaways and rest-sibling destructuring omits,
+        // matching tsc's noUnusedLocals.
+        "no-unused-vars": [
+          "error",
+          {
+            "argsIgnorePattern": "^_",
+            "varsIgnorePattern": "^_",
+            "ignoreRestSiblings": true
+          }
+        ]
+      }
+    },
+    {
+      // Same test globs as the preset's jest overlay
+      "files": [
+        "**/tests/**/*.{js,ts,tsx}",
+        "**/__tests__/**/*.{js,ts,tsx}",
+        "**/*.{test,spec}.{js,ts,tsx}"
+      ],
+      "rules": {
+        "typescript/no-non-null-assertion": "off",
+        "typescript/no-require-imports": "off",
+        // Widespread, deliberate test patterns that would require refactoring
+        // the whole test suite to satisfy:
+        // - narrowing fp-ts Either/Option before asserting inside the guard
+        "jest/no-conditional-expect": "off",
+        // - importing shared fixtures directly from __mocks__ directories
+        "jest/no-mocks-import": "off",
+        // - asserting a mock was called without pinning its exact arguments
+        "jest/prefer-called-with": "off"
+      }
+    },
+    {
+      // Data-driven tests derive titles dynamically (loop variables, `fn.name`,
+      // ternaries), and saga tests assert through redux-saga-test-plan's
+      // chainable APIs rather than a bare `expect`. The trailing assert helpers
+      // hold the assertions for a parameterised suite.
+      "files": ["**/*.test.{ts,tsx}", "**/__tests__/**/*.{ts,tsx}"],
+      "rules": {
+        // jest's recommended rules the preset leaves out
+        "jest/no-alias-methods": "error",
+        "jest/no-deprecated-functions": "error",
+        "jest/no-done-callback": "error",
+        "jest/no-export": "error",
+        "jest/no-jasmine-globals": "error",
+        "jest/no-test-prefixes": "error",
+        "jest/no-commented-out-tests": "warn",
+        "jest/valid-title": [
+          "error",
+          {
+            "ignoreTypeOfDescribeName": true,
+            "ignoreTypeOfTestName": true
+          }
+        ],
+        "jest/expect-expect": [
+          "warn",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "expectSaga",
+              "testSaga",
+              "commonAccessibilityTestCode",
+              "testIsAppSupportedSelector",
+              "testRootModal"
+            ]
+          }
+        ]
+      },
+      "plugins": ["jest"]
+    }
+  ],
   "env": {
     "builtin": true
   }

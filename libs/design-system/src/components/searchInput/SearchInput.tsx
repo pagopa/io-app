@@ -22,26 +22,26 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { useIOColors, useIONewTypeface } from "../../context";
-import { IODimensions, IODimensionScale, IOTypography } from "../../core";
+import { IoDimensions, IoDimensionScale, IoTypography } from "../../core";
 import {
-  IOFontSize,
-  IOMaxFontSizeMultiplier,
+  IoFontSize,
+  IoMaxFontSizeMultiplier,
   makeFontStyleObject
 } from "../../utils/fonts";
 import { WithTestID } from "../../utils/types";
-import { Icon, IOIconSizeScale } from "../icons";
-import { IOText } from "../typography";
+import { Icon, IoIconSizeScale } from "../icons";
+import { IoText } from "../typography";
 
 /* Component visual attributes */
-const inputPaddingHorizontal: IODimensionScale = 12;
-const inputPaddingVertical: IODimensionScale = 8;
-const inputPaddingClearButton: IODimensionScale = 8;
+const inputPaddingHorizontal: IoDimensionScale = 12;
+const inputPaddingVertical: IoDimensionScale = 8;
+const inputPaddingClearButton: IoDimensionScale = 8;
 const inputRadius = 8;
-const iconMargin: IODimensionScale = 8;
-const iconSize: IOIconSizeScale = 16;
-const iconCloseSize: IOIconSizeScale = 24;
-const inputFontSizePlaceholder: IOFontSize = 14;
-const cancelButtonMargin: IODimensionScale = 16;
+const iconMargin: IoDimensionScale = 8;
+const iconSize: IoIconSizeScale = 16;
+const iconCloseSize: IoIconSizeScale = 24;
+const inputFontSizePlaceholder: IoFontSize = 14;
+const cancelButtonMargin: IoDimensionScale = 16;
 const inputTransitionDuration = 250;
 
 export type SearchInputRef = {
@@ -116,7 +116,7 @@ export const SearchInput = ({
        - `SearchInput` entire width
        - `Cancel` button */
   const inputWidth: number =
-    Dimensions.get("window").width - IODimensions.padding.screen.default * 2;
+    Dimensions.get("window").width - IoDimensions.padding.screen.default * 2;
 
   const [cancelButtonWidth, setCancelButtonWidth] =
     useState<LayoutRectangle["width"]>(0);
@@ -162,7 +162,7 @@ export const SearchInput = ({
           translateX: interpolate(
             showCancelButton,
             [0, 1],
-            [cancelButtonWidth + IODimensions.padding.screen.default, 0],
+            [cancelButtonWidth + IoDimensions.padding.screen.default, 0],
             Extrapolation.CLAMP
           )
         }
@@ -241,7 +241,7 @@ export const SearchInput = ({
           autoFocus={autoFocus}
           cursorColor={inputCaretColor}
           inputMode="search"
-          maxFontSizeMultiplier={IOMaxFontSizeMultiplier}
+          maxFontSizeMultiplier={IoMaxFontSizeMultiplier}
           numberOfLines={1}
           onBlur={handleBlur}
           onChangeText={handleChangeText}
@@ -289,18 +289,18 @@ export const SearchInput = ({
           accessibilityRole="button"
           onPress={handleCancel}
         >
-          <IOText
+          <IoText
             accessibilityElementsHidden
             accessible={false}
             color={searchInputColors.cancel}
             importantForAccessibility="no-hide-descendants"
-            lineHeight={IOTypography.buttonText.lineHeight}
+            lineHeight={IoTypography.buttonText.lineHeight}
             numberOfLines={1}
-            size={IOTypography.buttonText.size}
+            size={IoTypography.buttonText.size}
             weight={"Semibold"}
           >
             {cancelButtonLabel}
-          </IOText>
+          </IoText>
         </Pressable>
       </Animated.View>
     </Animated.View>

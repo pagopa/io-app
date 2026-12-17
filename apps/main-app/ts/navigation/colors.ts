@@ -1,7 +1,7 @@
-import { IOColorTheme } from "@io-app/design-system";
+import { IoColorTheme } from "@io-app/design-system";
 
 /** Colors of the main navigation. */
-export const navigationColors = (s: IOColorTheme) => ({
+export const navigationColors = (s: IoColorTheme) => ({
   screen: {
     background: s.background.default
   },

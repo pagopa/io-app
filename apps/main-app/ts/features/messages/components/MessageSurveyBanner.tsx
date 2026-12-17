@@ -5,9 +5,14 @@ import I18n from "i18next";
 
 import { useIOSelector } from "../../../store/hooks";
 import { messageSurveyBannerUriSelector } from "../../../store/reducers/backendStatus/remoteConfig";
+import { booleanToYesNo } from "../../../utils/analytics";
 import { isTestEnv } from "../../../utils/environment";
 import { openWebUrl } from "../../../utils/url";
 import { PNMessage } from "../../pn/store/types/types";
+import {
+  SendOpeningSource,
+  SendUserType
+} from "../../pushNotifications/analytics";
 import { serviceDetailsByIdSelector } from "../../services/details/store/selectors";
 import { messageDetailsByIdSelector } from "../store/reducers/detailsById";
 import { hasAttachmentsSelector } from "../store/reducers/thirdPartyById";
@@ -21,18 +26,38 @@ const MessageKind = {
   ATTACHMENT: "ATTACHMENT"
 } as const;
 
-type MessageKind = (typeof MessageKind)[keyof typeof MessageKind];
-
-type QualtricsParameters = {
+type BaseParameters = {
   messageType: MessageKind;
   organizationFiscalCode: string;
   sendingDate: string;
   serviceId: ServiceId;
 };
 
+type MessageKind = (typeof MessageKind)[keyof typeof MessageKind];
+
+type SendSurveyBannerParameters = BaseParameters & {
+  firstTimeOpening: boolean | undefined;
+  messageType: typeof MessageKind.SEND;
+  sendOpeningSource: SendOpeningSource;
+  sendUserType: SendUserType;
+};
+
+type StandardMessageKind = Exclude<MessageKind, typeof MessageKind.SEND>;
+
+type StandardSurveyBannerParameters = BaseParameters & {
+  firstTimeOpening: boolean;
+  messageType: StandardMessageKind;
+};
+
+type SurveyBannerParameters =
+  | SendSurveyBannerParameters
+  | StandardSurveyBannerParameters;
+
 export const StandardMessageSurveyBanner = ({
+  firstTimeOpening,
   message
 }: {
+  firstTimeOpening: boolean;
   message: UIMessage;
 }) => {
   const messageDetailsPot = useIOSelector(state =>
@@ -49,6 +74,7 @@ export const StandardMessageSurveyBanner = ({
 
   return (
     <MessageSurveyBanner
+      firstTimeOpening={firstTimeOpening}
       messageType={messageKindFromStandardMessage(
         message,
         messageDetails,
@@ -62,10 +88,16 @@ export const StandardMessageSurveyBanner = ({
 };
 
 export const SendMessageSurveyBanner = ({
+  firstTimeOpening,
   message,
+  sendOpeningSource,
+  sendUserType,
   serviceId
 }: {
+  firstTimeOpening: boolean | undefined;
   message: PNMessage;
+  sendOpeningSource: SendOpeningSource;
+  sendUserType: SendUserType;
   serviceId: ServiceId;
 }) => {
   const serviceDetails = useIOSelector(state =>
@@ -79,15 +111,18 @@ export const SendMessageSurveyBanner = ({
 
   return (
     <MessageSurveyBanner
+      firstTimeOpening={firstTimeOpening}
       messageType={MessageKind.SEND}
       organizationFiscalCode={organizationFiscalCode}
       sendingDate={message.created_at.toISOString()}
+      sendOpeningSource={sendOpeningSource}
+      sendUserType={sendUserType}
       serviceId={serviceId}
     />
   );
 };
 
-const MessageSurveyBanner = (props: QualtricsParameters) => {
+const MessageSurveyBanner = (props: SurveyBannerParameters) => {
   const qualtricsUri = useIOSelector(messageSurveyBannerUriSelector);
 
   if (qualtricsUri === undefined) {
@@ -117,7 +152,7 @@ const messageKindFromStandardMessage = (
   message: UIMessage,
   messageDetails: UIMessageDetails,
   hasAttachments: boolean
-): MessageKind => {
+): StandardMessageKind => {
   if (messageDetails.hasRemoteContent) {
     return MessageKind.REMOTE_CONTENT;
   }
@@ -136,18 +171,31 @@ const messageKindFromStandardMessage = (
 
 const encodeQualtricsParameters = (
   qualtricsUrl: string,
-  params: QualtricsParameters
+  params: SurveyBannerParameters
 ): string => {
-  // Serialize with an explicit, stable key order so the encoded payload does
-  // not depend on the caller's prop/object key insertion order.
-  const orderedParams = {
+  // Build the payload with an explicit, stable key order so the encoded value
+  // does not depend on the caller's prop/object key insertion order.
+  const qualtricsParameters = {
     organizationFiscalCode: params.organizationFiscalCode,
     serviceId: params.serviceId,
     sendingDate: params.sendingDate,
-    messageType: params.messageType
+    messageType: params.messageType,
+    ...(params.messageType === MessageKind.SEND
+      ? {
+          firstTimeOpening:
+            params.firstTimeOpening === undefined
+              ? "unknown"
+              : booleanToYesNo(params.firstTimeOpening),
+          openingSource: params.sendOpeningSource === "aar" ? "aar" : "message",
+          sendUser:
+            params.sendUserType === "mandatory" ? "mandatory" : "recipient"
+        }
+      : {
+          firstTimeOpening: booleanToYesNo(params.firstTimeOpening)
+        })
   };
   const parametersBase64Url = Buffer.from(
-    JSON.stringify(orderedParams),
+    JSON.stringify(qualtricsParameters),
     "utf8"
   ).toString("base64url");
 

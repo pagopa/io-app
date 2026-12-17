@@ -3,7 +3,7 @@ import {
   ForceScrollDownView,
   H2,
   HeaderSecondLevel,
-  IOMarkdownLite,
+  IoMarkdownLite,
   VStack
 } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
@@ -165,7 +165,7 @@ const ContentView = ({ proximityDetails }: ContentViewProps) => {
                 "features.itWallet.presentation.proximity.selectiveDisclosure.title"
               )}
             </H2>
-            <IOMarkdownLite
+            <IoMarkdownLite
               content={I18n.t(
                 "features.itWallet.presentation.proximity.selectiveDisclosure.subtitle",
                 { relyingParty: ISSUER_MOCK_NAME }
@@ -173,7 +173,7 @@ const ContentView = ({ proximityDetails }: ContentViewProps) => {
             />
           </VStack>
           <ItwProximityPresentationDetails data={proximityDetails} />
-          <IOMarkdownLite
+          <IoMarkdownLite
             content={I18n.t(
               "features.itWallet.presentation.proximity.selectiveDisclosure.privacyAndTos",
               { privacyUrl: ITW_PRIVACY_URL, tosUrl: ITW_TOS_URL }

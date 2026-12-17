@@ -2,11 +2,11 @@ import {
   Body,
   ContentWrapper,
   H3,
-  IOButton,
-  IOButtonBlockSpecificProps,
-  IOButtonLinkSpecificProps,
-  IOPictograms,
-  IOPictogramSizeScale,
+  IoButton,
+  IoButtonBlockSpecificProps,
+  IoButtonLinkSpecificProps,
+  IoPictograms,
+  IoPictogramSizeScale,
   Pictogram,
   useIOColors,
   VSpacer,
@@ -39,9 +39,9 @@ import { accessibityTimeout } from "../../../common/utils/constants";
 
 export type OneIdentityCieCardReaderProgressContentProps = {
   content?: string;
-  pictogram: IOPictograms;
-  primaryAction?: Omit<IOButtonBlockSpecificProps, "variant">;
-  secondaryAction?: Omit<IOButtonLinkSpecificProps, "variant">;
+  pictogram: IoPictograms;
+  primaryAction?: Omit<IoButtonBlockSpecificProps, "variant">;
+  secondaryAction?: Omit<IoButtonLinkSpecificProps, "variant">;
   status: OneIdentityCieCardReaderContentStatus;
   subtitle?: string;
   title: string;
@@ -134,14 +134,14 @@ const Actions = ({
     {primaryAction && (
       <View style={{ alignItems: "center" }}>
         <View>
-          <IOButton variant="solid" {...primaryAction} />
+          <IoButton variant="solid" {...primaryAction} />
         </View>
       </View>
     )}
     {secondaryAction && (
       <View style={{ alignItems: "center" }}>
         <View>
-          <IOButton variant="link" {...secondaryAction} />
+          <IoButton variant="link" {...secondaryAction} />
         </View>
       </View>
     )}
@@ -149,7 +149,7 @@ const Actions = ({
 );
 
 // Image dimension
-const imgSize: IOPictogramSizeScale = 180;
+const imgSize: IoPictogramSizeScale = 180;
 const progressThreshold = 60;
 const circleBorderWidth = 3;
 

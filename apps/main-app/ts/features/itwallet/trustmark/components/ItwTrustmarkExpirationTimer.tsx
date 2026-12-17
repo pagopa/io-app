@@ -2,8 +2,8 @@ import {
   Body,
   HSpacer,
   Icon,
-  IOMarkdownLite,
-  IOSkeleton,
+  IoMarkdownLite,
+  IoSkeleton,
   useIOColors
 } from "@io-app/design-system";
 import { format } from "date-fns";
@@ -32,12 +32,12 @@ const ItwTrustmarkExpirationTimer = () => {
 
     if (expirationSeconds === undefined) {
       return (
-        <IOSkeleton height={16} radius={4} shape="rectangle" width={200} />
+        <IoSkeleton height={16} radius={4} shape="rectangle" width={200} />
       );
     }
 
     return (
-      <IOMarkdownLite
+      <IoMarkdownLite
         content={I18n.t("features.itWallet.trustmark.timer.expiresIn", {
           time: format(new Date(expirationSeconds * 1000), "mm:ss")
         })}

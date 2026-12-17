@@ -1,4 +1,5 @@
 import { deleteKey, generate, PublicKey } from "@io-app/expo-crypto";
+import { err, ok, Result } from "neverthrow";
 import URLParse from "url-parse";
 
 import { AppDispatch } from "../../App";
@@ -57,14 +58,15 @@ export function toSignatureComponents(
 }
 
 /**
- * Regenerate publicKey, it returns a Promise with publicKey, if it was
- * succesfully generated
+ * Regenerates the ephemeral public key.
+ *
+ * @returns The new public key, or the message of the crypto error.
  */
-export const handleRegenerateEphemeralKey = async (
+export const regenerateEphemeralKey = async (
   keyTag: string,
   isMixpanelEnabled: boolean | null,
   dispatch: AppDispatch
-) => {
+): Promise<Result<PublicKey, string>> => {
   try {
     await deleteKey(keyTag);
     const regeneratedKeyTag = await generate(keyTag);
@@ -73,7 +75,7 @@ export const handleRegenerateEphemeralKey = async (
     if (isMixpanelEnabled) {
       trackLollipopKeyGenerationSuccess(regeneratedKeyTag.kty);
     }
-    return regeneratedKeyTag;
+    return ok(regeneratedKeyTag);
   } catch (error) {
     const cryptoError = toCryptoError(error);
     trackLollipopIdpLoginFailure(cryptoError.message);
@@ -81,6 +83,6 @@ export const handleRegenerateEphemeralKey = async (
       trackLollipopKeyGenerationFailure(cryptoError.message);
     }
     dispatch(lollipopRemoveEphemeralPublicKey());
-    return undefined;
+    return err(cryptoError.message);
   }
 };

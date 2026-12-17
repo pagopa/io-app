@@ -11,9 +11,9 @@ import Animated, {
 } from "react-native-reanimated";
 
 import {
-  IOScrollView,
-  IOScrollViewActions
-} from "../../../../components/ui/IOScrollView";
+  IoScrollView,
+  IoScrollViewActions
+} from "../../../../components/ui/IoScrollView";
 import { useHeaderFirstLevel } from "../../../../hooks/useHeaderFirstLevel";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import ROUTES from "../../../../navigation/routes";
@@ -127,7 +127,7 @@ const PaymentsHomeScreen = () => {
 
   if (isTransactionsEmpty) {
     return (
-      <IOScrollView
+      <IoScrollView
         animatedRef={scrollViewContentRef}
         bottomInset={Platform.OS === "ios" ? tabBarHeight : 0}
         contentContainerStyle={{
@@ -142,11 +142,11 @@ const PaymentsHomeScreen = () => {
       >
         <PaymentsAlertStatus />
         <AnimatedPaymentsHomeScreenContent />
-      </IOScrollView>
+      </IoScrollView>
     );
   }
 
-  const primaryActionProps: IOScrollViewActions["primary"] = {
+  const primaryActionProps: IoScrollViewActions["primary"] = {
     label: I18n.t("features.payments.cta"),
     onPress: handleOnPayNoticedPress,
     icon: "qrCode",
@@ -155,7 +155,7 @@ const PaymentsHomeScreen = () => {
   };
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={
         !isLoadingFirstTime
           ? {
@@ -175,7 +175,7 @@ const PaymentsHomeScreen = () => {
     >
       <PaymentsAlertStatus />
       <AnimatedPaymentsHomeScreenContent />
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

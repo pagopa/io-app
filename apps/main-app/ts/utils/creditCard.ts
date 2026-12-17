@@ -1,4 +1,4 @@
-import { IOIcons } from "@io-app/design-system";
+import { IoIcons } from "@io-app/design-system";
 import * as AR from "fp-ts/lib/Array";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
@@ -17,7 +17,7 @@ type CreditCardDetector = {
   validate: (pan: O.Option<string>) => SupportedBrand;
 };
 
-type IconSource = ImageURISource | IOIcons | undefined;
+type IconSource = ImageURISource | IoIcons | undefined;
 
 export const CreditCardDetector: CreditCardDetector = {
   supportedBrands: {

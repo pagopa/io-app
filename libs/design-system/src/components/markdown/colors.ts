@@ -1,13 +1,13 @@
 import type {
-  IOColorSemantics,
-  IOComponentColor
+  IoColorSemantics,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 
-export const codeBlockColors = (s: IOColorSemantics) =>
+export const codeBlockColors = (s: IoColorSemantics) =>
   ({
     background: s.surface.secondary,
     border: s.stroke.default
   }) satisfies {
-    background: IOComponentColor<"background">;
-    border: IOComponentColor<"stroke">;
+    background: IoComponentColor<"background">;
+    border: IoComponentColor<"stroke">;
   };

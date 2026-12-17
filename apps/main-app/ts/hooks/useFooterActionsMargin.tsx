@@ -1,4 +1,4 @@
-import { IODimensions } from "@io-app/design-system";
+import { IoDimensions } from "@io-app/design-system";
 import { Platform, ScrollViewProps } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -58,12 +58,12 @@ export const useFooterActionsMargin = (
   const nativeTabFooterGap =
     Platform.OS === "android" && bottomInset === 0
       ? 8
-      : IODimensions.padding.footer.bottom;
+      : IoDimensions.padding.footer.bottom;
   const bottomMargin =
     bottomInset !== undefined
       ? bottomInset + nativeTabFooterGap
       : !needSafeAreaMargin || excludeSafeAreaMargins
-        ? IODimensions.padding.footer.bottom
+        ? IoDimensions.padding.footer.bottom
         : insets.bottom + androidInsetMargin;
   const contentBottomMargin =
     bottomMargin -

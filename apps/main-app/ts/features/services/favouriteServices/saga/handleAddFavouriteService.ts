@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 import { call, put, select } from "typed-redux-saga/macro";
 import { ActionType } from "typesafe-actions";
@@ -23,14 +23,14 @@ export function* handleAddFavouriteService(
       action.payload.id
     );
     yield* call(
-      IOToast.error,
+      IoToast.error,
       I18n.t("services.favouriteServices.toasts.limitReached")
     );
     return;
   }
   yield* put(addFavouriteServiceSuccess(action.payload));
   yield* call(
-    IOToast.success,
+    IoToast.success,
     I18n.t("services.favouriteServices.toasts.added")
   );
 }
