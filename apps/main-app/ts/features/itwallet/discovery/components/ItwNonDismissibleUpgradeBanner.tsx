@@ -28,17 +28,20 @@ export const ItwNonDismissibleUpgradeBanner = ({ style }: Props) => {
     <View style={style}>
       <Banner
         action={I18n.t(
-          "features.itWallet.engagementBanner.upgrade_from_expired.action"
+          "features.itWallet.engagementBanner.upgrade_from_expired.action",
+          { ns: "remote" }
         )}
         color="neutral"
         content={I18n.t(
-          "features.itWallet.engagementBanner.upgrade_from_expired.description"
+          "features.itWallet.engagementBanner.upgrade_from_expired.description",
+          { ns: "remote" }
         )}
         onPress={guardedNavigateToDiscoveryScreen}
         pictogramName="premiumCredentials"
         testID="itwNonDismissibleUpgradeBannerTestID"
         title={I18n.t(
-          "features.itWallet.engagementBanner.upgrade_from_expired.title"
+          "features.itWallet.engagementBanner.upgrade_from_expired.title",
+          { ns: "remote" }
         )}
       />
     </View>
