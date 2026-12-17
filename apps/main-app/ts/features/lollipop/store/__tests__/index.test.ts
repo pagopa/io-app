@@ -1,60 +1,55 @@
 import {
   migrationKeyTagFunctional,
   migrationKeyTagToStringUndefined,
-  PersistedLollipopStateV0V1
+  PersistedLollipopStateV0V1,
+  testable
 } from "..";
-import {
-  serializedNone,
-  serializedSome
-} from "../../../../utils/serializedOption";
+
+const { none, some } = testable!;
 
 describe("Test migration KeyTag", () => {
   describe("Test migrationKeyTagFunctional", () => {
     it("should return a keyTag as Some(string) when keyTagOption is Some(string)", () => {
       const persistedState = {
-        keyTag: serializedSome("tag")
+        keyTag: some("tag")
       } as PersistedLollipopStateV0V1;
 
       expect(migrationKeyTagFunctional(persistedState).keyTag).toEqual(
-        serializedSome("tag")
+        some("tag")
       );
     });
 
     it("should return a keyTag equal to None when keyTagOption is not Some", () => {
       const persistedState = {
-        keyTag: serializedSome(serializedSome("tag"))
+        keyTag: some(some("tag"))
       } as unknown as PersistedLollipopStateV0V1;
 
       expect(migrationKeyTagFunctional(persistedState).keyTag).toEqual(
-        serializedSome("tag")
+        some("tag")
       );
     });
 
     it("should return keyTag as None when keyTag value is Some(None)", () => {
       const persistedState = {
-        keyTag: serializedSome(serializedNone)
+        keyTag: some(none)
       } as unknown as PersistedLollipopStateV0V1;
 
-      expect(migrationKeyTagFunctional(persistedState).keyTag).toEqual(
-        serializedNone
-      );
+      expect(migrationKeyTagFunctional(persistedState).keyTag).toEqual(none);
     });
 
     it("should return the original state when keyTagOption is None", () => {
       const persistedState = {
-        keyTag: serializedNone
+        keyTag: none
       } as PersistedLollipopStateV0V1;
 
-      expect(migrationKeyTagFunctional(persistedState).keyTag).toEqual(
-        serializedNone
-      );
+      expect(migrationKeyTagFunctional(persistedState).keyTag).toEqual(none);
     });
   });
 
   describe("Test migrationKeyTagToStringUndefined", () => {
     it("should return a keyTag as string when keyTagOption is Some(string)", () => {
       const persistedState = {
-        keyTag: serializedSome("tag")
+        keyTag: some("tag")
       } as PersistedLollipopStateV0V1;
 
       expect(migrationKeyTagToStringUndefined(persistedState).keyTag).toEqual(
@@ -64,7 +59,7 @@ describe("Test migration KeyTag", () => {
 
     it("should return a keyTag as undefined when keyTagOption is None", () => {
       const persistedState = {
-        keyTag: serializedNone
+        keyTag: none
       } as PersistedLollipopStateV0V1;
 
       expect(migrationKeyTagToStringUndefined(persistedState).keyTag).toEqual(

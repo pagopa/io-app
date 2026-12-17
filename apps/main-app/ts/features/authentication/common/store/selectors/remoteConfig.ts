@@ -1,12 +1,13 @@
+import * as O from "fp-ts/lib/Option";
+
 import { remoteConfigSelector } from "../../../../../store/reducers/backendStatus/remoteConfig";
 import { GlobalState } from "../../../../../store/reducers/types";
 import { isTestEnv } from "../../../../../utils/environment";
-import { serializedToUndefined } from "../../../../../utils/serializedOption";
 import { OneIdentityEnv } from "../reducers/loginConfig";
 import { oneIdentityEnvSelector } from "./loginConfig";
 
 const oneIdentityRemoteConfigSelector = (state: GlobalState) =>
-  serializedToUndefined(remoteConfigSelector(state))?.oneIdentity;
+  O.toUndefined(remoteConfigSelector(state))?.oneIdentity;
 
 /**
  * Retrieves the remote rollout percentage (0-100) for the OneIdentity login.
@@ -107,7 +108,7 @@ export const oneIdentityIdpFriendlyNamesUrlSelector =
   makeOneIdentityEnvFieldSelector("idpFriendlyNamesUrl");
 
 const SMpt4RemoteConfigSelector = (state: GlobalState) =>
-  serializedToUndefined(remoteConfigSelector(state))?.SMpt4;
+  O.toUndefined(remoteConfigSelector(state))?.SMpt4;
 
 /**
  * Retrieves the remote rollout percentage (0-100) for SMpt4.

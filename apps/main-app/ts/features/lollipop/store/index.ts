@@ -9,15 +9,7 @@ import {
 } from "redux-persist";
 
 import { Action } from "../../../store/actions/types";
-import { isDevEnv } from "../../../utils/environment";
-import {
-  isSerializedSome,
-  serializedFromNullable,
-  serializedNone,
-  SerializedOption,
-  serializedSome,
-  serializedToUndefined
-} from "../../../utils/serializedOption";
+import { isDevEnv, isTestEnv } from "../../../utils/environment";
 import lollipopReducer, {
   InMemoryLollipopData,
   LollipopState,
@@ -25,6 +17,29 @@ import lollipopReducer, {
 } from "./reducers/lollipop";
 
 export const CURRENT_REDUX_LOLLIPOP_STORE_VERSION = 2;
+
+// Mirrors the runtime shape of fp-ts' Option, which is how versions of this
+// app built with fp-ts serialized `keyTag` to disk. Kept as a plain type
+// (instead of importing fp-ts) so old persisted data can still be read.
+type SerializedOption<T> = { _tag: "None" } | { _tag: "Some"; value: T };
+
+const none: SerializedOption<never> = { _tag: "None" };
+
+const some = <T>(value: T): SerializedOption<T> => ({
+  _tag: "Some",
+  value
+});
+
+const isSome = <T>(
+  option: SerializedOption<T>
+  // eslint-disable-next-line no-underscore-dangle
+): option is { _tag: "Some"; value: T } => option._tag === "Some";
+
+const toUndefined = <T>(option: SerializedOption<T>): T | undefined =>
+  isSome(option) ? option.value : undefined;
+
+const fromNullable = <T>(value: null | T | undefined): SerializedOption<T> =>
+  value != null ? some(value) : none;
 
 /**
  * This function is used to migrate the redux store from version 0 to version 1.
@@ -47,16 +62,14 @@ export const migrationKeyTagFunctional = (
     SerializedOption<string> | string
   >;
 
-  if (!isSerializedSome(keyTag) || typeof keyTag.value === "string") {
+  if (!isSome(keyTag) || typeof keyTag.value === "string") {
     return castedPeviousState;
   }
 
   const innerKeyTag = keyTag.value;
   return {
     ...castedPeviousState,
-    keyTag: isSerializedSome(innerKeyTag)
-      ? serializedSome(innerKeyTag.value)
-      : serializedNone
+    keyTag: isSome(innerKeyTag) ? some(innerKeyTag.value) : none
   };
 };
 
@@ -73,7 +86,7 @@ export const migrationKeyTagToStringUndefined = (
   const castedPeviousState = state as PersistedLollipopStateV0V1;
   return {
     ...castedPeviousState,
-    keyTag: serializedToUndefined(castedPeviousState.keyTag)
+    keyTag: toUndefined(castedPeviousState.keyTag)
   };
 };
 
@@ -89,7 +102,7 @@ const migrations: MigrationManifest = {
       state as unknown as PreviousPersistedLollipopState;
     return {
       ...castedPeviousState,
-      keyTag: serializedFromNullable(castedPeviousState.keyTag)
+      keyTag: fromNullable(castedPeviousState.keyTag)
     };
   },
   "1": (state: PersistedState): PersistedLollipopStateV0V1 =>
@@ -119,3 +132,5 @@ export const lollipopPersistor = persistReducer<LollipopState, Action>(
   lollipopPersistConfig,
   lollipopReducer
 );
+
+export const testable = isTestEnv ? { none, some } : undefined;
