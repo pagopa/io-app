@@ -1,6 +1,6 @@
 import {
   ContentWrapper,
-  IOButton,
+  IoButton,
   ListItemHeader,
   VSpacer,
   VStack
@@ -11,7 +11,7 @@ import { useCallback, useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 
 import LoadingSpinnerOverlay from "../../../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../../components/ui/IoScrollViewWithLargeHeader";
 import { IOStackNavigationRouteProps } from "../../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../../store/hooks";
 import { useItwDismissalDialog } from "../../../common/hooks/useItwDismissalDialog";
@@ -171,7 +171,7 @@ export const ItwIdentificationModeSelectionScreen = ({
 
   return (
     <LoadingSpinnerOverlay isLoading={isLoading} loadingOpacity={1}>
-      <IOScrollViewWithLargeHeader
+      <IoScrollViewWithLargeHeader
         description={description}
         goBack={dismissalDialog.show}
         headerActionsProp={{ showHelp: true }}
@@ -197,7 +197,7 @@ export const ItwIdentificationModeSelectionScreen = ({
             )}
             {!isReissuanceMode && isL3 && (
               <View style={styles.noCieButtonContainer}>
-                <IOButton
+                <IoButton
                   label={I18n.t(
                     "features.itWallet.identification.modeSelection.noCieCta"
                   )}
@@ -211,7 +211,7 @@ export const ItwIdentificationModeSelectionScreen = ({
             )}
           </VStack>
         </ContentWrapper>
-      </IOScrollViewWithLargeHeader>
+      </IoScrollViewWithLargeHeader>
     </LoadingSpinnerOverlay>
   );
 };

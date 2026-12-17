@@ -1,4 +1,4 @@
-import { IODimensions, TabItem, TabNavigation } from "@io-app/design-system";
+import { IoDimensions, TabItem, TabNavigation } from "@io-app/design-system";
 import I18n from "i18next";
 import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
@@ -91,8 +91,8 @@ const styles = StyleSheet.create({
   container: {
     paddingTop: 8,
     paddingBottom: 8,
-    marginHorizontal: -IODimensions.padding.screen.default * 2,
-    paddingHorizontal: IODimensions.padding.screen.default
+    marginHorizontal: -IoDimensions.padding.screen.default * 2,
+    paddingHorizontal: IoDimensions.padding.screen.default
   }
 });
 

@@ -8,9 +8,9 @@ import {
   Body,
   ContentWrapper,
   H6,
-  IOButton,
-  IODimensions,
-  IOToast,
+  IoButton,
+  IoDimensions,
+  IoToast,
   Pictogram,
   VSpacer
 } from "@io-app/design-system";
@@ -29,7 +29,7 @@ import { BonusCardScreenComponent } from "../../../../components/BonusCard";
 import { BonusCardCounter } from "../../../../components/BonusCard/BonusCardCounter";
 import { useAppRequiredUpdate } from "../../../../components/helpers/withAppRequiredUpdate";
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
-import { IOScrollViewActions } from "../../../../components/ui/IOScrollView";
+import { IoScrollViewActions } from "../../../../components/ui/IoScrollView";
 import { UpdateAppAlert } from "../../../../components/UpdateAppAlert";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
@@ -333,7 +333,7 @@ const IdPayInitiativeDetailsScreenComponent = () => {
                   >
                     <Pictogram
                       name="empty"
-                      size={IODimensions.size.pictogram.inline}
+                      size={IoDimensions.size.pictogram.inline}
                     />
                     <VSpacer size={16} />
                     <H6>
@@ -349,7 +349,7 @@ const IdPayInitiativeDetailsScreenComponent = () => {
                       )}
                     </Body>
                     <VSpacer size={16} />
-                    <IOButton
+                    <IoButton
                       fullWidth
                       label={I18n.t(
                         "idpay.initiative.details.initiativeDetailsScreen.configured.startConfigurationCTA"
@@ -388,7 +388,7 @@ const IdPayInitiativeDetailsScreenComponent = () => {
 
   const handleOnShowMerchants = () => {
     if (!initiative.webViewUrl) {
-      IOToast.error(I18n.t("global.genericError"));
+      IoToast.error(I18n.t("global.genericError"));
       return;
     }
     trackIDPayDetailRetailersClick({
@@ -400,7 +400,7 @@ const IdPayInitiativeDetailsScreenComponent = () => {
 
   const getInitiativeFooterProps = (
     rewardType?: InitiativeRewardTypeEnum
-  ): IOScrollViewActions | undefined => {
+  ): IoScrollViewActions | undefined => {
     switch (rewardType) {
       case InitiativeRewardTypeEnum.DISCOUNT: {
         if (

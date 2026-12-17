@@ -20,7 +20,7 @@ import Animated, { Easing, FadeIn, FadeOut } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useIOColors, useIOThemeContext } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { IconButton } from "../buttons";
 import { Body, H6 } from "../typography";
 import { BottomArrow, LeftArrow, RightArrow, TopArrow } from "./Arrows";
@@ -116,8 +116,8 @@ const styles = StyleSheet.create({
   },
   tooltipContainer: {
     position: "absolute",
-    padding: IODimensions.padding.tooltip,
-    borderRadius: IODimensions.radius.tooltip,
+    padding: IoDimensions.padding.tooltip,
+    borderRadius: IoDimensions.radius.tooltip,
     zIndex: 2000,
     overflow: "visible"
   },
@@ -128,9 +128,9 @@ const styles = StyleSheet.create({
   },
   closeIcon: {
     position: "absolute",
-    right: IODimensions.offset.tooltip.close,
+    right: IoDimensions.offset.tooltip.close,
     // One extra dp keeps the title before the close icon in the accessibility focus order
-    top: IODimensions.offset.tooltip.close + 1
+    top: IoDimensions.offset.tooltip.close + 1
   }
 });
 

@@ -1,5 +1,5 @@
 import {
-  IOButton,
+  IoButton,
   ListItemHeader,
   ListItemInfo,
   ListItemNav,
@@ -57,7 +57,7 @@ export const ItwMiscSection = () => {
         label="Tour status"
         value={isTourCompleted ? "COMPLETED" : "NOT COMPLETED"}
       />
-      <IOButton
+      <IoButton
         color="danger"
         disabled={!isTourCompleted}
         label="Reset tour guide status"
@@ -86,7 +86,7 @@ export const ItwMiscSection = () => {
         label="Shown to current user"
         value={isEngagementScreenShown ? "YES" : "NO"}
       />
-      <IOButton
+      <IoButton
         color="danger"
         disabled={!isEngagementScreenShown}
         label="Reset What's New visibility"

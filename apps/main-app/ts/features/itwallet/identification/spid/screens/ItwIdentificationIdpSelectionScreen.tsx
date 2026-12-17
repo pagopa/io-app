@@ -3,7 +3,7 @@ import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useRef } from "react";
 
 import { isReady } from "../../../../../common/model/RemoteValue";
-import { IOScrollViewWithLargeHeader } from "../../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../../components/ui/IoScrollViewWithLargeHeader";
 import { loadIdps } from "../../../../../store/actions/content";
 import { useIODispatch, useIOSelector } from "../../../../../store/hooks";
 import { idpsRemoteValueSelector } from "../../../../../store/reducers/content";
@@ -44,7 +44,7 @@ export const ItwIdentificationIdpSelectionScreen = () => {
   };
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       headerActionsProp={{ showHelp: true }}
       title={{ label: "" }}
     >
@@ -54,6 +54,6 @@ export const ItwIdentificationIdpSelectionScreen = () => {
         idps={randomIdps.current}
         onIdpSelected={onIdpSelected}
       />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };

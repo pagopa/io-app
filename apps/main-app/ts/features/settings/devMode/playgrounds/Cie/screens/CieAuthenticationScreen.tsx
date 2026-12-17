@@ -1,10 +1,10 @@
 import {
-  IOButton,
+  IoButton,
   ListItemHeader,
   OTPInput,
   VSpacer
 } from "@io-app/design-system";
-import { CieManager, NfcEvent } from "@pagopa/io-react-native-cie";
+import { CieManager, NfcEvent } from "@io-app/expo-cie";
 import { useHeaderHeight } from "@react-navigation/elements";
 import I18n from "i18next";
 import { ComponentRef, useEffect, useRef, useState } from "react";
@@ -151,7 +151,7 @@ export const CieAuthenticationScreen = () => {
         <AuthenticationUrlWebView
           onAuthUrlChange={setAuthUrl}
           uri={
-            "https://app-backend.io.italia.it/login?entityID=xx_servizicie&authLevel=SpidL3"
+            "https://app-backend.io.italia.it/api/auth/v1/login?entityID=xx_servizicie&authLevel=SpidL3"
           }
         />
       </LoadingSpinnerOverlay>
@@ -229,7 +229,7 @@ export const CieAuthenticationScreen = () => {
           />
         </View>
         <VSpacer size={16} />
-        <IOButton
+        <IoButton
           disabled={code.length !== 8}
           label={status === "reading" ? "Stop reading" : "Start reading"}
           onPress={() =>

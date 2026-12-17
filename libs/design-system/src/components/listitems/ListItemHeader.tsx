@@ -2,15 +2,15 @@ import { ComponentProps, useCallback, useMemo } from "react";
 import { View } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IORoleColor } from "../../core";
+import { IoDimensions, IoRoleColor } from "../../core";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { WithTestID } from "../../utils/types";
 import { Badge } from "../badge";
-import { IconButton, IOButton, IOButtonLinkSpecificProps } from "../buttons";
-import { Icon, IOIcons } from "../icons";
+import { IconButton, IoButton, IoButtonLinkSpecificProps } from "../buttons";
+import { Icon, IoIcons } from "../icons";
 import { VSpacer } from "../layout";
 import { BodySmall, H6 } from "../typography";
-import { IOListItemStyles } from "./styles";
+import { IoListItemStyles } from "./styles";
 
 export type ListItemHeader = IconProps &
   WithTestID<{
@@ -28,7 +28,7 @@ type BadgeProps = {
 };
 
 type ButtonLinkActionProps = {
-  componentProps: Omit<IOButtonLinkSpecificProps, "variant">;
+  componentProps: Omit<IoButtonLinkSpecificProps, "variant">;
   type: "buttonLink";
 };
 
@@ -45,8 +45,8 @@ type IconButtonActionProps = {
 type IconProps =
   | {
       /* A semantic token: it has a value in both modes */
-      iconColor?: IORoleColor<"foreground">;
-      iconName: IOIcons;
+      iconColor?: IoRoleColor<"foreground">;
+      iconName: IoIcons;
     }
   | { iconColor?: never; iconName?: never };
 
@@ -85,7 +85,7 @@ export const ListItemHeader = ({
         case "badge":
           return <Badge {...componentProps} />;
         case "buttonLink":
-          return <IOButton variant="link" {...componentProps} />;
+          return <IoButton variant="link" {...componentProps} />;
         case "iconButton":
           return <IconButton {...componentProps} />;
         default:
@@ -96,13 +96,13 @@ export const ListItemHeader = ({
   }, [endElement]);
 
   return (
-    <View style={IOListItemStyles.listItem} testID={testID}>
-      <View style={IOListItemStyles.listItemInner}>
+    <View style={IoListItemStyles.listItem} testID={testID}>
+      <View style={IoListItemStyles.listItemInner}>
         {iconName && !hugeFontEnabled && (
           <View
             style={{
               marginRight:
-                IODimensions.gap.listItem.default.leading *
+                IoDimensions.gap.listItem.default.leading *
                 dynamicFontScale *
                 spacingScaleMultiplier
             }}
@@ -111,14 +111,14 @@ export const ListItemHeader = ({
               allowFontScaling
               color={iconColor ?? listItemColors.foreground.icon}
               name={iconName}
-              size={IODimensions.size.icon.listItem}
+              size={IoDimensions.size.icon.listItem}
             />
           </View>
         )}
         <View style={{ flex: 1 }}>{itemInfoTextComponent}</View>
         {endElement && (
           <View
-            style={{ marginLeft: IODimensions.gap.listItem.default.action }}
+            style={{ marginLeft: IoDimensions.gap.listItem.default.action }}
           >
             {listItemAction()}
           </View>
@@ -126,7 +126,7 @@ export const ListItemHeader = ({
       </View>
       {description && (
         <View>
-          <VSpacer size={IODimensions.gap.listItem.default.description} />
+          <VSpacer size={IoDimensions.gap.listItem.default.description} />
           <BodySmall
             color={listItemColors.foreground.description}
             weight="Regular"

@@ -1,4 +1,4 @@
-import { Body, FeatureInfo, IOToast, VSpacer } from "@io-app/design-system";
+import { Body, FeatureInfo, IoToast, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 import { View } from "react-native";
 
@@ -28,7 +28,7 @@ const FciSecurityInfo = () => (
         ),
         onPress: () =>
           openWebUrl("https://account.ioapp.it/it/esci/", () =>
-            IOToast.error(I18n.t("global.jserror.title"))
+            IoToast.error(I18n.t("global.jserror.title"))
           )
       }}
       body={I18n.t(
@@ -44,7 +44,7 @@ const FciSecurityInfo = () => (
         ),
         onPress: () =>
           openWebUrl("https://ioapp.it/esci-da-io", () =>
-            IOToast.error(I18n.t("global.jserror.title"))
+            IoToast.error(I18n.t("global.jserror.title"))
           )
       }}
       body={I18n.t(

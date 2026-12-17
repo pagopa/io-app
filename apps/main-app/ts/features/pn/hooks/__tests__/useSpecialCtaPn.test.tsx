@@ -1,5 +1,5 @@
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { createStore } from "redux";
 
 import { applicationChangeState } from "../../../../store/actions/application";
@@ -12,8 +12,8 @@ import { useSpecialCtaPn } from "../useSpecialCtaPn";
 
 jest.mock("@io-app/design-system", () => ({
   ...jest.requireActual("@io-app/design-system"),
-  IOToast: {
-    ...jest.requireActual("@io-app/design-system").IOToast,
+  IoToast: {
+    ...jest.requireActual("@io-app/design-system").IoToast,
     success: jest.fn(),
     error: jest.fn()
   }
@@ -144,7 +144,7 @@ describe("useSpecialCtaPn", () => {
   it("should show success toast when activation is successful", () => {
     const mockDispatch = jest.fn();
     jest.spyOn(HOOKS, "useIODispatch").mockImplementation(() => mockDispatch);
-    const mockSuccessToast = IOToast.success;
+    const mockSuccessToast = IoToast.success;
 
     renderHook({
       isPnSupported: true,
@@ -166,7 +166,7 @@ describe("useSpecialCtaPn", () => {
   it("should show error toast when activation fails", () => {
     const mockDispatch = jest.fn();
     jest.spyOn(HOOKS, "useIODispatch").mockImplementation(() => mockDispatch);
-    const mockErrorToast = IOToast.error;
+    const mockErrorToast = IoToast.error;
 
     renderHook({
       isPnSupported: true,

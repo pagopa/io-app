@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import * as E from "fp-ts/lib/Either";
 import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
@@ -76,12 +76,12 @@ export function* handleAddCalendarEvent(
   );
 
   if (E.isLeft(result)) {
-    yield* call(IOToast.error, I18n.t("messages.cta.reminderAddFailure"));
+    yield* call(IoToast.error, I18n.t("messages.cta.reminderAddFailure"));
     return;
   }
 
   yield* call(
-    IOToast.success,
+    IoToast.success,
     I18n.t("messages.cta.reminderAddSuccess", {
       title,
       calendarTitle: convertLocalCalendarName(calendar.title)

@@ -8,7 +8,7 @@ import {
   BottomSheetScrollView,
   useBottomSheetModal
 } from "@gorhom/bottom-sheet";
-import { IODimensions, useIOColors, VSpacer } from "@io-app/design-system";
+import { IoDimensions, useIOColors, VSpacer } from "@io-app/design-system";
 import { NonEmptyArray } from "fp-ts/lib/NonEmptyArray";
 import {
   JSX,
@@ -39,8 +39,8 @@ const screenHeight = Dimensions.get("window").height;
 
 const styles = StyleSheet.create({
   bottomSheet: {
-    borderTopRightRadius: IODimensions.radius.bottomSheet,
-    borderTopLeftRadius: IODimensions.radius.bottomSheet,
+    borderTopRightRadius: IoDimensions.radius.bottomSheet,
+    borderTopLeftRadius: IoDimensions.radius.bottomSheet,
     borderCurve: "continuous",
     // Don't delete the overflow property
     // oterwise the above borderRadius won't work
@@ -55,7 +55,7 @@ const NonAccessibleBottomSheetBackground = ({
   <View accessible={false} pointerEvents={pointerEvents} style={style} />
 );
 
-export type IOBottomSheetModal = {
+export type IoBottomSheetModal = {
   bottomSheet: JSX.Element;
   dismiss: () => void;
   present: () => void;
@@ -98,7 +98,7 @@ export const useIOBottomSheetModal = ({
   footer,
   onDismiss,
   forceFullscreen
-}: BottomSheetOptions): IOBottomSheetModal => {
+}: BottomSheetOptions): IoBottomSheetModal => {
   const insets = useSafeAreaInsets();
   const { dismissAll } = useBottomSheetModal();
   const bottomSheetModalRef = useRef<BottomSheetModal>(null);
@@ -124,7 +124,7 @@ export const useIOBottomSheetModal = ({
     <BottomSheetScrollView
       overScrollMode={"never"}
       style={{
-        paddingHorizontal: IODimensions.padding.screen.default
+        paddingHorizontal: IoDimensions.padding.screen.default
       }}
     >
       {component}

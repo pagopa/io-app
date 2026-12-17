@@ -7,11 +7,11 @@ import {
 } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOTypography } from "../../core";
-import { IOButton } from "../buttons";
+import { IoDimensions, IoTypography } from "../../core";
+import { IoButton } from "../buttons";
 import { HStack, VStack } from "../layout";
-import { IOLogoPaymentType, LogoPayment } from "../logos";
-import { IOSkeleton } from "../skeleton";
+import { IoLogoPaymentType, LogoPayment } from "../logos";
+import { IoSkeleton } from "../skeleton";
 import { BodySmall, H6 } from "../typography";
 import { ModuleStatic } from "./ModuleStatic";
 import { PressableModuleBase } from "./PressableModuleBase";
@@ -22,14 +22,14 @@ type BaseProps = ImageProps & {
   ctaText?: string;
   isLoading?: false;
   onPress: () => void;
-  paymentLogo?: IOLogoPaymentType;
+  paymentLogo?: IoLogoPaymentType;
   subtitle?: string;
   title: string;
 };
 
 type ImageProps =
   | { image: ImageSourcePropType | ImageURISource; paymentLogo?: never }
-  | { image?: never; paymentLogo: IOLogoPaymentType }
+  | { image?: never; paymentLogo: IoLogoPaymentType }
   | { image?: never; paymentLogo?: never };
 
 type LoadingProps = {
@@ -48,7 +48,7 @@ const ModuleBaseContent = ({
 
   return (
     <HStack
-      space={IODimensions.gap.module.leading}
+      space={IoDimensions.gap.module.leading}
       style={{ alignItems: "center", flexShrink: 1 }}
     >
       {/* Graphical elements */}
@@ -98,7 +98,7 @@ export const ModuleCheckout = (props: ModuleCheckoutProps) => {
       onPress={onPress}
     >
       <HStack
-        space={IODimensions.gap.module.trailing}
+        space={IoDimensions.gap.module.trailing}
         style={{ alignItems: "center" }}
       >
         <ModuleBaseContent
@@ -112,7 +112,7 @@ export const ModuleCheckout = (props: ModuleCheckoutProps) => {
           importantForAccessibility="no-hide-descendants"
           pointerEvents="none"
         >
-          <IOButton label={ctaText} onPress={() => null} variant="link" />
+          <IoButton label={ctaText} onPress={() => null} variant="link" />
         </View>
       </HStack>
     </PressableModuleBase>
@@ -136,36 +136,36 @@ const ModuleCheckoutSkeleton = ({
     accessibilityState={{ busy: true }}
     accessible={true}
     endBlock={
-      <IOSkeleton
-        height={IOTypography.buttonText.size}
-        radius={IODimensions.radius.skeleton.text}
+      <IoSkeleton
+        height={IoTypography.buttonText.size}
+        radius={IoDimensions.radius.skeleton.text}
         shape="rectangle"
         width={64}
       />
     }
     startBlock={
       <HStack
-        space={IODimensions.gap.module.leading}
+        space={IoDimensions.gap.module.leading}
         style={{ alignItems: "center", flexGrow: 1, flexShrink: 1 }}
       >
-        <IOSkeleton
-          radius={IODimensions.radius.skeleton.graphic}
+        <IoSkeleton
+          radius={IoDimensions.radius.skeleton.graphic}
           shape="square"
-          size={IODimensions.size.icon.module.default}
+          size={IoDimensions.size.icon.module.default}
         />
         <VStack
-          space={IODimensions.gap.skeleton.items}
+          space={IoDimensions.gap.skeleton.items}
           style={{ flexGrow: 1, flexShrink: 1 }}
         >
-          <IOSkeleton
-            height={IOTypography.h6.size}
-            radius={IODimensions.radius.skeleton.text}
+          <IoSkeleton
+            height={IoTypography.h6.size}
+            radius={IoDimensions.radius.skeleton.text}
             shape="rectangle"
             width="85%"
           />
-          <IOSkeleton
-            height={IOTypography.bodySmall.size}
-            radius={IODimensions.radius.skeleton.text}
+          <IoSkeleton
+            height={IoTypography.bodySmall.size}
+            radius={IoDimensions.radius.skeleton.text}
             shape="rectangle"
             width="55%"
           />
@@ -177,8 +177,8 @@ const ModuleCheckoutSkeleton = ({
 
 const styles = StyleSheet.create({
   image: {
-    width: IODimensions.size.icon.module.default,
-    height: IODimensions.size.icon.module.default,
+    width: IoDimensions.size.icon.module.default,
+    height: IoDimensions.size.icon.module.default,
     resizeMode: "contain"
   }
 });

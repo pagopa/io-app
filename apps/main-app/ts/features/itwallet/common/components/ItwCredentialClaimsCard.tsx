@@ -1,4 +1,4 @@
-import { H6, IODimensions } from "@io-app/design-system";
+import { H6, IoDimensions } from "@io-app/design-system";
 import { LinearGradient } from "expo-linear-gradient";
 import { PropsWithChildren, ReactNode } from "react";
 import {
@@ -15,7 +15,7 @@ import { useFeatureColors } from "../../../../hooks/useFeatureColors";
 import { itwColors } from "../../colors";
 
 // Border width offset to ensure the header gradient fits within the border curves.
-const CARD_BORDER = IODimensions.stroke.default;
+const CARD_BORDER = IoDimensions.stroke.default;
 
 type ItwCredentialClaimsCardProps = PropsWithChildren<{
   /** The end color of the credential-specific header gradient. */
@@ -112,13 +112,13 @@ export const ItwCredentialClaimsCard = ({
 const styles = StyleSheet.create({
   card: {
     borderWidth: CARD_BORDER,
-    borderRadius: IODimensions.radius.accordion,
+    borderRadius: IoDimensions.radius.accordion,
     borderCurve: "continuous"
   },
   header: {
-    padding: IODimensions.padding.card,
-    borderTopLeftRadius: IODimensions.radius.accordion - CARD_BORDER,
-    borderTopRightRadius: IODimensions.radius.accordion - CARD_BORDER,
+    padding: IoDimensions.padding.card,
+    borderTopLeftRadius: IoDimensions.radius.accordion - CARD_BORDER,
+    borderTopRightRadius: IoDimensions.radius.accordion - CARD_BORDER,
     overflow: "hidden",
     flexDirection: "row",
     alignItems: "center"

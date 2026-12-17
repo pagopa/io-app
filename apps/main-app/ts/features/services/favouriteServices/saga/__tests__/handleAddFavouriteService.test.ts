@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 import MockDate from "mockdate";
 import { expectSaga } from "redux-saga-test-plan";
@@ -36,7 +36,7 @@ describe("handleAddFavouriteService", () => {
         [select(favouriteServicesLimitSelector), 10]
       ])
       .put(addFavouriteServiceSuccess(mockedFavouriteService))
-      .call(IOToast.success, I18n.t("services.favouriteServices.toasts.added"))
+      .call(IoToast.success, I18n.t("services.favouriteServices.toasts.added"))
       .run());
 
   it("should show error toast and NOT add service if limit IS reached", () =>
@@ -49,7 +49,7 @@ describe("handleAddFavouriteService", () => {
         [select(favouriteServicesLimitSelector), 10]
       ])
       .call(
-        IOToast.error,
+        IoToast.error,
         I18n.t("services.favouriteServices.toasts.limitReached")
       )
       .run());

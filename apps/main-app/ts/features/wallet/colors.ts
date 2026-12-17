@@ -1,14 +1,14 @@
 import {
-  IOColorMode,
-  IOColorPalette,
-  IOColorTheme
+  IoColorMode,
+  IoColorPalette,
+  IoColorTheme
 } from "@io-app/design-system";
 
 /**
  * Wallet colors of a mode. Read the current mode's with
  * `useFeatureColors(walletColors)`
  */
-export const walletColors = (s: IOColorTheme, mode: IOColorMode) => {
+export const walletColors = (s: IoColorTheme, mode: IoColorMode) => {
   const isDark = mode === "dark";
   return {
     /** Placeholder card while the wallet loads */
@@ -16,8 +16,8 @@ export const walletColors = (s: IOColorTheme, mode: IOColorMode) => {
       background: s.surface.skeleton,
       // Bars contrast with the card, which already has the skeleton color
       bar: isDark
-        ? IOColorPalette.greyscale[900]
-        : IOColorPalette.greyscale[200]
+        ? IoColorPalette.greyscale[900]
+        : IoColorPalette.greyscale[200]
     }
   };
 };

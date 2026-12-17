@@ -1,4 +1,4 @@
-import { Badge, IOIcons, ModuleCredential } from "@io-app/design-system";
+import { Badge, IoIcons, ModuleCredential } from "@io-app/design-system";
 import I18n from "i18next";
 import { memo, useMemo } from "react";
 
@@ -23,7 +23,7 @@ type Props = {
   type: string;
 };
 
-const credentialIconByType: Record<string, IOIcons> = {
+const credentialIconByType: Record<string, IoIcons> = {
   [CredentialType.DRIVING_LICENSE]: "car",
   [CredentialType.EUROPEAN_DISABILITY_CARD]: "accessibility",
   [CredentialType.EUROPEAN_HEALTH_INSURANCE_CARD]: "healthCard",
@@ -120,7 +120,7 @@ const ItwOnboardingModuleCredential = ({
   const icon = showIcon ? credentialIconByType[type] : undefined;
 
   return icon ? (
-    <ModuleCredential {...baseProps} icon={icon as IOIcons} />
+    <ModuleCredential {...baseProps} icon={icon as IoIcons} />
   ) : (
     <ModuleCredential {...baseProps} />
   );

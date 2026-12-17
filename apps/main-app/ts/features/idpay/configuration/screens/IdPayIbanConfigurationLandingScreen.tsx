@@ -1,4 +1,4 @@
-import { Body, ContentWrapper, IOButton, VSpacer } from "@io-app/design-system";
+import { Body, ContentWrapper, IoButton, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
@@ -19,7 +19,7 @@ export const IdPayIbanConfigurationLandingScreen = () => {
     ),
     footer: (
       <ContentWrapper>
-        <IOButton
+        <IoButton
           fullWidth
           label={I18n.t("idpay.configuration.iban.landing.modal.button")}
           onPress={() => dismiss()}

@@ -1,4 +1,4 @@
-import { IOMarkdownLite } from "@io-app/design-system";
+import { IoMarkdownLite } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback } from "react";
 import { Platform } from "react-native";
@@ -31,7 +31,7 @@ const RootedDeviceModal = () => {
     bottomSheet: learnMoreBottomSheet
   } = useIOBottomSheetModal({
     title: I18n.t("rooted.learnMoreBottomsheet.title"),
-    component: <IOMarkdownLite content={body} />
+    component: <IoMarkdownLite content={body} />
   });
 
   return (

@@ -2,7 +2,7 @@ import {
   FooterActions,
   H2,
   IconButton,
-  IOButton,
+  IoButton,
   Pictogram,
   useFooterActionsMeasurements,
   useIOColors,
@@ -84,7 +84,7 @@ const TosBonusComponent: FunctionComponent<Props> = props => {
         <H2>{I18n.t("onboarding.tos.error")}</H2>
 
         <View style={styles.errorButtonsContainer}>
-          <IOButton
+          <IoButton
             fullWidth
             label={I18n.t("global.buttons.retry")}
             onPress={() => {

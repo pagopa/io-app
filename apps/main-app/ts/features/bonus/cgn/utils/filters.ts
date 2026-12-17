@@ -3,14 +3,14 @@ import {
   ProductCategoryEnum
 } from "@io-app/api-types/generated/definitions/cgn/merchants/ProductCategory";
 import { ProductCategoryWithNewDiscountsCount } from "@io-app/api-types/generated/definitions/cgn/merchants/ProductCategoryWithNewDiscountsCount";
-import { HeaderSecondLevel, IOCategoryIcons } from "@io-app/design-system";
+import { HeaderSecondLevel, IoCategoryIcons } from "@io-app/design-system";
 import I18n from "i18next";
 import { StatusBarProps } from "react-native";
 
 type Category = {
   colors: string;
   headerVariant: HeaderSecondLevel["variant"];
-  icon: IOCategoryIcons;
+  icon: IoCategoryIcons;
   statusBarStyle: StatusBarProps["barStyle"];
   textColor: "black" | "white";
   type: ProductCategory;

@@ -1,5 +1,5 @@
-import { IOColors } from "./colors";
-import { IODimensions } from "./dimensions";
+import { IoColors } from "./colors";
+import { IoDimensions } from "./dimensions";
 
 export * from "./colors";
 export * from "./dimensions";
@@ -10,7 +10,7 @@ export * from "./dimensions";
  * plain data: platform-specific code (StyleSheets, Reanimated curves…) must not
  * live under `core/tokens`.
  */
-export const IOTokens = {
-  dimension: IODimensions,
-  color: IOColors
+export const IoTokens = {
+  dimension: IoDimensions,
+  color: IoColors
 } as const;

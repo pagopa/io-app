@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import * as Calendar from "expo-calendar";
 import { pipe } from "fp-ts/lib/function";
 import * as TE from "fp-ts/lib/TaskEither";
@@ -57,12 +57,12 @@ export const useMessageCalendar = (messageId: string) => {
       TE.fromNullable(Error("calendarEvent not defined")),
       TE.chain(removeEventFromDeviceCalendarTask),
       TE.map(eventId => {
-        IOToast.success(I18n.t("messages.cta.reminderRemoveSuccess"));
+        IoToast.success(I18n.t("messages.cta.reminderRemoveSuccess"));
 
         handleRemoveEventFromCalendar({ messageId, eventId });
       }),
       TE.mapLeft(() =>
-        IOToast.error(I18n.t("messages.cta.reminderRemoveFailure"))
+        IoToast.error(I18n.t("messages.cta.reminderRemoveFailure"))
       )
     )();
   };

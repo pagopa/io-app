@@ -31,7 +31,7 @@ const sortContactsByUrl = (contacts: ReadonlyArray<AuthSourceContact>) =>
 
 /**
  * Formats the Authentic Source's contacts as a Markdown list ready to be
- * consumed by `IOMarkdown`. This is deliberately pure so that each contact type
+ * consumed by `IoMarkdown`. This is deliberately pure so that each contact type
  * and its ordering can be tested without rendering React components.
  */
 export const getAuthSourceContactsMarkdown = ({

@@ -1,6 +1,6 @@
 import { Alert } from "react-native";
 
-import { IOScrollViewCentredContent } from "../../../components/ui/IOScrollViewCentredContent";
+import { IoScrollViewCentredContent } from "../../../components/ui/IoScrollViewCentredContent";
 import { useHeaderSecondLevel } from "../../../hooks/useHeaderSecondLevel";
 
 const onButtonPress = () => {
@@ -13,7 +13,7 @@ export const DSIOScrollViewCentredContent = () => {
     title: ""
   });
   return (
-    <IOScrollViewCentredContent
+    <IoScrollViewCentredContent
       actions={{
         type: "TwoButtons",
         primary: {
