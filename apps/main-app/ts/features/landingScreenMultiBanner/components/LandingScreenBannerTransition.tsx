@@ -13,7 +13,7 @@ import {
 
 const BANNER_TRANSITION_DURATION = 300;
 
-export const bannerLayoutTransition = LinearTransition.duration(
+const bannerLayoutTransition = LinearTransition.duration(
   BANNER_TRANSITION_DURATION
 );
 const bannerEntering = FadeIn.duration(BANNER_TRANSITION_DURATION);

@@ -2,8 +2,7 @@ import { Divider } from "@io-app/design-system";
 import { FlashList, FlashListRef, ListRenderItem } from "@shopify/flash-list";
 import I18n from "i18next";
 import { forwardRef, useCallback, useMemo } from "react";
-import { RefreshControl, StyleSheet, View, ViewProps } from "react-native";
-import Animated from "react-native-reanimated";
+import { RefreshControl, StyleSheet, View } from "react-native";
 import {
   useSafeAreaFrame,
   useSafeAreaInsets
@@ -15,7 +14,6 @@ import {
   useIOStore
 } from "../../../../store/hooks";
 import { LandingScreenBannerPicker } from "../../../landingScreenMultiBanner/components/LandingScreenBannerPicker";
-import { bannerLayoutTransition } from "../../../landingScreenMultiBanner/components/LandingScreenBannerTransition";
 import { trackPullToRefresh } from "../../analytics";
 import {
   messageListForCategorySelector,
@@ -65,11 +63,6 @@ const keyExtractor = (item: MessageListItem) =>
   typeof item === "number" ? `${item}` : item.id;
 
 const maintainVisibleContentPosition = { disabled: true };
-const AnimatedMessageCell = forwardRef<View, ViewProps & { index: number }>(
-  (props, ref) => (
-    <Animated.View {...props} layout={bannerLayoutTransition} ref={ref} />
-  )
-);
 
 export const MessageList = forwardRef<
   FlashListRef<MessageListItem>,
@@ -154,10 +147,6 @@ export const MessageList = forwardRef<
 
   return (
     <FlashList
-      // Messages slide along with the landing banner height changes
-      CellRendererComponent={
-        category === "INBOX" ? AnimatedMessageCell : undefined
-      }
       contentContainerStyle={styles.contentContainer}
       data={data}
       getItemType={getItemType}
@@ -166,7 +155,7 @@ export const MessageList = forwardRef<
       ListEmptyComponent={<EmptyList category={category} />}
       ListFooterComponent={<Footer category={category} />}
       ListHeaderComponent={ListHeader}
-      // Keeps the growing banner above the messages sliding underneath
+      // Keeps the banner drawn above the list while its height animates
       ListHeaderComponentStyle={styles.header}
       // FlashList anchors the viewport by default, which would hide newly
       // received or freshly archived messages above the fold instead of
