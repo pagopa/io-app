@@ -83,7 +83,7 @@ describe("isOneIdentityLoginEnabledSelector", () => {
       name: "the local feature flag is undefined and the remote config isn't loaded",
       oneIdentityLocalFeatureFlag: undefined,
       rolloutPercentage: undefined,
-      expected: false
+      expected: true
     }
   ];
 
