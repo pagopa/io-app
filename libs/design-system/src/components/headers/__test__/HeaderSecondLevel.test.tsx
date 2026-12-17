@@ -38,12 +38,10 @@ describe("HeaderSecondLevel", () => {
       "setAccessibilityFocus"
     );
 
-    const { getByRole, queryByRole } = renderHeader(true);
+    const { getByRole, queryAllByRole } = renderHeader(true);
 
     expect(setAccessibilityFocusSpy).not.toHaveBeenCalled();
-    expect(
-      queryByRole("header", { name: "Carta giovani nazionale" })
-    ).toBeNull();
+    expect(queryAllByRole("header")).toHaveLength(0);
     expect(getByRole("button", { name: "Indietro" })).toBeTruthy();
     expect(getByRole("button", { name: "Aiuto contestuale" })).toBeTruthy();
   });
