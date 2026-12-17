@@ -6,6 +6,7 @@ import { ServiceDetails } from "@io-app/api-types/generated/definitions/services
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { expectSaga, testSaga } from "redux-saga-test-plan";
+import * as matchers from "redux-saga-test-plan/matchers";
 import { Effect } from "redux-saga/effects";
 import { call, take } from "typed-redux-saga/macro";
 
@@ -1461,6 +1462,54 @@ describe("message details minimum app version", () => {
     jest.restoreAllMocks();
   });
 
+  const stateBelowMinimum = (paginatedMessage: UIMessage) => {
+    jest.spyOn(appVersion, "getAppVersion").mockReturnValue("1.0.0.0");
+    const configuredState = appReducer(
+      appReducer(undefined, applicationChangeState("active")),
+      backendStatusLoadSuccess({
+        ...baseRawBackendStatus,
+        config: {
+          ...baseRawBackendStatus.config,
+          messageDetails: {
+            min_app_version: { ios: "2.0.0.0", android: "2.0.0.0" }
+          }
+        }
+      })
+    );
+    return appReducer(
+      configuredState,
+      loadMessageById.success(paginatedMessage)
+    );
+  };
+
+  it("loads SEND details and applies push preconditions below the regular minimum", async () => {
+    const state = stateBelowMinimum({
+      ...message,
+      category: { tag: TagEnum.PN } as UIMessage["category"]
+    });
+    await expectSaga(
+      handleLoadMessageData,
+      getMessageDataAction.request({
+        messageId: message.id,
+        fromPushNotification: true
+      })
+    )
+      .withReducer(appReducer, state)
+      .provide([
+        [matchers.call.fn(getServiceDetails), { id: message.serviceId }],
+        [matchers.call.fn(testable!.getMessageDetails), { id: message.id }]
+      ])
+      .call(getServiceDetails, message.serviceId)
+      .call(testable!.getMessageDetails, message.id)
+      .put(
+        getMessageDataAction.failure({
+          blockedFromPushNotificationOpt: true,
+          phase: "preconditions"
+        })
+      )
+      .run();
+  });
+
   test.each([
     {
       name: "blocks a push tap without scheduling an update prompt",
@@ -1477,20 +1526,7 @@ describe("message details minimum app version", () => {
       }
     }
   ])("$name", async ({ fromPushNotification, expectedPrecondition }) => {
-    jest.spyOn(appVersion, "getAppVersion").mockReturnValue("1.0.0.0");
-    const configuredState = appReducer(
-      appReducer(undefined, applicationChangeState("active")),
-      backendStatusLoadSuccess({
-        ...baseRawBackendStatus,
-        config: {
-          ...baseRawBackendStatus.config,
-          messageDetails: {
-            min_app_version: { ios: "2.0.0.0", android: "2.0.0.0" }
-          }
-        }
-      })
-    );
-    const state = appReducer(configuredState, loadMessageById.success(message));
+    const state = stateBelowMinimum(message);
 
     const { storeState } = await expectSaga(
       handleLoadMessageData,

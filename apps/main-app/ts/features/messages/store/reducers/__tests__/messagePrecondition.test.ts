@@ -1,4 +1,5 @@
 import { TagEnum as BaseTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryBase";
+import { TagEnum as PaymentTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryPayment";
 import { TagEnum as SENDTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryPN";
 
 import { applicationChangeState } from "../../../../../store/actions/application";
@@ -64,7 +65,7 @@ const showUpdate = updateRequiredPreconditionStatusAction(
 );
 
 describe("messagePrecondition reducer", () => {
-  test.each([
+  const transitions = [
     {
       name: "schedule the sheet",
       initial: idle,
@@ -74,6 +75,12 @@ describe("messagePrecondition reducer", () => {
     {
       name: "load a scheduled disclaimer",
       initial: scheduled,
+      action: retrieveDisclaimer,
+      expected: retrievingData
+    },
+    {
+      name: "retry loading a disclaimer after an error",
+      initial: error,
       action: retrieveDisclaimer,
       expected: retrievingData
     },
@@ -125,8 +132,45 @@ describe("messagePrecondition reducer", () => {
       action: dismiss,
       expected: idle
     }
-  ])("can $name", ({ initial, action, expected }) => {
+  ];
+
+  test.each(transitions)("can $name", ({ initial, action, expected }) => {
     expect(preconditionReducer(initial, action)).toEqual(expected);
+  });
+
+  const actions = [
+    dismiss,
+    scheduleSheet,
+    retrieveDisclaimer,
+    showDisclaimer,
+    showDisclaimerError,
+    showUpdate
+  ];
+  const unchanged = [
+    idle,
+    scheduled,
+    retrievingData,
+    shown,
+    error,
+    updateRequired
+  ].flatMap(initial =>
+    actions
+      .filter(
+        action =>
+          !transitions.some(
+            transition =>
+              transition.initial === initial && transition.action === action
+          )
+      )
+      .map(action => ({
+        name: `${initial.state} stays unchanged on ${action.type}`,
+        initial,
+        action
+      }))
+  );
+
+  test.each(unchanged)("$name", ({ initial, action }) => {
+    expect(preconditionReducer(initial, action)).toEqual(initial);
   });
 });
 
@@ -186,16 +230,44 @@ describe("precondition selectors", () => {
     }
   );
 
-  it("selects the message and content from a visible disclaimer", () => {
-    const state = stateWithPrecondition(shown);
-    expect(preconditionsCategoryTagSelector(state)).toBe(message.categoryTag);
-    expect(preconditionsMessageIdSelector(state)).toBe(message.messageId);
-    expect(preconditionsTitleSelector(state)).toBe(content.title);
-    expect(preconditionsContentMarkdownSelector(state)).toBe(content.markdown);
-  });
+  test.each([
+    { current: idle, expectedMessage: undefined, expectedContent: undefined },
+    {
+      current: scheduled,
+      expectedMessage: message,
+      expectedContent: undefined
+    },
+    {
+      current: retrievingData,
+      expectedMessage: message,
+      expectedContent: undefined
+    },
+    { current: shown, expectedMessage: message, expectedContent: content },
+    { current: error, expectedMessage: message, expectedContent: undefined },
+    {
+      current: updateRequired,
+      expectedMessage: message,
+      expectedContent: undefined
+    }
+  ])(
+    "selects message metadata and content for $current.state",
+    ({ current, expectedMessage, expectedContent }) => {
+      const state = stateWithPrecondition(current);
+      expect(preconditionsCategoryTagSelector(state)).toBe(
+        expectedMessage?.categoryTag
+      );
+      expect(preconditionsMessageIdSelector(state)).toBe(
+        expectedMessage?.messageId
+      );
+      expect(preconditionsTitleSelector(state)).toBe(expectedContent?.title);
+      expect(preconditionsContentMarkdownSelector(state)).toBe(
+        expectedContent?.markdown
+      );
+    }
+  );
 });
 
-describe("message update selectors", () => {
+describe("messageRequiresAppUpdateSelector", () => {
   afterEach(() => {
     jest.restoreAllMocks();
   });
@@ -230,6 +302,27 @@ describe("message update selectors", () => {
       );
     }
   );
+});
+
+describe("preconditionsRequireAppUpdateSelector", () => {
+  const mockVersionSupport = ({
+    send,
+    details
+  }: {
+    details: boolean;
+    send: boolean;
+  }) => {
+    jest
+      .spyOn(backendStatus, "isPnAppVersionSupportedSelector")
+      .mockReturnValue(send);
+    jest
+      .spyOn(backendStatus, "isMessageDetailsAppVersionSupportedSelector")
+      .mockReturnValue(details);
+  };
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
 
   test.each([
     {
@@ -247,12 +340,10 @@ describe("message update selectors", () => {
   ])(
     "returns $requiresUpdate for a scheduled SEND sheet when $name",
     ({ supportsSend, supportsMessageDetails, requiresUpdate }) => {
-      jest
-        .spyOn(backendStatus, "isPnAppVersionSupportedSelector")
-        .mockReturnValue(supportsSend);
-      jest
-        .spyOn(backendStatus, "isMessageDetailsAppVersionSupportedSelector")
-        .mockReturnValue(supportsMessageDetails);
+      mockVersionSupport({
+        send: supportsSend,
+        details: supportsMessageDetails
+      });
       const state = stateWithPrecondition({
         ...scheduled,
         categoryTag: SENDTagEnum.PN
@@ -260,4 +351,46 @@ describe("message update selectors", () => {
       expect(preconditionsRequireAppUpdateSelector(state)).toBe(requiresUpdate);
     }
   );
+
+  test.each([
+    { name: BaseTagEnum.GENERIC },
+    { name: BaseTagEnum.EU_COVID_CERT },
+    { name: BaseTagEnum.LEGAL_MESSAGE },
+    { name: PaymentTagEnum.PAYMENT }
+  ])(
+    "uses the message-details version for scheduled $name messages",
+    ({ name: categoryTag }) => {
+      const state = stateWithPrecondition({ ...scheduled, categoryTag });
+
+      mockVersionSupport({ send: true, details: false });
+      expect(preconditionsRequireAppUpdateSelector(state)).toBe(true);
+
+      mockVersionSupport({ send: false, details: true });
+      expect(preconditionsRequireAppUpdateSelector(state)).toBe(false);
+    }
+  );
+
+  test.each([
+    { name: "idle", current: idle },
+    { name: "retrieving data", current: retrievingData },
+    { name: "shown", current: shown },
+    { name: "in error", current: error }
+  ])(
+    "returns false while $name even when both versions are unsupported",
+    ({ current }) => {
+      mockVersionSupport({ send: false, details: false });
+      expect(
+        preconditionsRequireAppUpdateSelector(stateWithPrecondition(current))
+      ).toBe(false);
+    }
+  );
+
+  it("keeps an update prompt active even when both versions are supported", () => {
+    mockVersionSupport({ send: true, details: true });
+    expect(
+      preconditionsRequireAppUpdateSelector(
+        stateWithPrecondition(updateRequired)
+      )
+    ).toBe(true);
+  });
 });

@@ -2,6 +2,7 @@ import { ServiceId } from "@io-app/api-types/generated/definitions/services/Serv
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 import { identity } from "lodash";
+import { Platform } from "react-native";
 
 import * as appVersion from "../../../../utils/appVersion";
 import { GlobalState } from "../../types";
@@ -168,17 +169,35 @@ describe("remoteConfig", () => {
   });
 
   describe("message details min app version selectors", () => {
-    const stateWithMinAppVersion = (minAppVersion: string) =>
+    const stateWithMinAppVersion = (ios: string, android = ios) =>
       ({
         remoteConfig: O.some({
           messageDetails: {
             min_app_version: {
-              android: minAppVersion,
-              ios: minAppVersion
+              android,
+              ios
             }
           }
         })
       }) as GlobalState;
+
+    test.each([
+      { name: "ios", minimum: "2.0.0.0", supported: false },
+      { name: "android", minimum: "1.0.0.0", supported: true }
+    ] as const)(
+      "uses the $name minimum when platform versions differ",
+      ({ name, minimum, supported }) => {
+        jest
+          .spyOn(Platform, "select")
+          .mockImplementation(options => options[name]);
+        jest.spyOn(appVersion, "getAppVersion").mockReturnValue("1.0.0.0");
+        const state = stateWithMinAppVersion("2.0.0.0", "1.0.0.0");
+        expect(messageDetailsMinAppVersionSelector(state)).toBe(minimum);
+        expect(isMessageDetailsAppVersionSupportedSelector(state)).toBe(
+          supported
+        );
+      }
+    );
 
     test.each([
       { name: "the remote config is not loaded", state: noneStore },

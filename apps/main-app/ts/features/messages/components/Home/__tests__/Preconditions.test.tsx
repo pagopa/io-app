@@ -74,6 +74,13 @@ describe("Preconditions", () => {
       tracked: false
     },
     {
+      name: "a supported regular message with a disclaimer",
+      categoryTag: TagEnum.GENERIC,
+      version: "3.0.0.0",
+      content: "loading",
+      tracked: true
+    },
+    {
       name: "a supported SEND app with a disclaimer",
       categoryTag: SENDTagEnum.PN,
       version: "2.0.0.0",

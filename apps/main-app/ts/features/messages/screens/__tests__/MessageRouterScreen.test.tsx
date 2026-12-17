@@ -49,6 +49,7 @@ const successBase = {
 
 describe("MessageRouterScreen", () => {
   beforeEach(() => {
+    jest.restoreAllMocks();
     jest.clearAllMocks();
   });
 
@@ -184,6 +185,40 @@ describe("MessageRouterScreen", () => {
       });
     }
   );
+
+  it("returns to Messages on two consecutive immediately blocked notification opens", () => {
+    const store = createStore(appReducer);
+    store.dispatch(applicationChangeState("active"));
+    const status = () =>
+      store.getState().entities.messages.messageGetStatus.status;
+    const unsubscribe = store.subscribe(() => {
+      if (status() === "loading") {
+        store.dispatch(
+          getMessageDataAction.failure({
+            blockedFromPushNotificationOpt: true,
+            phase: "updateRequired"
+          })
+        );
+      }
+    });
+
+    const openNotification = () =>
+      renderScreenWithNavigationStoreContext(
+        MessageRouterScreen,
+        MESSAGES_ROUTES.MESSAGE_ROUTER,
+        { messageId: MESSAGE_ID, fromNotification: true },
+        store
+      );
+    const first = openNotification();
+    expect(mockPopTo).toHaveBeenCalledTimes(1);
+    expect(status()).toBe("idle");
+    first.unmount();
+
+    openNotification();
+    expect(mockPopTo).toHaveBeenCalledTimes(2);
+    expect(status()).toBe("idle");
+    unsubscribe();
+  });
 
   it("does nothing on second render when both messageSuccessDataOrUndefined and shouldNavigateBackAfterPushNotificationInteraction are falsy", () => {
     // Start with success data so that resetting it triggers a re-render

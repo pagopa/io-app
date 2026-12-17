@@ -1,5 +1,6 @@
 import { MessageCategory } from "@io-app/api-types/generated/definitions/communication/MessageCategory";
 import { TagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryBase";
+import { TagEnum as SENDTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryPN";
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
 import { act, fireEvent } from "@testing-library/react-native";
 import I18n from "i18next";
@@ -144,10 +145,14 @@ describe("WrappedListItemMessage", () => {
       )
     );
   });
-  it("schedules the update prompt for an inbox tap below the configured minimum", () => {
-    jest.spyOn(appVersion, "getAppVersion").mockReturnValue("1.0.0.0");
+  const pressInboxMessage = (
+    tag: SENDTagEnum | TagEnum,
+    hasPrecondition: boolean,
+    version: string
+  ) => {
+    jest.spyOn(appVersion, "getAppVersion").mockReturnValue(version);
     const message = {
-      ...generateMessage({ tag: "GENERIC" } as MessageCategory, false, true),
+      ...generateMessage({ tag } as MessageCategory, hasPrecondition, true),
       id: "01J1PVGMXAZ2SGCQ4H3341MARC"
     };
     const component = renderComponent(0, message, false, "INBOX");
@@ -166,12 +171,49 @@ describe("WrappedListItemMessage", () => {
     });
 
     fireEvent.press(component.getByTestId("wrapped_message_list_item_0"));
+    return message;
+  };
 
-    expect(mockNavigate).not.toHaveBeenCalled();
-    expect(mockDispatch).toHaveBeenCalledWith(
-      scheduledPreconditionStatusAction(
-        toScheduledPayload(message.id, message.category.tag)
-      )
+  test.each([
+    { name: "without a disclaimer", hasPrecondition: false },
+    { name: "with a disclaimer", hasPrecondition: true }
+  ])(
+    "schedules one sheet below the minimum for a regular inbox message $name",
+    ({ hasPrecondition }) => {
+      const message = pressInboxMessage(
+        TagEnum.GENERIC,
+        hasPrecondition,
+        "1.0.0.0"
+      );
+      expect(mockNavigate).not.toHaveBeenCalled();
+      expect(mockDispatch).toHaveBeenCalledTimes(1);
+      expect(mockDispatch).toHaveBeenCalledWith(
+        scheduledPreconditionStatusAction(
+          toScheduledPayload(message.id, message.category.tag)
+        )
+      );
+    }
+  );
+  test.each([
+    {
+      name: "a regular message at the minimum",
+      tag: TagEnum.GENERIC,
+      version: "2.0.0.0"
+    },
+    {
+      name: "a SEND message below the regular minimum",
+      tag: SENDTagEnum.PN,
+      version: "1.0.0.0"
+    }
+  ])("opens the router for $name without a disclaimer", ({ tag, version }) => {
+    const message = pressInboxMessage(tag, false, version);
+    expect(mockDispatch).not.toHaveBeenCalled();
+    expect(mockNavigate).toHaveBeenCalledWith(
+      MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
+      {
+        screen: MESSAGES_ROUTES.MESSAGE_ROUTER,
+        params: { messageId: message.id, fromNotification: false }
+      }
     );
   });
   const commonAccessibilityTestCode = (
