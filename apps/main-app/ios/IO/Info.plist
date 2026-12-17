@@ -42,6 +42,14 @@
           <string>haip-vci</string>
         </array>
       </dict>
+      <dict>
+        <key>CFBundleTypeRole</key>
+        <string>Editor</string>
+        <key>CFBundleURLSchemes</key>
+        <array>
+          <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+        </array>
+      </dict>
     </array>
     <key>CFBundleVersion</key>
     <string>3</string>

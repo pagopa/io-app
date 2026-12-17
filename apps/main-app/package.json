@@ -51,6 +51,7 @@
     "@io-app/expo-device-internal": "workspace:*",
     "@io-app/expo-http-client": "workspace:*",
     "@io-app/expo-pdf-high-res-generator": "workspace:*",
+    "@io-app/expo-share-pdf": "workspace:*",
     "@io-app/expo-xstate-inspector": "workspace:*",
     "@pagopa/io-pagopa-commons": "^3.1.0",
     "@io-app/expo-cie": "workspace:*",
