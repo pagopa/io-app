@@ -5,7 +5,6 @@ import {
   H4,
   Icon,
   useIOColors,
-  useIOTheme,
   VSpacer
 } from "@io-app/design-system";
 import { Second } from "@pagopa/ts-commons/lib/units";
@@ -16,7 +15,7 @@ import Barcode from "react-native-barcode-builder";
 
 import { isReady } from "../../../../../common/model/RemoteValue";
 import { OperationResultScreenContent } from "../../../../../components/screens/OperationResultScreenContent";
-import { IOScrollView } from "../../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../../components/ui/IoScrollView";
 import { useIONavigation } from "../../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../../store/hooks";
 import { clipboardSetStringWithFeedback } from "../../../../../utils/clipboard";
@@ -51,7 +50,6 @@ const CgnDiscountCodeScreen = () => {
   const discountOtp = useIOSelector(cgnOtpDataSelector);
   const [isDiscountCodeExpired, setIsDiscountCodeExpired] = useState(false);
   const navigation = useIONavigation();
-  const theme = useIOTheme();
   const colors = useIOColors();
 
   const generateNewDiscountCode = () => {
@@ -108,7 +106,7 @@ const CgnDiscountCodeScreen = () => {
   if (discountCode) {
     return (
       <>
-        <IOScrollView
+        <IoScrollView
           headerConfig={{
             title: I18n.t(`bonus.cgn.merchantDetail.discount.title`),
             ignoreSafeAreaMargin: Platform.OS === "ios",
@@ -121,7 +119,7 @@ const CgnDiscountCodeScreen = () => {
             }
           }}
         >
-          <H2 accessibilityRole="header" color={theme["textHeading-default"]}>
+          <H2 accessibilityRole="header" color={colors.text.heading.default}>
             {I18n.t(`bonus.cgn.merchantDetail.discount.title`)}
           </H2>
           <VSpacer size={24} />
@@ -132,7 +130,7 @@ const CgnDiscountCodeScreen = () => {
             ]}
           >
             <View style={{ flexDirection: "row", alignSelf: "center" }}>
-              <Icon color={theme["icon-decorative"]} name="tag" />
+              <Icon color={colors.icon.decorative} name="tag" />
             </View>
             <VSpacer size={4} />
             <Barcode
@@ -158,7 +156,7 @@ const CgnDiscountCodeScreen = () => {
               </>
             )}
           </View>
-        </IOScrollView>
+        </IoScrollView>
         <FooterActions
           actions={{
             type: "SingleButton",

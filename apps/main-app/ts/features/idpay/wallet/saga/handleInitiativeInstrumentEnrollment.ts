@@ -1,5 +1,5 @@
 import { PreferredLanguageEnum } from "@io-app/api-types/generated/definitions/identity/PreferredLanguage";
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import * as E from "fp-ts/lib/Either";
 import { pipe } from "fp-ts/lib/function";
 import I18n from "i18next";
@@ -38,7 +38,7 @@ export function* handleInitiativeInstrumentEnrollment(
         updateInstrumentStatusResult,
         E.fold(
           error => {
-            IOToast.error(
+            IoToast.error(
               I18n.t("idpay.wallet.initiativePairing.errorToasts.enrollment")
             );
             return idpayInitiativesInstrumentEnroll.failure({
@@ -56,7 +56,7 @@ export function* handleInitiativeInstrumentEnrollment(
               });
             }
             // not handled error codes
-            IOToast.error(
+            IoToast.error(
               I18n.t("idpay.wallet.initiativePairing.errorToasts.enrollment")
             );
             return idpayInitiativesInstrumentEnroll.failure({
@@ -70,7 +70,7 @@ export function* handleInitiativeInstrumentEnrollment(
       )
     );
   } catch (e) {
-    IOToast.error(
+    IoToast.error(
       I18n.t("idpay.wallet.initiativePairing.errorToasts.enrollment")
     );
     yield* put(

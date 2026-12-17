@@ -4,7 +4,7 @@ import {
   LevelEnum,
   SectionStatus
 } from "@io-app/api-types/generated/definitions/content/SectionStatus";
-import { IOColorsLegacy } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 import { fireEvent } from "@testing-library/react-native";
 import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
@@ -95,9 +95,9 @@ describe("SectionStatusComponent", () => {
   });
 
   [
-    [LevelEnum.normal, IOColorsLegacy["info-100"]],
-    [LevelEnum.warning, IOColorsLegacy["warning-100"]],
-    [LevelEnum.critical, IOColorsLegacy["error-100"]]
+    [LevelEnum.normal, IoColors.light.surface.info],
+    [LevelEnum.warning, IoColors.light.surface.warning],
+    [LevelEnum.critical, IoColors.light.surface.error]
   ].forEach(([level, color]) => {
     describe(`given the level ${level}`, () => {
       const store = mockStore(

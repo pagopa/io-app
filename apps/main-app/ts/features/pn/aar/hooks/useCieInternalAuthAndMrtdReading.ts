@@ -4,7 +4,7 @@ import {
   type InternalAuthAndMrtdResponse,
   type NfcError,
   ResultEncoding
-} from "@pagopa/io-react-native-cie";
+} from "@io-app/expo-cie";
 import { constNull } from "fp-ts/lib/function";
 import I18n from "i18next";
 import { useCallback, useEffect, useState } from "react";
@@ -40,7 +40,7 @@ type SuccessState = {
   status: ReadStatus.SUCCESS;
 };
 
-export const isIdleState = (state: CieReadState): state is IdleState =>
+const isIdleState = (state: CieReadState): state is IdleState =>
   state.status === ReadStatus.IDLE;
 export const isReadingState = (state: CieReadState): state is ReadingState =>
   state.status === ReadStatus.READING;

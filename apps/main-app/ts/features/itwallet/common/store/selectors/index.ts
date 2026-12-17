@@ -1,9 +1,13 @@
+import { createSelector } from "reselect";
+
 import { GlobalState } from "../../../../../store/reducers/types";
 import { OfflineAccessReasonEnum } from "../../../../ingress/store/reducer";
 import { offlineAccessReasonSelector } from "../../../../ingress/store/selectors";
 import {
   itwCredentialsEidIssuedAtSelector,
   itwCredentialsEidStatusSelector,
+  itwCredentialsSelector,
+  itwHasWalletAtLeastTwoCredentialsSelector,
   itwIsWalletEmptySelector
 } from "../../../credentials/store/selectors";
 import {
@@ -17,6 +21,7 @@ import {
   itwIsWalletInstanceStatusFailureSelector
 } from "../../../walletInstance/store/selectors";
 import { isCredentialIssuedBeforePid } from "../../utils/itwCredentialUtils";
+import { ItwBannerId } from "../reducers/banners";
 import {
   itwIsAgeVerificationUsageDetailsBannerVisibleSelector,
   itwIsBannerVisibleSelector,
@@ -66,7 +71,9 @@ export const itwIsL2FallbackSelector = (state: GlobalState) =>
  * @param state The application global state
  * @returns True if the banner should be rendered, false otherwise
  */
-export const isItwDiscoveryBannerRenderableSelector = (state: GlobalState) =>
+export const isDocSuIODiscoveryBannerRenderableSelector = (
+  state: GlobalState
+) =>
   offlineAccessReasonSelector(state) === undefined &&
   !itwLifecycleIsValidSelector(state) &&
   isItwEnabledSelector(state) &&
@@ -77,11 +84,32 @@ export const isItwDiscoveryBannerRenderableSelector = (state: GlobalState) =>
  * user's preference: after being closed by the user it should stay hidden for 6
  * months.
  */
-export const isItwPersistedDiscoveryBannerRenderableSelector = (
+export const isDocSuIOPersistedDiscoveryBannerRenderableSelector = (
   state: GlobalState
 ) =>
   itwIsDiscoveryBannerVisibleSelector(state) &&
-  isItwDiscoveryBannerRenderableSelector(state);
+  isDocSuIODiscoveryBannerRenderableSelector(state);
+
+/**
+ * Returns the wallet ready banner identifier: the legacy wallet always uses
+ * `itwAddCredential`, the new IT-Wallet picks it from the current document
+ * count.
+ */
+export const itwWalletReadyBannerIdSelector = (
+  state: GlobalState
+): Extract<ItwBannerId, "itwAddCredential" | "itwCompleteWallet"> =>
+  !itwShouldRenderNewItWalletSelector(state) || itwIsWalletEmptySelector(state)
+    ? "itwAddCredential"
+    : "itwCompleteWallet";
+
+/**
+ * Returns if the new IT-Wallet banner can be shown: the wallet has fewer than
+ * two documents and the banner for the current document count was not
+ * dismissed.
+ */
+const itwIsNewWalletBannerEligibleSelector = (state: GlobalState) =>
+  !itwHasWalletAtLeastTwoCredentialsSelector(state) &&
+  itwIsBannerVisibleSelector(itwWalletReadyBannerIdSelector(state))(state);
 
 /**
  * Returns if the wallet ready banner should be visible. The banner is visible
@@ -91,7 +119,9 @@ export const isItwPersistedDiscoveryBannerRenderableSelector = (
  * - The Wallet has valid Wallet Instance with a known status, and a valid eID
  * - The Wallet Instance is not in a failure status
  * - The eID is not expired or expiring
- * - The Wallet is empty
+ * - The new IT-Wallet has fewer than two documents and its banner was not
+ *   dismissed
+ * - The legacy wallet is empty
  *
  * @param state The application global state
  * @returns True if the banner should be visible, false otherwise
@@ -102,7 +132,9 @@ export const itwShouldRenderWalletReadyBannerSelector = (state: GlobalState) =>
   !itwIsWalletInstanceStatusFailureSelector(state) &&
   itwCredentialsEidStatusSelector(state) !== "jwtExpired" &&
   itwCredentialsEidStatusSelector(state) !== "jwtExpiring" &&
-  itwIsWalletEmptySelector(state);
+  (itwShouldRenderNewItWalletSelector(state)
+    ? itwIsNewWalletBannerEligibleSelector(state)
+    : itwIsWalletEmptySelector(state));
 
 /**
  * Selectors that returns if the wallet is available for offline access. It
@@ -127,6 +159,25 @@ export const itwShouldUpgradeCredentialSelector =
 
     return isIssuedBeforePid || hasUpgradeFailed;
   };
+
+/**
+ * Returns the types of the stored credentials (eID excluded) that should be
+ * upgraded in IT Wallet: those issued before the IT-Wallet PID, failed upgrades
+ * included. Empty without an IT-Wallet PID.
+ */
+export const itwCredentialToUpgradeTypesSelector = createSelector(
+  itwCredentialsSelector,
+  itwLifecycleIsITWalletValidSelector,
+  itwCredentialsEidIssuedAtSelector,
+  (credentials, isItwPid, pidIssuedAt) =>
+    isItwPid
+      ? Object.values(credentials)
+          .filter(({ jwt }) =>
+            isCredentialIssuedBeforePid(jwt.issuedAt, pidIssuedAt)
+          )
+          .map(({ credentialType }) => credentialType)
+      : []
+);
 
 /**
  * Returns whether the new IT-Wallet variant should be rendered.
@@ -178,19 +229,20 @@ export const itwShouldRenderAgeVerificationUsageDetailsBannerSelector = (
 ): boolean => itwIsAgeVerificationUsageDetailsBannerVisibleSelector(state);
 
 /**
- * Returns whether the new IT-Wallet activation banner should be rendered.
+ * Returns whether the IT-Wallet activation or upgrade banner should be
+ * rendered.
  *
  * - The IT Wallet feature flag is enabled
  * - The wallet is not offline
  * - The L3 feature flag is enabled
- * - The wallet is not valid (not yet active)
+ * - The IT-Wallet is not already active
  * - The itw activation is not disabled (nfc available)
  */
 export const itwShouldRenderDiscoveryBannerSelector = (state: GlobalState) =>
   isItwEnabledSelector(state) &&
   offlineAccessReasonSelector(state) === undefined &&
   itwIsL3EnabledSelector(state) &&
-  !itwLifecycleIsValidSelector(state) &&
+  !itwLifecycleIsITWalletValidSelector(state) &&
   !itwIsActivationDisabledSelector(state);
 
 /**
@@ -211,13 +263,14 @@ export const itwShouldRenderInboxDiscoveryBannerSelector = (
 };
 
 /**
- * Returns whether the new IT-Wallet activation banner in the messages inbox
- * screen should be rendered
+ * Returns whether the new IT-Wallet activation banner in the wallet screen
+ * should be rendered.
  */
 export const itwShouldRenderWalletDiscoveryBannerSelector = (
   state: GlobalState
 ) =>
   itwShouldRenderDiscoveryBannerSelector(state) &&
+  !itwLifecycleIsValidSelector(state) &&
   itwIsBannerVisibleSelector("discovery_wallet")(state);
 
 /**
@@ -229,7 +282,7 @@ export const itwShouldRenderWalletDiscoveryBannerSelector = (
  *   their normal, non-restricted experience and this banner does not apply
  * - The wallet is not active (because the device does not have the nfc)
  */
-export const itwShouldRenderL2EngagementBannerForInactiveWalletSelector = (
+export const shouldRenderDocSuIOEngagementBannerForInactiveWalletSelector = (
   state: GlobalState
 ) =>
   offlineAccessReasonSelector(state) === undefined &&
@@ -242,7 +295,9 @@ export const itwShouldRenderL2EngagementBannerForInactiveWalletSelector = (
  * Offers restricted documents after fallback activation or when NFC is
  * unsupported.
  */
-export const itwShouldRenderL2EngagementBannerSelector = (state: GlobalState) =>
+export const shouldRenderDocSuIOEngagementBannerSelector = (
+  state: GlobalState
+) =>
   offlineAccessReasonSelector(state) === undefined &&
   !itwLifecycleIsITWalletValidSelector(state) &&
   itwIsL3EnabledSelector(state) &&

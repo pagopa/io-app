@@ -1,4 +1,4 @@
-import { Divider, IODimensions, ListItemNav } from "@io-app/design-system";
+import { Divider, IoDimensions, ListItemNav } from "@io-app/design-system";
 import { Millisecond } from "@pagopa/ts-commons/lib/units";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
@@ -9,7 +9,7 @@ import I18n from "i18next";
 import { ComponentProps, useCallback, useRef } from "react";
 import { Alert, FlatList, ListRenderItemInfo, View } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { setAccessibilityFocus } from "../../../../utils/accessibility";
 import { openAppSettings } from "../../../../utils/appSettings";
@@ -77,36 +77,32 @@ const PreferencesScreen = () => {
       buttonPositive: I18n.t("global.buttons.choose")
     });
 
-    void checkAndRequestPermission()
-      .then(calendarPermission => {
-        if (calendarPermission.authorized) {
-          navigateToCalendarPreferenceScreen();
-        } else if (!calendarPermission.asked) {
-          // Authorized is false (denied, restricted or undetermined)
-          // If the user denied permission previously (not in this session)
-          // prompt an alert to inform that his calendar permissions could have been turned off
-          Alert.alert(
-            I18n.t("messages.cta.calendarPermDenied.preferencesTitle"),
-            I18n.t("messages.cta.calendarPermDenied.description"),
-            [
-              {
-                text: I18n.t("messages.cta.calendarPermDenied.cancel"),
-                style: "cancel"
-              },
-              {
-                text: I18n.t("messages.cta.calendarPermDenied.ok"),
-                style: "default",
-                onPress: () => {
-                  // open app settings to turn on the calendar permissions
-                  openAppSettings();
-                }
+    void checkAndRequestPermission().then(calendarPermission => {
+      if (calendarPermission.authorized) {
+        navigateToCalendarPreferenceScreen();
+      } else {
+        // If access remains denied, offer a shortcut to the app settings.
+        Alert.alert(
+          I18n.t("messages.cta.calendarPermDenied.preferencesTitle"),
+          I18n.t("messages.cta.calendarPermDenied.description"),
+          [
+            {
+              text: I18n.t("messages.cta.calendarPermDenied.cancel"),
+              style: "cancel"
+            },
+            {
+              text: I18n.t("messages.cta.calendarPermDenied.ok"),
+              style: "default",
+              onPress: () => {
+                // open app settings to turn on the calendar permissions
+                openAppSettings();
               }
-            ],
-            { cancelable: true }
-          );
-        }
-      })
-      .catch();
+            }
+          ],
+          { cancelable: true }
+        );
+      }
+    });
   };
 
   const preferencesNavListItems: ReadonlyArray<PreferencesNavListItem> = [
@@ -165,7 +161,7 @@ const PreferencesScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t("profile.preferences.subtitle")}
       headerActionsProp={{ showHelp: true }}
       ref={titleRef}
@@ -175,7 +171,7 @@ const PreferencesScreen = () => {
     >
       <FlatList
         contentContainerStyle={{
-          paddingHorizontal: IODimensions.padding.screen.default
+          paddingHorizontal: IoDimensions.padding.screen.default
         }}
         data={preferencesNavListItems}
         ItemSeparatorComponent={() => <Divider />}
@@ -185,7 +181,7 @@ const PreferencesScreen = () => {
         renderItem={renderPreferencesNavItem}
         scrollEnabled={false}
       />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

@@ -2,15 +2,13 @@ import {
   Body,
   ContentWrapper,
   H3,
-  IOButton,
-  IOButtonBlockSpecificProps,
-  IOButtonLinkSpecificProps,
-  IOColorsLegacy,
-  IOPictograms,
-  IOPictogramSizeScale,
+  IoButton,
+  IoButtonBlockSpecificProps,
+  IoButtonLinkSpecificProps,
+  IoPictograms,
+  IoPictogramSizeScale,
   Pictogram,
   useIOColors,
-  useIOTheme,
   VSpacer,
   VStack
 } from "@io-app/design-system";
@@ -41,9 +39,9 @@ import { accessibityTimeout } from "../../../common/utils/constants";
 
 export type OneIdentityCieCardReaderProgressContentProps = {
   content?: string;
-  pictogram: IOPictograms;
-  primaryAction?: Omit<IOButtonBlockSpecificProps, "variant">;
-  secondaryAction?: Omit<IOButtonLinkSpecificProps, "variant">;
+  pictogram: IoPictograms;
+  primaryAction?: Omit<IoButtonBlockSpecificProps, "variant">;
+  secondaryAction?: Omit<IoButtonLinkSpecificProps, "variant">;
   status: OneIdentityCieCardReaderContentStatus;
   subtitle?: string;
   title: string;
@@ -136,14 +134,14 @@ const Actions = ({
     {primaryAction && (
       <View style={{ alignItems: "center" }}>
         <View>
-          <IOButton variant="solid" {...primaryAction} />
+          <IoButton variant="solid" {...primaryAction} />
         </View>
       </View>
     )}
     {secondaryAction && (
       <View style={{ alignItems: "center" }}>
         <View>
-          <IOButton variant="link" {...secondaryAction} />
+          <IoButton variant="link" {...secondaryAction} />
         </View>
       </View>
     )}
@@ -151,7 +149,7 @@ const Actions = ({
 );
 
 // Image dimension
-const imgSize: IOPictogramSizeScale = 180;
+const imgSize: IoPictogramSizeScale = 180;
 const progressThreshold = 60;
 const circleBorderWidth = 3;
 
@@ -164,9 +162,8 @@ const ReaderAnimation = ({
 >) => {
   const [progressBarValue, setProgressBarValue] = useState(0);
 
-  const theme = useIOTheme();
   const colors = useIOColors();
-  const circleColor = IOColorsLegacy[theme["interactiveElem-default"]];
+  const circleColor = colors.foreground.accent;
 
   const progress = useSharedValue(0);
 

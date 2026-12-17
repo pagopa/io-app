@@ -5,8 +5,8 @@ import {
   H5,
   HStack,
   IconButton,
-  IOButton,
-  IODimensions,
+  IoButton,
+  IoDimensions,
   OTPInput,
   OTPInputProps,
   RadioGroup,
@@ -111,7 +111,7 @@ const OTPWrapper = ({
         ) : (
           <OTPInput {...commonProps} />
         )}
-        <IOButton
+        <IoButton
           label={"Pulisci valore"}
           onPress={() => setValue("")}
           variant="solid"
@@ -196,7 +196,7 @@ export const DSOTPInput = () => {
               style={{ justifyContent: "space-between", alignItems: "center" }}
             >
               <H4
-                style={{ marginVertical: IODimensions.padding.screen.default }}
+                style={{ marginVertical: IoDimensions.padding.screen.default }}
               >
                 OTP Input with length of {otpConfig.otpLength}
               </H4>
@@ -228,7 +228,7 @@ export const DSOTPInput = () => {
               </VStack>
               <VStack space={sectionTitleMargin}>
                 <H5>Autofocus</H5>
-                <IOButton
+                <IoButton
                   label={`${
                     showAutofocusableOTP ? "Hide" : "Show"
                   } Autofocusable OTP`}

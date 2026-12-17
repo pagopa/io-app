@@ -2,8 +2,7 @@ import { OriginEnum } from "@io-app/api-types/generated/definitions/pagopa/biz-e
 import {
   Alert,
   ContentWrapper,
-  IOColorsLegacy,
-  useIOTheme,
+  useIOColors,
   useIOToast,
   VSpacer
 } from "@io-app/design-system";
@@ -14,7 +13,7 @@ import { Dimensions, StyleSheet, View } from "react-native";
 import Animated, { useAnimatedRef } from "react-native-reanimated";
 
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
@@ -56,13 +55,11 @@ const styles = StyleSheet.create({
     height: windowHeight,
     bottom: -windowHeight,
     left: 0,
-    right: 0,
-    backgroundColor: IOColorsLegacy["grey-50"]
+    right: 0
   },
   wrapper: {
     flexGrow: 1,
-    alignContent: "flex-start",
-    backgroundColor: IOColorsLegacy["grey-50"]
+    alignContent: "flex-start"
   }
 });
 
@@ -82,8 +79,8 @@ const ReceiptDetailsScreen = () => {
   const transactionDetails = pot.toUndefined(transactionDetailsPot);
   const animatedScrollViewRef = useAnimatedRef<Animated.ScrollView>();
 
-  const theme = useIOTheme();
-  const backgroundColor = IOColorsLegacy[theme["appBackground-secondary"]];
+  const colors = useIOColors();
+  const backgroundColor = colors.surface.secondary;
 
   useOnFirstRender(() => {
     fetchTransactionDetails();
@@ -176,7 +173,7 @@ const ReceiptDetailsScreen = () => {
     transactionDetails?.infoNotice?.origin !== OriginEnum.PM;
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={
         showGenerateReceiptButton
           ? {
@@ -220,7 +217,7 @@ const ReceiptDetailsScreen = () => {
         )}
         <HideReceiptButton isCart={isCart} transactionId={transactionId} />
       </View>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

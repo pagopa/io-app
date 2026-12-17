@@ -3,12 +3,11 @@ import {
   Banner,
   ContentWrapper,
   H3,
-  IOButton,
-  IOButtonProps,
-  IOColorsLegacy,
-  IODimensions,
-  IOMarkdownLite,
-  useIOTheme,
+  IoButton,
+  IoButtonProps,
+  IoDimensions,
+  IoMarkdownLite,
+  useIOColors,
   VSpacer,
   VStack
 } from "@io-app/design-system";
@@ -20,7 +19,7 @@ import { LoadingIndicator } from "../../components/ui/LoadingIndicator";
 import { WithTestID } from "../../types/WithTestID";
 import {
   AnimatedPictogram,
-  IOAnimatedPictograms
+  IoAnimatedPictograms
 } from "../ui/AnimatedPictogram";
 
 const styles = StyleSheet.create({
@@ -31,7 +30,7 @@ const styles = StyleSheet.create({
 });
 
 type ButtonProps = Pick<
-  IOButtonProps,
+  IoButtonProps,
   "accessibilityLabel" | "icon" | "label" | "onPress" | "testID"
 >;
 
@@ -39,7 +38,7 @@ const SPACE_BETWEEN_SPINNER_AND_TEXT = 24;
 
 type LoadingScreenContentProps = WithTestID<{
   action?: ButtonProps;
-  animatedPictogramSource?: IOAnimatedPictograms;
+  animatedPictogramSource?: IoAnimatedPictograms;
   banner?: ComponentProps<typeof Banner>;
   headerVisible?: boolean;
   subtitle?: string;
@@ -55,7 +54,7 @@ export const LoadingScreenContent = ({
   animatedPictogramSource,
   banner
 }: LoadingScreenContentProps) => {
-  const theme = useIOTheme();
+  const colors = useIOColors();
 
   useEffect(() => {
     // Since the screen is shown for a very short time,
@@ -72,10 +71,7 @@ export const LoadingScreenContent = ({
   return (
     <SafeAreaView
       edges={headerVisible ? ["bottom"] : undefined}
-      style={[
-        styles.container,
-        { backgroundColor: IOColorsLegacy[theme["appBackground-primary"]] }
-      ]}
+      style={[styles.container, { backgroundColor: colors.background.default }]}
       testID={testID}
     >
       <ContentWrapper style={{ flex: 1 }}>
@@ -92,7 +88,7 @@ export const LoadingScreenContent = ({
               <AnimatedPictogram
                 loop={true}
                 name={animatedPictogramSource}
-                size={IODimensions.size.pictogram.screen}
+                size={IoDimensions.size.pictogram.screen}
               />
             ) : (
               <LoadingIndicator />
@@ -101,18 +97,18 @@ export const LoadingScreenContent = ({
           <VStack space={8} style={{ alignItems: "center" }}>
             <H3
               accessibilityLabel={title}
-              color={theme["textHeading-secondary"]}
+              color={colors.text.heading.secondary}
               style={{ textAlign: "center" }}
             >
               {title}
             </H3>
             {subtitle && (
-              <IOMarkdownLite content={subtitle} textAlign="center" />
+              <IoMarkdownLite content={subtitle} textAlign="center" />
             )}
             {action && (
               <View>
                 <VSpacer size={16} />
-                <IOButton variant="link" {...action} />
+                <IoButton variant="link" {...action} />
               </View>
             )}
           </VStack>

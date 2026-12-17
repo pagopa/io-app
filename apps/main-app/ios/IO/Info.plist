@@ -23,7 +23,7 @@
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>3.44.0</string>
+    <string>3.46.0</string>
     <key>CFBundleSignature</key>
     <string>????</string>
     <key>CFBundleURLTypes</key>
@@ -52,9 +52,7 @@
       </dict>
     </array>
     <key>CFBundleVersion</key>
-    <string>2</string>
-    <key>ExpoShareIntoAppGroupId</key>
-    <string>group.$(IO_SHARE_APP_ID)</string>
+    <string>3</string>
     <key>ITSAppUsesNonExemptEncryption</key>
     <false/>
     <key>LSApplicationQueriesSchemes</key>

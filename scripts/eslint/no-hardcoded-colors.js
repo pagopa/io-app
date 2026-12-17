@@ -1,15 +1,13 @@
 /**
- * ESLint rule that warns on hardcoded color values (`#RRGGBB`, `rgb()`,
+ * ESLint rule that reports hardcoded color values (`#RRGGBB`, `rgb()`,
  * `rgba()`, `hsl()`, `hsla()`).
  *
- * A color is declared once in a module-level constant (`IOColorPalette`, or a
+ * A color is declared once in a module-level constant (`IoColorPalette`, or a
  * custom set for feature brands and third parties), then referenced by name.
  * Colors written inside components, functions, JSX or calls are hardcoded.
  *
  * Style objects are left to `react-native/no-color-literals`: a color there
  * can't follow dark mode either.
- *
- * Kept as a warning until the existing hardcoded colors are migrated.
  */
 
 "use strict";
@@ -50,7 +48,7 @@ module.exports = {
     },
     messages: {
       hardcoded:
-        "Hardcoded color '{{value}}': use `IOColorPalette`, a color token, or declare it in a module-level constant."
+        "Hardcoded color '{{value}}': use `IoColorPalette`, a color token, or declare it in a module-level constant."
     },
     schema: []
   },

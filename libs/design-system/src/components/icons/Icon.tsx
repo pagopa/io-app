@@ -2,8 +2,8 @@ import { Component } from "react";
 import { ColorValue } from "react-native";
 import Animated from "react-native-reanimated";
 
-import { IOColorsLegacy } from "../../core/IOColorsLegacy";
-import { IODimensions, IOTokenColor } from "../../core/tokens";
+import { useIOColors } from "../../context";
+import { IoDimensions, IoTokenColor } from "../../core/tokens";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 /* Icons */
 import IconAbacus from "./svg/IconAbacus";
@@ -215,7 +215,7 @@ import IconTypeface from "./svg/IconTypeface";
 import IconWarningFilled from "./svg/IconWarningFilled";
 import IconWebsite from "./svg/IconWebsite";
 
-export const IOIcons = {
+export const IoIcons = {
   spid: IconSpid,
   cieID: IconCieID,
   cieCard: IconCieCard,
@@ -427,39 +427,40 @@ export const IOIcons = {
   euStars: IconEUStars
 } as const;
 
-export type IOIcons = keyof typeof IOIcons;
+export type IoIcons = keyof typeof IoIcons;
 
-export type IOIconSizeScale = (typeof IODimensions.size.icon.scale)[number];
+export type IoIconSizeScale = (typeof IoDimensions.size.icon.scale)[number];
 /* Sizes used exclusively for the Checkbox component */
-export type IOIconSizeScaleCheckbox = 14 | 18;
+export type IoIconSizeScaleCheckbox = 14 | 18;
 
-export type IOIconsProps = {
+export type IoIconsProps = {
   accessibilityLabel?: string;
   accessible?: boolean;
   allowFontScaling?: boolean;
-  /* Legacy names are deprecated: pass a token from `useIOColors` */
-  color?: IOColorsLegacy | IOTokenColor;
-  name: IOIcons;
-  size?: "100%" | IOIconSizeScale | IOIconSizeScaleCheckbox;
+  /* Defaults to `icon.default` */
+  color?: IoTokenColor;
+  name: IoIcons;
+  size?: "100%" | IoIconSizeScale | IoIconSizeScaleCheckbox;
   testID?: string;
 };
 
 /*
 Static icon component. Use it when you need an ion that doesn't
-change its color values. It accepts `IOColorsLegacy` names or color tokens.
+change its color values. It accepts color tokens.
 */
 export const Icon = ({
   name,
-  color = "grey-700",
+  color,
   size = 24,
   accessible = false,
   accessibilityLabel = "",
   allowFontScaling = false,
   ...props
-}: IOIconsProps) => {
+}: IoIconsProps) => {
   const { dynamicFontScale } = useIOFontDynamicScale();
+  const colors = useIOColors();
 
-  const IconElement = IOIcons[name];
+  const IconElement = IoIcons[name];
   const isAccessible = accessible && accessibilityLabel.trim().length > 0;
   const iconSize =
     allowFontScaling && typeof size === "number"
@@ -472,11 +473,7 @@ export const Icon = ({
       accessibilityElementsHidden={!isAccessible}
       accessibilityLabel={accessibilityLabel}
       accessible={isAccessible}
-      color={
-        color in IOColorsLegacy
-          ? IOColorsLegacy[color as IOColorsLegacy]
-          : color
-      }
+      color={color ?? colors.icon.default}
       importantForAccessibility={isAccessible ? "auto" : "no-hide-descendants"}
       pointerEvents="none"
       size={iconSize}
@@ -489,25 +486,26 @@ Animated icon component. Use it when you need a color
 transition between different states.
 */
 
-type IOAnimatedIconsProps = {
+type IoAnimatedIconsProps = {
   accessible?: boolean;
   allowFontScaling?: boolean;
   color?: ColorValue;
-  name: IOIcons;
-  size?: "100%" | IOIconSizeScale;
+  name: IoIcons;
+  size?: "100%" | IoIconSizeScale;
 };
 
 export const AnimatedIcon = ({
   name,
-  color = IOColorsLegacy["grey-700"],
+  color,
   size = 24,
   accessible = false,
   allowFontScaling = false,
   ...props
-}: IOAnimatedIconsProps) => {
+}: IoAnimatedIconsProps) => {
   const { dynamicFontScale } = useIOFontDynamicScale();
+  const colors = useIOColors();
 
-  const IconElement = IOIcons[name];
+  const IconElement = IoIcons[name];
   const iconSize =
     allowFontScaling && typeof size === "number"
       ? size * dynamicFontScale
@@ -519,7 +517,7 @@ export const AnimatedIcon = ({
       accessibilityElementsHidden={true}
       accessibilityLabel={""}
       accessible={accessible}
-      color={color}
+      color={color ?? colors.icon.default}
       importantForAccessibility={"no-hide-descendants"}
       pointerEvents="none"
       size={iconSize}
@@ -530,7 +528,7 @@ export const AnimatedIcon = ({
 /* Make <Icon> component animatable. Reanimated supports class components only,
 so we need to convert <Icon> into a class component first.
 https://github.com/software-mansion/react-native-reanimated/discussions/1527  */
-class AnimatedIconClassComponent extends Component<IOAnimatedIconsProps> {
+class AnimatedIconClassComponent extends Component<IoAnimatedIconsProps> {
   render() {
     return <AnimatedIcon {...this.props} />;
   }
@@ -550,9 +548,9 @@ export const AnimatedIconWithColorTransition = Animated.createAnimatedComponent(
 
 /* New icons */
 const { sparkles, profileRegistered, documentAdd, securityPad, multiCard } =
-  IOIcons;
+  IoIcons;
 
-export const IOIconsNew = {
+export const IoIconsNew = {
   sparkles,
   profileRegistered,
   documentAdd,
@@ -573,9 +571,9 @@ const {
   navServicesFocused,
   navProfileFocused,
   navQrWallet
-} = IOIcons;
+} = IoIcons;
 
-export const IONavIcons = {
+export const IoNavIcons = {
   navMessages,
   navWallet,
   navScan,
@@ -589,17 +587,17 @@ export const IONavIcons = {
   navQrWallet
 } as const;
 
-export type IONavIcons = keyof typeof IONavIcons;
+export type IoNavIcons = keyof typeof IoNavIcons;
 
 /* Biometric */
-const { biomFingerprint, biomFaceID } = IOIcons;
+const { biomFingerprint, biomFaceID } = IoIcons;
 
-export const IOBiometricIcons = {
+export const IoBiometricIcons = {
   biomFingerprint,
   biomFaceID
 } as const;
 
-export type IOBiometricIcons = keyof typeof IOBiometricIcons;
+export type IoBiometricIcons = keyof typeof IoBiometricIcons;
 
 /* Categories (used by CGN) */
 const {
@@ -615,9 +613,9 @@ const {
   categJobOffers,
   categShopping,
   categSustainability
-} = IOIcons;
+} = IoIcons;
 
-export const IOCategoryIcons = {
+export const IoCategoryIcons = {
   categCulture,
   categWellness,
   categLearning,
@@ -632,20 +630,20 @@ export const IOCategoryIcons = {
   categSustainability
 } as const;
 
-export type IOCategoryIcons = keyof typeof IOCategoryIcons;
+export type IoCategoryIcons = keyof typeof IoCategoryIcons;
 
 /* Product Logos */
 const { productIOApp, productPagoPA, productIOAppBlueBg, productITWallet } =
-  IOIcons;
+  IoIcons;
 
-export const IOProductIcons = {
+export const IoProductIcons = {
   productIOApp,
   productPagoPA,
   productIOAppBlueBg,
   productITWallet
 } as const;
 
-export type IOProductIcons = keyof typeof IOProductIcons;
+export type IoProductIcons = keyof typeof IoProductIcons;
 
 /* System */
 const {
@@ -662,9 +660,9 @@ const {
   systemNFC,
   systemPasswordAndroid,
   systemPasswordiOS
-} = IOIcons;
+} = IoIcons;
 
-export const IOSystemIcons = {
+export const IoSystemIcons = {
   systemSettingsAndroid,
   systemSettingsiOS,
   systemToggleInstructions,
@@ -680,4 +678,4 @@ export const IOSystemIcons = {
   systemPasswordiOS
 } as const;
 
-export type IOSystemIcons = keyof typeof IOSystemIcons;
+export type IoSystemIcons = keyof typeof IoSystemIcons;

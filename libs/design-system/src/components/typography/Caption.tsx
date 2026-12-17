@@ -1,8 +1,8 @@
 import { useIOColors } from "../../context";
-import { IOTypography } from "../../core";
-import { IOText, IOTextProps, TypographicStyleProps } from "./IOText";
+import { IoTypography } from "../../core";
+import { IoText, IoTextProps, TypographicStyleProps } from "./IoText";
 
-const { caption: captionStyle } = IOTypography;
+const { caption: captionStyle } = IoTypography;
 
 /** `Caption` typographic style */
 export const Caption = ({
@@ -11,11 +11,11 @@ export const Caption = ({
 }: TypographicStyleProps) => {
   const typographyColors = useIOColors().component.typography;
 
-  const CaptionProps: IOTextProps = {
+  const CaptionProps: IoTextProps = {
     ...props,
     ...captionStyle,
     color: customColor ?? typographyColors.caption
   };
 
-  return <IOText {...CaptionProps}>{props.children}</IOText>;
+  return <IoText {...CaptionProps}>{props.children}</IoText>;
 };

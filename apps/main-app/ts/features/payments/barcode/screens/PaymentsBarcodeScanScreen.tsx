@@ -1,4 +1,4 @@
-import { IOToast, triggerHaptic } from "@io-app/design-system";
+import { IoToast, triggerHaptic } from "@io-app/design-system";
 import { discardSharedFile } from "@io-app/expo-share-pdf";
 import {
   RouteProp,
@@ -119,7 +119,7 @@ const PaymentsBarcodeScanScreen = () => {
     if (activeSharedFile.current) {
       setSharedFileMode(false);
     }
-    IOToast.error(I18n.t("barcodeScan.error"));
+    IoToast.error(I18n.t("barcodeScan.error"));
     if (
       failure.reason === "UNKNOWN_CONTENT" &&
       failure.format === "DATA_MATRIX"
@@ -176,13 +176,13 @@ const PaymentsBarcodeScanScreen = () => {
           }
         } catch {
           setSharedFileMode(false);
-          IOToast.error(I18n.t("barcodeScan.error"));
+          IoToast.error(I18n.t("barcodeScan.error"));
         } finally {
           activeSharedFile.current = false;
           try {
             discardSharedFile(sharedFile.uri);
           } catch {
-            IOToast.error(I18n.t("barcodeScan.error"));
+            IoToast.error(I18n.t("barcodeScan.error"));
           }
         }
       })();

@@ -1,14 +1,11 @@
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback, useMemo } from "react";
 
-import { IOScrollViewActions } from "../../../components/ui/IOScrollView";
+import { IoScrollViewActions } from "../../../components/ui/IoScrollView";
 import { useIODispatch, useIOSelector } from "../../../store/hooks";
-import {
-  isPnAppVersionSupportedSelector,
-  isPnRemoteEnabledSelector
-} from "../../../store/reducers/backendStatus/remoteConfig";
+import { isPnAppVersionSupportedSelector } from "../../../store/reducers/backendStatus/remoteConfig";
 import { useOnFirstRender } from "../../../utils/hooks/useOnFirstRender";
 import { openAppStoreUrl } from "../../../utils/url";
 import * as analytics from "../../services/common/analytics";
@@ -27,12 +24,12 @@ const usePnActivation = (serviceId: ServiceId) => {
   const isLoadingPnActivation = useIOSelector(isLoadingPnActivationSelector);
 
   const handleActivationFailure = useCallback(() => {
-    IOToast.error(I18n.t("features.pn.service.toast.error"));
+    IoToast.error(I18n.t("features.pn.service.toast.error"));
   }, []);
 
   const handleActivationSuccess = useCallback((status: boolean) => {
     if (status) {
-      IOToast.success(I18n.t("features.pn.service.toast.activated"));
+      IoToast.success(I18n.t("features.pn.service.toast.activated"));
     }
   }, []);
 
@@ -67,8 +64,7 @@ const usePnActivation = (serviceId: ServiceId) => {
 export const useSpecialCtaPn = (
   serviceId: ServiceId,
   activate = false
-): IOScrollViewActions["primary"] | undefined => {
-  const isPnEnabled = useIOSelector(isPnRemoteEnabledSelector);
+): IoScrollViewActions["primary"] | undefined => {
   const isPnSupported = useIOSelector(isPnAppVersionSupportedSelector);
 
   const { activationHandler, isLoadingPnActivation } =
@@ -96,13 +92,13 @@ export const useSpecialCtaPn = (
         activationHandler(true);
       }
     },
-    () => isPnEnabled && isPnSupported
+    () => isPnSupported
   );
 
   return useMemo(() => {
-    // if pn is not enabled or the inbox channel is undefined
+    // if the inbox channel is undefined
     // then the special service is not available
-    if (!isPnEnabled || servicePreferenceByChannel === undefined) {
+    if (servicePreferenceByChannel === undefined) {
       return undefined;
     }
 
@@ -130,7 +126,6 @@ export const useSpecialCtaPn = (
   }, [
     activationHandler,
     isLoading,
-    isPnEnabled,
     isPnSupported,
     isServiceActive,
     servicePreferenceByChannel

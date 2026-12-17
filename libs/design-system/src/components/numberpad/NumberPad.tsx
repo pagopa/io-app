@@ -11,7 +11,7 @@ import { AccessibilityInfo, StyleSheet, View } from "react-native";
 
 import { BiometricsValidType, Optional } from "../../utils/types";
 import { IconButton } from "../buttons";
-import { IOIcons, IOIconSizeScale } from "../icons";
+import { IoIcons, IoIconSizeScale } from "../icons";
 import { ContentWrapper, VStack } from "../layout";
 import { NumberButton, numberButtonStyles } from "./NumberButton";
 
@@ -73,7 +73,7 @@ type NumberPadProps = BiometricAuthProps & {
 
 const mapIconSpecByBiometric: Record<
   BiometricsValidType,
-  { icon: IOIcons; size: IOIconSizeScale }
+  { icon: IoIcons; size: IoIconSizeScale }
 > = {
   FACE_ID: { icon: "biomFaceID", size: 32 },
   TOUCH_ID: { icon: "fingerprint", size: 24 },

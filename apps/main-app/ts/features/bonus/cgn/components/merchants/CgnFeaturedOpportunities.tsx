@@ -1,9 +1,9 @@
 import {
   H6,
-  IODimensions,
-  IODimensionScale,
-  IOSkeleton,
-  IOText,
+  IoDimensions,
+  IoDimensionScale,
+  IoSkeleton,
+  IoText,
   useIOColors,
   VSpacer
 } from "@io-app/design-system";
@@ -22,8 +22,8 @@ import {
   ResolvedCgnFeaturedOpportunity
 } from "../../store/actions/merchants";
 
-const CARD_SPACING: IODimensionScale = 8;
-const CARD_PADDING: IODimensionScale = 12;
+const CARD_SPACING: IoDimensionScale = 8;
+const CARD_PADDING: IoDimensionScale = 12;
 const CARD_BORDER_RADIUS = 8;
 const CARD_HEIGHT = 92;
 const LOGO_SIZE = 44;
@@ -82,9 +82,9 @@ const FeaturedOpportunityCard = ({
             {merchant.name}
           </H6>
           <VSpacer size={4} />
-          <IOText color={colors.text.content.default} numberOfLines={1}>
+          <IoText color={colors.text.content.default} numberOfLines={1}>
             {description}
-          </IOText>
+          </IoText>
         </View>
         {merchant.imageUrl && (
           <Image
@@ -101,12 +101,12 @@ const FeaturedOpportunityCard = ({
 
 const CgnFeaturedOpportunitiesSkeleton = () => (
   <View
-    style={{ paddingHorizontal: IODimensions.padding.screen.default }}
+    style={{ paddingHorizontal: IoDimensions.padding.screen.default }}
     testID="CgnFeaturedOpportunitiesSkeleton"
   >
-    <IOSkeleton height={24} radius={4} shape="rectangle" width="50%" />
+    <IoSkeleton height={24} radius={4} shape="rectangle" width="50%" />
     <VSpacer size={CARD_SPACING} />
-    <IOSkeleton
+    <IoSkeleton
       height={CARD_HEIGHT}
       radius={CARD_BORDER_RADIUS}
       shape="rectangle"
@@ -127,7 +127,7 @@ export const CgnFeaturedOpportunities = ({
   opportunities: ReadonlyArray<ResolvedCgnFeaturedOpportunity>;
 }) => {
   const { width } = useWindowDimensions();
-  const cardWidth = width - IODimensions.padding.screen.default * 2;
+  const cardWidth = width - IoDimensions.padding.screen.default * 2;
   const items = opportunities.slice(0, CGN_FEATURED_OPPORTUNITIES_MAX_ITEMS);
 
   if (items.length === 0) {
@@ -143,7 +143,7 @@ export const CgnFeaturedOpportunities = ({
     <View testID="CgnFeaturedOpportunitiesSection">
       <View testID="CgnFeaturedOpportunities">
         <View
-          style={{ paddingHorizontal: IODimensions.padding.screen.default }}
+          style={{ paddingHorizontal: IoDimensions.padding.screen.default }}
         >
           <H6 accessibilityRole="header">
             {I18n.t("bonus.cgn.merchantsList.featuredOpportunities.title")}
@@ -152,7 +152,7 @@ export const CgnFeaturedOpportunities = ({
         <VSpacer size={CARD_SPACING} />
         <FlatList
           contentContainerStyle={{
-            paddingHorizontal: IODimensions.padding.screen.default
+            paddingHorizontal: IoDimensions.padding.screen.default
           }}
           data={items}
           horizontal

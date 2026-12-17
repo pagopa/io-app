@@ -9,11 +9,10 @@ import {
   Body,
   ContentWrapper,
   H3,
-  IOButton,
-  IOColorsLegacy,
-  IOPictograms,
+  IoButton,
+  IoPictograms,
   triggerHaptic,
-  useIOTheme,
+  useIOColors,
   VSpacer
 } from "@io-app/design-system";
 import cieManager, { Event as CEvent } from "@pagopa/react-native-cie";
@@ -98,7 +97,7 @@ const CIE_ALERT_MESSAGES_CONFIG = Platform.select<
   default: undefined
 });
 
-const getPictogramName = (state: ReadingState): IOPictograms => {
+const getPictogramName = (state: ReadingState): IoPictograms => {
   switch (state) {
     case ReadingState.completed:
       return "success";
@@ -126,7 +125,7 @@ const ActiveSessionLoginCieCardReaderScreen = ({
 }: ActiveSessionLoginCieCardReaderScreenProps) => {
   const { authorizationUri, ciePin, loginType } = route.params;
 
-  const theme = useIOTheme();
+  const colors = useIOColors();
   const dispatch = useIODispatch();
 
   const assistanceToolConfig = useIOSelector(assistanceToolConfigSelector);
@@ -377,7 +376,7 @@ const ActiveSessionLoginCieCardReaderScreen = ({
         default: (
           <View style={{ alignItems: "center" }}>
             <View>
-              <IOButton
+              <IoButton
                 label={I18n.t("global.buttons.close")}
                 onPress={navigation.popToTop}
                 variant="link"
@@ -388,7 +387,7 @@ const ActiveSessionLoginCieCardReaderScreen = ({
         ios: (
           <View style={{ alignItems: "center" }}>
             <View>
-              <IOButton
+              <IoButton
                 label={I18n.t("authentication.cie.nfc.retry")}
                 onPress={() => void startCie(cieEnv)}
                 variant="solid"
@@ -396,7 +395,7 @@ const ActiveSessionLoginCieCardReaderScreen = ({
             </View>
             <VSpacer size={24} />
             <View>
-              <IOButton
+              <IoButton
                 label={I18n.t("global.buttons.close")}
                 onPress={navigation.popToTop}
                 variant="link"
@@ -417,7 +416,7 @@ const ActiveSessionLoginCieCardReaderScreen = ({
         >
           <ContentWrapper>
             <CieCardReadingAnimation
-              circleColor={IOColorsLegacy[theme["interactiveElem-default"]]}
+              circleColor={colors.foreground.accent}
               pictogramName={getPictogramName(readingState)}
               readingState={readingState}
             />

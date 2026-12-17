@@ -4,13 +4,12 @@ import {
   H3,
   H4,
   HStack,
-  IOButton,
-  IOButtonBlockSpecificProps,
-  IOButtonLinkSpecificProps,
-  IOColorsLegacy,
-  IODimensions,
-  IOPictograms,
-  IOSpringValues,
+  IoButton,
+  IoButtonBlockSpecificProps,
+  IoButtonLinkSpecificProps,
+  IoDimensions,
+  IoPictograms,
+  IoSpringValues,
   Pictogram,
   useIOColors,
   VSpacer,
@@ -26,23 +25,31 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { CircularProgress } from "../../../../components/ui/CircularProgress";
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { isDevEnv } from "../../../../utils/environment";
 import { platformSelect } from "../../utils";
 
 export type CieCardReadContentProps = {
   /** @platform iOS */
   hiddenProgressBar?: boolean;
-  pictogram: IOPictograms;
-  primaryAction?: Omit<IOButtonBlockSpecificProps, "variant">;
+  pictogram: IoPictograms;
+  primaryAction?: Omit<IoButtonBlockSpecificProps, "variant">;
   progress?: number;
-  secondaryAction?: Omit<IOButtonLinkSpecificProps, "variant">;
+  secondaryAction?: Omit<IoButtonLinkSpecificProps, "variant">;
   subtitle?: string;
   title: string;
 };
 
-/** Renders the title component title based on the platform */
-const Title = ({ title }: Pick<CieCardReadContentProps, "title">) => (
+type TextAlignmentProps = {
+  /** Android layout: centered under the progress */
+  centered?: boolean;
+};
+
+/** Renders the component title, left-aligned (iOS) or centered (Android) */
+const Title = ({
+  title,
+  centered
+}: Pick<CieCardReadContentProps, "title"> & TextAlignmentProps) => (
   <View>
     {/* A11y live node */}
     <View
@@ -52,26 +59,32 @@ const Title = ({ title }: Pick<CieCardReadContentProps, "title">) => (
       importantForAccessibility="yes"
       style={{ position: "absolute", width: 1, height: 1, opacity: 0 }}
     />
-    {platformSelect({
-      ios: <H4>{title}</H4>,
-      default: <H3 style={{ textAlign: "center" }}>{title}</H3>
-    })}
+    {centered ? (
+      <H3 style={{ textAlign: "center" }}>{title}</H3>
+    ) : (
+      <H4>{title}</H4>
+    )}
   </View>
 );
 
-/** Renders the component subtitle based on the platform and progress */
-const Subtitle = ({ subtitle }: Pick<CieCardReadContentProps, "subtitle">) => {
+/** Renders the component subtitle, left-aligned (iOS) or centered (Android) */
+const Subtitle = ({
+  subtitle,
+  centered
+}: Pick<CieCardReadContentProps, "subtitle"> & TextAlignmentProps) => {
+  const colors = useIOColors();
+
   if (subtitle === undefined) {
     return null;
   }
-  return platformSelect({
-    ios: <Body color="grey-650">{subtitle}</Body>,
-    default: (
-      <Body color="grey-650" style={{ textAlign: "center" }}>
-        {subtitle}
-      </Body>
-    )
-  });
+  return (
+    <Body
+      color={colors.text.content.tertiary}
+      style={centered ? { textAlign: "center" } : undefined}
+    >
+      {subtitle}
+    </Body>
+  );
 };
 
 /** Renders the content actions (Android) or footer actions (iOS) */
@@ -82,11 +95,11 @@ const Actions = (
     ios: (
       <VStack space={16}>
         {props.primaryAction ? (
-          <IOButton {...props.primaryAction} fullWidth={true} variant="solid" />
+          <IoButton {...props.primaryAction} fullWidth={true} variant="solid" />
         ) : null}
         {props.secondaryAction ? (
           <View style={{ alignSelf: "center" }}>
-            <IOButton {...props.secondaryAction} variant="link" />
+            <IoButton {...props.secondaryAction} variant="link" />
           </View>
         ) : null}
       </VStack>
@@ -96,14 +109,14 @@ const Actions = (
         {props.primaryAction && (
           <View style={{ alignItems: "center" }}>
             <View>
-              <IOButton variant="solid" {...props.primaryAction} />
+              <IoButton variant="solid" {...props.primaryAction} />
             </View>
           </View>
         )}
         {props.secondaryAction && (
           <View style={{ alignItems: "center" }}>
             <View>
-              <IOButton variant="link" {...props.secondaryAction} />
+              <IoButton variant="link" {...props.secondaryAction} />
             </View>
           </View>
         )}
@@ -126,7 +139,7 @@ const LinearProgressBar = (
   const colors = useIOColors();
 
   const backgroundColor = colors.stroke.default;
-  const foregroundColor = IOColorsLegacy["turquoise-500"];
+  const foregroundColor = colors.foreground.accent;
 
   // Convert progress to 0-100 scale and round to avoid floating-point precision issues
   const progressPercent = Math.round(
@@ -136,7 +149,7 @@ const LinearProgressBar = (
   const animatedWidth = useDerivedValue(() =>
     withSpring(
       Math.round((progressPercent * width) / 100),
-      IOSpringValues.accordion
+      IoSpringValues.accordion
     )
   );
 
@@ -194,7 +207,7 @@ const ContentIos = (props: CieCardReadContentProps) => (
         </View>
         <Pictogram
           name={props.pictogram}
-          size={IODimensions.size.pictogram.screen}
+          size={IoDimensions.size.pictogram.screen}
         />
       </HStack>
     </VStack>
@@ -223,7 +236,7 @@ const ContentAndroid = (props: CieCardReadContentProps) => {
   }, [stepped]);
 
   return (
-    <IOScrollView centerContent>
+    <IoScrollView centerContent>
       <ContentWrapper>
         <VStack space={24}>
           <CircularProgress
@@ -237,8 +250,8 @@ const ContentAndroid = (props: CieCardReadContentProps) => {
             <Pictogram name={props.pictogram} size={180} />
           </CircularProgress>
           <VStack space={8}>
-            <Title title={props.title} />
-            <Subtitle subtitle={props.subtitle} />
+            <Title centered title={props.title} />
+            <Subtitle centered subtitle={props.subtitle} />
           </VStack>
           <Actions
             primaryAction={props.primaryAction}
@@ -246,7 +259,7 @@ const ContentAndroid = (props: CieCardReadContentProps) => {
           />
         </VStack>
       </ContentWrapper>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

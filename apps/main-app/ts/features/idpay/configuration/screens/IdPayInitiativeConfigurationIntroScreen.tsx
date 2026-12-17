@@ -2,9 +2,8 @@ import {
   BodySmall,
   H6,
   Icon,
-  IOColorsLegacy,
-  IOIcons,
-  useIOTheme,
+  IoIcons,
+  useIOColors,
   VSpacer
 } from "@io-app/design-system";
 import { RouteProp, useFocusEffect, useRoute } from "@react-navigation/native";
@@ -13,7 +12,7 @@ import { useCallback } from "react";
 import { View } from "react-native";
 
 import LoadingSpinnerOverlay from "../../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { isLoadingSelector } from "../../common/machine/selectors";
 import { IdPayConfigurationMachineContext } from "../machine/provider";
 import { IdPayConfigurationParamsList } from "../navigation/params";
@@ -54,7 +53,7 @@ export const IdPayInitiativeConfigurationIntroScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: {
@@ -92,18 +91,18 @@ export const IdPayInitiativeConfigurationIntroScreen = () => {
           )}
         />
       </LoadingSpinnerOverlay>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 
 type RequiredDataItemProps = {
-  icon?: IOIcons;
+  icon?: IoIcons;
   subTitle: string;
   title: string;
 };
 
 const RequiredDataItem = (props: RequiredDataItemProps) => {
-  const theme = useIOTheme();
+  const colors = useIOColors();
 
   return (
     <View
@@ -111,20 +110,16 @@ const RequiredDataItem = (props: RequiredDataItemProps) => {
         flexDirection: "row",
         paddingVertical: 16,
         borderBottomWidth: 1,
-        borderBottomColor: IOColorsLegacy[theme["divider-default"]]
+        borderBottomColor: colors.stroke.divider
       }}
     >
       {!!props.icon && (
         <View style={{ marginEnd: 16 }}>
-          <Icon
-            color={theme["interactiveElem-default"]}
-            name={props.icon}
-            size={24}
-          />
+          <Icon color={colors.icon.action} name={props.icon} size={24} />
         </View>
       )}
       <View>
-        <H6 color={theme["textBody-secondary"]}>{props.title}</H6>
+        <H6 color={colors.text.content.secondary}>{props.title}</H6>
         <BodySmall weight="Regular">{props.subTitle}</BodySmall>
       </View>
     </View>

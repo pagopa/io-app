@@ -2,7 +2,7 @@ import {
   HeaderActionProps,
   HStack,
   IconButton,
-  IODimensions,
+  IoDimensions,
   LoadingSpinner,
   TabItem,
   TabNavigation,
@@ -218,12 +218,15 @@ const BarcodeScanBaseScreenComponent = ({
       );
     }
 
-    return <LoadingSpinner color="white" size={48} />;
+    return (
+      <LoadingSpinner color={colors.foreground.onAccent.default} size={48} />
+    );
   }, [
     cameraPermissionStatus,
     openCameraSettings,
     cameraComponent,
-    requestCameraPermission
+    requestCameraPermission,
+    colors.foreground.onAccent.default
   ]);
 
   const handleTorchToggle = () => {
@@ -261,8 +264,8 @@ const BarcodeScanBaseScreenComponent = ({
   const HeaderTransparent = () => (
     <View
       style={{
-        paddingHorizontal: IODimensions.padding.screen.default,
-        height: IODimensions.height.header,
+        paddingHorizontal: IoDimensions.padding.screen.default,
+        height: IoDimensions.height.header,
         flexGrow: 1,
         flexDirection: "row",
         alignItems: "center",

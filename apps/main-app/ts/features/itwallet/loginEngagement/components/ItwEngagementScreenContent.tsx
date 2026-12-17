@@ -2,8 +2,8 @@ import {
   BodySmall,
   ContentWrapper,
   H3,
-  IOButton,
-  IODimensions,
+  IoButton,
+  IoDimensions,
   VSpacer,
   VStack
 } from "@io-app/design-system";
@@ -29,7 +29,7 @@ export const ItwEngagementScreenContent = ({
       contentContainerStyle={styles.container}
     >
       <ContentWrapper
-        margin={IODimensions.padding.screen.centred}
+        margin={IoDimensions.padding.screen.centred}
         style={styles.content}
       >
         <VStack space={32}>
@@ -47,7 +47,7 @@ export const ItwEngagementScreenContent = ({
             </VStack>
           </VStack>
           <VStack space={16}>
-            <IOButton
+            <IoButton
               fullWidth
               label={I18n.t("features.itWallet.loginEngagement.action")}
               onPress={onActivate}
@@ -55,7 +55,7 @@ export const ItwEngagementScreenContent = ({
               variant="solid"
             />
             <View style={styles.centeredSelf}>
-              <IOButton
+              <IoButton
                 label={I18n.t(
                   "features.itWallet.loginEngagement.secondaryAction"
                 )}
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
   },
   content: {
     // Uneven padding shifts the centered content slightly upwards, as in Figma
-    paddingTop: IODimensions.padding.screen.end,
+    paddingTop: IoDimensions.padding.screen.end,
     paddingBottom: 72
   },
   centered: {

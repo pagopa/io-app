@@ -9,11 +9,10 @@ import {
   Body,
   ContentWrapper,
   H3,
-  IOButton,
-  IOColorsLegacy,
-  IOPictograms,
+  IoButton,
+  IoPictograms,
   triggerHaptic,
-  useIOTheme,
+  useIOColors,
   VSpacer
 } from "@io-app/design-system";
 import cieManager, { Event as CEvent } from "@pagopa/react-native-cie";
@@ -95,7 +94,7 @@ type SetErrorParameter = {
   navigation?: () => void;
 };
 
-const getPictogramName = (state: ReadingState): IOPictograms => {
+const getPictogramName = (state: ReadingState): IoPictograms => {
   switch (state) {
     case ReadingState.completed:
       return "success";
@@ -118,8 +117,8 @@ const CieCardReaderScreen = () => {
     >();
   const route =
     useRoute<RouteProp<AuthenticationParamsList, "CIE_CARD_READER_SCREEN">>();
-  const theme = useIOTheme();
-  const circleColor = IOColorsLegacy[theme["interactiveElem-default"]];
+  const colors = useIOColors();
+  const circleColor = colors.foreground.accent;
 
   const dispatch = useIODispatch();
   const assistanceToolConfig = useIOSelector(assistanceToolConfigSelector);
@@ -457,7 +456,7 @@ const CieCardReaderScreen = () => {
     default: (
       <View style={{ alignItems: "center" }}>
         <View>
-          <IOButton
+          <IoButton
             label={I18n.t("global.buttons.close")}
             onPress={handleCancel}
             variant="link"
@@ -468,7 +467,7 @@ const CieCardReaderScreen = () => {
     ios: (
       <View style={{ alignItems: "center" }}>
         <View>
-          <IOButton
+          <IoButton
             label={I18n.t("authentication.cie.nfc.retry")}
             onPress={() => void startCieiOS(cieEnv)}
             variant="solid"
@@ -476,7 +475,7 @@ const CieCardReaderScreen = () => {
         </View>
         <VSpacer size={24} />
         <View>
-          <IOButton
+          <IoButton
             label={I18n.t("global.buttons.close")}
             onPress={handleCancel}
             variant="link"

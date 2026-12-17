@@ -2,13 +2,12 @@ import {
   ContentWrapper,
   H2,
   IconButton,
-  IOButton,
-  IOColorsLegacy,
-  IOPictograms,
+  IoButton,
+  IoPictograms,
   Pictogram,
   ToastNotification,
+  useIOColors,
   useIOFontDynamicScale,
-  useIOTheme,
   VSpacer
 } from "@io-app/design-system";
 import { Millisecond } from "@pagopa/ts-commons/lib/units";
@@ -69,7 +68,7 @@ export const IdentificationModal = () => {
   const showRetryText = useRef(false);
   const errorStatusRef = useRef<View>(null);
 
-  const theme = useIOTheme();
+  const colors = useIOColors();
   const { isDeviceScreenSmall } = useDetectSmallScreen();
   const { hugeFontEnabled } = useIOFontDynamicScale();
 
@@ -277,7 +276,7 @@ export const IdentificationModal = () => {
       ? safeAreaTop || StatusBar.currentHeight || 0
       : safeAreaTop;
 
-  const pictogramKey: IOPictograms = isValidatingTask ? "passcode" : "key";
+  const pictogramKey: IoPictograms = isValidatingTask ? "passcode" : "key";
 
   // Managing the countdown and the remaining attempts
   // this way is simpler and more predictable
@@ -376,7 +375,7 @@ export const IdentificationModal = () => {
       <View
         style={[
           styles.contentWrapper,
-          { backgroundColor: IOColorsLegacy[theme["appBackground-accent"]] }
+          { backgroundColor: colors.background.accent }
         ]}
       >
         {isValidatingTask && (
@@ -441,7 +440,7 @@ export const IdentificationModal = () => {
                 <H2
                   accessibilityRole="header"
                   accessible
-                  color={"white"}
+                  color={colors.foreground.onAccent.default}
                   style={{ textAlign: "center" }}
                 >
                   {titleLabel}
@@ -458,7 +457,7 @@ export const IdentificationModal = () => {
             <View>
               <VSpacer size={isDeviceScreenSmall ? 16 : 32} />
               <View style={{ alignSelf: "center" }}>
-                <IOButton
+                <IoButton
                   accessibilityLabel={forgotCodeLabel}
                   color="contrast"
                   label={forgotCodeLabel}

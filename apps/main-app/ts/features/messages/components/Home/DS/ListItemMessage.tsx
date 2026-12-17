@@ -3,8 +3,8 @@ import {
   BodySmall,
   H6,
   HStack,
-  IODimensions,
-  IOListItemStyles,
+  IoDimensions,
+  IoListItemStyles,
   MessageCheckbox,
   Tag,
   triggerHaptic,
@@ -25,6 +25,7 @@ import Animated from "react-native-reanimated";
 import Svg, { Circle } from "react-native-svg";
 
 import { useFeatureColors } from "../../../../../hooks/useFeatureColors";
+import { isAndroid } from "../../../../../utils/platform";
 import { messagesColors } from "../../../colors";
 import { AvatarDouble } from "./AvatarDouble";
 
@@ -33,8 +34,8 @@ export const ListItemMessageEnhancedHeight = 133;
 
 const styles = StyleSheet.create({
   listItem: {
-    paddingVertical: IODimensions.padding.listItem.messages.vertical,
-    paddingHorizontal: IODimensions.padding.listItem.messages.horizontal
+    paddingVertical: IoDimensions.padding.listItem.messages.vertical,
+    paddingHorizontal: IoDimensions.padding.listItem.messages.horizontal
   },
   container: {
     flexDirection: "row"
@@ -44,7 +45,7 @@ const styles = StyleSheet.create({
   },
   messageReadContainer: {
     justifyContent: "center",
-    marginLeft: IODimensions.gap.listItem.messages.trailing
+    marginLeft: IoDimensions.gap.listItem.messages.trailing
   },
   serviceNameAndMessageTitleContainer: {
     flexDirection: "row"
@@ -55,18 +56,18 @@ const styles = StyleSheet.create({
   serviceLogoContainer: {
     alignItems: "center",
     justifyContent: "center",
-    height: IODimensions.size.avatar.small,
-    width: IODimensions.size.avatar.small
+    height: IoDimensions.size.avatar.small,
+    width: IoDimensions.size.avatar.small
   },
   textContainer: {
     flex: 1,
-    marginLeft: IODimensions.gap.listItem.messages.leading
+    marginLeft: IoDimensions.gap.listItem.messages.leading
   }
 });
 
 export type ListItemMessageProps = Pick<
   ComponentProps<typeof Pressable>,
-  "accessibilityLabel" | "accessibilityRole" | "onLongPress" | "onPress"
+  "accessibilityLabel" | "accessibilityRole" | "onPress"
 > &
   WithTestID<{
     avatarDouble?: boolean;
@@ -74,6 +75,7 @@ export type ListItemMessageProps = Pick<
     isRead: boolean;
     messageId?: string;
     messageTitle: string;
+    onLongPress?: () => void;
     organizationName: string;
     selected?: boolean;
     serviceLogos?: ImageSourcePropType;
@@ -119,6 +121,14 @@ export const ListItemMessage = ({
   const { onPressIn, onPressOut, scaleAnimatedStyle, backgroundAnimatedStyle } =
     useListItemAnimation();
 
+  const longPressActionLabel = I18n.t(
+    selected
+      ? "messages.accessibility.message.deselectAction"
+      : "messages.accessibility.message.selectAction"
+  );
+  // iOS Fabric displays the name; Android needs "longpress" for native long-click.
+  const longPressActionName = isAndroid ? "longpress" : longPressActionLabel;
+
   const handleOnPress = useCallback(
     (event: GestureResponderEvent) => {
       if (onPress) {
@@ -135,9 +145,23 @@ export const ListItemMessage = ({
 
   return (
     <Pressable
+      accessibilityActions={
+        onLongPress
+          ? [{ name: longPressActionName, label: longPressActionLabel }]
+          : undefined
+      }
       accessibilityLabel={accessibilityLabel}
       accessibilityRole={accessibilityRole || "button"}
       accessible={true}
+      onAccessibilityAction={
+        onLongPress
+          ? event => {
+              if (event.nativeEvent.actionName === longPressActionName) {
+                onLongPress();
+              }
+            }
+          : undefined
+      }
       onLongPress={onLongPress}
       onPress={handleOnPress}
       onPressIn={onPressIn}
@@ -159,7 +183,7 @@ export const ListItemMessage = ({
         ]}
       >
         <Animated.View
-          style={[IOListItemStyles.listItemInner, scaleAnimatedStyle]}
+          style={[IoListItemStyles.listItemInner, scaleAnimatedStyle]}
         >
           <View style={styles.container}>
             <View style={styles.serviceLogoAndSelectionContainer}>
@@ -207,7 +231,7 @@ export const ListItemMessage = ({
                 <BodySmall
                   color={colors.listItem.preview}
                   style={{
-                    marginLeft: IODimensions.gap.listItem.messages.trailing
+                    marginLeft: IoDimensions.gap.listItem.messages.trailing
                   }}
                   weight="Regular"
                 >
@@ -229,9 +253,9 @@ export const ListItemMessage = ({
                 /* We add a `View` because we need to re-arrange block elements using
                `VStack` and/or `HStack` */
                 <View
-                  style={{ marginTop: IODimensions.gap.listItem.messages.tag }}
+                  style={{ marginTop: IoDimensions.gap.listItem.messages.tag }}
                 >
-                  <HStack space={IODimensions.gap.listItem.messages.tag}>
+                  <HStack space={IoDimensions.gap.listItem.messages.tag}>
                     <Tag text={tag.text} variant={tag.variant} />
                     {tag.variant === "legalMessage" && (
                       <Tag

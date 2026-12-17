@@ -5,12 +5,11 @@ import {
   ContentWrapper,
   H2,
   Icon,
-  IOButton,
-  IOSkeleton,
-  IOText,
-  IOTypography,
+  IoButton,
+  IoSkeleton,
+  IoText,
+  IoTypography,
   useIOColors,
-  useIOTheme,
   VSpacer
 } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
@@ -70,22 +69,22 @@ export const useIDPayStaticCodeModal = (
 
   const StaticCodeSkeleton = () => (
     <View testID="idpay-static-code-skeleton">
-      <IOSkeleton
-        height={IOTypography.h2.size}
+      <IoSkeleton
+        height={IoTypography.h2.size}
         radius={4}
         shape="rectangle"
         width="80%"
       />
       <VSpacer size={16} />
-      <IOSkeleton
-        height={IOTypography.body.size}
+      <IoSkeleton
+        height={IoTypography.body.size}
         radius={4}
         shape="rectangle"
         width="100%"
       />
       <VSpacer size={8} />
-      <IOSkeleton
-        height={IOTypography.body.size}
+      <IoSkeleton
+        height={IoTypography.body.size}
         radius={4}
         shape="rectangle"
         width="75%"
@@ -93,11 +92,11 @@ export const useIDPayStaticCodeModal = (
       <VSpacer size={24} />
       <View style={barcodeContainerStyle}>
         <IconPlaceholder />
-        <IOSkeleton height={120} radius={4} shape="rectangle" width="100%" />
+        <IoSkeleton height={120} radius={4} shape="rectangle" width="100%" />
         <VSpacer size={12} />
         <View style={{ alignItems: "center" }}>
-          <IOSkeleton
-            height={IOTypography.h3.size}
+          <IoSkeleton
+            height={IoTypography.h3.size}
             radius={4}
             shape="rectangle"
             width="50%"
@@ -107,44 +106,40 @@ export const useIDPayStaticCodeModal = (
     </View>
   );
 
-  const SuccessContent = (barcode: TransactionBarCodeResponse) => {
-    const theme = useIOTheme();
-
-    return (
-      <>
-        <H2 weight="Semibold">
-          {I18n.t(
-            "idpay.initiative.beneficiaryDetails.staticCodeModal.content.title"
-          )}
-        </H2>
-        <VSpacer size={16} />
-        <Body>
-          {I18n.t(
-            "idpay.initiative.beneficiaryDetails.staticCodeModal.content.subtitle"
-          )}
-        </Body>
-        <VSpacer size={24} />
-        <View style={barcodeContainerStyle}>
-          <IconPlaceholder />
-          <Barcode format="CODE128" value={barcode.trxCode} />
-          <View style={{ alignItems: "center" }}>
-            <IOText
-              color={theme["textBody-default"]}
-              font="FiraCode"
-              lineHeight={IOTypography.h3.lineHeight}
-              size={IOTypography.h3.size}
-              weight="Medium"
-            >
-              {barcode.trxCode}
-            </IOText>
-          </View>
-          <VSpacer size={32} />
+  const SuccessContent = (barcode: TransactionBarCodeResponse) => (
+    <>
+      <H2 weight="Semibold">
+        {I18n.t(
+          "idpay.initiative.beneficiaryDetails.staticCodeModal.content.title"
+        )}
+      </H2>
+      <VSpacer size={16} />
+      <Body>
+        {I18n.t(
+          "idpay.initiative.beneficiaryDetails.staticCodeModal.content.subtitle"
+        )}
+      </Body>
+      <VSpacer size={24} />
+      <View style={barcodeContainerStyle}>
+        <IconPlaceholder />
+        <Barcode format="CODE128" value={barcode.trxCode} />
+        <View style={{ alignItems: "center" }}>
+          <IoText
+            color={colors.text.content.default}
+            font="FiraCode"
+            lineHeight={IoTypography.h3.lineHeight}
+            size={IoTypography.h3.size}
+            weight="Medium"
+          >
+            {barcode.trxCode}
+          </IoText>
         </View>
         <VSpacer size={32} />
-        <VSpacer size={32} />
-      </>
-    );
-  };
+      </View>
+      <VSpacer size={32} />
+      <VSpacer size={32} />
+    </>
+  );
 
   const StaticCodeBottomSheetContent = () => {
     if (isLoading) {
@@ -204,7 +199,7 @@ export const useIDPayStaticCodeModal = (
         () => null,
         barcode => (
           <ContentWrapper>
-            <IOButton
+            <IoButton
               fullWidth
               label={I18n.t(
                 "idpay.initiative.beneficiaryDetails.staticCodeModal.footer"

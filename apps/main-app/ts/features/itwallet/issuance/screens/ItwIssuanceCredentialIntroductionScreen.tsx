@@ -1,9 +1,8 @@
 import {
   ContentWrapper,
   H2,
-  IOColorsLegacy,
-  IOMarkdown,
-  useIOTheme,
+  IoMarkdown,
+  useIOColors,
   VSpacer
 } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
@@ -15,7 +14,7 @@ import type { CredentialIssuanceMode } from "../../machine/credential/context";
 
 import introHeroSource from "../../../../../img/features/itWallet/issuance/intro_hero.png";
 import { LoadingScreenContent } from "../../../../components/screens/LoadingScreenContent";
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { IOStackNavigationRouteProps } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
@@ -114,7 +113,7 @@ type ContentViewProps = {
 };
 
 export const ContentView = ({ credentialType }: ContentViewProps) => {
-  const theme = useIOTheme();
+  const colors = useIOColors();
   const machineRef = ItwCredentialIssuanceMachineContext.useActorRef();
   const isLoading =
     ItwCredentialIssuanceMachineContext.useSelector(selectIsLoading);
@@ -139,7 +138,7 @@ export const ContentView = ({ credentialType }: ContentViewProps) => {
   }, [machineRef, mixPanelCredential]);
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={{
         type: "SingleButton",
         primary: {
@@ -159,15 +158,12 @@ export const ContentView = ({ credentialType }: ContentViewProps) => {
         <H2>{credentialName}</H2>
         <VSpacer size={16} />
         <View
-          style={[
-            styles.contentBox,
-            { borderColor: IOColorsLegacy[theme["cardBorder-default"]] }
-          ]}
+          style={[styles.contentBox, { borderColor: colors.stroke.default }]}
         >
-          <IOMarkdown content={markdownContent} />
+          <IoMarkdown content={markdownContent} />
         </View>
       </ContentWrapper>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

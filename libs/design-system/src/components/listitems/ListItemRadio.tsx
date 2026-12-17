@@ -3,22 +3,22 @@ import { Image, Pressable, StyleSheet, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOOpacity, IOTypography } from "../../core";
+import { IoDimensions, IoOpacity, IoTypography } from "../../core";
 import { triggerHaptic } from "../../functions";
 import { useListItemAnimation } from "../../hooks";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { WithTestID } from "../../utils/types";
-import { Icon, IOIcons } from "../icons";
+import { Icon, IoIcons } from "../icons";
 import { HSpacer, VSpacer, VStack } from "../layout";
-import { IOLogoPaymentType, LogoPayment } from "../logos";
+import { IoLogoPaymentType, LogoPayment } from "../logos";
 import { Radio } from "../radio/Radio";
-import { IOSkeleton } from "../skeleton";
+import { IoSkeleton } from "../skeleton";
 import { BodySmall, H6 } from "../typography";
-import { IOSelectionListItemStyles } from "./styles";
+import { IoSelectionListItemStyles } from "./styles";
 
 type ListItemRadioGraphicProps =
-  | { icon: IOIcons; paymentLogo?: never; uri?: never }
-  | { icon?: never; paymentLogo: IOLogoPaymentType; uri?: never }
+  | { icon: IoIcons; paymentLogo?: never; uri?: never }
+  | { icon?: never; paymentLogo: IoLogoPaymentType; uri?: never }
   | { icon?: never; paymentLogo?: never; uri: string };
 
 type ListItemRadioLoadingProps =
@@ -52,8 +52,8 @@ type Props = WithTestID<{
 
 const styles = StyleSheet.create({
   imageSize: {
-    width: IODimensions.size.icon.selection,
-    height: IODimensions.size.icon.selection,
+    width: IoDimensions.size.icon.selection,
+    height: IoDimensions.size.icon.selection,
     resizeMode: "contain"
   }
 });
@@ -93,19 +93,19 @@ export const ListItemRadio = ({
     }
   };
 
-  const disabledStyle = { opacity: disabled ? IOOpacity.disabled : 1 };
+  const disabledStyle = { opacity: disabled ? IoOpacity.disabled : 1 };
 
   const SkeletonDescriptionLines = () => (
-    <VStack space={IODimensions.gap.skeleton.items}>
-      <IOSkeleton
-        height={IOTypography.bodySmall.size}
-        radius={IODimensions.radius.skeleton.text}
+    <VStack space={IoDimensions.gap.skeleton.items}>
+      <IoSkeleton
+        height={IoTypography.bodySmall.size}
+        radius={IoDimensions.radius.skeleton.text}
         shape="rectangle"
         width="100%"
       />
-      <IOSkeleton
-        height={IOTypography.bodySmall.size}
-        radius={IODimensions.radius.skeleton.text}
+      <IoSkeleton
+        height={IoTypography.bodySmall.size}
+        radius={IoDimensions.radius.skeleton.text}
         shape="rectangle"
         width="100%"
       />
@@ -115,13 +115,13 @@ export const ListItemRadio = ({
   const SkeletonIcon = () => (
     <View
       style={{
-        marginRight: IODimensions.gap.selection.leading
+        marginRight: IoDimensions.gap.selection.leading
       }}
     >
-      <IOSkeleton
-        radius={IODimensions.radius.skeleton.graphic}
+      <IoSkeleton
+        radius={IoDimensions.radius.skeleton.graphic}
         shape="square"
-        size={IODimensions.size.icon.selection}
+        size={IoDimensions.size.icon.selection}
       />
     </View>
   );
@@ -134,11 +134,11 @@ export const ListItemRadio = ({
       accessibilityState={{ busy: true }}
       accessible={true}
       style={[
-        IOSelectionListItemStyles.listItem,
-        { rowGap: IODimensions.gap.skeleton.items }
+        IoSelectionListItemStyles.listItem,
+        { rowGap: IoDimensions.gap.skeleton.items }
       ]}
     >
-      <View style={IOSelectionListItemStyles.listItemInner}>
+      <View style={IoSelectionListItemStyles.listItemInner}>
         <View
           style={{
             flex: 1,
@@ -156,18 +156,18 @@ export const ListItemRadio = ({
             }}
           >
             {loadingProps?.skeletonIcon && <SkeletonIcon />}
-            <IOSkeleton
-              height={IOTypography.h6.size}
-              radius={IODimensions.radius.skeleton.text}
+            <IoSkeleton
+              height={IoTypography.h6.size}
+              radius={IoDimensions.radius.skeleton.text}
               shape="rectangle"
               width="60%"
             />
           </View>
-          <HSpacer size={IODimensions.gap.selection.control} />
+          <HSpacer size={IoDimensions.gap.selection.control} />
           <View pointerEvents="none" style={disabledStyle}>
             <Radio
               checked={toggleValue}
-              size={IODimensions.size.selection.control * dynamicFontScale}
+              size={IoDimensions.size.selection.control * dynamicFontScale}
             />
           </View>
         </View>
@@ -201,19 +201,19 @@ export const ListItemRadio = ({
         // inheritance on Android
         needsOffscreenAlphaCompositing={true}
         style={[
-          IOSelectionListItemStyles.listItem,
+          IoSelectionListItemStyles.listItem,
           backgroundAnimatedStyle,
           disabledStyle
         ]}
       >
         <Animated.View style={scaleAnimatedStyle}>
-          <View style={IOSelectionListItemStyles.listItemInner}>
+          <View style={IoSelectionListItemStyles.listItemInner}>
             <View
               style={{
                 flexDirection: "row",
                 flexShrink: 1,
                 columnGap:
-                  IODimensions.gap.selection.leading *
+                  IoDimensions.gap.selection.leading *
                   dynamicFontScale *
                   spacingScaleMultiplier
               }}
@@ -223,7 +223,7 @@ export const ListItemRadio = ({
                   allowFontScaling
                   color={listItemColors.foreground.icon}
                   name={startImage.icon}
-                  size={IODimensions.size.icon.selection}
+                  size={IoDimensions.size.icon.selection}
                 />
               )}
               {startImage?.uri && (
@@ -239,7 +239,7 @@ export const ListItemRadio = ({
                 <View style={{ alignSelf: "center" }}>
                   <LogoPayment
                     name={startImage.paymentLogo}
-                    size={IODimensions.size.icon.selection}
+                    size={IoDimensions.size.icon.selection}
                   />
                 </View>
               )}
@@ -250,7 +250,7 @@ export const ListItemRadio = ({
                 {label}
               </H6>
             </View>
-            <HSpacer size={IODimensions.gap.selection.control} />
+            <HSpacer size={IoDimensions.gap.selection.control} />
             <View
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
@@ -258,14 +258,14 @@ export const ListItemRadio = ({
             >
               <Radio
                 checked={selected ?? toggleValue}
-                size={IODimensions.size.selection.control * dynamicFontScale}
+                size={IoDimensions.size.selection.control * dynamicFontScale}
               />
             </View>
           </View>
           {/* eslint-disable-next-line @typescript-eslint/strict-boolean-expressions -- ReactNode: "" and false mean nothing to render */}
           {description && (
             <View>
-              <VSpacer size={IODimensions.gap.selection.description} />
+              <VSpacer size={IoDimensions.gap.selection.description} />
               <BodySmall
                 color={listItemColors.foreground.description}
                 weight="Regular"

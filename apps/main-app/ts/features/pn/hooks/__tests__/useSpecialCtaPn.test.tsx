@@ -1,5 +1,5 @@
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { createStore } from "redux";
 
 import { applicationChangeState } from "../../../../store/actions/application";
@@ -12,8 +12,8 @@ import { useSpecialCtaPn } from "../useSpecialCtaPn";
 
 jest.mock("@io-app/design-system", () => ({
   ...jest.requireActual("@io-app/design-system"),
-  IOToast: {
-    ...jest.requireActual("@io-app/design-system").IOToast,
+  IoToast: {
+    ...jest.requireActual("@io-app/design-system").IoToast,
     success: jest.fn(),
     error: jest.fn()
   }
@@ -34,27 +34,11 @@ describe("useSpecialCtaPn", () => {
     testingAction = undefined;
   });
 
-  it("should return undefined when PN is not enabled", () => {
-    const mockDispatch = jest.fn();
-    jest.spyOn(HOOKS, "useIODispatch").mockImplementation(() => mockDispatch);
-
-    renderHook({
-      isPnEnabled: false,
-      isPnSupported: true,
-      servicePreferenceByChannel: true,
-      isLoadingServicePreferenceByChannel: false,
-      isLoadingPnActivation: false
-    });
-
-    expect(testingAction).toBeUndefined();
-  });
-
   it("should return undefined when servicePreferenceByChannel is undefined", () => {
     const mockDispatch = jest.fn();
     jest.spyOn(HOOKS, "useIODispatch").mockImplementation(() => mockDispatch);
 
     renderHook({
-      isPnEnabled: true,
       isPnSupported: true,
       servicePreferenceByChannel: undefined,
       isLoadingServicePreferenceByChannel: false,
@@ -68,7 +52,6 @@ describe("useSpecialCtaPn", () => {
     const mockOpenAppStore = jest.mocked(openAppStoreUrl);
 
     renderHook({
-      isPnEnabled: true,
       isPnSupported: false,
       servicePreferenceByChannel: false,
       isLoadingServicePreferenceByChannel: false,
@@ -88,7 +71,6 @@ describe("useSpecialCtaPn", () => {
       .mockImplementation(jest.fn());
 
     renderHook({
-      isPnEnabled: true,
       isPnSupported: true,
       servicePreferenceByChannel: false,
       isLoadingServicePreferenceByChannel: false,
@@ -116,7 +98,6 @@ describe("useSpecialCtaPn", () => {
       .mockImplementation(jest.fn());
 
     renderHook({
-      isPnEnabled: true,
       isPnSupported: true,
       servicePreferenceByChannel: true,
       isLoadingServicePreferenceByChannel: false,
@@ -142,7 +123,6 @@ describe("useSpecialCtaPn", () => {
 
     renderHook(
       {
-        isPnEnabled: true,
         isPnSupported: true,
         servicePreferenceByChannel: false,
         isLoadingServicePreferenceByChannel: false,
@@ -164,10 +144,9 @@ describe("useSpecialCtaPn", () => {
   it("should show success toast when activation is successful", () => {
     const mockDispatch = jest.fn();
     jest.spyOn(HOOKS, "useIODispatch").mockImplementation(() => mockDispatch);
-    const mockSuccessToast = IOToast.success;
+    const mockSuccessToast = IoToast.success;
 
     renderHook({
-      isPnEnabled: true,
       isPnSupported: true,
       servicePreferenceByChannel: false,
       isLoadingServicePreferenceByChannel: false,
@@ -187,10 +166,9 @@ describe("useSpecialCtaPn", () => {
   it("should show error toast when activation fails", () => {
     const mockDispatch = jest.fn();
     jest.spyOn(HOOKS, "useIODispatch").mockImplementation(() => mockDispatch);
-    const mockErrorToast = IOToast.error;
+    const mockErrorToast = IoToast.error;
 
     renderHook({
-      isPnEnabled: true,
       isPnSupported: true,
       servicePreferenceByChannel: false,
       isLoadingServicePreferenceByChannel: false,
@@ -213,7 +191,6 @@ describe("useSpecialCtaPn", () => {
 type HookState = {
   isLoadingPnActivation: boolean;
   isLoadingServicePreferenceByChannel: boolean;
-  isPnEnabled: boolean;
   isPnSupported: boolean;
   servicePreferenceByChannel: boolean | undefined;
 };
@@ -229,9 +206,6 @@ const renderHook = (state: HookState, activateFlag = false) => {
 
   // Mock the servicePreferenceByChannel hook
   jest.spyOn(HOOKS, "useIOSelector").mockImplementation(selector => {
-    if (selector.name === "isPnRemoteEnabledSelector") {
-      return state.isPnEnabled;
-    }
     if (selector.name === "isPnAppVersionSupportedSelector") {
       return state.isPnSupported;
     }

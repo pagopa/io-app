@@ -5,16 +5,141 @@ import { GlobalState } from "../../../../../../store/reducers/types";
 import * as connectivitySelectors from "../../../../../connectivity/store/selectors";
 import { OfflineAccessReasonEnum } from "../../../../../ingress/store/reducer";
 import * as ingressSelectors from "../../../../../ingress/store/selectors";
+import { itwCredentialsStore } from "../../../../credentials/store/actions";
 import * as credentialsSelectors from "../../../../credentials/store/selectors";
+import { itwStoreIntegrityKeyTag } from "../../../../issuance/store/actions";
 import * as lifecycleSelectors from "../../../../lifecycle/store/selectors";
 import * as proximityCredentialsSelectors from "../../../../presentation/proximity/store/selectors/credentials";
 import * as walletInstanceSelectors from "../../../../walletInstance/store/selectors";
-import { ItwEidStatus } from "../../../utils/itwTypesUtils";
-import { itwSetL2Fallback } from "../../actions/preferences";
+import { CredentialType } from "../../../utils/itwMocksUtils";
+import { CredentialMetadata, ItwEidStatus } from "../../../utils/itwTypesUtils";
+import { itwCloseBanner } from "../../actions/banners";
+import {
+  itwSetCredentialUpgradeFailed,
+  itwSetFiscalCodeWhitelisted,
+  itwSetL2Fallback,
+  itwSetUpgradeCredentialsBannerLocallyEnabled
+} from "../../actions/preferences";
 import * as bannersSelectors from "../banners";
 import * as preferencesSelectors from "../preferences";
 import * as remoteConfigSelectors from "../remoteConfig";
 import * as upgradeSelectors from "../upgrade";
+
+describe("credential upgrade banner", () => {
+  const mdl = CredentialType.DRIVING_LICENSE;
+
+  afterEach(() => jest.restoreAllMocks());
+
+  test.each<{
+    failures: ReadonlyArray<CredentialType>;
+    flag: boolean | undefined;
+    identityStatus?: ItwEidStatus;
+    isItWallet?: boolean;
+    localFlag?: boolean;
+    name: string;
+    visible: boolean;
+  }>([
+    { name: "failed upgrade", flag: true, failures: [mdl], visible: true },
+    { name: "disabled flag", flag: false, failures: [mdl], visible: false },
+    { name: "missing flag", flag: undefined, failures: [mdl], visible: false },
+    {
+      name: "local flag",
+      flag: false,
+      failures: [mdl],
+      localFlag: true,
+      visible: true
+    },
+    {
+      name: "local flag with identity expired",
+      flag: false,
+      failures: [mdl],
+      identityStatus: "jwtExpired",
+      localFlag: true,
+      visible: false
+    },
+    { name: "successful upgrade", flag: true, failures: [], visible: false },
+    {
+      name: "identity expiring",
+      flag: true,
+      failures: [mdl],
+      identityStatus: "jwtExpiring",
+      visible: false
+    },
+    {
+      name: "identity expired",
+      flag: true,
+      failures: [mdl],
+      identityStatus: "jwtExpired",
+      visible: false
+    },
+    {
+      name: "identity invalid",
+      flag: true,
+      failures: [mdl],
+      identityStatus: "invalid",
+      visible: false
+    },
+    {
+      name: "Documenti su IO wallet",
+      flag: true,
+      failures: [mdl],
+      isItWallet: false,
+      visible: false
+    },
+    {
+      name: "removed credential",
+      flag: true,
+      failures: [CredentialType.EUROPEAN_HEALTH_INSURANCE_CARD],
+      visible: false
+    }
+  ])(
+    "$name",
+    ({
+      flag,
+      failures,
+      visible,
+      identityStatus = "valid",
+      isItWallet = true,
+      localFlag = false
+    }) => {
+      const initial = appReducer(undefined, applicationChangeState("active"));
+      const state = [
+        itwSetCredentialUpgradeFailed(failures),
+        itwSetUpgradeCredentialsBannerLocallyEnabled(localFlag)
+      ].reduce(appReducer, {
+        ...initial,
+        features: {
+          ...initial.features,
+          itWallet: {
+            ...initial.features.itWallet,
+            remoteConfig: {
+              ...initial.features.itWallet.remoteConfig,
+              upgrade_credentials_banner_visible: flag
+            }
+          }
+        }
+      });
+      jest
+        .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
+        .mockReturnValue(isItWallet);
+      jest
+        .spyOn(credentialsSelectors, "itwCredentialsEidStatusSelector")
+        .mockReturnValue(identityStatus);
+      jest
+        .spyOn(credentialsSelectors, "itwCredentialsTypesSelector")
+        .mockReturnValue([mdl]);
+
+      expect(
+        upgradeSelectors.itwShouldRenderUpgradeCredentialsBannerSelector(state)
+      ).toBe(visible);
+      expect(
+        upgradeSelectors.itwShouldRenderUpgradeCredentialsBannerSelector(
+          appReducer(state, itwCloseBanner("upgradeCredentials"))
+        )
+      ).toBe(false);
+    }
+  );
+});
 
 describe("fallback wallet banners", () => {
   afterEach(() => {
@@ -92,7 +217,7 @@ describe("fallback wallet banners", () => {
         fallback && active && !upgraded
       );
       expect(
-        commonSelectors.itwShouldRenderL2EngagementBannerSelector(state)
+        commonSelectors.shouldRenderDocSuIOEngagementBannerSelector(state)
       ).toBe(!offline && active && !upgraded && fallback);
       expect(upgradeSelectors.itwShouldRenderUpgradeBannerSelector(state)).toBe(
         !offline && !upgraded && !(fallback && active)
@@ -101,10 +226,75 @@ describe("fallback wallet banners", () => {
   );
 });
 
-describe("isItwDiscoveryBannerRenderableSelector", () => {
+describe("isDocSuIODiscoveryBannerRenderableSelector", () => {
   beforeEach(() => {
     jest.resetAllMocks();
     jest.clearAllMocks();
+  });
+
+  describe("isDocSuIOPersistedDiscoveryBannerRenderableSelector", () => {
+    beforeEach(() => {
+      jest.resetAllMocks();
+    });
+
+    it.each([
+      {
+        name: "eligible user",
+        valid: false,
+        whitelisted: false,
+        visible: true,
+        expected: true
+      },
+      {
+        name: "active Documenti su IO",
+        valid: true,
+        whitelisted: false,
+        visible: true,
+        expected: false
+      },
+      {
+        name: "IT-Wallet whitelist enabled",
+        valid: false,
+        whitelisted: true,
+        visible: true,
+        expected: false
+      },
+      {
+        name: "dismissed banner",
+        valid: false,
+        whitelisted: false,
+        visible: false,
+        expected: false
+      }
+    ])(
+      "returns $expected for $name",
+      ({ valid, whitelisted, visible, expected }) => {
+        jest
+          .spyOn(remoteConfigSelectors, "isItwEnabledSelector")
+          .mockReturnValue(true);
+        jest
+          .spyOn(remoteConfigSelectors, "isItwMinAppVersionSupportedSelector")
+          .mockReturnValue(false);
+        jest
+          .spyOn(ingressSelectors, "offlineAccessReasonSelector")
+          .mockReturnValue(undefined);
+        jest
+          .spyOn(lifecycleSelectors, "itwLifecycleIsValidSelector")
+          .mockReturnValue(valid);
+        jest
+          .spyOn(preferencesSelectors, "itwIsFiscalCodeWhitelisted")
+          .mockReturnValue(whitelisted);
+        jest
+          .spyOn(bannersSelectors, "itwIsDiscoveryBannerVisibleSelector")
+          .mockReturnValue(visible);
+
+        expect(
+          commonSelectors.isDocSuIOPersistedDiscoveryBannerRenderableSelector(
+            {} as GlobalState
+          )
+        ).toBe(expected);
+      }
+    );
   });
 
   it.each`
@@ -133,7 +323,7 @@ describe("isItwDiscoveryBannerRenderableSelector", () => {
         .mockReturnValue(offlineAccessReason);
 
       expect(
-        commonSelectors.isItwDiscoveryBannerRenderableSelector(
+        commonSelectors.isDocSuIODiscoveryBannerRenderableSelector(
           {} as unknown as GlobalState
         )
       ).toBe(expected);
@@ -288,6 +478,176 @@ describe("itwShouldRenderWalletReadyBannerSelector", () => {
   );
 });
 
+describe("wallet completion banner lifecycle", () => {
+  beforeEach(() => {
+    jest.restoreAllMocks();
+    jest
+      .spyOn(ingressSelectors, "offlineAccessReasonSelector")
+      .mockReturnValue(undefined);
+    jest
+      .spyOn(lifecycleSelectors, "itwLifecycleIsValidSelector")
+      .mockReturnValue(true);
+    jest
+      .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
+      .mockReturnValue(true);
+    jest
+      .spyOn(remoteConfigSelectors, "isItwEnabledSelector")
+      .mockReturnValue(true);
+    jest
+      .spyOn(
+        walletInstanceSelectors,
+        "itwIsWalletInstanceStatusFailureSelector"
+      )
+      .mockReturnValue(false);
+    jest
+      .spyOn(credentialsSelectors, "itwCredentialsEidStatusSelector")
+      .mockReturnValue("valid");
+  });
+
+  afterEach(() => jest.restoreAllMocks());
+
+  const credentials = [
+    {
+      credentialType: CredentialType.PID,
+      credentialId: "pid",
+      format: "dc+sd-jwt"
+    },
+    {
+      credentialType: CredentialType.DRIVING_LICENSE,
+      credentialId: "mdl",
+      format: "dc+sd-jwt"
+    },
+    {
+      credentialType: CredentialType.DRIVING_LICENSE,
+      credentialId: "mdl-mdoc",
+      format: "mso_mdoc"
+    },
+    {
+      credentialType: CredentialType.EUROPEAN_DISABILITY_CARD,
+      credentialId: "edc",
+      format: "dc+sd-jwt"
+    }
+  ] as Array<CredentialMetadata>;
+
+  const getState = (count: number) =>
+    appReducer(
+      appReducer(undefined, applicationChangeState("active")),
+      itwCredentialsStore(credentials.slice(0, count))
+    );
+
+  test.each([
+    { name: "PID only", count: 1, expected: true, id: "itwAddCredential" },
+    { name: "one document", count: 2, expected: true, id: "itwCompleteWallet" },
+    {
+      name: "one document in two formats",
+      count: 3,
+      expected: true,
+      id: "itwCompleteWallet"
+    },
+    {
+      name: "two documents",
+      count: 4,
+      expected: false,
+      id: "itwCompleteWallet"
+    }
+  ])("handles $name", ({ count, expected, id }) => {
+    const state = getState(count);
+    expect(
+      commonSelectors.itwShouldRenderWalletReadyBannerSelector(state)
+    ).toBe(expected);
+    expect(commonSelectors.itwWalletReadyBannerIdSelector(state)).toBe(id);
+  });
+
+  it("keeps dismissals independent and restores them across document count changes", () => {
+    const empty = getState(1);
+    const closedEmpty = appReducer(empty, itwCloseBanner("itwAddCredential"));
+    expect(
+      commonSelectors.itwShouldRenderWalletReadyBannerSelector(closedEmpty)
+    ).toBe(false);
+    const one = appReducer(
+      closedEmpty,
+      itwCredentialsStore(credentials.slice(1, 2))
+    );
+    expect(commonSelectors.itwShouldRenderWalletReadyBannerSelector(one)).toBe(
+      true
+    );
+    const two = appReducer(one, itwCredentialsStore(credentials.slice(3)));
+    expect(commonSelectors.itwShouldRenderWalletReadyBannerSelector(two)).toBe(
+      false
+    );
+    const backToOne = {
+      ...two,
+      features: {
+        ...two.features,
+        itWallet: {
+          ...two.features.itWallet,
+          credentials: one.features.itWallet.credentials
+        }
+      }
+    };
+    expect(
+      commonSelectors.itwShouldRenderWalletReadyBannerSelector(backToOne)
+    ).toBe(true);
+    const closedOne = appReducer(
+      backToOne,
+      itwCloseBanner("itwCompleteWallet")
+    );
+    const restored = {
+      ...one,
+      features: {
+        ...one.features,
+        itWallet: {
+          ...one.features.itWallet,
+          banners: JSON.parse(
+            JSON.stringify(closedOne.features.itWallet.banners)
+          )
+        }
+      }
+    };
+    expect(
+      commonSelectors.itwShouldRenderWalletReadyBannerSelector(restored)
+    ).toBe(false);
+    const restoredEmpty = {
+      ...restored,
+      features: {
+        ...restored.features,
+        itWallet: {
+          ...restored.features.itWallet,
+          credentials: empty.features.itWallet.credentials
+        }
+      }
+    };
+    expect(
+      commonSelectors.itwShouldRenderWalletReadyBannerSelector(restoredEmpty)
+    ).toBe(false);
+  });
+
+  it("keeps L2 visible only with zero documents and ignores new banner dismissals", () => {
+    jest
+      .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
+      .mockReturnValue(false);
+    expect(
+      commonSelectors.itwShouldRenderWalletReadyBannerSelector(getState(2))
+    ).toBe(false);
+    const state = appReducer(getState(1), itwCloseBanner("itwAddCredential"));
+    expect(
+      commonSelectors.itwShouldRenderWalletReadyBannerSelector(state)
+    ).toBe(true);
+  });
+
+  it("always returns itwAddCredential as banner id for the legacy wallet", () => {
+    jest
+      .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
+      .mockReturnValue(false);
+    expect(commonSelectors.itwWalletReadyBannerIdSelector(getState(1))).toBe(
+      "itwAddCredential"
+    );
+    expect(commonSelectors.itwWalletReadyBannerIdSelector(getState(2))).toBe(
+      "itwAddCredential"
+    );
+  });
+});
+
 describe("itwShouldRenderWalletUpgradeMDLDetailsBannerSelector", () => {
   beforeEach(() => {
     jest.resetAllMocks();
@@ -386,7 +746,7 @@ describe("itwShouldRenderDiscoveryBannerSelector", () => {
         .spyOn(remoteConfigSelectors, "isItwMinAppVersionSupportedSelector")
         .mockReturnValue(false);
       jest
-        .spyOn(lifecycleSelectors, "itwLifecycleIsValidSelector")
+        .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
         .mockReturnValue(lifecycleValid);
 
       expect(
@@ -410,6 +770,50 @@ describe("itwShouldRenderInboxDiscoveryBannerSelector", () => {
   beforeEach(() => {
     jest.resetAllMocks();
     jest.clearAllMocks();
+  });
+
+  it("shows the inbox banner for a whitelisted user with an active Documenti su IO wallet", () => {
+    jest.restoreAllMocks();
+    const initialState = appReducer(
+      undefined,
+      applicationChangeState("active")
+    );
+    const withKey = appReducer(initialState, itwStoreIntegrityKeyTag("key"));
+    const withCredential = appReducer(
+      withKey,
+      itwCredentialsStore([
+        {
+          credentialType: CredentialType.PID,
+          credentialId: "dc_sd_jwt_PersonIdentificationData",
+          format: "dc+sd-jwt",
+          spec_version: "1.0.0"
+        }
+      ] as Array<CredentialMetadata>)
+    );
+    const state = appReducer(withCredential, itwSetFiscalCodeWhitelisted(true));
+    jest
+      .spyOn(remoteConfigSelectors, "isItwEnabledSelector")
+      .mockReturnValue(true);
+    jest
+      .spyOn(remoteConfigSelectors, "isItwMinAppVersionSupportedSelector")
+      .mockReturnValue(false);
+    jest
+      .spyOn(ingressSelectors, "offlineAccessReasonSelector")
+      .mockReturnValue(undefined);
+    jest
+      .spyOn(walletInstanceSelectors, "itwIsRemotelyActiveSelector")
+      .mockReturnValue(false);
+
+    expect(lifecycleSelectors.itwLifecycleIsValidSelector(state)).toBe(true);
+    expect(lifecycleSelectors.itwLifecycleIsITWalletValidSelector(state)).toBe(
+      false
+    );
+    expect(
+      commonSelectors.itwShouldRenderInboxDiscoveryBannerSelector(state)
+    ).toBe(true);
+    expect(
+      commonSelectors.itwShouldRenderWalletDiscoveryBannerSelector(state)
+    ).toBe(false);
   });
 
   it.each`
@@ -450,7 +854,7 @@ describe("itwShouldRenderInboxDiscoveryBannerSelector", () => {
         .spyOn(remoteConfigSelectors, "isItwMinAppVersionSupportedSelector")
         .mockReturnValue(false);
       jest
-        .spyOn(lifecycleSelectors, "itwLifecycleIsValidSelector")
+        .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
         .mockReturnValue(lifecycleValid);
       mockItwIsBannerHiddenSelector(isBannerHidden);
       jest
@@ -502,6 +906,9 @@ describe("itwShouldRenderWalletDiscoveryBannerSelector", () => {
       jest
         .spyOn(lifecycleSelectors, "itwLifecycleIsValidSelector")
         .mockReturnValue(lifecycleValid);
+      jest
+        .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
+        .mockReturnValue(lifecycleValid);
       mockItwIsBannerHiddenSelector(isBannerHidden);
 
       expect(
@@ -511,7 +918,7 @@ describe("itwShouldRenderWalletDiscoveryBannerSelector", () => {
   );
 });
 
-describe("itwShouldRenderL2EngagementBannerForInactiveWalletSelector", () => {
+describe("shouldRenderDocSuIOEngagementBannerForInactiveWalletSelector", () => {
   beforeEach(() => {
     jest.resetAllMocks();
     jest.clearAllMocks();
@@ -567,7 +974,7 @@ describe("itwShouldRenderL2EngagementBannerForInactiveWalletSelector", () => {
         .mockReturnValue(isActivationDisabled);
 
       expect(
-        commonSelectors.itwShouldRenderL2EngagementBannerForInactiveWalletSelector(
+        commonSelectors.shouldRenderDocSuIOEngagementBannerForInactiveWalletSelector(
           state
         )
       ).toBe(expected);
@@ -575,7 +982,7 @@ describe("itwShouldRenderL2EngagementBannerForInactiveWalletSelector", () => {
   );
 });
 
-describe("itwShouldRenderL2EngagementBannerSelector", () => {
+describe("shouldRenderDocSuIOEngagementBannerSelector", () => {
   beforeEach(() => {
     jest.resetAllMocks();
     jest.clearAllMocks();
@@ -631,7 +1038,7 @@ describe("itwShouldRenderL2EngagementBannerSelector", () => {
         .mockReturnValue(isActivationDisabled);
 
       expect(
-        commonSelectors.itwShouldRenderL2EngagementBannerSelector(state)
+        commonSelectors.shouldRenderDocSuIOEngagementBannerSelector(state)
       ).toBe(expected);
     }
   );
@@ -891,4 +1298,48 @@ describe("itwShouldRenderNewItWalletSelector", () => {
       ).toEqual(expected);
     }
   );
+});
+
+describe("itwCredentialToUpgradeTypesSelector", () => {
+  const pidIssuedAt = "2026-06-01T00:00:00Z";
+  const mdl = CredentialType.DRIVING_LICENSE;
+  const ts = CredentialType.EUROPEAN_HEALTH_INSURANCE_CARD;
+  const credentials = {
+    [mdl]: { credentialType: mdl, jwt: { issuedAt: "2026-01-01T00:00:00Z" } },
+    [ts]: { credentialType: ts, jwt: { issuedAt: "2026-07-01T00:00:00Z" } }
+  } as unknown as Record<string, CredentialMetadata>;
+
+  test.each<{
+    expected: ReadonlyArray<string>;
+    isItwPid: boolean;
+    name: string;
+    pidIssuedAt?: string;
+  }>([
+    {
+      name: "returns the credentials issued before the IT-Wallet PID",
+      isItwPid: true,
+      pidIssuedAt,
+      expected: [mdl]
+    },
+    {
+      name: "returns nothing for a Documenti su IO wallet",
+      isItwPid: false,
+      pidIssuedAt,
+      expected: []
+    },
+    {
+      name: "returns nothing without the PID issue date",
+      isItwPid: true,
+      pidIssuedAt: undefined,
+      expected: []
+    }
+  ])("$name", ({ isItwPid, pidIssuedAt: eidIssuedAt, expected }) => {
+    expect(
+      commonSelectors.itwCredentialToUpgradeTypesSelector.resultFunc(
+        credentials,
+        isItwPid,
+        eidIssuedAt
+      )
+    ).toEqual(expected);
+  });
 });

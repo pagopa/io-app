@@ -7,15 +7,15 @@ import {
 } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOTypography } from "../../core";
+import { IoDimensions, IoTypography } from "../../core";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { WithTestID } from "../../utils/types";
 import { Badge } from "../badge";
-import { Icon, IOIcons } from "../icons";
+import { Icon, IoIcons } from "../icons";
 import { HSpacer } from "../layout";
 import { HStack } from "../layout/Stack";
 import { LoadingSpinner } from "../loadingSpinner";
-import { IOSkeleton } from "../skeleton";
+import { IoSkeleton } from "../skeleton";
 import { BodySmall } from "../typography";
 import { ModuleStatic } from "./ModuleStatic";
 import {
@@ -31,7 +31,7 @@ type BaseModuleProps = {
 };
 
 type ImageProps =
-  | { icon: IOIcons; image?: never }
+  | { icon: IoIcons; image?: never }
   | { icon?: never; image: ImageSourcePropType | ImageURISource }
   | { icon?: never; image?: never };
 
@@ -69,11 +69,11 @@ const ModuleContent = ({
 
   return (
     <HStack
-      space={IODimensions.gap.module.trailing}
+      space={IoDimensions.gap.module.trailing}
       style={{ alignItems: "center" }}
     >
       <HStack
-        space={IODimensions.gap.module.leading}
+        space={IoDimensions.gap.module.leading}
         style={{ flexGrow: 1, flexShrink: 1, alignItems: "center" }}
       >
         {/* Graphical assets */}
@@ -82,7 +82,7 @@ const ModuleContent = ({
             allowFontScaling
             color={moduleColors.foreground.icon.decorative}
             name={icon}
-            size={IODimensions.size.icon.module.default}
+            size={IoDimensions.size.icon.module.default}
           />
         ) : (
           image != null && (
@@ -134,14 +134,14 @@ const ModuleCredentialContent = ({
           (isFetching ? (
             <>
               {/* The chevron glyph has built-in side bearing, the spinner does not */}
-              <HSpacer size={IODimensions.gap.module.trailing} />
+              <HSpacer size={IoDimensions.gap.module.trailing} />
               <LoadingSpinner testID={activityIndicatorTestID} />
             </>
           ) : (
             <Icon
               color={moduleColors.foreground.icon.action}
               name="chevronRightListItem"
-              size={IODimensions.size.icon.chevron}
+              size={IoDimensions.size.icon.chevron}
               testID={chevronTestID}
             />
           ))}
@@ -178,26 +178,26 @@ const ModuleCredentialSkeleton = ({
     accessibilityState={{ busy: true }}
     accessible={true}
     endBlock={
-      <IOSkeleton
-        height={IODimensions.height.badge}
-        radius={IODimensions.radius.badge}
+      <IoSkeleton
+        height={IoDimensions.height.badge}
+        radius={IoDimensions.radius.badge}
         shape="rectangle"
         width={64}
       />
     }
     startBlock={
       <HStack
-        space={IODimensions.gap.module.leading}
+        space={IoDimensions.gap.module.leading}
         style={{ alignItems: "center", flexGrow: 1, flexShrink: 1 }}
       >
-        <IOSkeleton
-          radius={IODimensions.radius.skeleton.graphic}
+        <IoSkeleton
+          radius={IoDimensions.radius.skeleton.graphic}
           shape="square"
-          size={IODimensions.size.icon.module.default}
+          size={IoDimensions.size.icon.module.default}
         />
-        <IOSkeleton
-          height={IOTypography.bodySmall.size}
-          radius={IODimensions.radius.skeleton.text}
+        <IoSkeleton
+          height={IoTypography.bodySmall.size}
+          radius={IoDimensions.radius.skeleton.text}
           shape="rectangle"
           width="40%"
         />
@@ -208,8 +208,8 @@ const ModuleCredentialSkeleton = ({
 
 const styles = StyleSheet.create({
   image: {
-    width: IODimensions.size.icon.module.default,
-    height: IODimensions.size.icon.module.default,
+    width: IoDimensions.size.icon.module.default,
+    height: IoDimensions.size.icon.module.default,
     resizeMode: "contain"
   }
 });

@@ -11,8 +11,8 @@ import { useCallback } from "react";
 import { StyleSheet } from "react-native";
 
 import { AnimatedImage } from "../../../../components/AnimatedImage.tsx";
-import IOMarkdown from "../../../../components/IOMarkdown/index.tsx";
-import { IOScrollView } from "../../../../components/ui/IOScrollView.tsx";
+import IoMarkdown from "../../../../components/IoMarkdown/index.tsx";
+import { IoScrollView } from "../../../../components/ui/IoScrollView.tsx";
 import { useHardwareBackButton } from "../../../../hooks/useHardwareBackButton.ts";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel.tsx";
 import { useIOSelector } from "../../../../store/hooks.ts";
@@ -120,7 +120,7 @@ export const ItwDiscoveryInfoFallbackComponent = () => {
   }, [machineRef, mixPanelCredentialDetails]);
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={{
         type: "SingleButton",
         primary: {
@@ -174,13 +174,13 @@ export const ItwDiscoveryInfoFallbackComponent = () => {
           />
         </VStack>
         <VSpacer size={24} />
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t(
             "features.itWallet.discovery.screen.diw.contentBottom"
           )}
         />
         <VSpacer size={24} />
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t("features.itWallet.discovery.screen.diw.tos", {
             tos_url
           })}
@@ -190,7 +190,7 @@ export const ItwDiscoveryInfoFallbackComponent = () => {
           })}
         />
       </ContentWrapper>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

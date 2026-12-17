@@ -5,22 +5,22 @@ import {
   ContentWrapper,
   Divider,
   H6,
-  IOButton,
-  IODimensions,
+  IoButton,
+  IoDimensions,
   ListItemHeader,
   ModuleCredential,
   TabItem,
   TabNavigation,
-  useIOTheme,
+  useIOColors,
   VStack
 } from "@io-app/design-system";
-import { useFocusEffect } from "@react-navigation/native";
+import { RouteProp, useFocusEffect, useRoute } from "@react-navigation/native";
 import I18n from "i18next";
-import { clamp } from "lodash";
+import { clamp, partition } from "lodash";
 import { useCallback, useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useOfflineToastGuard } from "../../../../hooks/useOfflineToastGuard";
 import {
   IOStackNavigationRouteProps,
@@ -42,9 +42,9 @@ import {
   trackStartAddNewCredential
 } from "../../analytics";
 import { ITW_SCREENVIEW_EVENTS } from "../../analytics/enum";
-import { PoweredByItWalletText } from "../../common/components/PoweredByItWalletText.tsx";
 import { selectItwEnv } from "../../common/store/selectors/environment.ts";
 import {
+  itwCredentialToUpgradeTypesSelector,
   itwIsL2FallbackSelector,
   itwIsL3EnabledSelector
 } from "../../common/store/selectors/index.ts";
@@ -67,6 +67,7 @@ import {
 import { ITW_ROUTES } from "../../navigation/routes.ts";
 import { AsyncCredentialsCatalogue } from "../components/AsyncCredentialsCatalogueWrapper.tsx";
 import { ItwOnboardingModuleCredentialsList } from "../components/ItwOnboardingModuleCredentialsList.tsx";
+import { ItwCredentialsCatalogueParams } from "../types/index.ts";
 
 const MAX_INDEX = 1;
 
@@ -79,9 +80,10 @@ const fallbackBannerTrackingProperties = {
 const NFC_NOT_SUPPORTED_FAQ_URL =
   "https://assistenza.ioapp.it/hc/it/articles/35541811236113-Cosa-serve-per-usare-IT-Wallet";
 
-export type ItwCardOnboardingL3NavigationParams = {
-  page?: number;
-};
+export type ItwCardOnboardingL3NavigationParams =
+  ItwCredentialsCatalogueParams & {
+    page?: number;
+  };
 
 type Props = IOStackNavigationRouteProps<
   ItwParamsList,
@@ -98,7 +100,7 @@ const ItwCardOnboardingL3Screen = ({ route }: Props) => {
   useFocusEffect(trackShowCredentialsList);
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       headerActionsProp={{ showHelp: true }}
       title={{
         label: I18n.t("features.wallet.onboarding.title")
@@ -129,13 +131,15 @@ const ItwCardOnboardingL3Screen = ({ route }: Props) => {
         {page === 0 && <ItwCredentialOnboardingSection />}
         {page === 1 && <OtherCardsOnboardingSection />}
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 
 const ItwCredentialOnboardingSection = () => {
-  const theme = useIOTheme();
+  const colors = useIOColors();
   const navigation = useItwNavigation();
+  const { params } =
+    useRoute<RouteProp<ItwParamsList, typeof ITW_ROUTES.L3_ONBOARDING>>();
 
   const env = useIOSelector(selectItwEnv);
   const isWalletEnabled = useIOSelector(itwLifecycleIsValidSelector);
@@ -147,6 +151,9 @@ const ItwCredentialOnboardingSection = () => {
   );
   const catalogueCredentials = useIOSelector(
     itwAvailableCredentialsListSelector
+  );
+  const credentialTypesToUpgrade = useIOSelector(
+    itwCredentialToUpgradeTypesSelector
   );
   const shouldRenderUpgradeBanner = isL2Fallback && canUpgradeToL3;
 
@@ -185,26 +192,55 @@ const ItwCredentialOnboardingSection = () => {
     return catalogueCredentials.filter(c => !isUpcomingCredential(c.type));
   }, [catalogueCredentials, shouldShowUpcoming, shouldShowL2Credentials]);
 
-  const { notObtained } = useIOSelector(
+  const { obtained, notObtained } = useIOSelector(
     makeItwCredentialsByPresenceSelector(credentialsToDisplay)
+  );
+
+  // Obtained credentials still to upgrade are listed first among the available
+  // ones, to prompt the user to complete the upgrade
+  const [obtainedToUpgrade, obtainedUpToDate] = useMemo(
+    () => partition(obtained, c => credentialTypesToUpgrade.includes(c.type)),
+    [obtained, credentialTypesToUpgrade]
   );
 
   return (
     <View>
       <View style={styles.header}>
-        <H6 color={theme["textBody-tertiary"]} role="heading">
-          {I18n.t("features.wallet.onboarding.sections.itw")}
+        <H6 color={colors.text.content.tertiary} role="heading">
+          {I18n.t("features.wallet.onboarding.l3-sections.available")}
         </H6>
-        {!shouldShowL2Credentials && <PoweredByItWalletText />}
       </View>
       <VStack space={24}>
         {/* Available credentials for issuance */}
         <AsyncCredentialsCatalogue>
           <ItwOnboardingModuleCredentialsList
-            credentialsToDisplay={notObtained}
+            credentialsToDisplay={
+              isITWalletEnabled
+                ? [...obtainedToUpgrade, ...notObtained]
+                : notObtained
+            }
             isL2Credential={shouldShowL2Credentials}
+            withObtainedCredentialsActions={isITWalletEnabled}
           />
         </AsyncCredentialsCatalogue>
+
+        {/* Obtained credentials are listed only to IT-Wallet users */}
+        {isITWalletEnabled && obtainedUpToDate.length > 0 && (
+          <View>
+            <View style={styles.header}>
+              <H6 color={colors.text.content.tertiary} role="heading">
+                {I18n.t("features.wallet.onboarding.l3-sections.added")}
+              </H6>
+            </View>
+            <VStack space={8}>
+              <ItwOnboardingModuleCredentialsList
+                credentialsToDisplay={obtainedUpToDate}
+                isL2Credential={shouldShowL2Credentials}
+                withObtainedCredentialsActions
+              />
+            </VStack>
+          </View>
+        )}
 
         {isItWalletActivationDisabled && (
           <Alert
@@ -218,13 +254,17 @@ const ItwCredentialOnboardingSection = () => {
         {shouldShowRestrictedAction ? (
           <>
             <Divider />
-            <IOButton
+            <IoButton
               accessibilityLabel={I18n.t(
                 "features.wallet.onboarding.cta.addRestricted"
               )}
               label={I18n.t("features.wallet.onboarding.cta.addRestricted")}
               numberOfLines={2}
-              onPress={() => navigation.replace(ITW_ROUTES.L2_ONBOARDING)}
+              onPress={() =>
+                navigation.replace(ITW_ROUTES.L2_ONBOARDING, {
+                  entryPoint: params?.entryPoint
+                })
+              }
               testID={"restricted-action-testID"}
               variant="link"
             />
@@ -333,9 +373,9 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingVertical: IODimensions.padding.listItem.default.vertical,
-    paddingHorizontal: IODimensions.padding.listItem.default.horizontal,
-    marginHorizontal: -IODimensions.padding.listItem.default.horizontal
+    paddingVertical: IoDimensions.padding.listItem.default.vertical,
+    paddingHorizontal: IoDimensions.padding.listItem.default.horizontal,
+    marginHorizontal: -IoDimensions.padding.listItem.default.horizontal
   }
 });
 

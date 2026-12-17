@@ -2,11 +2,10 @@ import { TransactionBarCodeResponse } from "@io-app/api-types/generated/definiti
 import {
   Body,
   H3,
-  IODimensions,
-  IOText,
-  IOTypography,
+  IoDimensions,
+  IoText,
+  IoTypography,
   useIOColors,
-  useIOTheme,
   VSpacer
 } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
@@ -20,7 +19,7 @@ import Barcode from "react-native-barcode-builder";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { LoadingIndicator } from "../../../../components/ui/LoadingIndicator";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
@@ -155,7 +154,6 @@ const SuccessContent = ({
   });
 
   const [isBarcodeExpired, setIsBarcodeExpired] = useState(false);
-  const theme = useIOTheme();
   const colors = useIOColors();
 
   useEffect(() => {
@@ -177,7 +175,7 @@ const SuccessContent = ({
   }
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: {
@@ -211,15 +209,15 @@ const SuccessContent = ({
         <VSpacer size={4} />
         <Barcode format="CODE128" value={trx} />
         <View style={{ alignItems: "center" }}>
-          <IOText
-            color={theme["textBody-default"]}
+          <IoText
+            color={colors.text.content.default}
             font="FiraCode"
-            lineHeight={IOTypography.h3.lineHeight}
-            size={IOTypography.h3.size}
+            lineHeight={IoTypography.h3.lineHeight}
+            size={IoTypography.h3.size}
             weight="Medium"
           >
             {trx}
-          </IOText>
+          </IoText>
         </View>
         <VSpacer size={32} />
         <IdPayBarcodeExpireProgressBar
@@ -228,7 +226,7 @@ const SuccessContent = ({
           setIsExpired={setIsBarcodeExpired}
         />
       </View>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 
@@ -289,7 +287,7 @@ const LoadingScreen = () => (
 const styles = StyleSheet.create({
   loadingWrapper: {
     flex: 1,
-    paddingHorizontal: IODimensions.padding.screen.default,
+    paddingHorizontal: IoDimensions.padding.screen.default,
     justifyContent: "center",
     alignItems: "center"
   },

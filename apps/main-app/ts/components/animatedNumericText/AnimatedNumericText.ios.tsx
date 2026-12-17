@@ -11,9 +11,8 @@ import {
 } from "@expo/ui/swift-ui/modifiers";
 import {
   getBolderFontWeight,
-  getTextColorValue,
-  IOMaxFontSizeMultiplier,
-  IOTypography,
+  IoMaxFontSizeMultiplier,
+  IoTypography,
   makeFontPostScriptName,
   useBoldTextEnabled,
   useIOColors,
@@ -29,7 +28,7 @@ import { AnimatedNumericTextProps } from "./types";
 const TRANSITION_SPRING = { response: 0.4, dampingFraction: 0.6 };
 
 /* Typographic style the value is rendered with, the same the baseline reads */
-const { h1 } = IOTypography;
+const { h1 } = IoTypography;
 
 /**
  * Check if the current iOS version supports numeric text transition.
@@ -45,7 +44,7 @@ const supportsNumericTextTransition = () =>
  *
  * The text lives inside a `Host` boundary, outside the React Native text tree:
  * it cannot be nested in a sentence, it needs its own accessibility label, the
- * host must keep a stable size, and the accessibility settings `IOText` gets
+ * host must keep a stable size, and the accessibility settings `IoText` gets
  * for free — Bold Text and the font size scale — have to be applied by hand.
  */
 const SwiftUINumericText = ({
@@ -65,10 +64,10 @@ const SwiftUINumericText = ({
   const { fontScale } = useWindowDimensions();
 
   /* SwiftUI Dynamic Type doesn't apply to a custom font resolved by face, so we
-     scale the size ourselves the way `IOText` lets React Native do it */
+     scale the size ourselves the way `IoText` lets React Native do it */
   const scaledSize = allowFontScaling
     ? size *
-      Math.min(fontScale, maxFontSizeMultiplier ?? IOMaxFontSizeMultiplier)
+      Math.min(fontScale, maxFontSizeMultiplier ?? IoMaxFontSizeMultiplier)
     : size;
 
   const computedWeight = boldEnabled ? getBolderFontWeight(weight) : weight;
@@ -87,7 +86,7 @@ const SwiftUINumericText = ({
         ),
         size: scaledSize
       }),
-      foregroundStyle(getTextColorValue(computedColor)),
+      foregroundStyle(computedColor),
       accessibilityLabelModifier(accessibilityLabel),
       contentTransition("numericText", { countsDown }),
       animation(Animation.spring(TRANSITION_SPRING), value),
@@ -124,7 +123,7 @@ const SwiftUINumericText = ({
  * The iOS implementation.
  *
  * Below iOS 16 SwiftUI cannot animate the transition, so we rely on the
- * `IOText` component instead.
+ * `IoText` component instead.
  */
 export const AnimatedNumericText = (props: AnimatedNumericTextProps) =>
   supportsNumericTextTransition() ? (

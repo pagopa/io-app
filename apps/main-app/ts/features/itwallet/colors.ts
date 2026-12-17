@@ -1,31 +1,31 @@
 import {
-  IOColorMode,
-  IOColorPalette,
-  IOColorTheme,
-  IOCustomColor,
-  IOTokenColor,
+  IoColorMode,
+  IoColorPalette,
+  IoColorTheme,
+  IoCustomColor,
+  IoTokenColor,
   withAlpha
 } from "@io-app/design-system";
 
 import type { ItwCredentialStatus } from "./common/utils/itwTypesUtils";
 
-const brandedBackgroundLight: IOCustomColor = "#F2F9FF";
-const brandedBackgroundDark: IOCustomColor = "#0F2433";
-const cardBackgroundLight: IOCustomColor = "#F2F2F2";
-const cardBackgroundDark: IOCustomColor = "#1A1A1A";
+const brandedBackgroundLight: IoCustomColor = "#F2F9FF";
+const brandedBackgroundDark: IoCustomColor = "#0F2433";
+const cardBackgroundLight: IoCustomColor = "#F2F2F2";
+const cardBackgroundDark: IoCustomColor = "#1A1A1A";
 
-const { white, black } = IOColorPalette.greyscale;
+const { white, black } = IoColorPalette.greyscale;
 
 /**
  * IT Wallet colors of a mode. Read the current mode's with
  * `useFeatureColors(itwColors)`
  */
-export const itwColors = (s: IOColorTheme, mode: IOColorMode) => {
+export const itwColors = (s: IoColorTheme, mode: IoColorMode) => {
   const isDark = mode === "dark";
   const cardBackground = isDark ? cardBackgroundDark : cardBackgroundLight;
   // Same in both modes, as before: not yet reviewed for dark mode
-  const errorBorder = IOColorPalette.red[600];
-  const warningBorder = IOColorPalette.yellow[700];
+  const errorBorder = IoColorPalette.red[600];
+  const warningBorder = IoColorPalette.yellow[700];
 
   return {
     /** Box with the branded animated border */
@@ -45,8 +45,8 @@ export const itwColors = (s: IOColorTheme, mode: IOColorMode) => {
         expiring: warningBorder,
         jwtExpired: errorBorder,
         jwtExpiring: warningBorder,
-        unknown: IOColorPalette.greyscale[300]
-      } satisfies Record<ItwCredentialStatus, IOTokenColor>,
+        unknown: IoColorPalette.greyscale[300]
+      } satisfies Record<ItwCredentialStatus, IoTokenColor>,
       upgradePendingBorder: errorBorder
     },
     /**
@@ -54,10 +54,14 @@ export const itwColors = (s: IOColorTheme, mode: IOColorMode) => {
      * printed one
      */
     skeumorphicCard: {
-      background: IOColorPalette.greyscale[100],
-      label: IOColorPalette.greyscale[900],
+      background: IoColorPalette.greyscale[100],
+      label: IoColorPalette.greyscale[900],
       fadedOverlay: withAlpha(white, 0.7),
       shadow: withAlpha(black, 0.1)
+    },
+    /** Name and issuer over the credential color, in the details header */
+    detailsHeader: {
+      foreground: { onLight: IoColorPalette.blueItalia[850], onDark: white }
     },
     /** Card with the claims of a credential */
     claimsCard: {
@@ -71,7 +75,7 @@ export const itwColors = (s: IOColorTheme, mode: IOColorMode) => {
      */
     fiscalCode: {
       background: white,
-      border: IOColorPalette.greyscale[100],
+      border: IoColorPalette.greyscale[100],
       code: black
     }
   };

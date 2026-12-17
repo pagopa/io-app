@@ -1,11 +1,11 @@
-import { BiometricsValidType, Body } from "@io-app/design-system";
+import { BiometricsValidType, Body, useIOColors } from "@io-app/design-system";
 import { TxtParagraphNode } from "@textlint/ast-node-types";
 import I18n from "i18next";
 import { BackHandler, Platform, View } from "react-native";
 
-import IOMarkdown from "../../../components/IOMarkdown";
-import { getTxtNodeKey } from "../../../components/IOMarkdown/renderRules";
-import { Renderer } from "../../../components/IOMarkdown/types";
+import IoMarkdown from "../../../components/IoMarkdown";
+import { getTxtNodeKey } from "../../../components/IoMarkdown/renderRules";
+import { Renderer } from "../../../components/IoMarkdown/types";
 import { IdentificationBackActionType } from "../store/reducers";
 
 export const FAIL_ATTEMPTS_TO_SHOW_ALERT = 4;
@@ -48,6 +48,7 @@ export const IdentificationInstructionsComponent = (props: {
   isBimoetricIdentificatoinFailed: boolean;
 }) => {
   const { biometricType, isBimoetricIdentificatoinFailed } = props;
+  const colors = useIOColors();
   const a11yInstruction = getAccessibiliyIdentificationInstructions(
     biometricType,
     isBimoetricIdentificatoinFailed
@@ -57,7 +58,7 @@ export const IdentificationInstructionsComponent = (props: {
     Paragraph(paragraph: TxtParagraphNode, render: Renderer) {
       return (
         <Body
-          color="white"
+          color={colors.foreground.onAccent.default}
           key={getTxtNodeKey(paragraph)}
           style={{ textAlign: "center" }}
         >
@@ -75,7 +76,7 @@ export const IdentificationInstructionsComponent = (props: {
       accessible
       style={{ flexDirection: "row" }}
     >
-      <IOMarkdown
+      <IoMarkdown
         content={I18n.t("identification.instructions.useUnlockCode")}
         rules={generatePragraphRule()}
       />
@@ -95,7 +96,7 @@ export const IdentificationInstructionsComponent = (props: {
           accessible
           style={{ flexDirection: "row" }}
         >
-          <IOMarkdown
+          <IoMarkdown
             content={I18n.t(
               "identification.instructions.useFingerPrintOrUnlockCode"
             )}
@@ -110,7 +111,7 @@ export const IdentificationInstructionsComponent = (props: {
           accessible
           style={{ flexDirection: "row" }}
         >
-          <IOMarkdown
+          <IoMarkdown
             content={I18n.t(
               "identification.instructions.useFaceIdOrUnlockCode"
             )}

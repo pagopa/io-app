@@ -3,9 +3,9 @@ import {
   Divider,
   H3,
   H6,
-  IOSkeleton,
+  IoSkeleton,
   ListItemInfo,
-  useIOTheme,
+  useIOColors,
   VSpacer
 } from "@io-app/design-system";
 import { RouteProp, useRoute } from "@react-navigation/native";
@@ -15,7 +15,7 @@ import I18n from "i18next";
 import { useEffect } from "react";
 import { View } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIODispatch } from "../../../../store/hooks";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
 import { identificationRequest } from "../../../identification/store/actions";
@@ -138,7 +138,7 @@ const IDPayPaymentAuthorizationScreen = () => {
   };
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "TwoButtons",
         primary: {
@@ -161,7 +161,7 @@ const IDPayPaymentAuthorizationScreen = () => {
       }}
     >
       {renderContent()}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 
@@ -170,7 +170,7 @@ const AuthorizationScreenContent = ({
 }: {
   data: AuthPaymentResponseDTO;
 }) => {
-  const theme = useIOTheme();
+  const colors = useIOColors();
   return (
     <>
       <VSpacer size={16} />
@@ -189,7 +189,7 @@ const AuthorizationScreenContent = ({
             alignItems: "center"
           }}
         >
-          <H6 color={theme["textBody-tertiary"]}>
+          <H6 color={colors.text.content.tertiary}>
             {I18n.t("idpay.payment.authorization.discountedAmount")}
           </H6>
           <H3>{formatNumberCurrencyCentsOrDefault(data.rewardCents)}</H3>
@@ -227,7 +227,7 @@ const AuthorizationScreenContent = ({
 };
 
 const SmallSkeleton = () => (
-  <IOSkeleton height={24} radius={8} shape="rectangle" width={178} />
+  <IoSkeleton height={24} radius={8} shape="rectangle" width={178} />
 );
 
 const AuthorizationScreenSkeleton = () => (
@@ -240,8 +240,8 @@ const AuthorizationScreenSkeleton = () => (
         alignItems: "center"
       }}
     >
-      <IOSkeleton height={29} radius={8} shape="rectangle" width={82} />
-      <IOSkeleton height={29} radius={8} shape="rectangle" width={130} />
+      <IoSkeleton height={29} radius={8} shape="rectangle" width={82} />
+      <IoSkeleton height={29} radius={8} shape="rectangle" width={130} />
     </View>
     <VSpacer size={16} />
     <Divider />

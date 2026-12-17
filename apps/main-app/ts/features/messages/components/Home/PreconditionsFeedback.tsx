@@ -1,15 +1,15 @@
 import {
   BodySmall,
   H3,
-  IODimensions,
-  useIOTheme,
+  IoDimensions,
+  useIOColors,
   VSpacer
 } from "@io-app/design-system";
 import { StyleSheet, View } from "react-native";
 
 import {
   AnimatedPictogram,
-  IOAnimatedPictograms
+  IoAnimatedPictograms
 } from "../../../../components/ui/AnimatedPictogram";
 
 const styles = StyleSheet.create({
@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
 });
 
 type Props = {
-  pictogram: IOAnimatedPictograms;
+  pictogram: IoAnimatedPictograms;
   subtitle?: string;
   title: string;
 };
@@ -33,26 +33,23 @@ export const PreconditionsFeedback = ({
   title,
   subtitle
 }: Props) => {
-  const theme = useIOTheme();
+  const colors = useIOColors();
 
   return (
     <View style={styles.container}>
       <AnimatedPictogram
         name={pictogram}
-        size={IODimensions.size.pictogram.screen}
+        size={IoDimensions.size.pictogram.screen}
       />
       <VSpacer size={24} />
-      <H3
-        color={theme["textHeading-secondary"]}
-        style={{ textAlign: "center" }}
-      >
+      <H3 color={colors.text.heading.secondary} style={{ textAlign: "center" }}>
         {title}
       </H3>
       {subtitle && (
         <>
           <VSpacer size={8} />
           <BodySmall
-            color={theme["textBody-tertiary"]}
+            color={colors.text.content.tertiary}
             style={{ textAlign: "center" }}
             weight="Regular"
           >

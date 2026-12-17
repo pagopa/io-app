@@ -1,6 +1,6 @@
 import {
   HeaderActionProps,
-  IOTextColor,
+  IoTokenColor,
   useIOThemeContext
 } from "@io-app/design-system";
 import { ReactNode } from "react";
@@ -11,7 +11,7 @@ import { useDetectSmallScreen } from "../../hooks/useDetectSmallScreen";
 import { useHeaderSecondLevel } from "../../hooks/useHeaderSecondLevel";
 import { useIOSelector } from "../../store/hooks";
 import { isScreenReaderEnabledSelector } from "../../store/reducers/preferences";
-import { IOScrollView, IOScrollViewActions } from "../ui/IOScrollView";
+import { IoScrollView, IoScrollViewActions } from "../ui/IoScrollView";
 import { BonusCard } from "./BonusCard";
 import { bonusCardColors } from "./colors";
 
@@ -19,14 +19,14 @@ export type BonusCardColorSchemeValues = {
   background: string;
   // Skeleton or other visual elements
   foreground: string;
-  text: IOTextColor;
+  text: IoTokenColor;
 };
 
 export type BonusScreenComponentProps = BaseProps &
   Exclude<BonusCard, "cardSpecificColors">;
 
 type BaseProps = {
-  actions?: IOScrollViewActions;
+  actions?: IoScrollViewActions;
   cardColors?: CardThemeColors;
   children?: ReactNode;
   headerAction?: HeaderActionProps;
@@ -74,7 +74,7 @@ const BonusCardScreenComponent = ({
   });
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={actions}
       animatedRef={animatedScrollViewRef}
       includeContentMargins={false}
@@ -85,7 +85,7 @@ const BonusCardScreenComponent = ({
         {...cardProps}
       />
       {children}
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

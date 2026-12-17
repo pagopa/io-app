@@ -1,13 +1,13 @@
 import type {
-  IOColorMode,
-  IOColorSemantics,
-  IOComponentColor
+  IoColorMode,
+  IoColorSemantics,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 import type { IconButton } from "../buttons";
 import type { Banner } from "./Banner";
 
 /* Only the background changes with `color` */
-export const bannerColors = (s: IOColorSemantics, mode: IOColorMode) => {
+export const bannerColors = (s: IoColorSemantics, mode: IoColorMode) => {
   const isDark = mode === "dark";
   return {
     background: {
@@ -22,11 +22,11 @@ export const bannerColors = (s: IOColorSemantics, mode: IOColorMode) => {
     /* `IconButton` variant, not a color */
     closeButton: isDark ? "contrast" : "neutral"
   } satisfies {
-    background: Record<Banner["color"], IOComponentColor<"background">>;
+    background: Record<Banner["color"], IoComponentColor<"background">>;
     closeButton: NonNullable<IconButton["color"]>;
     foreground: Record<
       "action" | "content" | "title",
-      IOComponentColor<"foreground">
+      IoComponentColor<"foreground">
     >;
   };
 };

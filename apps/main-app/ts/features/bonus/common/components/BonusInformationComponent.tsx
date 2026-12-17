@@ -4,8 +4,10 @@ import {
   Body,
   ContentWrapper,
   H2,
-  IOButtonBlockSpecificProps,
-  IOMarkdown,
+  IoButtonBlockSpecificProps,
+  IoMarkdown,
+  IoTokenColor,
+  useIOColors,
   useIOThemeContext,
   VSpacer
 } from "@io-app/design-system";
@@ -21,9 +23,9 @@ import Animated, {
 } from "react-native-reanimated";
 
 import {
-  IOScrollView,
-  IOScrollViewActions
-} from "../../../../components/ui/IOScrollView";
+  IoScrollView,
+  IoScrollViewActions
+} from "../../../../components/ui/IoScrollView";
 import { LightModalContext } from "../../../../components/ui/LightModal";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { maybeNotNullyString } from "../../../../utils/strings";
@@ -51,7 +53,8 @@ const getTosFooter = (
   maybeBonusTos: O.Option<string>,
   maybeRegulationUrl: O.Option<{ name: string; url: string }>,
   handleModalPress: (tos: string) => void,
-  ctaText: string
+  ctaText: string,
+  adviceColor: IoTokenColor
 ) =>
   pipe(
     maybeBonusTos,
@@ -65,7 +68,7 @@ const getTosFooter = (
               // if tos is defined and the regolation url is not defined
               // return the link (BONUS VACANZE)
               <>
-                <Body color="grey-850">
+                <Body color={adviceColor}>
                   {I18n.t("bonus.bonusVacanze.advice")}
                 </Body>
                 <Body
@@ -81,7 +84,7 @@ const getTosFooter = (
             // if tos and regulation url is defined
             // return a markdown footer including both links reference (BPD)
             rU => (
-              <IOMarkdown
+              <IoMarkdown
                 content={I18n.t("bonus.termsAndConditionFooter", {
                   ctaText,
                   regulationLink: rU.url,
@@ -103,6 +106,7 @@ const imageHeight = 270;
  */
 const BonusInformationComponent = ({ ref, ...props }: Props) => {
   const { showModal, hideModal } = useContext(LightModalContext);
+  const colors = useIOColors();
   const bonusType = props.bonus;
   const { imageStyle: imageProps } = props;
   const bonusTypeLocalizedContent: BonusAvailableContent =
@@ -123,14 +127,14 @@ const BonusInformationComponent = ({ ref, ...props }: Props) => {
     animatedRef: animatedScrollViewRef
   });
 
-  const cancelButtonProps: IOButtonBlockSpecificProps = {
+  const cancelButtonProps: IoButtonBlockSpecificProps = {
     label: I18n.t("global.buttons.cancel"),
     fullWidth: true,
     color: "danger",
     onPress: props.onCancel ?? constNull
   };
 
-  const requestButtonProps: IOButtonBlockSpecificProps = {
+  const requestButtonProps: IoButtonBlockSpecificProps = {
     label: props.primaryCtaText,
     fullWidth: true,
     onPress: props.onConfirm ?? constNull,
@@ -162,7 +166,7 @@ const BonusInformationComponent = ({ ref, ...props }: Props) => {
       ? maybeNotNullyString(bonusType.hero_image_dark)
       : maybeNotNullyString(bonusType.hero_image);
 
-  const actions: IOScrollViewActions = props.secondaryAction
+  const actions: IoScrollViewActions = props.secondaryAction
     ? {
         type: "TwoButtons",
         primary: props.onConfirm ? requestButtonProps : cancelButtonProps,
@@ -180,7 +184,7 @@ const BonusInformationComponent = ({ ref, ...props }: Props) => {
   }));
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={actions}
       animatedRef={animatedScrollViewRef}
       headerConfig={{
@@ -209,7 +213,7 @@ const BonusInformationComponent = ({ ref, ...props }: Props) => {
       <ContentWrapper>
         <H2 accessibilityRole="header">{bonusTypeLocalizedContent.title}</H2>
         <VSpacer size={16} />
-        <IOMarkdown
+        <IoMarkdown
           content={
             bonusTypeLocalizedContent.subtitle +
             "\n" +
@@ -221,10 +225,11 @@ const BonusInformationComponent = ({ ref, ...props }: Props) => {
           maybeBonusTos,
           maybeRegulationUrl,
           handleModalPress,
-          props.primaryCtaText
+          props.primaryCtaText,
+          colors.text.content.secondary
         )}
       </ContentWrapper>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

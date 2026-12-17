@@ -2,10 +2,10 @@ import {
   ContentWrapper,
   Divider,
   H2,
-  IOButton,
-  IOButtonBlockSpecificProps,
-  IODimensions,
-  IOToast,
+  IoButton,
+  IoButtonBlockSpecificProps,
+  IoDimensions,
+  IoToast,
   ListItemHeader,
   ListItemInfoCopy,
   ListItemNav,
@@ -25,7 +25,6 @@ import {
   preferencesPagoPaTestEnvironmentSetEnabled
 } from "../../../../store/actions/persistedPreferences";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
-import { isPnRemoteEnabledSelector } from "../../../../store/reducers/backendStatus/remoteConfig.ts";
 import { isDebugModeEnabledSelector } from "../../../../store/reducers/debug";
 import {
   isIdPayLocallyEnabledSelector,
@@ -55,7 +54,7 @@ import { clearCache } from "../../common/store/actions";
 import ExperimentalDesignEnableSwitch from "./ExperimentalDesignEnableSwitch";
 
 type DevActionButton = Pick<
-  IOButtonBlockSpecificProps,
+  IoButtonBlockSpecificProps,
   "color" | "label" | "onPress"
 > & {
   condition: boolean;
@@ -104,7 +103,7 @@ const DeveloperActionsSection = () => {
           style: "destructive",
           onPress: () => {
             dispatch(clearCache());
-            IOToast.info(I18n.t("profile.main.cache.cleared"));
+            IoToast.info(I18n.t("profile.main.cache.cleared"));
           }
         }
       ],
@@ -165,7 +164,7 @@ const DeveloperActionsSection = () => {
   const renderDevActionButton = ({
     item: { color = "danger", label, onPress }
   }: ListRenderItemInfo<DevActionButton>) => (
-    <IOButton
+    <IoButton
       accessibilityLabel={label}
       color={color}
       fullWidth
@@ -314,7 +313,6 @@ const PlaygroundsSection = () => {
   const navigation = useIONavigation();
   const dispatch = useIODispatch();
   const isIdPayTestEnabled = useIOSelector(isIdPayLocallyEnabledSelector);
-  const isSendEnabled = useIOSelector(isPnRemoteEnabledSelector);
 
   const playgroundsNavListItems: ReadonlyArray<PlaygroundsNavListItem> = [
     {
@@ -415,7 +413,6 @@ const PlaygroundsSection = () => {
       }
     },
     {
-      condition: isSendEnabled,
       value: "SEND",
       onPress: () =>
         navigation.navigate(SETTINGS_ROUTES.PROFILE_NAVIGATOR, {
@@ -664,7 +661,7 @@ const DeveloperModeSection = () => {
 
 const styles = StyleSheet.create({
   listContent: {
-    paddingHorizontal: IODimensions.padding.screen.default
+    paddingHorizontal: IoDimensions.padding.screen.default
   }
 });
 

@@ -1,11 +1,10 @@
 import {
   Body,
   Icon,
-  IOButton,
-  IODimensions,
-  IOSkeleton,
-  useIOColors,
-  useIOTheme
+  IoButton,
+  IoDimensions,
+  IoSkeleton,
+  useIOColors
 } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
@@ -53,7 +52,7 @@ const WINDOW_WIDTH = Dimensions.get("window").width;
  */
 const QR_CODE_SIZE =
   WINDOW_WIDTH -
-  IODimensions.padding.screen.default * 2 - // Subtracting the horizontal screen padding (both sides)
+  IoDimensions.padding.screen.default * 2 - // Subtracting the horizontal screen padding (both sides)
   ITW_BRANDED_BOX_PADDING * 2; // Subtracting the branded box padding (both sides)
 
 type Props = {
@@ -61,7 +60,6 @@ type Props = {
 };
 
 export const ItwProximityQrCodeImage = ({ source }: Props) => {
-  const theme = useIOTheme();
   const colors = useIOColors();
   const machineRef = ItwProximityMachineContext.useActorRef();
   const isModalOpened = useHasModalTransitionEnded();
@@ -99,7 +97,7 @@ export const ItwProximityQrCodeImage = ({ source }: Props) => {
       <StatusBox
         action={
           <View style={styles.retryActionContainer}>
-            <IOButton
+            <IoButton
               label={I18n.t("global.buttons.retry")}
               onPress={handleRetry}
               variant="link"
@@ -140,7 +138,7 @@ export const ItwProximityQrCodeImage = ({ source }: Props) => {
           entering={FadeIn.duration(QR_CODE_FADE_DURATION)}
         >
           <QRCode
-            color={theme["textBody-default"]}
+            color={colors.text.content.default}
             errorCorrectionLevel="H"
             logo={QR_CODE_LOGO}
             logoAreaBorderRadius={8}
@@ -156,7 +154,7 @@ export const ItwProximityQrCodeImage = ({ source }: Props) => {
           key="skeleton"
           style={StyleSheet.absoluteFill}
         >
-          <IOSkeleton radius={16} shape="square" size={QR_CODE_SIZE} />
+          <IoSkeleton radius={16} shape="square" size={QR_CODE_SIZE} />
         </Animated.View>
       )}
     </View>
@@ -195,7 +193,7 @@ const styles = StyleSheet.create({
     width: QR_CODE_SIZE,
     height: QR_CODE_SIZE
   },
-  // Matches IOSkeleton's first pulse frame, so the swap is seamless
+  // Matches IoSkeleton's first pulse frame, so the swap is seamless
   staticSkeleton: {
     borderRadius: 16,
     borderCurve: "continuous",

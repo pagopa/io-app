@@ -1,4 +1,4 @@
-import { IOFontSize, IOTextProps } from "@io-app/design-system";
+import { IoFontSize, IoTextProps, IoTokenColor } from "@io-app/design-system";
 
 export type AnimatedNumericTextProps = InheritedTextProps & {
   /**
@@ -20,21 +20,23 @@ export type AnimatedNumericTextProps = InheritedTextProps & {
 };
 
 /**
- * The props shared with `IOText`, so both implementations behave the same way:
+ * The props shared with `IoText`, so both implementations behave the same way:
  * the baseline forwards them, the iOS one applies them to the SwiftUI text.
  */
 type InheritedTextProps = Pick<
-  IOTextProps,
-  "allowFontScaling" | "color" | "maxFontSizeMultiplier" | "weight"
+  IoTextProps,
+  "allowFontScaling" | "maxFontSizeMultiplier" | "weight"
 > & {
   /**
    * Spoken description of the value. The animated iOS implementation renders
    * outside the React Native text tree, so it cannot be derived automatically.
    */
-  accessibilityLabel: NonNullable<IOTextProps["accessibilityLabel"]>;
+  accessibilityLabel: NonNullable<IoTextProps["accessibilityLabel"]>;
+  /** A token, as SwiftUI takes the color value itself */
+  color?: IoTokenColor;
   /**
-   * Restricted to the sizes of the design system, unlike `IOText`, since the
+   * Restricted to the sizes of the design system, unlike `IoText`, since the
    * value is always rendered on its own.
    */
-  size?: IOFontSize;
+  size?: IoFontSize;
 };

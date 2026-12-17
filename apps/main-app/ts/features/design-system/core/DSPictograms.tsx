@@ -1,10 +1,10 @@
 import {
   H4,
   HSpacer,
-  IOColorPalette,
-  IOPictograms,
-  IOPictogramsBleed,
-  IOPictogramsObject,
+  IoColorPalette,
+  IoPictograms,
+  IoPictogramsBleed,
+  IoPictogramsObject,
   Pictogram,
   PictogramBleed,
   SVGPictogramProps,
@@ -40,8 +40,8 @@ const styles = StyleSheet.create({
     flexDirection: "row"
   },
   agnosticPictogramWrapperWhite: {
-    backgroundColor: IOColorPalette.greyscale.white,
-    borderColor: withAlpha(IOColorPalette.greyscale.black, 0.1),
+    backgroundColor: IoColorPalette.greyscale.white,
+    borderColor: withAlpha(IoColorPalette.greyscale.black, 0.1),
     borderWidth: 1
   }
 });
@@ -66,8 +66,8 @@ const filterPictogramSet = (
   );
 
 const filteredIOPictograms = filterPictogramSet(
-  IOPictogramsObject,
-  IOPictograms
+  IoPictogramsObject,
+  IoPictograms
 );
 
 const sectionMargin = 40;
@@ -85,7 +85,7 @@ export const DSPictograms = () => {
             <DSAssetViewerBox
               image={
                 <Pictogram
-                  name={pictogramItemName as IOPictograms}
+                  name={pictogramItemName as IoPictograms}
                   size="100%"
                 />
               }
@@ -93,7 +93,7 @@ export const DSPictograms = () => {
               name={pictogramItemName}
               spacing="small"
               type={
-                Object.keys(IOPictogramsBleed).includes(pictogramItemName)
+                Object.keys(IoPictogramsBleed).includes(pictogramItemName)
                   ? "hasBleed"
                   : "vector"
               }
@@ -105,11 +105,11 @@ export const DSPictograms = () => {
         <VStack space={sectionTitleMargin}>
           <H4>Bleed</H4>
           <View style={styles.itemsWrapper}>
-            {Object.entries(IOPictogramsBleed).map(([pictogramItemName]) => (
+            {Object.entries(IoPictogramsBleed).map(([pictogramItemName]) => (
               <DSAssetViewerBox
                 image={
                   <PictogramBleed
-                    name={pictogramItemName as IOPictogramsBleed}
+                    name={pictogramItemName as IoPictogramsBleed}
                     size="100%"
                   />
                 }
@@ -126,11 +126,11 @@ export const DSPictograms = () => {
         <VStack space={sectionTitleMargin}>
           <H4>Objects</H4>
           <View style={styles.itemsWrapper}>
-            {Object.entries(IOPictogramsObject).map(([pictogramItemName]) => (
+            {Object.entries(IoPictogramsObject).map(([pictogramItemName]) => (
               <DSAssetViewerBox
                 image={
                   <Pictogram
-                    name={pictogramItemName as IOPictogramsObject}
+                    name={pictogramItemName as IoPictogramsObject}
                     size="100%"
                   />
                 }

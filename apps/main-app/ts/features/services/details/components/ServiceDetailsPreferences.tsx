@@ -1,8 +1,8 @@
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
 import {
   Divider,
-  IODimensions,
-  IOToast,
+  IoDimensions,
+  IoToast,
   ListItemHeader,
   ListItemSwitch
 } from "@io-app/design-system";
@@ -81,7 +81,7 @@ export const ServiceDetailsPreferences = ({
 
   useEffect(() => {
     if (!isFirstRender && isErrorServicePreference) {
-      IOToast.error(I18n.t("global.genericError"));
+      IoToast.error(I18n.t("global.genericError"));
     }
   }, [isFirstRender, isErrorServicePreference]);
 
@@ -155,7 +155,7 @@ export const ServiceDetailsPreferences = ({
   return (
     <FlatList
       contentContainerStyle={{
-        paddingHorizontal: IODimensions.padding.screen.default
+        paddingHorizontal: IoDimensions.padding.screen.default
       }}
       data={filteredPreferenceListItems}
       ItemSeparatorComponent={() => <Divider />}

@@ -6,8 +6,8 @@ import {
   H5,
   HSpacer,
   IconButton,
-  IODimensions,
-  IODimensionScale,
+  IoDimensions,
+  IoDimensionScale,
   useFooterActionsMeasurements,
   useIOColors,
   VSpacer
@@ -63,7 +63,7 @@ const DocumentWithSignature = (props: Props) => {
   const dispatch = useIODispatch();
   const onContinuePress = () => props.onClose();
 
-  const extraFooterActionsMargin: IODimensionScale = 16;
+  const extraFooterActionsMargin: IoDimensionScale = 16;
 
   const colors = useIOColors();
 
@@ -243,7 +243,7 @@ const DocumentWithSignature = (props: Props) => {
           flex: 1,
           marginBottom:
             footerActionsMeasurements.safeBottomAreaHeight -
-            IODimensions.padding.screen.end +
+            IoDimensions.padding.screen.end +
             extraFooterActionsMargin
         }}
       >

@@ -1,5 +1,5 @@
 import {
-  IOButton,
+  IoButton,
   ListItemSwitch,
   TextInput,
   VSpacer
@@ -8,7 +8,7 @@ import {
   CieManager,
   InternalAuthResponse,
   type NfcEvent
-} from "@pagopa/io-react-native-cie";
+} from "@io-app/expo-cie";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useEffect, useState } from "react";
 import {
@@ -152,7 +152,7 @@ export const CieInternalAuthScreen = () => {
           />
         </View>
         <VSpacer size={16} />
-        <IOButton
+        <IoButton
           disabled={challenge.length === 0}
           label={status === "reading" ? "Stop" : "Start sign"}
           onPress={() =>

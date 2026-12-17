@@ -9,7 +9,7 @@ import I18n from "i18next";
 import { useCallback, useMemo } from "react";
 import { View } from "react-native";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { cgnActivationStart } from "../../../bonus/cgn/store/actions/activation";
@@ -23,7 +23,7 @@ import {
   trackShowCredentialsList,
   trackStartAddNewCredential
 } from "../../analytics";
-import { ItwDiscoveryBannerOnboarding } from "../../common/components/discoveryBanner/ItwDiscoveryBannerOnboarding";
+import { DocSuIODiscoveryBannerOnboarding } from "../../common/components/discoveryBanner/DocSuIODiscoveryBannerOnboarding";
 import { itwIsL3EnabledSelector } from "../../common/store/selectors";
 import { selectItwEnv } from "../../common/store/selectors/environment";
 import { isItwEnabledSelector } from "../../common/store/selectors/remoteConfig";
@@ -51,7 +51,7 @@ const WalletCardOnboardingScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       headerActionsProp={{ showHelp: true }}
       includeContentMargins
       title={{
@@ -59,11 +59,11 @@ const WalletCardOnboardingScreen = () => {
       }}
     >
       <VStack space={16} style={{ paddingVertical: 16 }}>
-        <ItwDiscoveryBannerOnboarding />
+        <DocSuIODiscoveryBannerOnboarding />
         {isItwSectionVisible ? <ItwCredentialOnboardingSection /> : null}
         <OtherCardsOnboardingSection showTitle={isItwSectionVisible} />
       </VStack>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

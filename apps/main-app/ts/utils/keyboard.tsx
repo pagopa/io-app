@@ -1,4 +1,4 @@
-import { IODimensions } from "@io-app/design-system";
+import { IoDimensions } from "@io-app/design-system";
 import { ReactNode } from "react";
 import { KeyboardAvoidingView, Platform } from "react-native";
 
@@ -16,7 +16,7 @@ export const withKeyboard = (
     behavior={Platform.OS === "android" ? undefined : "padding"}
     keyboardVerticalOffset={Platform.select({
       ios: insideSafeAreaView ? 110 : 0,
-      android: IODimensions.padding.screen.default
+      android: IoDimensions.padding.screen.default
     })}
   >
     {content}

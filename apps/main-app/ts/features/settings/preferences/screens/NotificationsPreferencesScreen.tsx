@@ -4,7 +4,7 @@ import { ContentWrapper, useIOToast } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback, useEffect, useState } from "react";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { getFlowType } from "../../../../utils/analytics";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
@@ -98,7 +98,7 @@ export const NotificationsPreferencesScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t("profile.preferences.notifications.subtitle")}
       headerActionsProp={{ showHelp: true }}
       title={{
@@ -118,6 +118,6 @@ export const NotificationsPreferencesScreen = () => {
           showSettingsPath={false}
         />
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };

@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 import { useEffect, useRef } from "react";
 import { Alert } from "react-native";
@@ -37,10 +37,10 @@ export function useCgnUnsubscribe() {
   useEffect(() => {
     if (isReady(unsubscriptionStatus) && unsubscriptionStatus.value) {
       navigation.goBack();
-      IOToast.success(I18n.t("bonus.cgn.activation.deactivate.toast"));
+      IoToast.success(I18n.t("bonus.cgn.activation.deactivate.toast"));
     }
     if (isError(unsubscriptionStatus) && !isFirstRender.current) {
-      IOToast.error(I18n.t("wallet.delete.failed"));
+      IoToast.error(I18n.t("wallet.delete.failed"));
     }
 
     isFirstRender.current = false;
