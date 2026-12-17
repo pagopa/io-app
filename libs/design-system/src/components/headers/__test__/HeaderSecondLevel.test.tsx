@@ -65,12 +65,18 @@ describe("HeaderSecondLevel", () => {
       "setAccessibilityFocus"
     );
 
-    const { getByRole } = renderHeader(true);
+    const { getByRole, UNSAFE_getByProps } = renderHeader(true);
 
     expect(setAccessibilityFocusSpy).not.toHaveBeenCalled();
     expect(
       getByRole("header", { name: "Carta giovani nazionale" })
     ).toBeTruthy();
+    expect(
+      UNSAFE_getByProps({ accessibilityLabel: "Carta giovani nazionale" }).props
+    ).toMatchObject({
+      accessible: true,
+      accessibilityElementsHidden: false
+    });
     expect(getByRole("button", { name: "Indietro" })).toBeTruthy();
     expect(getByRole("button", { name: "Aiuto contestuale" })).toBeTruthy();
   });
@@ -81,9 +87,18 @@ describe("HeaderSecondLevel", () => {
       "setAccessibilityFocus"
     );
 
-    const { getByRole, queryByRole } = renderHeader(true, true);
+    const { getByRole, queryByRole, UNSAFE_getByProps } = renderHeader(
+      true,
+      true
+    );
 
     expect(setAccessibilityFocusSpy).not.toHaveBeenCalled();
+    expect(
+      UNSAFE_getByProps({ accessibilityLabel: "Carta giovani nazionale" }).props
+    ).toMatchObject({
+      accessible: false,
+      accessibilityElementsHidden: true
+    });
     expect(
       queryByRole("header", { name: "Carta giovani nazionale" })
     ).toBeNull();
