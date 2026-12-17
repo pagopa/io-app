@@ -1,6 +1,6 @@
 import {
   Divider,
-  IOButton,
+  IoButton,
   ListItemHeader,
   ListItemInfo,
   ListItemInfoCopy,
@@ -91,7 +91,7 @@ export const ItwBatchCredentialsSection = () => {
         }
       />
       <VSpacer size={16} />
-      <IOButton
+      <IoButton
         label="Run app start refill check"
         onPress={runAppStartCheck}
         variant="solid"
@@ -175,7 +175,7 @@ const BatchCredentialItem = ({
                 }
                 value={keyTags.join(", ")}
               />
-              <IOButton
+              <IoButton
                 color="danger"
                 label={`Consume one ${credential.format} copy`}
                 onPress={() => consumeInstance(credential)}
@@ -186,7 +186,7 @@ const BatchCredentialItem = ({
         })
       )}
       <VSpacer size={8} />
-      <IOButton
+      <IoButton
         disabled={instances.length === 0}
         label="Request silent refill"
         onPress={onRefillRequest}

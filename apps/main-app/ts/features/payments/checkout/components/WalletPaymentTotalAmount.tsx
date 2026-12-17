@@ -2,7 +2,7 @@ import {
   Divider,
   H3,
   H6,
-  IOSkeleton,
+  IoSkeleton,
   useIOColors
 } from "@io-app/design-system";
 import I18n from "i18next";
@@ -37,7 +37,7 @@ export const WalletPaymentTotalAmount = ({
         </H6>
         {loading && (
           <View>
-            <IOSkeleton height={34} radius={8} shape="rectangle" width={72} />
+            <IoSkeleton height={34} radius={8} shape="rectangle" width={72} />
           </View>
         )}
         {!loading && <H3>{formatNumberCurrencyCentsOrDefault(totalAmount)}</H3>}

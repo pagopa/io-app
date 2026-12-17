@@ -5,8 +5,8 @@
  */
 
 import {
-  IODimensions,
-  IODimensionScale,
+  IoDimensions,
+  IoDimensionScale,
   ModuleIDP,
   VSpacer,
   VStack
@@ -36,11 +36,11 @@ type IdpsGridProps = {
   testID?: string;
 };
 
-const GRID_GUTTER: IODimensionScale = 8;
+const GRID_GUTTER: IoDimensionScale = 8;
 
 const styles = StyleSheet.create({
   contentContainer: {
-    paddingHorizontal: IODimensions.padding.screen.default
+    paddingHorizontal: IoDimensions.padding.screen.default
   }
 });
 

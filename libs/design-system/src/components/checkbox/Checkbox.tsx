@@ -16,7 +16,7 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOSpringValues } from "../../core";
+import { IoDimensions, IoSpringValues } from "../../core";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { AnimatedTick } from "../common/AnimatedTick";
 
@@ -29,7 +29,7 @@ type Props = {
 
 const styles = StyleSheet.create({
   checkboxBorder: {
-    borderWidth: IODimensions.stroke.selection.control,
+    borderWidth: IoDimensions.stroke.selection.control,
     borderCurve: "continuous",
     position: "absolute",
     left: 0,
@@ -58,7 +58,7 @@ export const Checkbox = ({ size, checked, onPress, disabled }: OwnProps) => {
   const checkboxSizeStyle: ViewStyle = {
     width: size,
     height: size,
-    borderRadius: IODimensions.radius.selection.control * dynamicFontScale
+    borderRadius: IoDimensions.radius.selection.control * dynamicFontScale
   };
 
   const checkboxWrapperSizeStyle: ViewStyle = {
@@ -69,7 +69,7 @@ export const Checkbox = ({ size, checked, onPress, disabled }: OwnProps) => {
   useEffect(() => {
     squareAnimationProgress.value = withSpring(
       checked ? 1 : 0,
-      IOSpringValues.selection
+      IoSpringValues.selection
     );
     tickAnimationProgress.value = withTiming(checked ? 1 : 0, {
       duration: 400,

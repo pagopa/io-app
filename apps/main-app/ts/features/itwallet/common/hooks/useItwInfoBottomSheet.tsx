@@ -1,4 +1,4 @@
-import { H6, IOMarkdownLite, VSpacer, VStack } from "@io-app/design-system";
+import { H6, IoMarkdownLite, VSpacer, VStack } from "@io-app/design-system";
 import { View } from "react-native";
 
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
@@ -28,7 +28,7 @@ export const useItwInfoBottomSheet = ({ title, content }: ItwInfoFlowProps) => {
       {content.map((item, index) => (
         <VStack key={`${index}_${item.title}`} space={8}>
           {item.title && <H6>{item.title}</H6>}
-          <IOMarkdownLite content={item.body} />
+          <IoMarkdownLite content={item.body} />
         </VStack>
       ))}
       <VSpacer size={24} />

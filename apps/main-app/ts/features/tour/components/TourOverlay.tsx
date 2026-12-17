@@ -26,7 +26,7 @@
  * the displayed step indicator and controls in sync with the visual
  * transition.
  */
-import { IOThemeContextProvider } from "@io-app/design-system";
+import { IoThemeContextProvider } from "@io-app/design-system";
 import {
   Canvas,
   Group,
@@ -34,8 +34,9 @@ import {
   Rect,
   RoundedRect
 } from "@shopify/react-native-skia";
+import I18n from "i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Dimensions, StyleSheet, View } from "react-native";
+import { Dimensions, Pressable, StyleSheet, View } from "react-native";
 import Animated, {
   cancelAnimation,
   Easing,
@@ -484,9 +485,16 @@ export const TourOverlay = () => {
           </Group>
         </Group>
       </Canvas>
+      <Pressable
+        accessibilityLabel={I18n.t("features.tour.skip")}
+        accessibilityRole="button"
+        onPress={handleSkip}
+        style={styles.overlay}
+        testID="tourOverlayBackdrop"
+      />
       {tooltipReady && tooltipConfig && (
         // Force light mode even in dark mode
-        <IOThemeContextProvider theme="light">
+        <IoThemeContextProvider theme="light">
           <TourTooltip
             cutoutH={cutoutH}
             cutoutW={cutoutW}
@@ -501,7 +509,7 @@ export const TourOverlay = () => {
             title={tooltipConfig.title}
             totalSteps={items.length}
           />
-        </IOThemeContextProvider>
+        </IoThemeContextProvider>
       )}
     </Animated.View>
   );

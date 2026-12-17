@@ -1,7 +1,7 @@
 import {
-  IOColorPalette,
-  IOColorTheme,
-  IOTokenColor
+  IoColorPalette,
+  IoColorTheme,
+  IoTokenColor
 } from "@io-app/design-system";
 
 import type { TimelineStatus } from "./components/Timeline";
@@ -10,16 +10,16 @@ import type { TimelineStatus } from "./components/Timeline";
  * SEND colors of a mode. Read the current mode's with
  * `useFeatureColors(pnColors)`
  */
-export const pnColors = (s: IOColorTheme) => ({
+export const pnColors = (s: IoColorTheme) => ({
   /** Notification history */
   timeline: {
     status: {
-      cancelled: IOColorPalette.yellow[500],
-      default: IOColorPalette.greyscale[300],
-      effective: IOColorPalette.lightBlue[500],
-      unreachable: IOColorPalette.red[500],
-      viewed: IOColorPalette.green[500]
-    } satisfies Record<TimelineStatus, IOTokenColor>,
+      cancelled: IoColorPalette.yellow[500],
+      default: IoColorPalette.greyscale[300],
+      effective: IoColorPalette.lightBlue[500],
+      unreachable: IoColorPalette.red[500],
+      viewed: IoColorPalette.green[500]
+    } satisfies Record<TimelineStatus, IoTokenColor>,
     // The ring separates the dot from the line, so it matches the sheet
     dotRing: s.background.default,
     line: s.stroke.divider,

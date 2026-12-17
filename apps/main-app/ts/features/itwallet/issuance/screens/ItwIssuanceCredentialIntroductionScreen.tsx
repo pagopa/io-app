@@ -1,7 +1,7 @@
 import {
   ContentWrapper,
   H2,
-  IOMarkdown,
+  IoMarkdown,
   useIOColors,
   VSpacer
 } from "@io-app/design-system";
@@ -14,7 +14,7 @@ import type { CredentialIssuanceMode } from "../../machine/credential/context";
 
 import introHeroSource from "../../../../../img/features/itWallet/issuance/intro_hero.png";
 import { LoadingScreenContent } from "../../../../components/screens/LoadingScreenContent";
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { IOStackNavigationRouteProps } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
@@ -138,7 +138,7 @@ export const ContentView = ({ credentialType }: ContentViewProps) => {
   }, [machineRef, mixPanelCredential]);
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={{
         type: "SingleButton",
         primary: {
@@ -160,10 +160,10 @@ export const ContentView = ({ credentialType }: ContentViewProps) => {
         <View
           style={[styles.contentBox, { borderColor: colors.stroke.default }]}
         >
-          <IOMarkdown content={markdownContent} />
+          <IoMarkdown content={markdownContent} />
         </View>
       </ContentWrapper>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

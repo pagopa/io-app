@@ -1,4 +1,4 @@
-import { IOScrollViewActions } from "../../../../components/ui/IOScrollView";
+import { IoScrollViewActions } from "../../../../components/ui/IoScrollView";
 import { CTA, CTAS } from "../../../../types/LocalizedCTAs";
 import { isDefined } from "../../../../utils/guards";
 import { CtaCategoryType } from "../../common/analytics";
@@ -18,10 +18,10 @@ import { CtaCategoryType } from "../../common/analytics";
  * @returns The action props for the service details screen
  */
 export const getServiceActionsProps = (
-  specialActionProps?: IOScrollViewActions["primary"],
+  specialActionProps?: IoScrollViewActions["primary"],
   ctas?: CTAS,
   onPressCta?: (cta: CTA, ctaCategoryType: CtaCategoryType) => void
-): IOScrollViewActions | undefined => {
+): IoScrollViewActions | undefined => {
   const toActionProps = (cta: CTA, category: CtaCategoryType) => ({
     label: cta.text,
     onPress: () => onPressCta?.(cta, category)

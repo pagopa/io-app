@@ -1,5 +1,5 @@
 import {
-  IOSkeleton,
+  IoSkeleton,
   ListItemTransaction,
   VSpacer
 } from "@io-app/design-system";
@@ -18,7 +18,7 @@ export const ReceiptLoadingList = ({
     {showSectionTitleSkeleton && (
       <View testID="section-title-skeleton">
         <VSpacer size={16} />
-        <IOSkeleton height={16} radius={8} shape="rectangle" width={62} />
+        <IoSkeleton height={16} radius={8} shape="rectangle" width={62} />
         <VSpacer size={16} />
       </View>
     )}

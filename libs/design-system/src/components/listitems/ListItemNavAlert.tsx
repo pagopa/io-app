@@ -3,14 +3,14 @@ import { GestureResponderEvent, Pressable, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { triggerHaptic } from "../../functions";
 import { useListItemAnimation } from "../../hooks";
 import { WithTestID } from "../../utils/types";
 import { Icon } from "../icons";
 import { HSpacer } from "../layout";
 import { BodySmall, H6 } from "../typography";
-import { IOListItemStyles } from "./styles";
+import { IoListItemStyles } from "./styles";
 
 export type ListItemNavAlert = Pick<
   ComponentProps<typeof Pressable>,
@@ -95,10 +95,10 @@ export const ListItemNavAlert = ({
       <Animated.View
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-        style={[IOListItemStyles.listItem, backgroundAnimatedStyle]}
+        style={[IoListItemStyles.listItem, backgroundAnimatedStyle]}
       >
         <Animated.View
-          style={[IOListItemStyles.listItemInner, scaleAnimatedStyle]}
+          style={[IoListItemStyles.listItemInner, scaleAnimatedStyle]}
         >
           {!withoutIcon && (
             <>
@@ -106,11 +106,11 @@ export const ListItemNavAlert = ({
                 allowFontScaling
                 color={listItemColors.foreground.error}
                 name="errorFilled"
-                size={IODimensions.size.icon.listItem}
+                size={IoDimensions.size.icon.listItem}
               />
               <HSpacer
                 allowScaleSpacing
-                size={IODimensions.gap.listItem.default.leading}
+                size={IoDimensions.gap.listItem.default.leading}
               />
             </>
           )}
@@ -120,7 +120,7 @@ export const ListItemNavAlert = ({
             allowFontScaling
             color={iconColor}
             name="chevronRightListItem"
-            size={IODimensions.size.icon.chevron}
+            size={IoDimensions.size.icon.chevron}
           />
         </Animated.View>
       </Animated.View>

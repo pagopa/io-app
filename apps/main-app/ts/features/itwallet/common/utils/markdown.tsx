@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { TxtLinkNode, TxtParagraphNode } from "@textlint/ast-node-types";
 import I18n from "i18next";
 
@@ -6,8 +6,8 @@ import {
   linkNodeToReactNative,
   paragraphNodeToReactNative,
   ParagraphSize
-} from "../../../../components/IOMarkdown/renderRules";
-import { Renderer } from "../../../../components/IOMarkdown/types";
+} from "../../../../components/IoMarkdown/renderRules";
+import { Renderer } from "../../../../components/IoMarkdown/types";
 import { openWebUrl } from "../../../../utils/url";
 
 type Options = {
@@ -34,7 +34,7 @@ export const generateItwIOMarkdownRules = ({
         size: paragraphSize,
         onPress: () => {
           openWebUrl(link.url, () =>
-            IOToast.error(I18n.t("global.jserror.title"))
+            IoToast.error(I18n.t("global.jserror.title"))
           );
           linkCallback();
         }

@@ -3,7 +3,7 @@ import { ColorValue, StyleSheet, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions, withAlpha } from "../../core";
+import { IoDimensions, withAlpha } from "../../core";
 import { triggerHaptic } from "../../functions";
 import { useErrorShakeAnimation } from "../../utils/hooks/useErrorShakeAnimation";
 import { HStack } from "../layout";
@@ -20,10 +20,10 @@ type CodeInputProps = {
 
 const styles = StyleSheet.create({
   dotShape: {
-    width: IODimensions.size.codeInput.dot,
-    height: IODimensions.size.codeInput.dot,
-    borderRadius: IODimensions.size.codeInput.dot / 2,
-    borderWidth: IODimensions.stroke.codeInput.dot
+    width: IoDimensions.size.codeInput.dot,
+    height: IoDimensions.size.codeInput.dot,
+    borderRadius: IoDimensions.size.codeInput.dot / 2,
+    borderWidth: IoDimensions.stroke.codeInput.dot
   }
 });
 
@@ -87,7 +87,7 @@ export const CodeInput = ({
         animatedStyle
       ]}
     >
-      <HStack space={IODimensions.gap.codeInput.items}>
+      <HStack space={IoDimensions.gap.codeInput.items}>
         {[...Array(length)].map((_, i) =>
           value[i] ? (
             <FilledDot color={filledDotColor} key={i} />

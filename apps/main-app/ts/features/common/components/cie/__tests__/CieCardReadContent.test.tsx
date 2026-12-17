@@ -1,4 +1,4 @@
-import { IOColors } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 import { render } from "@testing-library/react-native";
 import { Platform, processColor } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -98,7 +98,7 @@ describe("CieCardReadContent in dark mode", () => {
     expect(
       findAllByStyle(toJSON(), {
         height: 4,
-        backgroundColor: IOColors.dark.stroke.default
+        backgroundColor: IoColors.dark.stroke.default
       })
     ).toHaveLength(1);
   });
@@ -122,11 +122,11 @@ describe("CieCardReadContent in dark mode", () => {
 
     expect(track.props.stroke).toEqual({
       type: 0,
-      payload: processColor(IOColors.dark.stroke.default)
+      payload: processColor(IoColors.dark.stroke.default)
     });
     expect(progress.props.stroke).toEqual({
       type: 0,
-      payload: processColor(IOColors.dark.foreground.accent)
+      payload: processColor(IoColors.dark.foreground.accent)
     });
   });
 });

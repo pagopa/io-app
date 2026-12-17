@@ -1,4 +1,4 @@
-export * from "./IOAnimations";
-export * from "./IOTransitions";
-export * from "./IOTypography";
+export * from "./IoAnimations";
+export * from "./IoTransitions";
+export * from "./IoTypography";
 export * from "./tokens";

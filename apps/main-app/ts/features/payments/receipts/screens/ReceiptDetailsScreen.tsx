@@ -13,7 +13,7 @@ import { Dimensions, StyleSheet, View } from "react-native";
 import Animated, { useAnimatedRef } from "react-native-reanimated";
 
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
@@ -173,7 +173,7 @@ const ReceiptDetailsScreen = () => {
     transactionDetails?.infoNotice?.origin !== OriginEnum.PM;
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={
         showGenerateReceiptButton
           ? {
@@ -217,7 +217,7 @@ const ReceiptDetailsScreen = () => {
         )}
         <HideReceiptButton isCart={isCart} transactionId={transactionId} />
       </View>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

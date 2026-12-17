@@ -3,21 +3,21 @@ import { GestureResponderEvent, Pressable, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { useIOColors } from "../../context";
-import { IODimensions } from "../../core";
+import { IoDimensions } from "../../core";
 import { triggerHaptic } from "../../functions";
 import { useListItemAnimation } from "../../hooks";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { WithTestID } from "../../utils/types";
-import { AnimatedIcon, IOIcons } from "../icons";
+import { AnimatedIcon, IoIcons } from "../icons";
 import { ButtonText } from "../typography/ButtonText";
-import { IOListItemStyles } from "./styles";
+import { IoListItemStyles } from "./styles";
 
 export type ListItemAction = Pick<
   ComponentProps<typeof Pressable>,
   "accessibilityHint" | "accessibilityLabel" | "accessibilityRole"
 > &
   WithTestID<{
-    icon?: IOIcons;
+    icon?: IoIcons;
     label: string;
     onPress: (event: GestureResponderEvent) => void;
     variant: "danger" | "primary";
@@ -67,14 +67,14 @@ export const ListItemAction = ({
       <Animated.View
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-        style={[IOListItemStyles.listItem, backgroundAnimatedStyle]}
+        style={[IoListItemStyles.listItem, backgroundAnimatedStyle]}
       >
         <Animated.View
           style={[
-            IOListItemStyles.listItemInner,
+            IoListItemStyles.listItemInner,
             {
               columnGap:
-                IODimensions.gap.listItem.default.leading *
+                IoDimensions.gap.listItem.default.leading *
                 dynamicFontScale *
                 spacingScaleMultiplier
             },
@@ -86,7 +86,7 @@ export const ListItemAction = ({
               allowFontScaling
               color={foregroundColor}
               name={icon}
-              size={IODimensions.size.icon.listItem}
+              size={IoDimensions.size.icon.listItem}
             />
           )}
           <View style={{ flexGrow: 1, flexShrink: 1 }}>

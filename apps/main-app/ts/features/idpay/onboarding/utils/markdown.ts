@@ -1,13 +1,13 @@
 import { BodySmall } from "@io-app/design-system";
 import { createElement } from "react";
 
-import { getTxtNodeKey } from "../../../../components/IOMarkdown/renderRules";
-import { IOMarkdownRenderRules } from "../../../../components/IOMarkdown/types";
-import { handleOpenLink } from "../../../common/components/IOMarkdown/customRules";
+import { getTxtNodeKey } from "../../../../components/IoMarkdown/renderRules";
+import { IoMarkdownRenderRules } from "../../../../components/IoMarkdown/types";
+import { handleOpenLink } from "../../../common/components/IoMarkdown/customRules";
 
 export const generateSmallTosMarkdownRules = (
   linkTo: (path: string) => void
-): Partial<IOMarkdownRenderRules> => ({
+): Partial<IoMarkdownRenderRules> => ({
   Link(link, render) {
     return createElement(
       BodySmall,

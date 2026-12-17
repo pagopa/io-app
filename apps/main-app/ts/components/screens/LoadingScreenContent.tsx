@@ -3,10 +3,10 @@ import {
   Banner,
   ContentWrapper,
   H3,
-  IOButton,
-  IOButtonProps,
-  IODimensions,
-  IOMarkdownLite,
+  IoButton,
+  IoButtonProps,
+  IoDimensions,
+  IoMarkdownLite,
   useIOColors,
   VSpacer,
   VStack
@@ -19,7 +19,7 @@ import { LoadingIndicator } from "../../components/ui/LoadingIndicator";
 import { WithTestID } from "../../types/WithTestID";
 import {
   AnimatedPictogram,
-  IOAnimatedPictograms
+  IoAnimatedPictograms
 } from "../ui/AnimatedPictogram";
 
 const styles = StyleSheet.create({
@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
 });
 
 type ButtonProps = Pick<
-  IOButtonProps,
+  IoButtonProps,
   "accessibilityLabel" | "icon" | "label" | "onPress" | "testID"
 >;
 
@@ -38,7 +38,7 @@ const SPACE_BETWEEN_SPINNER_AND_TEXT = 24;
 
 type LoadingScreenContentProps = WithTestID<{
   action?: ButtonProps;
-  animatedPictogramSource?: IOAnimatedPictograms;
+  animatedPictogramSource?: IoAnimatedPictograms;
   banner?: ComponentProps<typeof Banner>;
   headerVisible?: boolean;
   subtitle?: string;
@@ -88,7 +88,7 @@ export const LoadingScreenContent = ({
               <AnimatedPictogram
                 loop={true}
                 name={animatedPictogramSource}
-                size={IODimensions.size.pictogram.screen}
+                size={IoDimensions.size.pictogram.screen}
               />
             ) : (
               <LoadingIndicator />
@@ -103,12 +103,12 @@ export const LoadingScreenContent = ({
               {title}
             </H3>
             {subtitle && (
-              <IOMarkdownLite content={subtitle} textAlign="center" />
+              <IoMarkdownLite content={subtitle} textAlign="center" />
             )}
             {action && (
               <View>
                 <VSpacer size={16} />
-                <IOButton variant="link" {...action} />
+                <IoButton variant="link" {...action} />
               </View>
             )}
           </VStack>

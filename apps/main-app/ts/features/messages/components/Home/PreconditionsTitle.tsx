@@ -1,4 +1,4 @@
-import { H3, IOSkeleton } from "@io-app/design-system";
+import { H3, IoSkeleton } from "@io-app/design-system";
 import { View } from "react-native";
 
 import { useIOSelector } from "../../../../store/hooks";
@@ -22,7 +22,7 @@ export const PreconditionsTitle = () => {
 
 const PreconditionsSkeleton = () => (
   <View accessible={false} style={{ flex: 1 }}>
-    <IOSkeleton height={20} radius={4} shape="rectangle" width={182} />
+    <IoSkeleton height={20} radius={4} shape="rectangle" width={182} />
   </View>
 );
 

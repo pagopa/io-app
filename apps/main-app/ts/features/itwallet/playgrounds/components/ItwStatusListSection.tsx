@@ -1,7 +1,7 @@
 import {
   BodyMonospace,
   Divider,
-  IOButton,
+  IoButton,
   ListItemHeader,
   ListItemInfo,
   ListItemInfoCopy,
@@ -203,7 +203,7 @@ const BackgroundTaskSection = () => {
       {isDevEnv && (
         <>
           <VSpacer size={16} />
-          <IOButton
+          <IoButton
             disabled={isTaskRegistered !== true}
             label="Trigger background task worker"
             onPress={() => {

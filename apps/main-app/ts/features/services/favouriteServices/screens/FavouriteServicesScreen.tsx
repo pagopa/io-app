@@ -1,5 +1,5 @@
 import {
-  IODimensions,
+  IoDimensions,
   ListItemHeader,
   ListItemNav
 } from "@io-app/design-system";
@@ -12,7 +12,7 @@ import type { FavouriteServiceType } from "../types";
 
 import ListItemSwipeAction from "../../../../components/ListItemSwipeAction";
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
-import { IOListViewWithLargeHeader } from "../../../../components/ui/IOListViewWithLargeHeader";
+import { IoListViewWithLargeHeader } from "../../../../components/ui/IoListViewWithLargeHeader";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import * as analytics from "../../common/analytics";
@@ -23,7 +23,7 @@ import { sortedFavouriteServicesSelector } from "../store/selectors";
 
 const styles = StyleSheet.create({
   listItemWrapper: {
-    marginHorizontal: IODimensions.padding.screen.default * -1
+    marginHorizontal: IoDimensions.padding.screen.default * -1
   }
 });
 
@@ -156,7 +156,7 @@ export const FavouriteServicesScreen = () => {
 
   return (
     <>
-      <IOListViewWithLargeHeader
+      <IoListViewWithLargeHeader
         data={sortedServices}
         headerActionsProp={{ showHelp: true }}
         keyExtractor={service => service.id}

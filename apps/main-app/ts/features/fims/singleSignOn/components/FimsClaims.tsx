@@ -3,7 +3,7 @@ import {
   Divider,
   H6,
   Icon,
-  IOTokenColor,
+  IoTokenColor,
   useIOColors
 } from "@io-app/design-system";
 import { Fragment } from "react";
@@ -34,7 +34,7 @@ const ClaimListItem = ({ label, iconColor }: ClaimsListItemProps) => (
     <Icon color={iconColor} name="checkTickBig" size={24} />
   </View>
 );
-type ClaimsListItemProps = { iconColor: IOTokenColor; label?: string };
+type ClaimsListItemProps = { iconColor: IoTokenColor; label?: string };
 type ClaimsListProps = {
   claims: ReadonlyArray<Claim>;
 };

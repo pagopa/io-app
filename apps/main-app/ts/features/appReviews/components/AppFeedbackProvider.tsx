@@ -64,7 +64,9 @@ export const AppFeedbackProvider = ({ children }: PropsWithChildren) => {
             label: I18n.t("appFeedback.bottomSheet.continue"),
             onPress: () => {
               if (surveyUrl) {
-                void openAuthSessionAsync(surveyUrl);
+                void openAuthSessionAsync(surveyUrl, undefined, {
+                  preferEphemeralSession: true
+                });
               }
               setTopic(undefined);
               dismiss();

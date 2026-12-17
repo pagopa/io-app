@@ -1,7 +1,7 @@
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
 import Animated, { useAnimatedRef } from "react-native-reanimated";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useFeatureColors } from "../../../../hooks/useFeatureColors";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useSpecialCtaCgn } from "../../../bonus/cgn/hooks/useSpecialCtaCgn";
@@ -36,12 +36,12 @@ export const ServiceDetailsScreenCgn = ({
   const actions = getServiceActionsProps(specialActionProps, ctas, onPressCta);
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={actions}
       animatedRef={animatedScrollViewRef}
       includeContentMargins={false}
     >
       {children}
-    </IOScrollView>
+    </IoScrollView>
   );
 };
