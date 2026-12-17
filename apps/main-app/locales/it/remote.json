@@ -1,0 +1,43 @@
+{
+  "features": {
+    "itWallet": {
+      "engagementBanner": {
+        "activation": {
+          "action": "Attiva IT-Wallet",
+          "description": "Attiva ora IT-Wallet per aggiungere Patente, Tessera sanitaria, attestato di residenza e altri documenti in arrivo.",
+          "title": "Aggiungi i nuovi documenti digitali"
+        },
+        "l2_banner": {
+          "cta": "Aggiungi documento",
+          "description": "Al momento puoi aggiungere solo alcuni documenti, con funzionalità ridotte.",
+          "title": "I tuoi documenti digitali appariranno qui"
+        },
+        "reactivation": {
+          "confirm": "Inizia",
+          "description": "Per ragioni di sicurezza, se cambi dispositivo o rimuovi l’app, devi aggiungere di nuovo i tuoi documenti al Portafoglio.",
+          "title": "Riattiva i tuoi documenti digitali su IO"
+        },
+        "upgrade": {
+          "action": "Passa a IT-Wallet",
+          "description": "Semplice, sicuro, tuo. Scopri le funzionalità evolute e i nuovi documenti digitali che puoi aggiungere!",
+          "title": "Novità: passa al nuovo portafoglio IT-Wallet"
+        },
+        "upgrade_empty": {
+          "action": "Attiva IT-Wallet",
+          "description": "Attiva ora IT-Wallet per aggiungere Patente, Tessera sanitaria, attestato di residenza e altri documenti in arrivo.",
+          "title": "Scopri i nuovi documenti digitali"
+        },
+        "upgrade_from_expired": {
+          "action": "Inizia",
+          "description": "Continua a usare i tuoi documenti su IO e aggiungine di nuovi, con funzionalità più avanzate.",
+          "title": "Attiva IT-Wallet per non perdere i tuoi documenti"
+        },
+        "upgrade_with_mdl": {
+          "action": "Attiva IT-Wallet",
+          "description": "Attiva ora il nuovo portafoglio IT-Wallet per usare la tua patente digitale come documento di riconoscimento.",
+          "title": "Dimostra chi sei col tuo dispositivo"
+        }
+      }
+    }
+  }
+}
