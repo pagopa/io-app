@@ -24,7 +24,7 @@ const {
 const mrtdAuthTimeoutReason = z.object({
   error: z.literal("invalid_request"),
   error_code: z.literal("expired_request"),
-  error_description: z.literal("MRTD Validation nonce is expired")
+  error_description: z.string()
 });
 
 export enum IssuanceFailureType {

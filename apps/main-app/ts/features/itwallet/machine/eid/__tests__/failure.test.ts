@@ -17,6 +17,12 @@ describe("mapEventToFailure", () => {
       expectedType: IssuanceFailureType.MRTD_AUTH_TIMEOUT
     },
     {
+      name: "an expired MRTD nonce with a different description",
+      statusCode: 400,
+      reason: { ...expiredRequest, error_description: "Nonce expired" },
+      expectedType: IssuanceFailureType.MRTD_AUTH_TIMEOUT
+    },
+    {
       name: "a different invalid request",
       statusCode: 400,
       reason: { ...expiredRequest, error_code: "invalid_nonce" },

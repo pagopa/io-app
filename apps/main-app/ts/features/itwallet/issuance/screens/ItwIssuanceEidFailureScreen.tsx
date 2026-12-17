@@ -115,47 +115,43 @@ const ContentView = ({ failure }: ContentViewProps) => {
     onPress: supportModal.present
   };
 
+  const retryAndCloseActions = {
+    action: {
+      label: I18n.t("global.buttons.retry"),
+      onPress: () => {
+        trackItwKoStateAction({
+          reason: failure.reason,
+          cta_category: "custom_1",
+          cta_id: I18n.t("global.buttons.retry")
+        });
+        machineRef.send({ type: "retry" });
+      }
+    },
+    secondaryAction: {
+      label: I18n.t("global.buttons.close"),
+      onPress: () =>
+        closeIssuance({
+          reason: failure.reason,
+          cta_category: "custom_2",
+          cta_id: I18n.t("global.buttons.close")
+        })
+    }
+  };
+
   const getOperationResultScreenContentProps =
     (): OperationResultScreenContentProps => {
       switch (failure.type) {
         case IssuanceFailureType.CIE_NOT_MATCHING_AUTHENTICATION_IDENTITY:
-        case IssuanceFailureType.MRTD_AUTH_TIMEOUT: {
-          const isTimeout =
-            failure.type === IssuanceFailureType.MRTD_AUTH_TIMEOUT;
           return {
             title: I18n.t(
-              isTimeout
-                ? "features.itWallet.issuance.mrtdAuthTimeout.title"
-                : "features.itWallet.issuance.cieNotMatchingAuthenticationIdentityError.title"
+              "features.itWallet.issuance.cieNotMatchingAuthenticationIdentityError.title"
             ),
             subtitle: I18n.t(
-              isTimeout
-                ? "features.itWallet.issuance.mrtdAuthTimeout.subtitle"
-                : "features.itWallet.issuance.cieNotMatchingAuthenticationIdentityError.body"
+              "features.itWallet.issuance.cieNotMatchingAuthenticationIdentityError.body"
             ),
-            pictogram: isTimeout ? "time" : "attention",
-            action: {
-              label: I18n.t("global.buttons.retry"),
-              onPress: () => {
-                trackItwKoStateAction({
-                  reason: failure.reason,
-                  cta_category: "custom_1",
-                  cta_id: I18n.t("global.buttons.retry")
-                });
-                machineRef.send({ type: "retry" });
-              }
-            },
-            secondaryAction: {
-              label: I18n.t("global.buttons.close"),
-              onPress: () =>
-                closeIssuance({
-                  reason: failure.reason,
-                  cta_category: "custom_2",
-                  cta_id: I18n.t("global.buttons.close")
-                })
-            }
+            pictogram: "attention",
+            ...retryAndCloseActions
           };
-        }
         case IssuanceFailureType.CIE_NOT_REGISTERED:
           return {
             title: I18n.t("features.itWallet.issuance.cieNotRegistered.title"),
@@ -215,6 +211,15 @@ const ContentView = ({ failure }: ContentViewProps) => {
             },
             secondaryAction: supportModalAction
           };
+        case IssuanceFailureType.MRTD_AUTH_TIMEOUT:
+          return {
+            title: I18n.t("features.itWallet.issuance.mrtdAuthTimeout.title"),
+            subtitle: I18n.t(
+              "features.itWallet.issuance.mrtdAuthTimeout.subtitle"
+            ),
+            pictogram: "time",
+            ...retryAndCloseActions
+          };
         case IssuanceFailureType.MRTD_CHALLENGE_INIT_ERROR:
           return {
             title: I18n.t(
@@ -246,26 +251,7 @@ const ContentView = ({ failure }: ContentViewProps) => {
                 : "features.itWallet.issuance.notMatchingIdentityError.body.l2"
             ),
             pictogram: "attention",
-            action: {
-              label: I18n.t("global.buttons.retry"),
-              onPress: () => {
-                trackItwKoStateAction({
-                  reason: failure.reason,
-                  cta_category: "custom_1",
-                  cta_id: I18n.t("global.buttons.retry")
-                });
-                machineRef.send({ type: "retry" });
-              }
-            },
-            secondaryAction: {
-              label: I18n.t("global.buttons.close"),
-              onPress: () =>
-                closeIssuance({
-                  reason: failure.reason,
-                  cta_category: "custom_2",
-                  cta_id: I18n.t("global.buttons.close")
-                })
-            }
+            ...retryAndCloseActions
           };
         case IssuanceFailureType.PID_ANPR_CREDENTIAL_NOT_FOUND:
           return {
