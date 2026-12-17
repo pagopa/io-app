@@ -1,5 +1,5 @@
 import { DiscountCodeTypeEnum } from "@io-app/api-types/generated/definitions/cgn/merchants/DiscountCodeType";
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { useNavigation } from "@react-navigation/native";
 import I18n from "i18next";
@@ -10,9 +10,9 @@ import Animated, { useAnimatedRef } from "react-native-reanimated";
 import { isLoading, isReady } from "../../../../../common/model/RemoteValue";
 import FocusAwareStatusBar from "../../../../../components/ui/FocusAwareStatusBar";
 import {
-  IOScrollView,
-  IOScrollViewActions
-} from "../../../../../components/ui/IOScrollView";
+  IoScrollView,
+  IoScrollViewActions
+} from "../../../../../components/ui/IoScrollView";
 import { useFeatureColors } from "../../../../../hooks/useFeatureColors";
 import { useHeaderSecondLevel } from "../../../../../hooks/useHeaderSecondLevel";
 import { mixpanelTrack } from "../../../../../mixpanel";
@@ -99,7 +99,7 @@ const CgnDiscountDetailScreen = () => {
   const onNavigateToDiscountUrl = () => {
     mixpanelCgnEvent("CGN_DISCOUNT_URL_REQUEST");
     openWebUrl(discountDetails?.discountUrl, () =>
-      IOToast.error(I18n.t("bonus.cgn.generic.linkError"))
+      IoToast.error(I18n.t("bonus.cgn.generic.linkError"))
     );
   };
 
@@ -108,7 +108,7 @@ const CgnDiscountDetailScreen = () => {
   };
 
   const showErrorToast = () => {
-    IOToast.error(I18n.t("global.genericError"));
+    IoToast.error(I18n.t("global.genericError"));
   };
 
   const onPressDiscountCode = () => {
@@ -193,7 +193,7 @@ const CgnDiscountDetailScreen = () => {
     dispatch(resetOtpState());
   }, [dispatch]);
 
-  const renderActions = (): IOScrollViewActions | undefined => {
+  const renderActions = (): IoScrollViewActions | undefined => {
     const primary = merchantDetails?.discountCodeType && {
       label: getDiscountCodeCtaLabel(merchantDetails.discountCodeType),
       onPress: onPressDiscountCode,
@@ -239,7 +239,7 @@ const CgnDiscountDetailScreen = () => {
     return (
       <>
         <FocusAwareStatusBar backgroundColor={backgroundColor} />
-        <IOScrollView
+        <IoScrollView
           actions={renderActions()}
           animatedRef={animatedScrollViewRef}
           includeContentMargins={false}
@@ -258,7 +258,7 @@ const CgnDiscountDetailScreen = () => {
           )}
           <CgnDiscountHeader discountDetails={discountDetails} />
           <CgnDiscountContent discountDetails={discountDetails} />
-        </IOScrollView>
+        </IoScrollView>
       </>
     );
   }

@@ -1,11 +1,11 @@
 import type {
-  IOColorSemantics,
-  IOComponentColor,
+  IoColorSemantics,
+  IoComponentColor,
   Named
 } from "../../core/tokens/colors/semantic";
 
 /* Shared by the headers; `accent` and `onAccent` for the `contrast` variant */
-export const headerColors = (s: IOColorSemantics) =>
+export const headerColors = (s: IoColorSemantics) =>
   ({
     background: {
       default: s.background.default,
@@ -18,7 +18,7 @@ export const headerColors = (s: IOColorSemantics) =>
       onAccent: s.foreground.onAccent.default
     }
   }) satisfies {
-    background: Named<IOComponentColor<"background">>;
-    border: IOComponentColor<"stroke">;
-    foreground: Named<IOComponentColor<"foreground">>;
+    background: Named<IoComponentColor<"background">>;
+    border: IoComponentColor<"stroke">;
+    foreground: Named<IoComponentColor<"foreground">>;
   };

@@ -2,7 +2,7 @@ import {
   BodySmall,
   H6,
   Icon,
-  IOIcons,
+  IoIcons,
   useIOColors,
   VSpacer
 } from "@io-app/design-system";
@@ -12,7 +12,7 @@ import { useCallback } from "react";
 import { View } from "react-native";
 
 import LoadingSpinnerOverlay from "../../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { isLoadingSelector } from "../../common/machine/selectors";
 import { IdPayConfigurationMachineContext } from "../machine/provider";
 import { IdPayConfigurationParamsList } from "../navigation/params";
@@ -53,7 +53,7 @@ export const IdPayInitiativeConfigurationIntroScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: {
@@ -91,12 +91,12 @@ export const IdPayInitiativeConfigurationIntroScreen = () => {
           )}
         />
       </LoadingSpinnerOverlay>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 
 type RequiredDataItemProps = {
-  icon?: IOIcons;
+  icon?: IoIcons;
   subTitle: string;
   title: string;
 };

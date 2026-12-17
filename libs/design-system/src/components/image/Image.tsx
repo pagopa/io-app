@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { FlexStyle, Image, ImageProps, StyleSheet } from "react-native";
 
-type IOAspectRatioScale = "1:1" | "3:4" | "4:3" | "16:9" | "21:9";
+type IoAspectRatioScale = "1:1" | "3:4" | "4:3" | "16:9" | "21:9";
 
-const IOAspectRatioScaleMap: Record<IOAspectRatioScale, number> = {
+const IoAspectRatioScaleMap: Record<IoAspectRatioScale, number> = {
   "1:1": 1,
   "4:3": 4 / 3,
   "16:9": 16 / 9,
@@ -11,9 +11,9 @@ const IOAspectRatioScaleMap: Record<IOAspectRatioScale, number> = {
   "21:9": 21 / 9
 };
 
-type IOImageProps = {
+type IoImageProps = {
   alt: string;
-  aspectRatio?: IOAspectRatioScale;
+  aspectRatio?: IoAspectRatioScale;
   imageProps: Omit<ImageProps, "alt" | "style">;
 };
 
@@ -33,14 +33,14 @@ const styles = StyleSheet.create({
  * @param alt
  * @param aspectRatio
  */
-export const IOImage = ({
+export const IoImage = ({
   imageProps,
   alt,
   aspectRatio = "1:1"
-}: IOImageProps) => {
+}: IoImageProps) => {
   const aspectRatioStyle: Pick<FlexStyle, "aspectRatio"> = useMemo(
     () => ({
-      aspectRatio: IOAspectRatioScaleMap[aspectRatio]
+      aspectRatio: IoAspectRatioScaleMap[aspectRatio]
     }),
     [aspectRatio]
   );

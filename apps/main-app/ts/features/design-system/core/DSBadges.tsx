@@ -2,8 +2,8 @@ import {
   Badge,
   H4,
   HStack,
-  IOColorPalette,
-  IODimensions,
+  IoColorPalette,
+  IoDimensions,
   Tag,
   VStack
 } from "@io-app/design-system";
@@ -93,10 +93,10 @@ const renderTag = () => (
     <DSComponentViewerBox name={"Tag · Stress test"}>
       <View
         style={{
-          backgroundColor: IOColorPalette.red[100],
+          backgroundColor: IoColorPalette.red[100],
           padding: 8,
           width: "40%",
-          borderRadius: IODimensions.radius.tag + 8
+          borderRadius: IoDimensions.radius.tag + 8
         }}
       >
         <Tag text={"Loooooooooooong string"} variant="error" />

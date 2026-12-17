@@ -7,9 +7,9 @@ import {
   FooterActions,
   H4,
   HeaderSecondLevel,
-  IOMarkdown,
-  IOMarkdownLite,
-  IOToast,
+  IoMarkdown,
+  IoMarkdownLite,
+  IoToast,
   ListItemInfo,
   useIOColors,
   VSpacer
@@ -30,9 +30,9 @@ import { FlatList, ListRenderItemInfo, Platform } from "react-native";
 import Animated, { useAnimatedRef } from "react-native-reanimated";
 
 import {
-  IOScrollView,
-  IOScrollViewActions
-} from "../../../components/ui/IOScrollView";
+  IoScrollView,
+  IoScrollViewActions
+} from "../../../components/ui/IoScrollView";
 import { mixpanelTrack } from "../../../mixpanel";
 import {
   AppParamsList,
@@ -131,7 +131,7 @@ const FaqManager = (props: FaqManagerProps) => {
 
   const renderFaqItem = ({ item }: ListRenderItemInfo<Faq>) => (
     <AccordionItem
-      body={<IOMarkdown content={item.body} />}
+      body={<IoMarkdown content={item.body} />}
       title={item.title}
     />
   );
@@ -155,7 +155,7 @@ const FaqManager = (props: FaqManagerProps) => {
     trackZendeskCaCBannerTap(bannerCaCConfig.action.url?.[localeFallback]);
 
     return openWebUrl(bannerCaCConfig.action.url?.[localeFallback], () =>
-      IOToast.error(I18n.t("global.jserror.title"))
+      IoToast.error(I18n.t("global.jserror.title"))
     );
   };
 
@@ -170,7 +170,7 @@ const FaqManager = (props: FaqManagerProps) => {
         {contextualHelpData.content && (
           <>
             <VSpacer size={16} />
-            <IOMarkdown content={contextualHelpData.content} />
+            <IoMarkdown content={contextualHelpData.content} />
           </>
         )}
         <VSpacer size={16} />
@@ -277,7 +277,7 @@ const ZendeskSupportHelpCenter = () => {
     [dispatch, handleOnGoingRequest, handleContactSupportPress, isUserLoggedIn]
   );
 
-  const footerActions: IOScrollViewActions = useMemo(
+  const footerActions: IoScrollViewActions = useMemo(
     () => ({
       type: "TwoButtons",
       primary: {
@@ -368,7 +368,7 @@ const ZendeskSupportHelpCenter = () => {
   });
 
   return (
-    <IOScrollView
+    <IoScrollView
       animatedRef={animatedScrollViewRef}
       excludeEndContentMargin={showRequestSupportContacts}
       includeContentMargins={false}
@@ -386,7 +386,7 @@ const ZendeskSupportHelpCenter = () => {
               icon="email"
               numberOfLines={5}
               value={
-                <IOMarkdownLite
+                <IoMarkdownLite
                   content={I18n.t(
                     "support.helpCenter.supportComponent.messageProblem"
                   )}
@@ -397,7 +397,7 @@ const ZendeskSupportHelpCenter = () => {
               icon="chat"
               numberOfLines={3}
               value={
-                <IOMarkdownLite
+                <IoMarkdownLite
                   content={I18n.t(
                     "support.helpCenter.supportComponent.appProblem"
                   )}
@@ -408,7 +408,7 @@ const ZendeskSupportHelpCenter = () => {
               icon="inbox"
               numberOfLines={2}
               value={
-                <IOMarkdownLite
+                <IoMarkdownLite
                   content={I18n.t(
                     "support.helpCenter.supportComponent.checkRequests"
                   )}
@@ -422,7 +422,7 @@ const ZendeskSupportHelpCenter = () => {
         actions={showRequestSupportContacts ? footerActions : undefined}
         fixed={false}
       />
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

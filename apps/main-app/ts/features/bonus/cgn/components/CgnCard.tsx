@@ -1,7 +1,7 @@
 import {
   BodySmall,
   H6,
-  IODimensions,
+  IoDimensions,
   Tag,
   useIOThemeContext
 } from "@io-app/design-system";
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    padding: IODimensions.padding.card,
+    padding: IoDimensions.padding.card,
     paddingTop: 12,
     justifyContent: "space-between"
   },

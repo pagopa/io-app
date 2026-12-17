@@ -1,4 +1,4 @@
-import type { IOPictograms } from "@io-app/design-system";
+import type { IoPictograms } from "@io-app/design-system";
 
 import { fireEvent, render } from "@testing-library/react-native";
 import * as _ from "lodash";
@@ -22,7 +22,7 @@ const secondaryActionButtonTitle = "Cancel";
 const defaultProps = {
   title: "Test title",
   subtitle: "Test subtitle",
-  pictogram: "timing" as IOPictograms,
+  pictogram: "timing" as IoPictograms,
   action: {
     label: primaryActionButtonTitle,
     accessibilityLabel: primaryActionButtonTitle,

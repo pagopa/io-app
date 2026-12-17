@@ -1,4 +1,4 @@
-import { FooterActions, IOMarkdown, VSpacer } from "@io-app/design-system";
+import { FooterActions, IoMarkdown, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { useIOSelector } from "../../../../store/hooks";
@@ -45,7 +45,7 @@ export const useItwSomethingWrongBottomSheet = ({ credential }: Props) => {
     ),
     component: (
       <>
-        <IOMarkdown content={markdownContent} />
+        <IoMarkdown content={markdownContent} />
         <VSpacer size={32} />
       </>
     ),

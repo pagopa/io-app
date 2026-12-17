@@ -11,7 +11,7 @@ export * from "./H4";
 export * from "./H5";
 export * from "./H6";
 export * from "./Hero";
-export * from "./IOText";
+export * from "./IoText";
 export * from "./LabelMini";
 export * from "./markdown/MdH1";
 export * from "./markdown/MdH2";

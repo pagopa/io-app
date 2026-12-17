@@ -1,11 +1,11 @@
 import {
   H3,
   H6,
-  IOColorMode,
-  IOColorPalette,
-  IOColors,
-  IODimensions,
-  IOOpacity,
+  IoColorMode,
+  IoColorPalette,
+  IoColors,
+  IoDimensions,
+  IoOpacity,
   useIOColors,
   VStack,
   withAlpha
@@ -19,10 +19,10 @@ const sectionTitleMargin = 16;
 const colorItemGutter = 32;
 const colorItemPadding = 8;
 const colorItemMargin = 16;
-const colorItemBorderLightMode = withAlpha(IOColorPalette.greyscale.black, 0.1);
-const colorItemBorderDarkMode = withAlpha(IOColorPalette.greyscale.white, 0.25);
+const colorItemBorderLightMode = withAlpha(IoColorPalette.greyscale.black, 0.1);
+const colorItemBorderDarkMode = withAlpha(IoColorPalette.greyscale.white, 0.25);
 
-const colorPillBg = withAlpha(IOColorPalette.greyscale.black, 0.2);
+const colorPillBg = withAlpha(IoColorPalette.greyscale.black, 0.2);
 
 type Token = { path: string; value: string };
 
@@ -43,11 +43,11 @@ const tokenRendering = (path: string) => ({
 });
 
 /* Semantic groups of a mode, without the component tier */
-const semanticGroups = (mode: IOColorMode) =>
-  Object.entries(IOColors[mode]).filter(([group]) => group !== "component");
+const semanticGroups = (mode: IoColorMode) =>
+  Object.entries(IoColors[mode]).filter(([group]) => group !== "component");
 
 const paletteNames = new Map(
-  Object.entries(IOColorPalette).flatMap(([hue, steps]) =>
+  Object.entries(IoColorPalette).flatMap(([hue, steps]) =>
     Object.entries(steps).map(([step, hex]) => [
       String(hex).toUpperCase(),
       `${hue} ${step}`
@@ -95,10 +95,10 @@ const styles = StyleSheet.create({
     marginBottom: 12
   },
   smallCapsLightMode: {
-    color: IOColorPalette.greyscale[700]
+    color: IoColorPalette.greyscale[700]
   },
   smallCapsDarkMode: {
-    color: IOColorPalette.greyscale[450]
+    color: IoColorPalette.greyscale[450]
   },
   colorModeWrapper: {
     position: "absolute",
@@ -108,17 +108,17 @@ const styles = StyleSheet.create({
   },
   darkModeWrapper: {
     right: 0,
-    marginRight: IODimensions.padding.screen.default * -1,
-    marginLeft: IODimensions.padding.screen.default * -1,
-    backgroundColor: IOColorPalette.greyscale.black,
+    marginRight: IoDimensions.padding.screen.default * -1,
+    marginLeft: IoDimensions.padding.screen.default * -1,
+    backgroundColor: IoColorPalette.greyscale.black,
     borderTopLeftRadius: 24,
     borderBottomLeftRadius: 24
   },
   lightModeWrapper: {
     left: 0,
-    marginRight: IODimensions.padding.screen.default * -1,
-    marginLeft: IODimensions.padding.screen.default * -1,
-    backgroundColor: IOColorPalette.greyscale.white,
+    marginRight: IoDimensions.padding.screen.default * -1,
+    marginLeft: IoDimensions.padding.screen.default * -1,
+    backgroundColor: IoColorPalette.greyscale.white,
     borderTopRightRadius: 24,
     borderBottomRightRadius: 24
   },
@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   },
   colorPill: {
     overflow: "hidden",
-    color: IOColorPalette.greyscale.white,
+    color: IoColorPalette.greyscale.white,
     fontSize: 9,
     backgroundColor: colorPillBg,
     padding: 4,
@@ -190,7 +190,7 @@ const ColorThemeGroup = ({
                       isSameColorValue && {
                         width:
                           Dimensions.get("window").width -
-                          IODimensions.padding.screen.default -
+                          IoDimensions.padding.screen.default -
                           colorItemGutter +
                           colorItemPadding
                       }
@@ -270,7 +270,7 @@ export const DSColors = () => {
           <H3>Palette</H3>
 
           <VStack space={32}>
-            {Object.entries(IOColorPalette).map(([hue, steps]) => (
+            {Object.entries(IoColorPalette).map(([hue, steps]) => (
               <ColorGroup colorObject={steps} key={hue} name={hue} />
             ))}
           </VStack>
@@ -328,7 +328,7 @@ const ColorBox = ({
         style={
           onAccent && [
             styles.accentBackdrop,
-            { backgroundColor: IOColors[mode].background.accent }
+            { backgroundColor: IoColors[mode].background.accent }
           ]
         }
       >
@@ -339,7 +339,7 @@ const ColorBox = ({
               ? styles.colorItemDarkMode
               : styles.colorItemLightMode,
             { backgroundColor: color },
-            faded && { opacity: IOOpacity.disabled }
+            faded && { opacity: IoOpacity.disabled }
           ]}
         >
           <Text style={styles.colorPill}>{label}</Text>
@@ -353,8 +353,8 @@ const ColorBox = ({
           fontSize: 10,
           color: isThemeColor
             ? mode === "dark"
-              ? IOColorPalette.greyscale[450]
-              : IOColorPalette.greyscale[700]
+              ? IoColorPalette.greyscale[450]
+              : IoColorPalette.greyscale[700]
             : colors.text.content.tertiary
         }}
       >

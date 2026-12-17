@@ -1,3 +1,51 @@
+## 3.46.0-rc.3 (2026-12-16)
+
+### Features
+
+- **IT-Wallet:** [[SIW-4420](https://pagopa.atlassian.net/browse/SIW-4420)] Updated icon for credential screen CTA ([#9006](https://github.com/pagopa/io-app/pull/9006))
+- **IT-Wallet:** [[SIW-5689](https://pagopa.atlassian.net/browse/SIW-5689)] Rename documents section in the credentials catalogue and remove "Part of IT-Wallet" badge ([#9011](https://github.com/pagopa/io-app/pull/9011))
+
+### Refactors
+
+- [[IOPLT-2155](https://pagopa.atlassian.net/browse/IOPLT-2155)] Migrates to `@io-app/expo-cie` ([#8706](https://github.com/pagopa/io-app/pull/8706))
+- [[IOPLT-2156](https://pagopa.atlassian.net/browse/IOPLT-2156)] Migrates to `@io-app/expo-cieid` ([#8714](https://github.com/pagopa/io-app/pull/8714))
+
+### Chores
+
+- [[IOPID-4341](https://pagopa.atlassian.net/browse/IOPID-4341)] Revert "fix: [[IOPID-4341](https://pagopa.atlassian.net/browse/IOPID-4341)] replace removed HTTP signature library" ([#9023](https://github.com/pagopa/io-app/pull/9023))
+
+### ❤️ Thank You
+
+- Alessandro Dell'Oste @adelloste
+- Andrea
+- Emanuele Dall'Ara @LeleDallas
+- Federico Mastrini @mastro993
+- MonicaRungi-EY
+- Riccardo Sacco @riccardosacco99
+
+## 3.46.0-rc.2 (2026-12-15)
+
+### Bug Fixes
+
+- [[IEL-1068](https://pagopa.atlassian.net/browse/IEL-1068),[IEL-1069](https://pagopa.atlassian.net/browse/IEL-1069)] X-Api-Version header value and navigation issue ([#9020](https://github.com/pagopa/io-app/pull/9020))
+- [[IOPLT-2341](https://pagopa.atlassian.net/browse/IOPLT-2341)] Stop header icons crowding at large text sizes ([#9003](https://github.com/pagopa/io-app/pull/9003))
+- [[IOPID-4341](https://pagopa.atlassian.net/browse/IOPID-4341)] replace removed HTTP signature library ([#9015](https://github.com/pagopa/io-app/pull/9015))
+
+### Refactors
+
+- [[IOPLT-2348](https://pagopa.atlassian.net/browse/IOPLT-2348)] Rename IO-prefixed components to Io PascalCase ([#9013](https://github.com/pagopa/io-app/pull/9013))
+- [[IOPLT-2334](https://pagopa.atlassian.net/browse/IOPLT-2334)] Apply `IoDsProvider` ([#8974](https://github.com/pagopa/io-app/pull/8974))
+- [[IOPID-4341](https://pagopa.atlassian.net/browse/IOPID-4341)] Refine OneIdentity login error handling ([#8933](https://github.com/pagopa/io-app/pull/8933))
+
+### ❤️ Thank You
+
+- Alessandra Lerteri @Leerti
+- Alessandro Dell'Oste @adelloste
+- Alice Di Rico @Ladirico
+- Andrea
+- Damiano Plebani
+- Emanuele Dall'Ara @LeleDallas
+
 ## 3.46.0-rc.1 (2026-12-11)
 
 ### Features

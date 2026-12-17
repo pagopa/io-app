@@ -2,9 +2,9 @@ import { ReactNode } from "react";
 import { PressableProps, View, ViewProps } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOOpacity } from "../../core";
+import { IoDimensions, IoOpacity } from "../../core";
 import { HStack } from "../layout";
-import { IOModuleStyles } from "./styles";
+import { IoModuleStyles } from "./styles";
 
 type ModuleStaticMultipleBlockProps = {
   children?: never;
@@ -43,17 +43,17 @@ export const ModuleStatic = ({
       accessibilityState={accessibilityState}
       accessible={accessible}
       style={[
-        IOModuleStyles.button,
+        IoModuleStyles.button,
         {
           borderColor: moduleColors.border,
-          opacity: disabled ? IOOpacity.disabled : 1
+          opacity: disabled ? IoOpacity.disabled : 1
         }
       ]}
     >
       {/* eslint-disable-next-line @typescript-eslint/strict-boolean-expressions -- ReactNode: "" and false mean nothing to render */}
       {startBlock && (
         <HStack
-          space={IODimensions.gap.module.trailing}
+          space={IoDimensions.gap.module.trailing}
           style={{ alignItems: "center", flexGrow: 1, flexShrink: 1 }}
         >
           <View

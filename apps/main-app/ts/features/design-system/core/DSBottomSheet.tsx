@@ -3,7 +3,7 @@ import {
   ContentWrapper,
   Divider,
   H4,
-  IOButton,
+  IoButton,
   ListItemNav,
   VSpacer,
   VStack
@@ -28,7 +28,7 @@ export const DSBottomSheet = () => {
   const defaultFooter = (
     <ContentWrapper>
       <VSpacer size={16} />
-      <IOButton
+      <IoButton
         accessibilityLabel="Tap to dismiss the bottom sheet"
         fullWidth
         label={"Dismiss bottom sheet"}

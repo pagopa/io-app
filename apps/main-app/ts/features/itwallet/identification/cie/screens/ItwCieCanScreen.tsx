@@ -2,7 +2,7 @@ import {
   Body,
   ContentWrapper,
   H2,
-  IOButton,
+  IoButton,
   OTPInput,
   VSpacer
 } from "@io-app/design-system";
@@ -147,7 +147,7 @@ export const ItwCieCanScreen = () => {
       {isScreenReaderEnabled && (
         <KeyboardStickyView offset={{ opened: bottomInset }}>
           <ContentWrapper style={{ paddingVertical: FOOTER_VERTICAL_PADDING }}>
-            <IOButton
+            <IoButton
               disabled={can.length < CIE_CAN_LENGTH}
               fullWidth
               label={I18n.t("global.buttons.confirm")}

@@ -1,4 +1,4 @@
-import { HStack, IOText, Tag } from "@io-app/design-system";
+import { HStack, IoText, Tag } from "@io-app/design-system";
 import Color from "color";
 import I18n from "i18next";
 import { memo, useMemo } from "react";
@@ -100,7 +100,7 @@ export const ItwCredentialCard = memo(
                   <ItWalletIdLogo height={27} width={117} />
                 </View>
               ) : (
-                <IOText
+                <IoText
                   font={
                     typefacePreference === "comfortable"
                       ? "Titillio"
@@ -118,7 +118,7 @@ export const ItwCredentialCard = memo(
                   weight="Semibold"
                 >
                   {credentialName.toUpperCase()}
-                </IOText>
+                </IoText>
               )}
             </HStack>
             {statusTagProps && (
@@ -232,7 +232,7 @@ const LegacyCredentialCard = ({
         />
         <View style={styles.header}>
           <HStack space={16}>
-            <IOText
+            <IoText
               font={
                 typefacePreference === "comfortable"
                   ? "Titillio"
@@ -251,7 +251,7 @@ const LegacyCredentialCard = ({
               weight="Semibold"
             >
               {credentialName.toUpperCase()}
-            </IOText>
+            </IoText>
             {statusTagProps && <Tag forceLightMode {...statusTagProps} />}
           </HStack>
         </View>

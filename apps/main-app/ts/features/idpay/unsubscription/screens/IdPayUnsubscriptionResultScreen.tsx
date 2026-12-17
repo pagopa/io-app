@@ -1,4 +1,4 @@
-import { IOPictograms } from "@io-app/design-system";
+import { IoPictograms } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { OperationResultScreenContent } from "../../../../components/screens/OperationResultScreenContent";
@@ -10,7 +10,7 @@ import { isFailureSelector } from "../store/selectors";
 
 type ScreenContentType = {
   buttonLabel: string;
-  pictogram: IOPictograms;
+  pictogram: IoPictograms;
   subtitle: string;
   title: string;
 };

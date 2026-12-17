@@ -1,10 +1,10 @@
 import { Image, ImageSourcePropType, StyleSheet } from "react-native";
 
 import { useIOColors, useIOThemeContext } from "../../context";
-import { IODimensions, IOTypography } from "../../core";
+import { IoDimensions, IoTypography } from "../../core";
 import { addCacheTimestampToUri } from "../../utils/image";
-import { IOSkeleton } from "../skeleton";
-import { IOText } from "../typography";
+import { IoSkeleton } from "../skeleton";
+import { IoText } from "../typography";
 import { ModuleStatic } from "./ModuleStatic";
 import {
   PressableModuleBase,
@@ -35,7 +35,7 @@ const IDP_LOGO_SIZE = { width: 120, height: 28 };
 const styles = StyleSheet.create({
   idpLogo: {
     ...IDP_LOGO_SIZE,
-    marginStart: IODimensions.gap.module.trailing,
+    marginStart: IoDimensions.gap.module.trailing,
     resizeMode: "contain"
   }
 });
@@ -77,7 +77,7 @@ const ModuleIDPContent = ({
 
   return (
     <PressableModuleBase onPress={onPress} testID={testID}>
-      <IOText
+      <IoText
         accessibilityLabel={accessibilityLabel ?? name}
         color={moduleColors.foreground.description}
         lineHeight={16}
@@ -91,7 +91,7 @@ const ModuleIDPContent = ({
         weight={"Semibold"}
       >
         {name}
-      </IOText>
+      </IoText>
       <Image
         accessibilityIgnoresInvertColors
         source={IDPLogoSource}
@@ -109,17 +109,17 @@ const ModuleIDPSkeleton = ({
     accessibilityState={{ busy: true }}
     accessible={true}
     endBlock={
-      <IOSkeleton
+      <IoSkeleton
         height={IDP_LOGO_SIZE.height}
-        radius={IODimensions.radius.skeleton.graphic}
+        radius={IoDimensions.radius.skeleton.graphic}
         shape="rectangle"
         width={IDP_LOGO_SIZE.width}
       />
     }
     startBlock={
-      <IOSkeleton
-        height={IOTypography.caption.size}
-        radius={IODimensions.radius.skeleton.text}
+      <IoSkeleton
+        height={IoTypography.caption.size}
+        radius={IoDimensions.radius.skeleton.text}
         shape="rectangle"
         width="50%"
       />

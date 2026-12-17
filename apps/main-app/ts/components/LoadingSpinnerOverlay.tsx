@@ -1,7 +1,7 @@
 import {
   H3,
-  IOButton,
-  IOButtonProps,
+  IoButton,
+  IoButtonProps,
   useIOColors,
   withAlpha
 } from "@io-app/design-system";
@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
 });
 
 type Props = Readonly<{
-  cancelButtonVariant?: IOButtonProps["variant"];
+  cancelButtonVariant?: IoButtonProps["variant"];
   children?: ReactNode;
   isLoading: boolean;
   loadingCaption?: string;
@@ -70,7 +70,7 @@ const LoadingSpinnerOverlay = ({
             action={
               onCancel && (
                 <View style={{ alignSelf: "center" }}>
-                  <IOButton
+                  <IoButton
                     label={I18n.t("global.buttons.cancel")}
                     onPress={onCancel}
                     testID="loadingSpinnerOverlayCancelButton"

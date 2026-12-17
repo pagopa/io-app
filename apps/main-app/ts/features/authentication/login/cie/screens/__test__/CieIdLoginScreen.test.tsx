@@ -1,4 +1,5 @@
 import { SpidLevelEnum } from "@io-app/api-types/generated/definitions/session_manager/SpidLevel";
+import { generate, PublicKey } from "@io-app/expo-crypto";
 import { StackActions } from "@react-navigation/native";
 import { act, fireEvent, render } from "@testing-library/react-native";
 import { ComponentProps } from "react";
@@ -10,6 +11,7 @@ import { AUTHENTICATION_ROUTES } from "../../../../common/navigation/routes";
 import { loginFailure, loginSuccess } from "../../../../common/store/actions";
 import * as authSelectors from "../../../../common/store/selectors";
 import { AUTH_LEVELS } from "../../../../common/utils";
+import { LoginFailure } from "../../../../common/utils/loginFailure";
 import CieIdLoginScreen from "../CieIdLoginScreen";
 
 const API_PREFIX_URL = "http://example.com";
@@ -58,6 +60,12 @@ jest.mock("react-native-webview", () => {
     default: WebView,
     __esModule: true
   };
+});
+
+// The global mock of `generate` resolves `undefined`: a real key lets the
+// login go on with the Lollipop headers.
+beforeEach(() => {
+  jest.mocked(generate).mockResolvedValue({ kty: "EC" } as PublicKey);
 });
 
 describe(CieIdLoginScreen, () => {
@@ -205,7 +213,11 @@ describe(CieIdLoginScreen, () => {
       loginFailure({ idp: "cieid", error: expect.any(Error) })
     );
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
-      authErrorReplaceAction("generic")
+      authErrorReplaceAction({
+        kind: "loginErrorPage",
+        details: { errorCode: "generic" },
+        reason: expect.any(String)
+      })
     );
     expect(mockReplace).not.toHaveBeenCalled();
   });
@@ -256,7 +268,11 @@ describe(CieIdLoginScreen, () => {
       loginFailure({ idp: "cieid", error: expect.any(Error) })
     );
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
-      authErrorReplaceAction(undefined)
+      authErrorReplaceAction({
+        kind: "loginErrorPage",
+        details: {},
+        reason: expect.any(String)
+      })
     );
     expect(mockReplace).not.toHaveBeenCalled();
   });
@@ -289,7 +305,11 @@ describe(CieIdLoginScreen, () => {
 
     renderComponent();
     expect(mockNavigationDispatch).toHaveBeenCalledWith(
-      authErrorReplaceAction(undefined)
+      authErrorReplaceAction({
+        kind: "cieIdApp",
+        details: {},
+        reason: expect.any(String)
+      })
     );
     expect(mockReplace).not.toHaveBeenCalled();
   });
@@ -317,9 +337,9 @@ describe(CieIdLoginScreen, () => {
   });
 });
 
-const authErrorReplaceAction = (errorCodeOrMessage?: string) =>
+const authErrorReplaceAction = (failure: LoginFailure) =>
   StackActions.replace(AUTHENTICATION_ROUTES.AUTH_ERROR_SCREEN, {
-    errorCodeOrMessage,
+    failure,
     authMethod: "CIE_ID",
     authLevel: AUTH_LEVELS.L2
   });

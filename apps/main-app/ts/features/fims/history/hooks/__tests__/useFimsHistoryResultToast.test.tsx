@@ -1,13 +1,13 @@
 jest.mock("@io-app/design-system", () => ({
   ...jest.requireActual("@io-app/design-system"),
-  IOToast: {
-    ...jest.requireActual("@io-app/design-system").IOToast,
+  IoToast: {
+    ...jest.requireActual("@io-app/design-system").IoToast,
     success: jest.fn(),
     error: jest.fn()
   }
 }));
 
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { Alert } from "react-native";
 import { createStore } from "redux";
 
@@ -42,8 +42,8 @@ describe("useFimsHistoryResultToast", () => {
     jest.resetAllMocks();
   });
   it("should display only a 'success' message, if the export was successful", () => {
-    const mockSuccessToast = IOToast.success;
-    const mockFailureToast = IOToast.error;
+    const mockSuccessToast = IoToast.success;
+    const mockFailureToast = IoToast.error;
     const mockAlert = jest.spyOn(Alert, "alert");
 
     renderHook(successState);
@@ -52,8 +52,8 @@ describe("useFimsHistoryResultToast", () => {
     expect(mockSuccessToast).toHaveBeenCalledTimes(1);
   });
   it("should display only an 'alreadyExporting' message, if the export has been throttled", () => {
-    const mockSuccessToast = IOToast.success;
-    const mockFailureToast = IOToast.error;
+    const mockSuccessToast = IoToast.success;
+    const mockFailureToast = IoToast.error;
     const mockAlert = jest.spyOn(Alert, "alert");
 
     renderHook(throttleState);
@@ -62,8 +62,8 @@ describe("useFimsHistoryResultToast", () => {
     expect(mockAlert).toHaveBeenCalledTimes(1);
   });
   it("should display only an 'error' message, if the export was not successful", () => {
-    const mockSuccessToast = IOToast.success;
-    const mockFailureToast = IOToast.error;
+    const mockSuccessToast = IoToast.success;
+    const mockFailureToast = IoToast.error;
     const mockAlert = jest.spyOn(Alert, "alert");
 
     renderHook(errorState);
@@ -72,8 +72,8 @@ describe("useFimsHistoryResultToast", () => {
     expect(mockFailureToast).toHaveBeenCalledTimes(1);
   });
   it('should not display anything in case of "loading" state', () => {
-    const mockSuccessToast = IOToast.success;
-    const mockFailureToast = IOToast.error;
+    const mockSuccessToast = IoToast.success;
+    const mockFailureToast = IoToast.error;
     const mockAlert = jest.spyOn(Alert, "alert");
 
     renderHook(loadingState);
@@ -82,8 +82,8 @@ describe("useFimsHistoryResultToast", () => {
     expect(mockAlert).toHaveBeenCalledTimes(0);
   });
   it('should not display anything in case of "undefined" state', () => {
-    const mockSuccessToast = IOToast.success;
-    const mockFailureToast = IOToast.error;
+    const mockSuccessToast = IoToast.success;
+    const mockFailureToast = IoToast.error;
     const mockAlert = jest.spyOn(Alert, "alert");
 
     renderHook(undefinedState);
@@ -92,8 +92,8 @@ describe("useFimsHistoryResultToast", () => {
     expect(mockAlert).toHaveBeenCalledTimes(0);
   });
   it("should display an alert before exporting", () => {
-    const mockSuccessToast = IOToast.success;
-    const mockFailureToast = IOToast.error;
+    const mockSuccessToast = IoToast.success;
+    const mockFailureToast = IoToast.error;
     const mockAlert = jest.spyOn(Alert, "alert");
 
     renderHook(undefinedState);

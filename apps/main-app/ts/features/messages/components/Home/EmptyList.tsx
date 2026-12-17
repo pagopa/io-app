@@ -1,4 +1,4 @@
-import { IOPictograms } from "@io-app/design-system";
+import { IoPictograms } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback, useMemo } from "react";
 
@@ -24,7 +24,7 @@ type ScreenDataType = {
     ButtonBlockProps,
     "accessibilityLabel" | "label" | "onPress" | "testID"
   >;
-  pictogram: IOPictograms;
+  pictogram: IoPictograms;
   subtitle?: string;
   title: string;
 };

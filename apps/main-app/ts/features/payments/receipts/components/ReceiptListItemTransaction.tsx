@@ -1,5 +1,5 @@
 import { NoticeListItem } from "@io-app/api-types/generated/definitions/pagopa/biz-events/NoticeListItem";
-import { Avatar, IOIcons, ListItemTransaction } from "@io-app/design-system";
+import { Avatar, IoIcons, ListItemTransaction } from "@io-app/design-system";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
@@ -74,7 +74,7 @@ const ReceiptListItemTransaction = memo(
     };
 
     const swipeActionProps = {
-      icon: "eyeHide" as IOIcons,
+      icon: "eyeHide" as IoIcons,
       accessibilityLabel: I18n.t(
         "features.payments.transactions.receipt.hideFromList"
       ),

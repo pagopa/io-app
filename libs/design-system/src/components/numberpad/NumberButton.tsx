@@ -9,7 +9,7 @@ import Animated, {
 import { useIOColors } from "../../context";
 import { triggerHaptic } from "../../functions";
 import { useScaleAnimation } from "../../hooks";
-import { IOText } from "../typography";
+import { IoText } from "../typography";
 
 type NumberButtonProps = {
   /** The button value. */
@@ -76,7 +76,7 @@ export const NumberButton = memo(
             !reducedMotion && scaleAnimatedStyle
           ]}
         >
-          <IOText
+          <IoText
             color={variantColors.foreground}
             size={22}
             style={{
@@ -86,7 +86,7 @@ export const NumberButton = memo(
             weight="Semibold"
           >
             {number}
-          </IOText>
+          </IoText>
         </Animated.View>
       </Pressable>
     );

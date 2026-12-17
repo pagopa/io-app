@@ -1,18 +1,18 @@
 import { useIOColors } from "../../context";
-import { IOTypography } from "../../core";
-import { IOText, IOTextProps, TypographicStyleProps } from "./IOText";
+import { IoTypography } from "../../core";
+import { IoText, IoTextProps, TypographicStyleProps } from "./IoText";
 
-const { h4: h4Style } = IOTypography;
+const { h4: h4Style } = IoTypography;
 
 /** `H4` typographic style */
 export const H4 = ({ color: customColor, ...props }: TypographicStyleProps) => {
   const typographyColors = useIOColors().component.typography;
 
-  const H4Props: IOTextProps = {
+  const H4Props: IoTextProps = {
     ...props,
     ...h4Style,
     color: customColor ?? typographyColors.h4
   };
 
-  return <IOText {...H4Props}>{props.children}</IOText>;
+  return <IoText {...H4Props}>{props.children}</IoText>;
 };

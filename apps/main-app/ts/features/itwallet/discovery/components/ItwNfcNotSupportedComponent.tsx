@@ -1,4 +1,4 @@
-import { IOToast } from "@io-app/design-system";
+import { IoToast } from "@io-app/design-system";
 import { useFocusEffect } from "@react-navigation/native";
 import I18n from "i18next";
 import { useCallback } from "react";
@@ -35,7 +35,7 @@ export const ItwNfcNotSupportedComponent = () => {
 
   const handleOpenFaq = () =>
     openWebUrl(NFC_NOT_SUPPORTED_FAQ_URL, () =>
-      IOToast.error(I18n.t("genericError"))
+      IoToast.error(I18n.t("genericError"))
     );
 
   const navigateToWalletHomeScreen = useCallback(

@@ -1,8 +1,8 @@
 import { LevelEnum } from "@io-app/api-types/generated/definitions/content/StatusMessage";
 import {
   AlertEdgeToEdgeProps,
-  IOButton,
-  IOMarkdown,
+  IoButton,
+  IoMarkdown,
   VStack
 } from "@io-app/design-system";
 import { pipe } from "fp-ts/lib/function";
@@ -11,7 +11,7 @@ import I18n from "i18next";
 import { JSX, useCallback, useEffect, useMemo, useState } from "react";
 import { GestureResponderEvent } from "react-native";
 
-import { useIOAlertVisible } from "../components/StatusMessages/IOAlertVisibleContext";
+import { useIOAlertVisible } from "../components/StatusMessages/IoAlertVisibleContext";
 import { AUTHENTICATION_ROUTES } from "../features/authentication/common/navigation/routes";
 import { isConnectedSelector } from "../features/connectivity/store/selectors";
 import { OfflineAccessReasonEnum } from "../features/ingress/store/reducer";
@@ -175,8 +175,8 @@ export const useStatusAlertProps = (): AlertProps | undefined => {
     title: I18n.t("global.offline.bottomSheet.title"),
     component: (
       <VStack space={24}>
-        <IOMarkdown content={I18n.t("global.offline.bottomSheet.content")} />
-        <IOButton
+        <IoMarkdown content={I18n.t("global.offline.bottomSheet.content")} />
+        <IoButton
           accessibilityLabel={I18n.t("global.offline.bottomSheet.footerAction")}
           label={I18n.t("global.offline.bottomSheet.footerAction")}
           onPress={handleBannerAppRestart}

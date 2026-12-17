@@ -1,4 +1,4 @@
-import { IODimensions, IOSkeleton, WithTestID } from "@io-app/design-system";
+import { IoDimensions, IoSkeleton, WithTestID } from "@io-app/design-system";
 import { StyleSheet, View } from "react-native";
 
 import { ListItemMessageStandardHeight } from "./ListItemMessage";
@@ -35,43 +35,43 @@ export const ListItemMessageSkeleton = ({
 }: ListItemMessageSkeletonProps) => (
   <View accessibilityLabel={accessibilityLabel} style={styles.container}>
     <View style={{ justifyContent: "center" }}>
-      <IOSkeleton
-        radius={IODimensions.radius.avatar.small}
+      <IoSkeleton
+        radius={IoDimensions.radius.avatar.small}
         shape="square"
-        size={IODimensions.size.avatar.small}
+        size={IoDimensions.size.avatar.small}
       />
     </View>
     <View style={styles.textContainer}>
       <View style={{ flexDirection: "row" }}>
         <View style={{ flex: 1 }}>
-          <IOSkeleton
+          <IoSkeleton
             height={16}
-            radius={IODimensions.radius.avatar.small}
+            radius={IoDimensions.radius.avatar.small}
             shape="rectangle"
             width="100%"
           />
         </View>
         <View style={styles.timeContainer}>
-          <IOSkeleton
+          <IoSkeleton
             height={16}
-            radius={IODimensions.radius.avatar.small}
+            radius={IoDimensions.radius.avatar.small}
             shape="rectangle"
             width="100%"
           />
         </View>
       </View>
       <View style={styles.textRow1Container}>
-        <IOSkeleton
+        <IoSkeleton
           height={8}
-          radius={IODimensions.radius.avatar.small}
+          radius={IoDimensions.radius.avatar.small}
           shape="rectangle"
           width="100%"
         />
       </View>
       <View style={styles.textRow2Container}>
-        <IOSkeleton
+        <IoSkeleton
           height={8}
-          radius={IODimensions.radius.avatar.small}
+          radius={IoDimensions.radius.avatar.small}
           shape="rectangle"
           width="100%"
         />

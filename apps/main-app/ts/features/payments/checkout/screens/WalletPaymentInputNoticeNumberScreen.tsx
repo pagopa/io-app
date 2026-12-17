@@ -1,4 +1,4 @@
-import { IOButton, TextInputValidation } from "@io-app/design-system";
+import { IoButton, TextInputValidation } from "@io-app/design-system";
 import { PaymentNoticeNumberFromString } from "@pagopa/io-pagopa-commons/lib/pagopa";
 import { useNavigation } from "@react-navigation/native";
 import { pipe } from "fp-ts/lib/function";
@@ -8,7 +8,7 @@ import { ComponentRef, useRef, useState } from "react";
 import { Keyboard, View } from "react-native";
 import { KeyboardStickyView } from "react-native-keyboard-controller";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useFooterActionsMargin } from "../../../../hooks/useFooterActionsMargin";
 import {
   AppParamsList,
@@ -70,7 +70,7 @@ const WalletPaymentInputNoticeNumberScreen = () => {
 
   return (
     <>
-      <IOScrollViewWithLargeHeader
+      <IoScrollViewWithLargeHeader
         canGoback={true}
         description={I18n.t("wallet.payment.manual.noticeNumber.subtitle")}
         headerActionsProp={{ showHelp: true }}
@@ -117,7 +117,7 @@ const WalletPaymentInputNoticeNumberScreen = () => {
           validationMode="onContinue"
           value={inputState.noticeNumberText}
         />
-      </IOScrollViewWithLargeHeader>
+      </IoScrollViewWithLargeHeader>
       <KeyboardStickyView offset={{ closed: 0 }}>
         <View
           style={{
@@ -125,7 +125,7 @@ const WalletPaymentInputNoticeNumberScreen = () => {
             marginBottom: bottomMargin
           }}
         >
-          <IOButton
+          <IoButton
             fullWidth
             label={I18n.t("global.buttons.continue")}
             onPress={handleContinueClick}

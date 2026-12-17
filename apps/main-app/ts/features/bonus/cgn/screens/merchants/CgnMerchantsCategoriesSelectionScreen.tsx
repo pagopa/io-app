@@ -1,6 +1,6 @@
 import {
-  IODimensions,
-  IOIcons,
+  IoDimensions,
+  IoIcons,
   TabItem,
   TabNavigation,
   VSpacer
@@ -53,7 +53,7 @@ type CgnMerchantsHomeTabParamsList = {
 type CgnMerchantsListItem = CategoryRow | MerchantsAll;
 
 type TabOption = {
-  icon: IOIcons;
+  icon: IoIcons;
   title: string;
 };
 
@@ -142,7 +142,7 @@ const CgnMerchantsCategoriesSelectionScreen = () => {
     (refreshControlProps?.refreshing ?? false) && isPullRefresh;
   const contentContainerPaddingBottom = ListFooterComponentStyle
     ? 0
-    : IODimensions.padding.screen.default + bottom;
+    : IoDimensions.padding.screen.default + bottom;
 
   useEffect(() => {
     isRefreshingSharedValue.value = isRefreshing ? 1 : 0;

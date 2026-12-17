@@ -3,7 +3,7 @@ import {
   ContentWrapper,
   H3,
   HStack,
-  IODimensions,
+  IoDimensions,
   SearchInput,
   VSpacer
 } from "@io-app/design-system";
@@ -109,7 +109,7 @@ const CgnAnimatedHeader = ({
         )}
         <ContentWrapper
           style={{
-            paddingBottom: IODimensions.padding.screen.default
+            paddingBottom: IoDimensions.padding.screen.default
           }}
         >
           <HStack space={8} style={{ alignItems: "center" }}>

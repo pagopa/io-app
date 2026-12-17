@@ -11,8 +11,8 @@ import I18n from "i18next";
 import { ComponentProps, useCallback, useEffect, useState } from "react";
 
 import LoadingSpinnerOverlay from "../../../../components/LoadingSpinnerOverlay";
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { Wallet } from "../../../../types/pagopa";
 import { useIOBottomSheetModal } from "../../../../utils/hooks/bottomSheet";
@@ -159,7 +159,7 @@ export const IdPayInstrumentsEnrollmentScreen = () => {
   }, [enrollmentBottomSheetModal, stagedWalletId]);
 
   const renderFooterActionProps = (): ComponentProps<
-    typeof IOScrollView
+    typeof IoScrollView
   >["actions"] => {
     if (isInstrumentsOnlyMode) {
       return {
@@ -207,7 +207,7 @@ export const IdPayInstrumentsEnrollmentScreen = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={renderFooterActionProps()}
       description={I18n.t(
         "idpay.configuration.instruments.paymentMethods.body",
@@ -238,6 +238,6 @@ export const IdPayInstrumentsEnrollmentScreen = () => {
         />
       </LoadingSpinnerOverlay>
       {enrollmentBottomSheetModal.bottomSheet}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
