@@ -1,5 +1,5 @@
+import { openCieIdApp } from "@io-app/expo-cieid";
 import { generate, PublicKey } from "@io-app/expo-crypto";
-import { openCieIdApp } from "@pagopa/io-react-native-cieid";
 import { StackActions } from "@react-navigation/native";
 import { act, fireEvent } from "@testing-library/react-native";
 import { EmitterSubscription, Linking, Platform } from "react-native";
@@ -40,11 +40,6 @@ jest.mock("@react-navigation/native", () => {
     })
   };
 });
-
-jest.mock("@pagopa/io-react-native-cieid", () => ({
-  ...jest.requireActual("@pagopa/io-react-native-cieid"),
-  openCieIdApp: jest.fn()
-}));
 
 jest.mock("react-redux", () => ({
   ...jest.requireActual("react-redux"),
@@ -267,7 +262,7 @@ describe("ActiveSessionCieIdLoginScreen", () => {
           callback({
             id: "ERROR",
             code: "GENERIC_ERROR",
-            userInfo: null,
+            userInfo: undefined,
             message
           });
         });

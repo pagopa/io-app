@@ -192,6 +192,11 @@ jest.mock("@io-app/expo-http-client/src/ExpoHttpClientModule", () => ({
   }
 }));
 
+jest.mock("@io-app/expo-cieid", () => ({
+  isCieIdAvailable: jest.fn(),
+  openCieIdApp: jest.fn()
+}));
+
 /* `@expo/ui` renders SwiftUI views, which cannot run under the Jest environment.
    The `react-native` preset resolves the `.ios` implementations by default, so
    every platform-branched component would otherwise pull in the native views. */
@@ -425,7 +430,7 @@ jest.mock("@pagopa/io-react-native-iso18013", () => ({
   }
 }));
 
-jest.mock("@pagopa/io-react-native-cie", () => ({
+jest.mock("@io-app/expo-cie", () => ({
   CieManager: jest.fn()
 }));
 
