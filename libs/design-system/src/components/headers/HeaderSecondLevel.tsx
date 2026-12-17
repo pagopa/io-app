@@ -149,6 +149,11 @@ const getInitialAccessibilityImportance = (
 ): "no-hide-descendants" | "yes" =>
   isTitleAccessible && isTitleInitiallyVisible ? "yes" : "no-hide-descendants";
 
+const getIsTitleAccessibleToScreenReader = (
+  isTitleAccessible: boolean,
+  importantForAccessibility: "no-hide-descendants" | "yes"
+) => isTitleAccessible && importantForAccessibility === "yes";
+
 export const hasReachedTitleVisibilityThreshold = (
   offset: number,
   threshold: number
@@ -299,6 +304,10 @@ export const HeaderSecondLevel = ({
       isTitleInitiallyVisible
     )
   );
+  const isTitleAccessibleToScreenReader = getIsTitleAccessibleToScreenReader(
+    isTitleAccessible,
+    importantForAccessibility
+  );
 
   useEffect(() => {
     setImportantForAccessibility(
@@ -369,10 +378,10 @@ export const HeaderSecondLevel = ({
           <HSpacer size={IoDimensions.size.iconButton.small} />
         )}
         <View
-          accessibilityElementsHidden={!isTitleAccessible}
+          accessibilityElementsHidden={!isTitleAccessibleToScreenReader}
           accessibilityLabel={title}
           accessibilityRole="header"
-          accessible={isTitleAccessible}
+          accessible={isTitleAccessibleToScreenReader}
           importantForAccessibility={importantForAccessibility}
           ref={titleRef}
           style={styles.titleContainer}
