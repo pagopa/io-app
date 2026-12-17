@@ -1,12 +1,9 @@
-import {
-  createCryptoContextFor,
-  ItwVersion
-} from "@pagopa/io-react-native-wallet";
+import { ItwVersion } from "@pagopa/io-react-native-wallet";
 import { isAfter } from "date-fns";
 
 import { assert } from "../../../../utils/assert";
 import { Env } from "./environment";
-import { WIA_KEYTAG } from "./itwCryptoContextUtils";
+import { createLocalSignerFor, WIA_KEYTAG } from "./itwCryptoContextUtils";
 import { getIoWallet } from "./itwIoWallet";
 import {
   CredentialBundle,
@@ -36,15 +33,15 @@ export const getCredentialStatusAssertion = async (
       ? await fetchIssuerConfShared(env, itwVersion)
       : metadata.issuerConf;
 
-  const credentialCryptoContext = createCryptoContextFor(metadata.keyTag);
-  const wiaCryptoContext = createCryptoContextFor(WIA_KEYTAG);
+  const credentialSigner = createLocalSignerFor(metadata.keyTag);
+  const wiaSigner = createLocalSignerFor(WIA_KEYTAG);
 
   const rawStatusAssertion =
     await ioWallet.CredentialStatus.statusAssertion.get(
       issuerConf,
       credential,
       metadata.format as CredentialFormat,
-      { credentialCryptoContext, wiaCryptoContext }
+      { credentialSigner, wiaSigner }
     );
 
   const { parsedStatusAssertion } =

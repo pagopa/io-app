@@ -1,7 +1,4 @@
-import {
-  createCryptoContextFor,
-  type ItwVersion
-} from "@pagopa/io-react-native-wallet";
+import { type ItwVersion } from "@pagopa/io-react-native-wallet";
 
 import { getAppVersion } from "../../../../utils/appVersion";
 import { assert } from "../../../../utils/assert";
@@ -9,7 +6,8 @@ import { createItWalletFetch } from "../../api/client";
 import { WALLET_SOLUTION_ID } from "./constants";
 import { Env } from "./environment.ts";
 import {
-  createKeyAttestationCryptoContextFor,
+  createLocalSignerFor,
+  generateKeyToAttest,
   regenerateCryptoKey,
   WIA_KEYTAG
 } from "./itwCryptoContextUtils";
@@ -82,7 +80,7 @@ export const getWalletInstanceAttestation = async (
   const integrityContext = getIntegrityContext(hardwareKeyTag);
 
   await regenerateCryptoKey(WIA_KEYTAG);
-  const wiaCryptoContext = createCryptoContextFor(WIA_KEYTAG);
+  const wiaSigner = createLocalSignerFor(WIA_KEYTAG);
   const appFetch = createItWalletFetch(
     sessionToken,
     WALLET_PROVIDER_BASE_URL,
@@ -96,7 +94,7 @@ export const getWalletInstanceAttestation = async (
       walletSolutionVersion: getAppVersion()
     },
     {
-      wiaCryptoContext,
+      wiaSigner,
       integrityContext,
       appFetch
     }
@@ -231,6 +229,14 @@ export const getKeyAttestation = async (
     WALLET_PROVIDER_BASE_URL
   );
 
+  const challenge = await ioWallet.KeyAttestation.getChallenge(
+    { walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL },
+    { appFetch }
+  );
+  const keysToAttest = await Promise.all(
+    keyTags.map(keyTag => generateKeyToAttest(keyTag, challenge))
+  );
+
   const { attestation } = await ioWallet.KeyAttestation.getAttestation(
     {
       walletSolutionId: WALLET_SOLUTION_ID,
@@ -238,7 +244,8 @@ export const getKeyAttestation = async (
       walletSolutionVersion: getAppVersion()
     },
     {
-      keysToAttest: keyTags.map(createKeyAttestationCryptoContextFor),
+      challenge,
+      keysToAttest,
       integrityContext,
       appFetch
     }

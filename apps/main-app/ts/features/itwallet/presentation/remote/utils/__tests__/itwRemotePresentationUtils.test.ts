@@ -1,4 +1,5 @@
 import { getCredentialStatus } from "../../../../common/utils/itwCredentialStatusUtils";
+import { createLocalSignerFor } from "../../../../common/utils/itwCryptoContextUtils";
 import { CredentialType } from "../../../../common/utils/itwMocksUtils";
 import {
   CredentialMetadata,
@@ -21,6 +22,8 @@ const mockGetCredentialStatus = getCredentialStatus as jest.MockedFunction<
   typeof getCredentialStatus
 >;
 
+const signer = createLocalSignerFor("keytag");
+
 type Expected = ReturnType<typeof groupCredentialsByPurpose>;
 
 describe("groupCredentialsByPurpose", () => {
@@ -31,7 +34,7 @@ describe("groupCredentialsByPurpose", () => {
         format: "dc+sd-jwt",
         vct: "https://pre.ta.wallet.ipzs.it/vct/v1.0.0/personidentificationdata",
         credential: "",
-        keyTag: "keytag",
+        signer,
         purposes: [{ required: true }],
         claimsToDisplay: [{ id: "name", label: "Nome", value: "John" }],
         requiredDisclosures: [{ name: "name", value: "John" }],
@@ -54,7 +57,7 @@ describe("groupCredentialsByPurpose", () => {
         format: "dc+sd-jwt",
         vct: "https://pre.ta.wallet.ipzs.it/vct/v1.0.0/personidentificationdata",
         credential: "",
-        keyTag: "keytag",
+        signer,
         purposes: [{ required: true }],
         claimsToDisplay: [{ id: "name", label: "Nome", value: "John" }],
         requiredDisclosures: [{ name: "name", value: "John" }],
@@ -65,7 +68,7 @@ describe("groupCredentialsByPurpose", () => {
         format: "dc+sd-jwt",
         vct: "https://pre.ta.wallet.ipzs.it/vct/v1.0.0/mdl",
         credential: "",
-        keyTag: "keytag",
+        signer,
         purposes: [{ required: false }],
         claimsToDisplay: [{ id: "taxcode", label: "Codice", value: "123" }],
         requiredDisclosures: [{ name: "taxcode", value: "123" }],
@@ -88,7 +91,7 @@ describe("groupCredentialsByPurpose", () => {
         format: "dc+sd-jwt",
         vct: "https://pre.ta.wallet.ipzs.it/vct/v1.0.0/personidentificationdata",
         credential: "",
-        keyTag: "keytag",
+        signer,
         purposes: [{ description: "Identification", required: true }],
         claimsToDisplay: [{ id: "name", label: "Nome", value: "John" }],
         requiredDisclosures: [{ name: "name", value: "John" }],
@@ -113,7 +116,7 @@ describe("groupCredentialsByPurpose", () => {
         format: "dc+sd-jwt",
         vct: "https://pre.ta.wallet.ipzs.it/vct/v1.0.0/personidentificationdata",
         credential: "",
-        keyTag: "keytag",
+        signer,
         purposes: [{ description: "Identification", required: true }],
         claimsToDisplay: [{ id: "name", label: "Nome", value: "John" }],
         requiredDisclosures: [{ name: "name", value: "John" }],
@@ -124,7 +127,7 @@ describe("groupCredentialsByPurpose", () => {
         format: "dc+sd-jwt",
         vct: "https://pre.ta.wallet.ipzs.it/vct/v1.0.0/mdl",
         credential: "",
-        keyTag: "keytag",
+        signer,
         purposes: [{ description: "Extra services", required: false }],
         claimsToDisplay: [{ id: "taxcode", label: "Codice", value: "123" }],
         requiredDisclosures: [{ name: "taxcode", value: "123" }],
@@ -151,7 +154,7 @@ describe("groupCredentialsByPurpose", () => {
         format: "dc+sd-jwt",
         vct: "https://pre.ta.wallet.ipzs.it/vct/v1.0.0/personidentificationdata",
         credential: "",
-        keyTag: "keytag",
+        signer,
         purposes: [
           { description: "Identification", required: true },
           { description: "Extra services", required: false }
@@ -165,7 +168,7 @@ describe("groupCredentialsByPurpose", () => {
         format: "dc+sd-jwt",
         vct: "https://pre.ta.wallet.ipzs.it/vct/v1.0.0/mdl",
         credential: "",
-        keyTag: "keytag",
+        signer,
         purposes: [
           { description: "Extra services", required: false },
           { description: "Top service", required: false }
@@ -211,7 +214,7 @@ describe("enrichPresentationDetails", () => {
         {
           id: "one",
           credential: "",
-          keyTag: "one-keytag",
+          signer,
           format: "dc+sd-jwt",
           vct: "https://pre.ta.wallet.ipzs.it/vct/v1.0.0/personidentificationdata",
           requiredDisclosures: [
@@ -237,7 +240,7 @@ describe("enrichPresentationDetails", () => {
         {
           id: "one",
           credential: "",
-          keyTag: "one-keytag",
+          signer,
           format: "dc+sd-jwt",
           vct: "https://pre.ta.wallet.ipzs.it/vct/v1.0.0/personidentificationdata",
           requiredDisclosures: [
@@ -262,7 +265,7 @@ describe("enrichPresentationDetails", () => {
     const missingCredentialDetails: PresentationDetails[number] = {
       id: "one",
       credential: "",
-      keyTag: "one-keytag",
+      signer,
       format: "dc+sd-jwt",
       vct: "missing_PID",
       requiredDisclosures: [
