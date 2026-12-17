@@ -19,8 +19,7 @@ import { ItwStoredCredentialsMocks } from "../../../common/utils/itwMocksUtils";
 import {
   CredentialAccessToken,
   CredentialBundle,
-  CredentialMetadata,
-  WalletInstanceAttestations
+  CredentialMetadata
 } from "../../../common/utils/itwTypesUtils";
 import { itwFetchCredentialsCatalogue } from "../../../credentialsCatalogue/store/actions";
 import { CieWarningType } from "../../../identification/cie/utils/types";
@@ -30,6 +29,7 @@ import { testEidIssuanceDeps } from "../../utils/testDeps";
 import { refreshCredentialsCatalogueAction } from "../actions";
 import {
   CreateWalletInstanceActorParams,
+  GetWalletAttestationActorOutput,
   GetWalletAttestationActorParams,
   InitMrtdPoPChallengeActorParams,
   ObtainEidStatusListActorInput,
@@ -215,7 +215,7 @@ describe("itwEidIssuanceMachine", () => {
         WithItwVersion<{ deps: EidIssuanceMachineDeps }>
       >(revokeWalletInstance),
       getWalletAttestation: fromPromise<
-        WalletInstanceAttestations,
+        GetWalletAttestationActorOutput,
         GetWalletAttestationActorParams
       >(getWalletAttestation),
       getCieStatus: fromPromise<CieContext>(getCieStatus),
@@ -317,7 +317,16 @@ describe("itwEidIssuanceMachine", () => {
     );
     getWalletAttestation.mockImplementation(
       () =>
-        new Promise(resolve => setTimeout(() => resolve({ jwt: T_WIA }), 10))
+        new Promise(resolve =>
+          setTimeout(
+            () =>
+              resolve({
+                attestation: { jwt: T_WIA },
+                integrityKeyTag: T_INTEGRITY_KEY
+              }),
+            10
+          )
+        )
     );
     startAuthFlow.mockImplementation(() => Promise.resolve({}));
     requestAccessToken.mockImplementation(() =>
@@ -1070,7 +1079,16 @@ describe("itwEidIssuanceMachine", () => {
     );
     getWalletAttestation.mockImplementation(
       () =>
-        new Promise(resolve => setTimeout(() => resolve({ jwt: T_WIA }), 10))
+        new Promise(resolve =>
+          setTimeout(
+            () =>
+              resolve({
+                attestation: { jwt: T_WIA },
+                integrityKeyTag: T_INTEGRITY_KEY
+              }),
+            10
+          )
+        )
     );
 
     actor.send({ type: "accept-tos" });
@@ -2497,7 +2515,16 @@ describe("itwEidIssuanceMachine", () => {
     );
     getWalletAttestation.mockImplementation(
       () =>
-        new Promise(resolve => setTimeout(() => resolve({ jwt: T_WIA }), 10))
+        new Promise(resolve =>
+          setTimeout(
+            () =>
+              resolve({
+                attestation: { jwt: T_WIA },
+                integrityKeyTag: T_INTEGRITY_KEY
+              }),
+            10
+          )
+        )
     );
 
     hasValidWalletInstanceAttestation.mockImplementation(() => true);

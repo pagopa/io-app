@@ -61,6 +61,16 @@ export type CreateWalletInstanceActorParams = WithItwVersion<{
   isRenewal: boolean;
 }>;
 
+export type GetWalletAttestationActorOutput = {
+  attestation: WalletInstanceAttestations;
+  /**
+   * The key tag of the attested wallet instance. On iOS the actor may generate
+   * a new key tag in case of known assertion generation errors, so this value
+   * is returned to the machine's context to ensure consistency.
+   */
+  integrityKeyTag: string;
+};
+
 export type GetWalletAttestationActorParams = WithItwVersion<{
   deps: EidIssuanceMachineDeps;
   integrityKeyTag: string | undefined;
@@ -205,7 +215,7 @@ export const createWalletInstanceActor = fromPromise<
 });
 
 export const getWalletAttestationActor = fromPromise<
-  WalletInstanceAttestations,
+  GetWalletAttestationActorOutput,
   GetWalletAttestationActorParams
 >(async ({ input }) => {
   const { env, store } = input.deps;
@@ -214,12 +224,13 @@ export const getWalletAttestationActor = fromPromise<
   assert(input.integrityKeyTag, "integrityKeyTag is undefined");
 
   try {
-    return await getWalletInstanceAttestation(
+    const attestation = await getWalletInstanceAttestation(
       env,
       input.itwVersion,
       input.integrityKeyTag,
       sessionToken
     );
+    return { attestation, integrityKeyTag: input.integrityKeyTag };
   } catch (firstError) {
     // On iOS, the stored DCAppAttest key can become invalid (DCErrorInvalidKey,
     // com.apple.devicecheck.error 3), causing GENERATION_ASSERTION_FAILED during
@@ -256,7 +267,7 @@ export const getWalletAttestationActor = fromPromise<
       .then(attestation => {
         // Track the successful renewal in Mixpanel
         trackWalletInstanceRenewalSuccess();
-        return attestation;
+        return { attestation, integrityKeyTag: newHardwareKeyTag };
       })
       .catch(error => {
         // If the attestation retrieval fails again after renewing the wallet instance,

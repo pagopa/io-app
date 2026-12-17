@@ -292,7 +292,8 @@ export const itwEidIssuanceMachine = itwEidIssuanceMachineSetup.createMachine({
             guard: or(["isReissuance", "isL2Fallback"]),
             actions: [
               assign(({ event }) => ({
-                walletInstanceAttestation: event.output
+                walletInstanceAttestation: event.output.attestation,
+                integrityKeyTag: event.output.integrityKeyTag // The WI might have been recovered with a new key tag
               })),
               "storeWalletInstanceAttestation"
             ],
@@ -301,7 +302,8 @@ export const itwEidIssuanceMachine = itwEidIssuanceMachineSetup.createMachine({
           {
             actions: [
               assign(({ event }) => ({
-                walletInstanceAttestation: event.output
+                walletInstanceAttestation: event.output.attestation,
+                integrityKeyTag: event.output.integrityKeyTag // The WI might have been recovered with a new key tag
               })),
               "storeWalletInstanceAttestation"
             ],
