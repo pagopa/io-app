@@ -1,3 +1,4 @@
+import { verifySignatureHeader } from "@mattrglobal/http-signatures";
 import { Request, Response } from "express-serve-static-core";
 import * as E from "fp-ts/lib/Either";
 import * as jose from "jose";
@@ -9,10 +10,7 @@ import {
   isAssertionRefStillValid
 } from "../persistence/lollipop";
 import { unknownToString } from "../utils/error";
-import {
-  signAlgorithmToVerifierMap,
-  verifySignatureHeader
-} from "../utils/httpSignature";
+import { signAlgorithmToVerifierMap } from "../utils/httpSignature";
 import { serverUrl } from "../utils/server";
 
 type LollipopHTTPStatusError = {
@@ -64,7 +62,7 @@ const verifyLollipopSignatureHeader = async (
   try {
     const verificationResult = await verifySignatureHeader(
       toVerifySignatureHeaderOptions(req, publicKey)
-    );
+    ).unwrapOr({ verified: false });
     if (!verificationResult.verified) {
       return toFailureEither(
         400,
@@ -100,7 +98,8 @@ const toVerifySignatureHeaderOptions = (req: Request, publicKey: jose.JWK) => {
       req.body.message === "INVALID"
         ? { ...headers, "x-pagopa-lollipop-original-method": "xxx" }
         : headers,
-    body: req.body
+    body: req.body,
+    verifyExpiry: false
   };
 };
 
