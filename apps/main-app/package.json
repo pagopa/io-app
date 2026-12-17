@@ -33,9 +33,7 @@
     "bundle:android-release": "node node_modules/react-native/local-cli/cli.js bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res/",
     "generate": "pnpm --filter @io-app/api-types run generate",
     "lollipop_checks-comment": "./scripts/toggle-comments-on-lollipop-checks.sh comment ./ts/sagas/startup.ts",
-    "lollipop_checks-uncomment": "./scripts/toggle-comments-on-lollipop-checks.sh uncomment ./ts/sagas/startup.ts",
-    "dev-pod-install": "cd ios && NO_INTERNAL_MODULE=1 bundle exec pod install && cd ..",
-    "dev-pod-update": "cd ios && NO_INTERNAL_MODULE=1 bundle exec pod update && cd .."
+    "lollipop_checks-uncomment": "./scripts/toggle-comments-on-lollipop-checks.sh uncomment ./ts/sagas/startup.ts"
   },
   "dependencies": {
     "@babel/plugin-transform-class-properties": "^7.25.9",
@@ -227,7 +225,6 @@
     "node-fetch": "^2.6.7",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
-    "plist": "^3.0.5",
     "react-native-get-random-values": "^1.11.0",
     "react-native-svg-transformer": "1.5.1",
     "react-test-renderer": "catalog:",

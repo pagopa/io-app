@@ -3,27 +3,6 @@
 .DS_Store
 *.log
 
-# Xcode
-#
-build/
-*.pbxuser
-!default.pbxuser
-*.mode1v3
-!default.mode1v3
-*.mode2v3
-!default.mode2v3
-*.perspectivev3
-!default.perspectivev3
-xcuserdata
-*.xccheckout
-*.moved-aside
-DerivedData
-*.hmap
-*.ipa
-*.xcuserstate
-**/.xcode.env.local
-*.derived-data*
-
 # Ruby / CocoaPods
 **/Pods/
 /vendor/bundle/
@@ -37,9 +16,9 @@ build/
 local.properties
 *.iml
 *.hprof
-Google Play Android Developer-04750d2c0cf8.json
 .cxx/
 .kotlin/
+*.keystore
 
 **/fastlane/report.xml
 **/fastlane/Preview.html
@@ -59,11 +38,6 @@ coverage
 
 # App Config
 .env
-
-# BUCK
-buck-out/
-\.buckd/
-*.keystore
 
 # fastlane
 #
@@ -101,11 +75,6 @@ definitions
 
 # rn-nodeify
 shim.js
-
-# Google services definition
-android/app/google-services.json
-# React native config generated file
-GeneratedDotEnv.m
 
 # XState Typegen
 **/*.typegen.*

@@ -208,6 +208,8 @@ cp .env.local .env
 
 ### iOS simulator
 
+> Current version of Expo cli doesn't support Xcode 27 and Device Hub to run ios project, run the app directly through Xcode until Expo hasn't been updated to Expo 56+ version.
+
 ```bash
 # From repository root
 pnpm nx run main-app:run-ios
