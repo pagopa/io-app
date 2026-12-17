@@ -8,7 +8,7 @@ import { Platform } from "react-native";
 import * as bottomTabs from "react-native-bottom-tabs";
 import configureMockStore from "redux-mock-store";
 
-import { IOScrollView } from "../../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../../components/ui/IoScrollView";
 import ROUTES from "../../../../../navigation/routes";
 import { applicationChangeState } from "../../../../../store/actions/application";
 import { appReducer } from "../../../../../store/reducers";
@@ -63,7 +63,7 @@ describe("PaymentsHomeScreen", () => {
         transactions: pot.some(transactions),
         userMethods: pot.some({ wallets: [MOCK_WALLET] })
       });
-      const scrollView = UNSAFE_getByType(IOScrollView);
+      const scrollView = UNSAFE_getByType(IoScrollView);
       expect(scrollView.props.contentInsetAdjustmentBehavior).toBe("automatic");
       expect(scrollView.props.bottomInset).toBe(83);
     }

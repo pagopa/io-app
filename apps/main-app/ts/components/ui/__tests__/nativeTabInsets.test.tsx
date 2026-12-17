@@ -1,4 +1,4 @@
-import { Body, IODimensions } from "@io-app/design-system";
+import { Body, IoDimensions } from "@io-app/design-system";
 import { cleanupAsync, fireEvent } from "@testing-library/react-native";
 import { Platform, StyleSheet } from "react-native";
 import configureMockStore from "redux-mock-store";
@@ -8,8 +8,8 @@ import { applicationChangeState } from "../../../store/actions/application";
 import { appReducer } from "../../../store/reducers";
 import { GlobalState } from "../../../store/reducers/types";
 import { renderScreenWithNavigationStoreContext } from "../../../utils/testWrapper";
-import { IOListView } from "../IOListView";
-import { IOScrollView, IOScrollViewProps } from "../IOScrollView";
+import { IoListView } from "../IoListView";
+import { IoScrollView, IoScrollViewProps } from "../IoScrollView";
 
 const contentEndMargin = 32;
 const actionBlockHeight = 50;
@@ -23,17 +23,17 @@ jest.mock("react-native-safe-area-context", () => ({
 
 const renderComponent = (
   kind: "list" | "scroll",
-  props: Omit<IOScrollViewProps, "animatedRef">
+  props: Omit<IoScrollViewProps, "animatedRef">
 ) => {
   const state = appReducer(undefined, applicationChangeState("active"));
   return renderScreenWithNavigationStoreContext(
     () =>
       kind === "scroll" ? (
-        <IOScrollView {...props}>
+        <IoScrollView {...props}>
           <Body>Content</Body>
-        </IOScrollView>
+        </IoScrollView>
       ) : (
-        <IOListView
+        <IoListView
           {...props}
           data={["Content"]}
           keyExtractor={item => item}
@@ -82,11 +82,11 @@ describe.each(["scroll", "list"] as const)("%s native tab insets", kind => {
       const actions = getByTestId("inset-content-actions");
       expect(scrollView.props.contentInsetAdjustmentBehavior).toBe("automatic");
       expect(StyleSheet.flatten(actions.props.style).paddingBottom).toBe(
-        bottomInset + IODimensions.padding.footer.bottom
+        bottomInset + IoDimensions.padding.footer.bottom
       );
       expect(
         StyleSheet.flatten(scrollView.props.contentContainerStyle).paddingBottom
-      ).toBe(IODimensions.padding.footer.bottom + contentEndMargin);
+      ).toBe(IoDimensions.padding.footer.bottom + contentEndMargin);
 
       const actionBlock = actions.find(
         node =>
@@ -103,7 +103,7 @@ describe.each(["scroll", "list"] as const)("%s native tab insets", kind => {
           getByTestId("inset-content").props.contentContainerStyle
         ).paddingBottom
       ).toBe(
-        IODimensions.padding.footer.bottom +
+        IoDimensions.padding.footer.bottom +
           actionBlockHeight +
           contentEndMargin
       );
@@ -140,6 +140,6 @@ describe.each(["scroll", "list"] as const)("%s native tab insets", kind => {
       StyleSheet.flatten(
         getByTestId("inset-content").props.contentContainerStyle
       ).paddingBottom
-    ).toBe(bottomInset + IODimensions.padding.footer.bottom + contentEndMargin);
+    ).toBe(bottomInset + IoDimensions.padding.footer.bottom + contentEndMargin);
   });
 });

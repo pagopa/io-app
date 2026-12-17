@@ -3,7 +3,7 @@ import { Platform } from "react-native";
 import * as bottomTabs from "react-native-bottom-tabs";
 import configureMockStore from "redux-mock-store";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import * as headerFirstLevelHooks from "../../../../hooks/useHeaderFirstLevel";
 import * as NavigationService from "../../../../navigation/NavigationService";
 import * as appParamsList from "../../../../navigation/params/AppParamsList";
@@ -61,7 +61,7 @@ describe("WalletHomeScreen", () => {
       jest.spyOn(bottomTabs, "useBottomTabBarHeight").mockReturnValue(83);
 
       const { UNSAFE_getByType } = renderComponent();
-      const scrollView = UNSAFE_getByType(IOScrollView);
+      const scrollView = UNSAFE_getByType(IoScrollView);
       expect(scrollView.props.contentInsetAdjustmentBehavior).toBe("automatic");
       expect(scrollView.props.bottomInset).toBe(expectedBottomInset);
     }
