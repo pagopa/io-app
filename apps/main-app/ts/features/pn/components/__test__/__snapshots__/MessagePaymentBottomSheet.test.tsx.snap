@@ -191,7 +191,9 @@ exports[`MessagePaymentBottomSheet should match snapshot, no payments 1`] = `
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -200,6 +202,7 @@ exports[`MessagePaymentBottomSheet should match snapshot, no payments 1`] = `
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -207,12 +210,15 @@ exports[`MessagePaymentBottomSheet should match snapshot, no payments 1`] = `
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -223,6 +229,7 @@ exports[`MessagePaymentBottomSheet should match snapshot, no payments 1`] = `
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -569,7 +576,9 @@ exports[`MessagePaymentBottomSheet should match snapshot, six payments 1`] = `
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -578,6 +587,7 @@ exports[`MessagePaymentBottomSheet should match snapshot, six payments 1`] = `
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -585,12 +595,15 @@ exports[`MessagePaymentBottomSheet should match snapshot, six payments 1`] = `
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -601,6 +614,7 @@ exports[`MessagePaymentBottomSheet should match snapshot, six payments 1`] = `
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}

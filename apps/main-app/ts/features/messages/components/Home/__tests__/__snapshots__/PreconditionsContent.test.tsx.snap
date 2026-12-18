@@ -191,7 +191,9 @@ exports[`PreconditionsContent should match snapshot when content category is 'co
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -200,6 +202,7 @@ exports[`PreconditionsContent should match snapshot when content category is 'co
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -207,12 +210,15 @@ exports[`PreconditionsContent should match snapshot when content category is 'co
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -223,6 +229,7 @@ exports[`PreconditionsContent should match snapshot when content category is 'co
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -551,7 +558,9 @@ exports[`PreconditionsContent should match snapshot when content category is 'co
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -560,6 +569,7 @@ exports[`PreconditionsContent should match snapshot when content category is 'co
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -567,12 +577,15 @@ exports[`PreconditionsContent should match snapshot when content category is 'co
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -583,6 +596,7 @@ exports[`PreconditionsContent should match snapshot when content category is 'co
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -879,7 +893,9 @@ exports[`PreconditionsContent should match snapshot when content category is 'er
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -888,6 +904,7 @@ exports[`PreconditionsContent should match snapshot when content category is 'er
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -895,12 +912,15 @@ exports[`PreconditionsContent should match snapshot when content category is 'er
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -911,6 +931,7 @@ exports[`PreconditionsContent should match snapshot when content category is 'er
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -1250,7 +1271,9 @@ exports[`PreconditionsContent should match snapshot when content category is 'lo
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -1259,6 +1282,7 @@ exports[`PreconditionsContent should match snapshot when content category is 'lo
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -1266,12 +1290,15 @@ exports[`PreconditionsContent should match snapshot when content category is 'lo
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -1282,6 +1309,7 @@ exports[`PreconditionsContent should match snapshot when content category is 'lo
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -2099,7 +2127,9 @@ exports[`PreconditionsContent should match snapshot when content category is und
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -2108,6 +2138,7 @@ exports[`PreconditionsContent should match snapshot when content category is und
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -2115,12 +2146,15 @@ exports[`PreconditionsContent should match snapshot when content category is und
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -2131,6 +2165,7 @@ exports[`PreconditionsContent should match snapshot when content category is und
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
