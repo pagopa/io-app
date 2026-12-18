@@ -1,6 +1,5 @@
 import {
   AuthorizationDetail,
-  createCryptoContextFor,
   CredentialIssuance,
   ItwVersion
 } from "@pagopa/io-react-native-wallet";
@@ -15,6 +14,7 @@ import { Env } from "./environment";
 import { AuthorizedCredentialMetadata } from "./itwCredentialIssuanceUtils";
 import { extractVerification } from "./itwCredentialUtils";
 import {
+  createLocalSignerFor,
   DPOP_KEYTAG,
   regenerateCryptoKey,
   WIA_KEYTAG
@@ -71,7 +71,7 @@ const startAuthFlow: StartAuthFlow = async ({
     env.WALLET_PID_PROVIDER_BASE_URL.value(itwVersion)
   );
 
-  const wiaCryptoContext = createCryptoContextFor(WIA_KEYTAG);
+  const wiaSigner = createLocalSignerFor(WIA_KEYTAG);
 
   const { issuerRequestUri, clientId, codeVerifier, credentialDefinition } =
     await ioWallet.CredentialIssuance.startUserAuthorization(
@@ -83,7 +83,7 @@ const startAuthFlow: StartAuthFlow = async ({
       {
         walletInstanceAttestation: walletAttestation,
         redirectUri: env.ISSUANCE_REDIRECT_URI,
-        wiaCryptoContext
+        wiaSigner
       }
     );
 
@@ -142,8 +142,8 @@ const completeAuthFlow: CompleteAuthFlow = async ({
     );
 
   await regenerateCryptoKey(DPOP_KEYTAG);
-  const dPopCryptoContext = createCryptoContextFor(DPOP_KEYTAG);
-  const wiaCryptoContext = createCryptoContextFor(WIA_KEYTAG);
+  const dPopSigner = createLocalSignerFor(DPOP_KEYTAG);
+  const wiaSigner = createLocalSignerFor(WIA_KEYTAG);
 
   const { accessToken } = await ioWallet.CredentialIssuance.authorizeAccess(
     issuerConf,
@@ -152,8 +152,8 @@ const completeAuthFlow: CompleteAuthFlow = async ({
     codeVerifier,
     {
       walletInstanceAttestation: walletAttestation,
-      wiaCryptoContext,
-      dPopCryptoContext
+      wiaSigner,
+      dPopSigner
     }
   );
 
@@ -192,8 +192,8 @@ const getPid: GetPid = async ({
     keyAttestationId
   } = authorizedCredential;
 
-  const credentialCryptoContext = createCryptoContextFor(keyTag);
-  const dPopCryptoContext = createCryptoContextFor(DPOP_KEYTAG);
+  const credentialSigner = createLocalSignerFor(keyTag);
+  const dPopSigner = createLocalSignerFor(DPOP_KEYTAG);
 
   const { credential, format } =
     await ioWallet.CredentialIssuance.obtainCredential(
@@ -205,9 +205,9 @@ const getPid: GetPid = async ({
         credential_identifier: credential_identifiers[0]
       },
       {
-        credentialCryptoContext,
+        credentialSigner,
         keyAttestation,
-        dPopCryptoContext
+        dPopSigner
       }
     );
 
@@ -216,7 +216,7 @@ const getPid: GetPid = async ({
       issuerConf,
       credential,
       credential_configuration_id,
-      { credentialCryptoContext, ignoreMissingAttributes: true },
+      { credentialSigner, ignoreMissingAttributes: true },
       env.X509_CERT_ROOT
     );
 

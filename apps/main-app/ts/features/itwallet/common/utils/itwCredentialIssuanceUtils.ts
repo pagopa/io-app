@@ -1,11 +1,10 @@
 import { generate } from "@io-app/expo-crypto";
 import { getRedirects } from "@io-app/login-utils";
-import { type CryptoContext } from "@pagopa/io-react-native-jwt";
 import {
-  createCryptoContextFor,
   type CredentialIssuance,
   type ItwVersion,
-  RemotePresentation
+  RemotePresentation,
+  type Signer
 } from "@pagopa/io-react-native-wallet";
 import last from "lodash/last";
 import { v4 as uuidv4 } from "uuid";
@@ -21,6 +20,7 @@ import {
   isBatchCredential
 } from "./itwCredentialUtils";
 import {
+  createLocalSignerFor,
   DPOP_KEYTAG,
   regenerateCryptoKey,
   WIA_KEYTAG
@@ -181,8 +181,8 @@ export const requestCredential: RequestCredential = async ({
 }) => {
   const ioWallet = getIoWallet(itwVersion);
 
-  // Get WIA crypto context
-  const wiaCryptoContext = createCryptoContextFor(WIA_KEYTAG);
+  // Get WIA signer
+  const wiaSigner = createLocalSignerFor(WIA_KEYTAG);
 
   const authorizationCodeGrant =
     resolvedCredentialOffer?.grantDetails.authorizationCodeGrant;
@@ -234,7 +234,7 @@ export const requestCredential: RequestCredential = async ({
       {
         walletInstanceAttestation,
         redirectUri: env.ISSUANCE_REDIRECT_URI,
-        wiaCryptoContext,
+        wiaSigner,
         // Offer flow only: an optional issuer state is forwarded
         issuerState: authorizationCodeGrant?.issuerState
       }
@@ -250,7 +250,7 @@ export const requestCredential: RequestCredential = async ({
   const evaluatedDcqlQuery =
     await ioWallet.RemotePresentation.evaluateDcqlQuery(
       requestObject.dcql_query as RemotePresentation.DcqlQuery,
-      [[pid.metadata.keyTag, pid.credential]]
+      [[createLocalSignerFor(pid.metadata.keyTag), pid.credential]]
     );
   return {
     clientId,
@@ -294,12 +294,12 @@ export const completeAuthFlow: CompleteAuthFlow = async ({
 }) => {
   const ioWallet = getIoWallet(itwVersion);
 
-  // Get WIA crypto context
-  const wiaCryptoContext = createCryptoContextFor(WIA_KEYTAG);
+  // Get WIA signer
+  const wiaSigner = createLocalSignerFor(WIA_KEYTAG);
 
-  // Create PID and DPoP crypto context;
+  // Create DPoP signer
   await regenerateCryptoKey(DPOP_KEYTAG);
-  const dPopCryptoContext = createCryptoContextFor(DPOP_KEYTAG);
+  const dPopSigner = createLocalSignerFor(DPOP_KEYTAG);
 
   // Complete the user authorization and obtain the code to exchange for the access token.
   // Two modes are supported for backward compatibility with IT-Wallet 1.0.
@@ -310,7 +310,7 @@ export const completeAuthFlow: CompleteAuthFlow = async ({
           requestObject,
           issuerConf,
           evaluatedDcqlQuery,
-          { wiaCryptoContext }
+          { wiaSigner }
         )
       ).code;
     }
@@ -337,8 +337,8 @@ export const completeAuthFlow: CompleteAuthFlow = async ({
     codeVerifier,
     {
       walletInstanceAttestation,
-      dPopCryptoContext,
-      wiaCryptoContext
+      dPopSigner,
+      wiaSigner
     }
   );
 };
@@ -374,14 +374,14 @@ export const obtainCredential: ObtainCredential = async ({
   clientId,
   issuerConf
 }) => {
-  const dPopCryptoContext = createCryptoContextFor(DPOP_KEYTAG);
+  const dPopSigner = createLocalSignerFor(DPOP_KEYTAG);
 
   const commonParams: RequestAndParseCredentialParams = {
     accessToken,
     clientId,
     credentialType,
     env,
-    dPopCryptoContext,
+    dPopSigner,
     issuerConf,
     itwVersion
   };
@@ -439,7 +439,7 @@ type RequestAndParseCredentialParams = {
   accessToken: CredentialAccessToken;
   clientId: string;
   credentialType: string;
-  dPopCryptoContext: CryptoContext;
+  dPopSigner: Signer;
   env: Env;
   issuerConf: IssuerConfiguration;
   itwVersion: ItwVersion;
@@ -459,7 +459,7 @@ const requestAndParseCredential: RequestAndParseCredential = async ({
   accessToken,
   authDetails,
   clientId,
-  dPopCryptoContext,
+  dPopSigner,
   env,
   itwVersion,
   keyTag,
@@ -468,7 +468,7 @@ const requestAndParseCredential: RequestAndParseCredential = async ({
 }) => {
   const ioWallet = getIoWallet(itwVersion);
   const { credential_configuration_id, credential_identifiers } = authDetails;
-  const credentialCryptoContext = createCryptoContextFor(keyTag);
+  const credentialSigner = createLocalSignerFor(keyTag);
 
   // Obtain the credential
   const { credential, format } =
@@ -481,8 +481,8 @@ const requestAndParseCredential: RequestAndParseCredential = async ({
         credential_identifier: credential_identifiers[0]
       },
       {
-        dPopCryptoContext,
-        credentialCryptoContext,
+        dPopSigner,
+        credentialSigner,
         keyAttestation
       }
     ).catch(
@@ -498,7 +498,7 @@ const requestAndParseCredential: RequestAndParseCredential = async ({
     credential,
     format,
     credentialConfigurationId: credential_configuration_id,
-    credentialCryptoContext,
+    credentialSigner,
     keyTag,
     credentialType,
     keyAttestationId,
@@ -509,7 +509,7 @@ const requestAndParseCredential: RequestAndParseCredential = async ({
 type VerifyAndBuildCredentialBundleParams = {
   credential: string;
   credentialConfigurationId: string;
-  credentialCryptoContext: CryptoContext;
+  credentialSigner: Signer;
   credentialType: string;
   env: Env;
   format: string;
@@ -536,7 +536,7 @@ const verifyAndBuildCredentialBundle = async ({
   credential,
   format,
   credentialConfigurationId,
-  credentialCryptoContext,
+  credentialSigner,
   keyTag,
   credentialType,
   keyAttestationId,
@@ -548,7 +548,7 @@ const verifyAndBuildCredentialBundle = async ({
       credential,
       credentialConfigurationId,
       {
-        credentialCryptoContext,
+        credentialSigner,
         ignoreMissingAttributes: true
       },
       env.X509_CERT_ROOT
@@ -624,7 +624,7 @@ export const generateKeysWithKeyAttestation: GenerateKeysWithKeyAttestation =
     for (const authDetails of accessToken.authorization_details) {
       const keyTag = uuidv4().toString();
 
-      // If the KA is supported, keys are generated via the KeyAttestationCryptoContext
+      // If the KA is supported, keys are generated with the attestation challenge
       // and sent to the Wallet Provider to get the Key Attestation
       if (ioWallet.KeyAttestation.isSupported) {
         const keyAttestation = await getKeyAttestation(
@@ -748,8 +748,8 @@ export type ObtainCredentialsBatch = (args: {
 /**
  * Obtains multiple copies of a credential from the issuer in a single batch
  * request, using `obtainCredentialsBatch` from the wallet SDK. Each
- * authorization detail is requested with its own set of crypto contexts (one
- * per copy) and all returned credentials are verified and packaged into
+ * authorization detail is requested with its own set of signers (one per copy)
+ * and all returned credentials are verified and packaged into
  * {@link CredentialBundle}s. All copies of the same credential share the
  * `credentialId` (the issuer's `credential_configuration_id`); copies are told
  * apart by their unique `keyTag`.
@@ -769,7 +769,7 @@ export const obtainCredentialsBatch: ObtainCredentialsBatch = async ({
   issuerConf
 }) => {
   const ioWallet = getIoWallet(itwVersion);
-  const dPopCryptoContext = createCryptoContextFor(DPOP_KEYTAG);
+  const dPopSigner = createLocalSignerFor(DPOP_KEYTAG);
 
   const bundlesByAuthDetail = await Promise.all(
     authorizedCredentials.map(
@@ -781,7 +781,7 @@ export const obtainCredentialsBatch: ObtainCredentialsBatch = async ({
       }): Promise<ReadonlyArray<CredentialBundle>> => {
         const { credential_configuration_id, credential_identifiers } =
           authDetails;
-        const credentialCryptoContexts = keyTags.map(createCryptoContextFor);
+        const credentialSigners = keyTags.map(createLocalSignerFor);
 
         const obtainedCredentials =
           await ioWallet.CredentialIssuance.obtainCredentialsBatch(
@@ -793,8 +793,8 @@ export const obtainCredentialsBatch: ObtainCredentialsBatch = async ({
               credential_identifier: credential_identifiers[0]
             },
             {
-              dPopCryptoContext,
-              credentialCryptoContexts,
+              dPopSigner,
+              credentialSigners,
               keyAttestation
             }
           ).catch(
@@ -812,7 +812,7 @@ export const obtainCredentialsBatch: ObtainCredentialsBatch = async ({
               credential,
               format,
               credentialConfigurationId: credential_configuration_id,
-              credentialCryptoContext: credentialCryptoContexts[index],
+              credentialSigner: credentialSigners[index],
               keyTag: keyTags[index],
               credentialType,
               keyAttestationId,

@@ -1,10 +1,6 @@
-import {
-  createCryptoContextFor,
-  CredentialIssuance,
-  ItwVersion
-} from "@pagopa/io-react-native-wallet";
+import { CredentialIssuance, ItwVersion } from "@pagopa/io-react-native-wallet";
 
-import { WIA_KEYTAG } from "./itwCryptoContextUtils";
+import { createLocalSignerFor, WIA_KEYTAG } from "./itwCryptoContextUtils";
 import { getIoWallet } from "./itwIoWallet";
 import { IssuerConfiguration } from "./itwTypesUtils";
 export { isMrtdPoPChallengeRequired } from "./mrtdUrl";
@@ -34,7 +30,7 @@ export const initMrtdPoPChallenge = async ({
   walletInstanceAttestation
 }: InitMrtdPoPChallengeParams) => {
   const ioWallet = getIoWallet(itwVersion);
-  const wiaCryptoContext = createCryptoContextFor(WIA_KEYTAG);
+  const wiaSigner = createLocalSignerFor(WIA_KEYTAG);
 
   const { challenge_info } =
     await ioWallet.CredentialIssuance.continueUserAuthorizationWithMRTDPoPChallenge(
@@ -48,7 +44,7 @@ export const initMrtdPoPChallenge = async ({
   } = await ioWallet.CredentialIssuance.MRTDPoP.verifyAndParseChallengeInfo(
     issuerConf,
     challenge_info,
-    { wiaCryptoContext }
+    { wiaSigner }
   );
 
   const { pop_verify_endpoint, challenge, mrtd_pop_nonce } =
@@ -59,7 +55,7 @@ export const initMrtdPoPChallenge = async ({
       mrtd_pop_jwt_nonce,
       {
         walletInstanceAttestation,
-        wiaCryptoContext
+        wiaSigner
       }
     );
 
@@ -82,7 +78,7 @@ export const validateMrtdPoPChallenge = async ({
   mrtd
 }: ValidateMrtdPoPChallengeParams) => {
   const ioWallet = getIoWallet(itwVersion);
-  const wiaCryptoContext = createCryptoContextFor(WIA_KEYTAG);
+  const wiaSigner = createLocalSignerFor(WIA_KEYTAG);
 
   const { mrtd_val_pop_nonce, redirect_uri } =
     await ioWallet.CredentialIssuance.MRTDPoP.validateChallenge(
@@ -94,7 +90,7 @@ export const validateMrtdPoPChallenge = async ({
       ias,
       {
         walletInstanceAttestation,
-        wiaCryptoContext
+        wiaSigner
       }
     );
 

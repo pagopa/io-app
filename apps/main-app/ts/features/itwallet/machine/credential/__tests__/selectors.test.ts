@@ -1,5 +1,6 @@
 import { StateFrom } from "xstate";
 
+import { createLocalSignerFor } from "../../../common/utils/itwCryptoContextUtils";
 import { EvaluatedDcqlQueryResult } from "../../../common/utils/itwTypesUtils";
 import { ItwCredentialIssuanceMachine } from "../machine";
 import { selectRequiredClaims } from "../selectors";
@@ -10,7 +11,7 @@ const T_EVALUATED_DCQL_QUERY: EvaluatedDcqlQueryResult = [
   {
     id: "pid",
     format: "dc+sd-jwt",
-    keyTag: "pid-key-tag",
+    signer: createLocalSignerFor("pid-key-tag"),
     credential: "pid-credential",
     requiredDisclosures: [
       { name: "given_name", value: "John" },
@@ -23,7 +24,7 @@ const T_EVALUATED_DCQL_QUERY: EvaluatedDcqlQueryResult = [
   {
     id: "pid-address",
     format: "dc+sd-jwt",
-    keyTag: "pid-key-tag",
+    signer: createLocalSignerFor("pid-key-tag"),
     credential: "pid-credential",
     requiredDisclosures: [{ name: "resident_address", value: "Main Street" }],
     presentationFrame: {},
