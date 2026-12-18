@@ -1,6 +1,7 @@
 import { NavigatorScreenParams } from "@react-navigation/native";
 
 import { AuthenticationParamsList } from "../../../../authentication/common/navigation/params/AuthenticationParamsList";
+import { FeaResultParams } from "../../../../fea/navigation/params";
 import { EmailInsertScreenNavigationParams } from "../../../userData/shared/screens/EmailInsertScreen";
 import { SendEmailValidationScreenProp } from "../../../userData/shared/screens/EmailValidationSendEmailScreen";
 import { SETTINGS_ROUTES } from "../routes";
@@ -14,7 +15,7 @@ export type SettingsParamsList = {
   [SETTINGS_ROUTES.CIE_PLAYGROUND]: undefined;
   [SETTINGS_ROUTES.DESIGN_SYSTEM]: undefined;
   [SETTINGS_ROUTES.EMAIL_VERIFICATION_SCREEN]: SendEmailValidationScreenProp;
-  [SETTINGS_ROUTES.FEA_PLAYGROUND]: undefined;
+  [SETTINGS_ROUTES.FEA_PLAYGROUND]: FeaResultParams | undefined;
   [SETTINGS_ROUTES.GUIDED_TOUR_PLAYGROUND]: undefined;
   [SETTINGS_ROUTES.IDPAY_CODE_PLAYGROUND]: undefined;
   [SETTINGS_ROUTES.IDPAY_ONBOARDING_PLAYGROUND]: undefined;

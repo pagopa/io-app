@@ -19,6 +19,8 @@ import {
 import CGN_ROUTES from "../../features/bonus/cgn/navigation/routes";
 import { FciParamsList } from "../../features/fci/navigation/params";
 import { FCI_ROUTES } from "../../features/fci/navigation/routes";
+import { FeaMainParams } from "../../features/fea/navigation/params";
+import { FEA_ROUTES } from "../../features/fea/navigation/routes";
 import {
   FIMS_ROUTES,
   FimsParamsList
@@ -78,6 +80,7 @@ export type AppParamsList = {
   [CGN_ROUTES.EYCA.ACTIVATION
     .MAIN]: NavigatorScreenParams<CgnEYCAActivationParamsList>;
   [FCI_ROUTES.MAIN]: NavigatorScreenParams<FciParamsList>;
+  [FEA_ROUTES.MAIN]: FeaMainParams;
   [FIMS_ROUTES.MAIN]: NavigatorScreenParams<FimsParamsList>;
 
   [IdPayBarcodeRoutes.IDPAY_BARCODE_MAIN]: NavigatorScreenParams<IdPayBarcodeParamsList>;

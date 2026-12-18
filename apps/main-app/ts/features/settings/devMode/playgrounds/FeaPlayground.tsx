@@ -10,7 +10,7 @@ import {
 import * as Clipboard from "expo-clipboard";
 import { getDocumentAsync } from "expo-document-picker";
 import { File } from "expo-file-system";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   ScrollView,
   Share,
@@ -23,7 +23,13 @@ import {
 import type { FeaPackage } from "../../../fea/feaPackage";
 
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
-import { useFeaSigning } from "../../../fea/useFeaSigning";
+import {
+  IOStackNavigationRouteProps,
+  useIONavigation
+} from "../../../../navigation/params/AppParamsList";
+import { FEA_ROUTES } from "../../../fea/navigation/routes";
+import { SettingsParamsList } from "../../common/navigation/params/SettingsParamsList";
+import { SETTINGS_ROUTES } from "../../common/navigation/routes";
 
 const BODY_PREVIEW_MAX_CHARS = 1000;
 
@@ -32,9 +38,14 @@ type FeaResult = {
   package: FeaPackage;
 };
 
+type Props = IOStackNavigationRouteProps<
+  SettingsParamsList,
+  typeof SETTINGS_ROUTES.FEA_PLAYGROUND
+>;
+
 type SelectedFile = { uri: string };
 
-class FileNotReadableError extends Error {}
+type SubmittedInput = { body: Uint8Array; isTextBody: boolean };
 
 const styles = StyleSheet.create({
   textInput: {
@@ -78,21 +89,38 @@ const serializeResult = (result: FeaResult) =>
  * key and shows the package the FEA backend will receive. Nothing is persisted,
  * logged or sent over the network.
  */
-export const FeaPlayground = () => {
+export const FeaPlayground = ({ navigation, route }: Props) => {
   const toast = useIOToast();
   const colors = useIOColors();
-  const { signBody } = useFeaSigning();
+  const appNavigation = useIONavigation();
 
   const [text, setText] = useState("");
   const [file, setFile] = useState<SelectedFile>();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string>();
-  const [result, setResult] = useState<FeaResult>();
+  const [submitted, setSubmitted] = useState<SubmittedInput>();
   const [isRaw, setIsRaw] = useState(false);
 
   useHeaderSecondLevel({ title: "FEA" });
 
   const hasInput = file !== undefined || text.length > 0;
+
+  // The FEA flow returns the signed headers as params of this route
+  const feaHeaders = route.params?.feaHeaders;
+  const result = useMemo<FeaResult | undefined>(
+    () =>
+      submitted && feaHeaders
+        ? {
+            isTextBody: submitted.isTextBody,
+            package: { body: submitted.body, headers: feaHeaders }
+          }
+        : undefined,
+    [feaHeaders, submitted]
+  );
+
+  const clearResult = useCallback(() => {
+    navigation.setParams({ feaHeaders: undefined });
+  }, [navigation]);
 
   const pickFile = useCallback(async () => {
     try {
@@ -102,22 +130,17 @@ export const FeaPlayground = () => {
       });
       if (!picked.canceled && picked.assets.length > 0) {
         setFile({ uri: picked.assets[0].uri });
-        setResult(undefined);
+        clearResult();
         setError(undefined);
       }
     } catch {
       setError("Unable to select the file");
     }
-  }, []);
+  }, [clearResult]);
 
-  const readInput = useCallback(async () => {
+  const readInput = useCallback(async (): Promise<SubmittedInput> => {
     if (file) {
-      try {
-        const body = await new File(file.uri).bytes();
-        return { body, isTextBody: false };
-      } catch {
-        throw new FileNotReadableError();
-      }
+      return { body: await new File(file.uri).bytes(), isTextBody: false };
     }
     return {
       body: Uint8Array.from(Buffer.from(text, "utf8")),
@@ -127,33 +150,24 @@ export const FeaPlayground = () => {
 
   const onContinue = useCallback(async () => {
     setError(undefined);
-    setResult(undefined);
+    clearResult();
     setIsLoading(true);
     try {
-      const { body, isTextBody } = await readInput();
-      const outcome = await signBody(body);
-      switch (outcome.kind) {
-        case "cancelled":
-          setError("Unlock cancelled");
-          return;
-        case "key-unavailable":
-          setError("LolliPoP key not available");
-          return;
-        case "signed":
-          setResult({ isTextBody, package: outcome.package });
-          return;
-      }
-    } catch (e) {
-      // Crypto errors may carry details: only our own validation error is distinguished
-      setError(
-        e instanceof FileNotReadableError
-          ? "The selected file is not readable"
-          : "Signature failed: key not available or signing error"
-      );
+      const input = await readInput();
+      setSubmitted(input);
+      appNavigation.navigate(FEA_ROUTES.MAIN, {
+        body: input.body,
+        returnTo: {
+          name: SETTINGS_ROUTES.PROFILE_NAVIGATOR,
+          screen: SETTINGS_ROUTES.FEA_PLAYGROUND
+        }
+      });
+    } catch {
+      setError("The selected file is not readable");
     } finally {
       setIsLoading(false);
     }
-  }, [readInput, signBody]);
+  }, [appNavigation, clearResult, readInput]);
 
   const onCopy = useCallback(async () => {
     if (result) {
@@ -171,10 +185,10 @@ export const FeaPlayground = () => {
   const onClear = useCallback(() => {
     setText("");
     setFile(undefined);
-    setResult(undefined);
+    clearResult();
     setError(undefined);
     setIsRaw(false);
-  }, []);
+  }, [clearResult]);
 
   const bodyPreview = result
     ? truncate(serializeBody(result), result.package.body.length)
@@ -190,7 +204,7 @@ export const FeaPlayground = () => {
           multiline
           onChangeText={value => {
             setText(value);
-            setResult(undefined);
+            clearResult();
             setError(undefined);
           }}
           placeholder={"Paste text, JSON or encrypted data"}
@@ -210,7 +224,7 @@ export const FeaPlayground = () => {
               label={"Remove file"}
               onPress={() => {
                 setFile(undefined);
-                setResult(undefined);
+                clearResult();
                 setError(undefined);
               }}
               variant="link"
