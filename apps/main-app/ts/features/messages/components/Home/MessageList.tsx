@@ -156,7 +156,9 @@ export const MessageList = forwardRef<
       ListFooterComponent={<Footer category={category} />}
       ListHeaderComponent={ListHeader}
       // Keeps the banner drawn above the list while its height animates
-      ListHeaderComponentStyle={styles.header}
+      ListHeaderComponentStyle={
+        category === "INBOX" ? styles.header : undefined
+      }
       // FlashList anchors the viewport by default, which would hide newly
       // received or freshly archived messages above the fold instead of
       // showing them at the top of the list
