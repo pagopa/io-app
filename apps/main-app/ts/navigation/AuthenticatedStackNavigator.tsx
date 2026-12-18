@@ -16,6 +16,8 @@ import {
 import CGN_ROUTES from "../features/bonus/cgn/navigation/routes";
 import { FciStackNavigator } from "../features/fci/navigation/FciStackNavigator";
 import { FCI_ROUTES } from "../features/fci/navigation/routes";
+import { FeaNavigator } from "../features/fea/navigation/navigator";
+import { FEA_ROUTES } from "../features/fea/navigation/routes";
 import { FIMS_ROUTES, FimsNavigator } from "../features/fims/common/navigation";
 import { IdPayBarcodeNavigator } from "../features/idpay/barcode/navigation/navigator";
 import { IdPayBarcodeRoutes } from "../features/idpay/barcode/navigation/routes";
@@ -260,6 +262,11 @@ const AuthenticatedStackNavigator = () => {
         component={FciStackNavigator}
         name={FCI_ROUTES.MAIN}
         options={hideHeaderOptions}
+      />
+      <Stack.Screen
+        component={FeaNavigator}
+        name={FEA_ROUTES.MAIN}
+        options={{ gestureEnabled: false, ...hideHeaderOptions }}
       />
 
       <Stack.Screen
