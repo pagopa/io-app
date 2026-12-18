@@ -16,11 +16,11 @@ The package is private and lives in `libs/expo-cieid`. Add it as a workspace dep
 }
 ```
 
-From the monorepo root, install dependencies and update the iOS pods:
+From the monorepo root, install dependencies:
 
 ```sh
 pnpm install
-pnpm --filter @io-app/main-app dev-pod-install
+pnpm nx run main-app:prebuild
 ```
 
 Expo autolinking registers the native module as `ExpoCieId` on both platforms. Rebuild the native app after installing the package. Expo Go is not supported.
