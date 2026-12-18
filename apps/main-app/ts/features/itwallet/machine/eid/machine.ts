@@ -160,15 +160,9 @@ export const itwEidIssuanceMachine = itwEidIssuanceMachineSetup.createMachine({
         }),
         onDone: [
           {
-            // When no integrity hardware key exists or the user is upgrading to IT-Wallet
+            // When no integrity hardware key exists or the wallet instance has no Status List entry,
             // we need to create a new integrity key tag and a new wallet instance.
-            // The stored wallet instance might also not be reusable, because it has no Status List
-            // (e.g. it was created by an abandoned Documenti su IO activation).
-            guard: or([
-              not("hasIntegrityKeyTag"),
-              "isUpgrade",
-              not("isWalletInstanceReusable")
-            ]),
+            guard: or([not("hasIntegrityKeyTag"), "isLegacyWalletInstance"]),
             target: "WalletInstanceCreation"
           },
           {
@@ -216,7 +210,6 @@ export const itwEidIssuanceMachine = itwEidIssuanceMachineSetup.createMachine({
         src: "createWalletInstance",
         input: ({ context }) => ({
           itwVersion: context.itwVersion,
-          isRenewal: context.mode === "upgrade",
           deps: context.deps
         }),
         onDone: {
@@ -229,6 +222,11 @@ export const itwEidIssuanceMachine = itwEidIssuanceMachineSetup.createMachine({
           target: "WalletInstanceAttestationObtainment"
         },
         onError: [
+          {
+            guard: and(["isReissuance", "isSessionExpired"]),
+            actions: ["handleSessionExpired", "closeIssuance"],
+            target: "#itwEidIssuanceMachine.Idle"
+          },
           {
             guard: "isSessionExpired",
             actions: "handleSessionExpired",

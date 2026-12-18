@@ -19,7 +19,10 @@ import { StatusListRepository } from "../../statusList/utils/repository";
 import { isStale } from "../../statusList/utils/validity";
 import { itwUpdateWalletInstanceStatus } from "../../walletInstance/store/actions";
 import { ItwWalletInstanceState } from "../../walletInstance/store/reducers";
-import { itwWalletInstanceStatusListSelector } from "../../walletInstance/store/selectors";
+import {
+  itwWalletInstanceStatusListSelector,
+  itwWalletInstanceStatusSelector
+} from "../../walletInstance/store/selectors";
 import {
   trackItwStatusWalletAttestationFailure,
   trackItwWalletBadState,
@@ -153,12 +156,15 @@ export function* getStatusListStatusOrResetWalletInstance(
       yield* call(handleWalletInstanceResetSaga);
     }
 
+    const storedWalletInstanceStatus = yield* select(
+      itwWalletInstanceStatusSelector
+    );
+
     yield* put(
       itwUpdateWalletInstanceStatus.success({
         id: integrityKeyTag,
         is_revoked: isRevoked,
-        // The status comes from the Status List itself, so the wallet instance has one
-        has_status_list: true,
+        status: storedWalletInstanceStatus?.status,
         ...(isRevoked && { revocation_reason: STATUS_LIST_REVOCATION_REASON })
       })
     );

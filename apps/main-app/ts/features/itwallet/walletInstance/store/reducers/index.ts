@@ -161,10 +161,11 @@ const reducer = (
         renewalError: action.payload
       };
 
-    // A new key tag means a new wallet instance: the stored status and Status List entry refer to the previous one
+    // A new key tag means a new wallet instance: the stored attestation, status and Status List entry refer to the previous one
     case getType(itwStoreIntegrityKeyTag): {
       return {
         ...state,
+        attestation: undefined,
         status: pot.none,
         statusList: undefined
       };

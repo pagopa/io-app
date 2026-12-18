@@ -58,7 +58,6 @@ import { EidIssuanceMachineDeps } from "./input";
 
 export type CreateWalletInstanceActorParams = WithItwVersion<{
   deps: EidIssuanceMachineDeps;
-  isRenewal: boolean;
 }>;
 
 export type GetWalletAttestationActorOutput = {
@@ -189,9 +188,7 @@ export const createWalletInstanceActor = fromPromise<
   const sessionToken = sessionTokenSelector(store.getState());
   assert(sessionToken, "sessionToken is undefined");
 
-  // A valid wallet is always renewed, regardless of the issuance mode
-  const isRenewal =
-    input.isRenewal || itwLifecycleIsValidSelector(store.getState());
+  const isRenewal = itwLifecycleIsValidSelector(store.getState());
 
   // Reset the wallet store to prevent having dirty state before registering a new wallet instance.
   // This is skipped for renewal otherwise the entire wallet is lost if the user abandons the flow.

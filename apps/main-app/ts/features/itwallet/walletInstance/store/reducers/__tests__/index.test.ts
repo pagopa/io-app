@@ -59,7 +59,7 @@ describe("ITW wallet instance reducer", () => {
       expect(walletInstance.attestation).toEqual(attestation);
     });
 
-    it("should reset the status and the status list entry when a new integrity key tag is stored", () => {
+    it("should reset the attestation, the status and the status list entry when a new integrity key tag is stored", () => {
       const walletInstance = walletInstanceAfter([
         itwWalletInstanceAttestationStore(attestation),
         itwStoreWalletInstanceStatusList(statusList),
@@ -69,7 +69,7 @@ describe("ITW wallet instance reducer", () => {
 
       expect(walletInstance.status).toEqual(pot.none);
       expect(walletInstance.statusList).toBeUndefined();
-      expect(walletInstance.attestation).toEqual(attestation);
+      expect(walletInstance.attestation).toBeUndefined();
     });
   });
 });

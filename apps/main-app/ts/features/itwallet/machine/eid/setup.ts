@@ -66,9 +66,9 @@ import { EidIssuanceEvents } from "./events";
 import { mapEventToFailure } from "./failure";
 import {
   hasValidWalletInstanceAttestationGuard,
+  isLegacyWalletInstanceGuard,
   isSessionExpiredGuard,
   issuedEidMatchesAuthenticatedUserGuard,
-  isWalletInstanceReusableGuard,
   isWalletValidGuard
 } from "./guards";
 import { Input } from "./input";
@@ -236,7 +236,6 @@ export const itwEidIssuanceMachineSetup = setup({
     isSessionExpired: isSessionExpiredGuard,
     hasIntegrityKeyTag: ({ context }) => context.integrityKeyTag !== undefined,
     hasValidWalletInstanceAttestation: hasValidWalletInstanceAttestationGuard,
-    isWalletInstanceReusable: isWalletInstanceReusableGuard,
     hasCredentialsToUpgrade: ({ context }) =>
       context.credentialsToUpgrade.length > 0,
     isNFCEnabled: ({ context }) => context.cieContext?.isNFCEnabled || false,
@@ -252,6 +251,7 @@ export const itwEidIssuanceMachineSetup = setup({
       context.identification?.mode !== "ciePin" &&
       context.authenticationContext !== undefined &&
       isMrtdPoPChallengeRequired(context.authenticationContext.callbackUrl),
+    isLegacyWalletInstance: isLegacyWalletInstanceGuard,
     isWalletValid: isWalletValidGuard
   }
 });

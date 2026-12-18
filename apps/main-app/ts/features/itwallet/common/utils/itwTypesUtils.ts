@@ -156,15 +156,19 @@ export type WalletInstanceAttestations = {
 export type WalletInstanceRevocationReason =
   WalletInstanceStatus["revocation_reason"];
 
-/** The Wallet Instance status returned by the Wallet Provider */
+/** The status of a Wallet Instance fetched by ID from the Wallet Provider */
 export type WalletInstanceStatus = WalletInstance.WalletInstanceStatus & {
   /**
-   * Whether the wallet instance has a Status List entry. The Wallet Provider
-   * issues Key Attestations only to wallet instances that have one.
+   * The Status List entry of the wallet instance, missing when it has none. The
+   * Wallet Provider issues Key Attestations only to wallet instances that have
+   * one.
    *
    * TODO: remove once the property is typed by `io-react-native-wallet`
    */
-  has_status_list?: boolean;
+  status?: {
+    index: number;
+    statusListId: string;
+  };
 };
 
 /** Alias for the Verification type */

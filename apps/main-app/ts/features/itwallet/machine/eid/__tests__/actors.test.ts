@@ -411,7 +411,6 @@ describe("eID issuance actors", () => {
 
       await runActor<string>(createWalletInstanceActor, {
         deps,
-        isRenewal: false,
         itwVersion: ITW_VERSION
       });
 

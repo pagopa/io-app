@@ -1,4 +1,5 @@
 import { Errors } from "@pagopa/io-react-native-wallet";
+import * as pot from "@pagopa/ts-commons/lib/pot";
 import { type DeepPartial } from "redux";
 import { expectSaga } from "redux-saga-test-plan";
 import * as matchers from "redux-saga-test-plan/matchers";
@@ -266,6 +267,10 @@ describe("checkWalletInstanceStateOfflineSaga - Status List [1.3.3+]", () => {
     idx: 4,
     uri: "https://wallet-provider.example/status/1"
   };
+  const storedStatus = {
+    index: 4672,
+    statusListId: "e2b3229b-07c1-43b4-9713-47ec03f8df51"
+  };
   const statusListToken = {
     sub: statusListEntry.uri,
     iat: 1690000000,
@@ -285,7 +290,14 @@ describe("checkWalletInstanceStateOfflineSaga - Status List [1.3.3+]", () => {
         },
         environment: { env: "prod" },
         preferences: {},
-        walletInstance: { statusList }
+        walletInstance: {
+          statusList,
+          status: pot.some({
+            id: integrityKeyTag,
+            is_revoked: false,
+            status: storedStatus
+          })
+        }
       }
     }
   });
@@ -316,7 +328,7 @@ describe("checkWalletInstanceStateOfflineSaga - Status List [1.3.3+]", () => {
           itwUpdateWalletInstanceStatus.success({
             id: integrityKeyTag,
             is_revoked: isRevoked,
-            has_status_list: true,
+            status: storedStatus,
             ...(isRevoked && {
               revocation_reason: "CERTIFICATE_REVOKED_BY_ISSUER" as const
             })
