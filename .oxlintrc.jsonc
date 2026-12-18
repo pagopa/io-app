@@ -3,6 +3,22 @@
   // PagoPA shared rules: io-app's deviations follow in `rules` and `overrides`
   "extends": ["./node_modules/@pagopa/oxlint-config/base-jest.json"],
   "plugins": ["typescript", "unicorn", "oxc"],
+  // ESLint plugins run through oxlint's JS bridge. `react` and `import` are
+  // aliased because oxlint has native plugins with those names.
+  "jsPlugins": [
+    "eslint-plugin-functional",
+    "eslint-plugin-react-native",
+    "eslint-plugin-react-native-a11y",
+    "eslint-plugin-sonarjs",
+    { "name": "@react-native", "specifier": "@react-native/eslint-plugin" },
+    { "name": "import-js", "specifier": "eslint-plugin-import" },
+    { "name": "react-js", "specifier": "eslint-plugin-react" },
+    { "name": "@io-app", "specifier": "./scripts/eslint/io-app-plugin.js" },
+    {
+      "name": "typed-redux-saga",
+      "specifier": "./scripts/eslint/typed-redux-saga-plugin.js"
+    }
+  ],
   "categories": {
     "correctness": "error"
   },
@@ -68,7 +84,70 @@
             "varsIgnorePattern": "^_",
             "ignoreRestSiblings": true
           }
-        ]
+        ],
+
+        "one-var": ["error", "never"],
+        "typescript/dot-notation": "error",
+        "react-js/jsx-no-bind": ["error", { "allowArrowFunctions": true }],
+        "import-js/no-extraneous-dependencies": [
+          "error",
+          {
+            "devDependencies": true,
+            "optionalDependencies": false,
+            "peerDependencies": false
+          }
+        ],
+        "functional/no-let": "error",
+        "sonarjs/no-nested-template-literals": "error",
+        "typed-redux-saga/delegate-effects": "error",
+        "@io-app/i18n-no-dynamic-keys": "error",
+        // Remove this after the migration of fp-ts is being completed and replaced by neverthrow;
+        "@io-app/no-fp-ts": "warn",
+        "@io-app/no-hardcoded-colors": "error",
+
+        // From @react-native/eslint-config
+        "no-implied-eval": "warn",
+        "no-object-constructor": "warn",
+        "node/handle-callback-err": "warn",
+        "node/no-mixed-requires": "warn",
+        "node/no-new-require": "warn",
+        "node/no-path-concat": "warn",
+        "react/no-did-update-set-state": "warn",
+        "@react-native/no-deep-imports": "warn",
+        "react-native/no-unused-styles": "error",
+        "react-native/no-color-literals": "error",
+        "react-native/no-single-element-style-arrays": "error",
+
+        // From react-native-a11y's `all` config, minus has-accessibility-hint
+        "react-native-a11y/has-accessibility-props": "error",
+        "react-native-a11y/has-valid-accessibility-actions": "error",
+        "react-native-a11y/has-valid-accessibility-component-type": "error",
+        "react-native-a11y/has-valid-accessibility-descriptors": "error",
+        "react-native-a11y/has-valid-accessibility-ignores-invert-colors": "error",
+        "react-native-a11y/has-valid-accessibility-live-region": "error",
+        "react-native-a11y/has-valid-accessibility-role": "error",
+        "react-native-a11y/has-valid-accessibility-state": "error",
+        "react-native-a11y/has-valid-accessibility-states": "error",
+        "react-native-a11y/has-valid-accessibility-traits": "error",
+        "react-native-a11y/has-valid-accessibility-value": "error",
+        "react-native-a11y/has-valid-important-for-accessibility": "error",
+        "react-native-a11y/no-nested-touchables": "error"
+      },
+      "plugins": ["react", "node"]
+    },
+    {
+      // Tests, dev-only screens and color sources (generated SVG assets,
+      // third-party logos, the palettes)
+      "files": [
+        "**/*.test.{ts,tsx}",
+        "**/{__tests__,__mocks__}/**/*.{ts,tsx}",
+        "**/{design-system,playgrounds,devMode,debug}/**/*.{ts,tsx}",
+        "**/src/components/{icons,pictograms}/svg/**/*.tsx",
+        "**/src/components/logos/**/*.tsx",
+        "**/src/core/tokens/colors/palette.ts"
+      ],
+      "rules": {
+        "@io-app/no-hardcoded-colors": "off"
       }
     },
     {
