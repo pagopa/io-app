@@ -105,42 +105,40 @@ const ACR_VALUES_PREFIX = "https://www.spid.gov.it/";
 /** Min auth level used when the `/reserve` request does not specify one */
 const DEFAULT_MIN_AUTH_LEVEL = "SpidL2";
 
-addHandler(
-  publicRouter,
-  "post",
-  addApiAuthV1Prefix("/reserve"),
-  async (req, res) => {
-    const encodedLollipopPublicKey = req.body.lollipop_pub_key;
-    const jwkPK = parseJwkOrError(encodedLollipopPublicKey);
+const handleReserve = async (req: Request, res: Response) => {
+  const encodedLollipopPublicKey = req.body.lollipop_pub_key;
+  const jwkPK = parseJwkOrError(encodedLollipopPublicKey);
 
-    if (E.isLeft(jwkPK) || !JwkPublicKey.is(jwkPK.right)) {
-      res.sendStatus(400);
-      return;
-    }
-
-    const decodedLollipopPublicKey = jwkPK.right;
-    const thumbprint = await calculateJwkThumbprint(
-      decodedLollipopPublicKey,
-      DEFAULT_LOLLIPOP_HASH_ALGORITHM
-    );
-    setLollipopInfoEphemeral(thumbprint, decodedLollipopPublicKey);
-    setSessionLoginTypeFromReserve(req.body.login_type);
-
-    const state = uuidv4();
-    const nonce = uuidv4();
-    const clientId = uuidv4();
-    const baseUrl = `${req.protocol}://${req.get("host")}`;
-    const minAuthLevel = req.body.min_auth_level ?? DEFAULT_MIN_AUTH_LEVEL;
-    res.json({
-      acr_values: `${ACR_VALUES_PREFIX}${minAuthLevel}`,
-      client_id: clientId,
-      redirect_uri: `${baseUrl}${ioRedirectPath}`,
-      authorization_endpoint: `${baseUrl}${authorizePath}`,
-      state,
-      nonce
-    });
+  if (E.isLeft(jwkPK) || !JwkPublicKey.is(jwkPK.right)) {
+    res.sendStatus(400);
+    return;
   }
-);
+
+  const decodedLollipopPublicKey = jwkPK.right;
+  const thumbprint = await calculateJwkThumbprint(
+    decodedLollipopPublicKey,
+    DEFAULT_LOLLIPOP_HASH_ALGORITHM
+  );
+  setLollipopInfoEphemeral(thumbprint, decodedLollipopPublicKey);
+  setSessionLoginTypeFromReserve(req.body.login_type);
+
+  const state = uuidv4();
+  const nonce = uuidv4();
+  const clientId = uuidv4();
+  const baseUrl = `${req.protocol}://${req.get("host")}`;
+  const minAuthLevel = req.body.min_auth_level ?? DEFAULT_MIN_AUTH_LEVEL;
+  res.json({
+    acr_values: `${ACR_VALUES_PREFIX}${minAuthLevel}`,
+    client_id: clientId,
+    redirect_uri: `${baseUrl}${ioRedirectPath}`,
+    authorization_endpoint: `${baseUrl}${authorizePath}`,
+    state,
+    nonce
+  });
+};
+
+addHandler(publicRouter, "post", addApiAuthV1Prefix("/reserve"), handleReserve);
+addHandler(publicRouter, "post", addApiAuthV2Prefix("/reserve"), handleReserve);
 
 addHandler(publicRouter, "get", authorizePath, (req, res) => {
   const lollipopAssertionRefHeaderValue = req.get(

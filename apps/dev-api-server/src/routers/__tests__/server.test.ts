@@ -162,63 +162,64 @@ it.each(authPrefixers)(
   }
 );
 
-describe("OneIdentity reserve", () => {
-  it("should return the parameters needed to build the authorize url", async () => {
-    const { encodedPublicKey } = await generateLollipopKey();
+describe.each(authPrefixers)(
+  "OneIdentity reserve ($version)",
+  ({ addAuthPrefix }) => {
+    it("should return the parameters needed to build the authorize url", async () => {
+      const { encodedPublicKey } = await generateLollipopKey();
 
-    const response = await request
-      .post(addApiAuthV1Prefix("/reserve"))
-      .send({ lollipop_pub_key: encodedPublicKey });
+      const response = await request
+        .post(addAuthPrefix("/reserve"))
+        .send({ lollipop_pub_key: encodedPublicKey });
 
-    expect(response.status).toBe(200);
-    expect(response.body).toStrictEqual({
-      acr_values: "https://www.spid.gov.it/SpidL2",
-      authorization_endpoint: expect.stringMatching(
-        new RegExp(`^http://.+${authorizePath}$`)
-      ),
-      client_id: expect.any(String),
-      nonce: expect.any(String),
-      redirect_uri: expect.stringMatching(
-        new RegExp(`^http://.+${ioRedirectPath}$`)
-      ),
-      state: expect.any(String)
+      expect(response.status).toBe(200);
+      expect(response.body).toStrictEqual({
+        acr_values: "https://www.spid.gov.it/SpidL2",
+        authorization_endpoint: expect.stringMatching(
+          new RegExp(`^http://.+${authorizePath}$`)
+        ),
+        client_id: expect.any(String),
+        nonce: expect.any(String),
+        redirect_uri: expect.stringMatching(
+          new RegExp(`^http://.+${ioRedirectPath}$`)
+        ),
+        state: expect.any(String)
+      });
     });
-  });
 
-  it("should return the acr_values of the requested min_auth_level", async () => {
-    const { encodedPublicKey } = await generateLollipopKey();
+    it("should return the acr_values of the requested min_auth_level", async () => {
+      const { encodedPublicKey } = await generateLollipopKey();
 
-    const response = await request
-      .post(addApiAuthV1Prefix("/reserve"))
-      .send({ lollipop_pub_key: encodedPublicKey, min_auth_level: "SpidL3" });
+      const response = await request
+        .post(addAuthPrefix("/reserve"))
+        .send({ lollipop_pub_key: encodedPublicKey, min_auth_level: "SpidL3" });
 
-    expect(response.status).toBe(200);
-    expect(response.body.acr_values).toBe("https://www.spid.gov.it/SpidL3");
-  });
+      expect(response.status).toBe(200);
+      expect(response.body.acr_values).toBe("https://www.spid.gov.it/SpidL3");
+    });
 
-  it.each([
-    { name: "is missing", body: {} },
-    { name: "is empty", body: { lollipop_pub_key: "" } },
-    {
-      name: "is not an encoded JWK",
-      body: { lollipop_pub_key: "not-a-public-key" }
-    },
-    {
-      name: "is an encoded JSON that is not a public key",
-      body: {
-        lollipop_pub_key: Buffer.from(JSON.stringify({ kty: "EC" })).toString(
-          "base64url"
-        )
+    it.each([
+      { name: "is missing", body: {} },
+      { name: "is empty", body: { lollipop_pub_key: "" } },
+      {
+        name: "is not an encoded JWK",
+        body: { lollipop_pub_key: "not-a-public-key" }
+      },
+      {
+        name: "is an encoded JSON that is not a public key",
+        body: {
+          lollipop_pub_key: Buffer.from(JSON.stringify({ kty: "EC" })).toString(
+            "base64url"
+          )
+        }
       }
-    }
-  ])("should respond 400 when the public key $name", async ({ body }) => {
-    const response = await request
-      .post(addApiAuthV1Prefix("/reserve"))
-      .send(body);
+    ])("should respond 400 when the public key $name", async ({ body }) => {
+      const response = await request.post(addAuthPrefix("/reserve")).send(body);
 
-    expect(response.status).toBe(400);
-  });
-});
+      expect(response.status).toBe(400);
+    });
+  }
+);
 
 describe("OneIdentity authorize", () => {
   it("should redirect the reserved authorization endpoint to the IdP login with a SAMLRequest bound to the assertion ref", async () => {
