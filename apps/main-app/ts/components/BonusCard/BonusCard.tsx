@@ -3,8 +3,8 @@ import {
   BodySmall,
   H2,
   HSpacer,
-  IODimensions,
-  IOSkeleton,
+  IoDimensions,
+  IoSkeleton,
   VSpacer
 } from "@io-app/design-system";
 import {
@@ -172,7 +172,7 @@ const BonusCardSkeleton = (props: BonusCardWithColorSchemeValues) => {
     <View style={styles.content} testID="BonusCardSkeletonTestID">
       {!props.hideLogo && (
         <>
-          <IOSkeleton
+          <IoSkeleton
             color={foregroundColor}
             radius={8}
             shape="square"
@@ -181,7 +181,7 @@ const BonusCardSkeleton = (props: BonusCardWithColorSchemeValues) => {
           <VSpacer size={24} />
         </>
       )}
-      <IOSkeleton
+      <IoSkeleton
         color={foregroundColor}
         height={28}
         radius={28}
@@ -189,7 +189,7 @@ const BonusCardSkeleton = (props: BonusCardWithColorSchemeValues) => {
         width={198}
       />
       <VSpacer size={8} />
-      <IOSkeleton
+      <IoSkeleton
         color={foregroundColor}
         height={28}
         radius={28}
@@ -220,7 +220,7 @@ const BonusCardSkeleton = (props: BonusCardWithColorSchemeValues) => {
 
 const styles = StyleSheet.create({
   container: {
-    marginHorizontal: IODimensions.padding.screen.heroCard,
+    marginHorizontal: IoDimensions.padding.screen.heroCard,
     paddingBottom: 24,
     overflow: "hidden"
   },

@@ -2,8 +2,8 @@ import {
   ContentWrapper,
   H2,
   IconButton,
-  IOButton,
-  IOPictograms,
+  IoButton,
+  IoPictograms,
   Pictogram,
   ToastNotification,
   useIOColors,
@@ -276,7 +276,7 @@ export const IdentificationModal = () => {
       ? safeAreaTop || StatusBar.currentHeight || 0
       : safeAreaTop;
 
-  const pictogramKey: IOPictograms = isValidatingTask ? "passcode" : "key";
+  const pictogramKey: IoPictograms = isValidatingTask ? "passcode" : "key";
 
   // Managing the countdown and the remaining attempts
   // this way is simpler and more predictable
@@ -457,7 +457,7 @@ export const IdentificationModal = () => {
             <View>
               <VSpacer size={isDeviceScreenSmall ? 16 : 32} />
               <View style={{ alignSelf: "center" }}>
-                <IOButton
+                <IoButton
                   accessibilityLabel={forgotCodeLabel}
                   color="contrast"
                   label={forgotCodeLabel}

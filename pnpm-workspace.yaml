@@ -34,6 +34,7 @@ patchedDependencies:
   react-native-screens@4.16.0: patches/react-native-screens@4.16.0.patch
 
 allowBuilds:
+  "@mattrglobal/http-signatures": false
   "@shopify/react-native-skia": true
   "@swc/core": true
   cbor-extract: true
@@ -46,11 +47,11 @@ allowBuilds:
 
 catalog:
   # --- Nx ---
-  nx: "23.2.1"
-  "@nx/eslint": "23.2.1"
-  "@nx/jest": "23.2.1"
-  "@nx/js": "23.2.1"
-  "@nx/oxlint": "23.2.1"
+  nx: "24.1.0"
+  "@nx/eslint": "24.1.0"
+  "@nx/jest": "24.1.0"
+  "@nx/js": "24.1.0"
+  "@nx/oxlint": "24.1.0"
 
   # --- TypeScript ---
   typescript: "6.0.3"
@@ -96,4 +97,3 @@ minimumReleaseAgeExclude:
   - "@pagopa/io-react-native-wallet@3.9.1"
   - "@pagopa/io-react-native-iso18013@0.9.1"
   - "@pagopa/io-react-native-integrity@1.1.0"
-  - "@pagopa/io-react-native-cieid@0.6.0"

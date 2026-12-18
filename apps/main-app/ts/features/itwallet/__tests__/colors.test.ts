@@ -1,10 +1,10 @@
-import { IOColors } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 
 import { itwColors } from "../colors";
 
 describe("itwColors", () => {
-  const light = itwColors(IOColors.light, "light");
-  const dark = itwColors(IOColors.dark, "dark");
+  const light = itwColors(IoColors.light, "light");
+  const dark = itwColors(IoColors.dark, "dark");
 
   it.each(["skeumorphicCard", "fiscalCode"] as const)(
     "should render the %s replica the same in both modes",

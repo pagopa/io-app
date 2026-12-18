@@ -26,7 +26,7 @@
  * the displayed step indicator and controls in sync with the visual
  * transition.
  */
-import { IOThemeContextProvider } from "@io-app/design-system";
+import { IoThemeContextProvider } from "@io-app/design-system";
 import {
   Canvas,
   Group,
@@ -494,7 +494,7 @@ export const TourOverlay = () => {
       />
       {tooltipReady && tooltipConfig && (
         // Force light mode even in dark mode
-        <IOThemeContextProvider theme="light">
+        <IoThemeContextProvider theme="light">
           <TourTooltip
             cutoutH={cutoutH}
             cutoutW={cutoutW}
@@ -509,7 +509,7 @@ export const TourOverlay = () => {
             title={tooltipConfig.title}
             totalSteps={items.length}
           />
-        </IOThemeContextProvider>
+        </IoThemeContextProvider>
       )}
     </Animated.View>
   );

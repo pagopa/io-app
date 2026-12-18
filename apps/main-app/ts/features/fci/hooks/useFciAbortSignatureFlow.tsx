@@ -1,6 +1,6 @@
 import {
   FooterActions,
-  IOMarkdownLite,
+  IoMarkdownLite,
   useIOExperimentalDesign
 } from "@io-app/design-system";
 import { useRoute } from "@react-navigation/native";
@@ -54,7 +54,7 @@ export const useFciAbortSignatureFlow = (props?: Props) => {
   } = useIOBottomSheetModal({
     title: I18n.t("features.fci.abort.title"),
     component: (
-      <IOMarkdownLite
+      <IoMarkdownLite
         content={I18n.t("features.fci.abort.content", { dossierTitle })}
       />
     ),

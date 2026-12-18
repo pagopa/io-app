@@ -1,9 +1,9 @@
-import { HapticType } from "../../functions";
-import { IOIcons } from "../icons";
+import type { HapticType } from "../../functions";
+import type { IoIcons } from "../icons";
 
 export type Toast = {
   hapticFeedback?: HapticType;
-  icon?: IOIcons;
+  icon?: IoIcons;
   message: string;
   variant: ToastVariant;
 };

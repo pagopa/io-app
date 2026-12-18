@@ -7,13 +7,13 @@ import {
 } from "react-native";
 
 import { useIOColors } from "../../context";
-import { IODimensions, IOTypography } from "../../core";
+import { IoDimensions, IoTypography } from "../../core";
 import { useIOFontDynamicScale } from "../../utils/accessibility";
 import { WithTestID } from "../../utils/types";
 import { Badge } from "../badge";
-import { Icon, IOIcons } from "../icons";
+import { Icon, IoIcons } from "../icons";
 import { HStack, VStack } from "../layout";
-import { IOSkeleton } from "../skeleton";
+import { IoSkeleton } from "../skeleton";
 import { BodySmall, LabelMini } from "../typography";
 import { ModuleStatic } from "./ModuleStatic";
 import {
@@ -30,7 +30,7 @@ type BaseProps = ImageProps &
   };
 
 type ImageProps =
-  | { icon: IOIcons; image?: never }
+  | { icon: IoIcons; image?: never }
   | { icon?: never; image: ImageSourcePropType | ImageURISource };
 
 type LoadingProps = {
@@ -59,7 +59,7 @@ export const ModuleNavigation = (props: WithTestID<ModuleNavigationProps>) => {
     <Icon
       color={moduleColors.foreground.icon.decorative}
       name={icon}
-      size={IODimensions.size.icon.module.default}
+      size={IoDimensions.size.icon.module.default}
     />
   );
 
@@ -74,11 +74,11 @@ export const ModuleNavigation = (props: WithTestID<ModuleNavigationProps>) => {
   return (
     <PressableModuleBase {...pressableProps} onPress={onPress}>
       <HStack
-        space={IODimensions.gap.module.trailing}
+        space={IoDimensions.gap.module.trailing}
         style={{ alignItems: "center" }}
       >
         <HStack
-          space={IODimensions.gap.module.leading}
+          space={IoDimensions.gap.module.leading}
           style={{ alignItems: "center", flexGrow: 1, flexShrink: 1 }}
         >
           {iconComponent ?? imageComponent}
@@ -108,7 +108,7 @@ export const ModuleNavigation = (props: WithTestID<ModuleNavigationProps>) => {
           <Icon
             color={moduleColors.foreground.icon.action}
             name="chevronRightListItem"
-            size={IODimensions.size.icon.chevron}
+            size={IoDimensions.size.icon.chevron}
           />
         ) : null}
       </HStack>
@@ -124,36 +124,36 @@ const ModuleNavigationSkeleton = ({
     accessibilityState={{ busy: true }}
     accessible={true}
     endBlock={
-      <IOSkeleton
-        height={IODimensions.height.badge}
-        radius={IODimensions.radius.badge}
+      <IoSkeleton
+        height={IoDimensions.height.badge}
+        radius={IoDimensions.radius.badge}
         shape="rectangle"
         width={64}
       />
     }
     startBlock={
       <HStack
-        space={IODimensions.gap.module.leading}
+        space={IoDimensions.gap.module.leading}
         style={{ alignItems: "center", flexGrow: 1, flexShrink: 1 }}
       >
-        <IOSkeleton
-          radius={IODimensions.radius.skeleton.graphic}
+        <IoSkeleton
+          radius={IoDimensions.radius.skeleton.graphic}
           shape="square"
-          size={IODimensions.size.icon.module.default}
+          size={IoDimensions.size.icon.module.default}
         />
         <VStack
-          space={IODimensions.gap.skeleton.items}
+          space={IoDimensions.gap.skeleton.items}
           style={{ flexGrow: 1, flexShrink: 1 }}
         >
-          <IOSkeleton
-            height={IOTypography.bodySmall.size}
-            radius={IODimensions.radius.skeleton.text}
+          <IoSkeleton
+            height={IoTypography.bodySmall.size}
+            radius={IoDimensions.radius.skeleton.text}
             shape="rectangle"
             width="50%"
           />
-          <IOSkeleton
-            height={IOTypography.labelMini.size}
-            radius={IODimensions.radius.skeleton.text}
+          <IoSkeleton
+            height={IoTypography.labelMini.size}
+            radius={IoDimensions.radius.skeleton.text}
             shape="rectangle"
             width="80%"
           />
@@ -165,8 +165,8 @@ const ModuleNavigationSkeleton = ({
 
 const styles = StyleSheet.create({
   image: {
-    width: IODimensions.size.icon.module.default,
-    height: IODimensions.size.icon.module.default,
+    width: IoDimensions.size.icon.module.default,
+    height: IoDimensions.size.icon.module.default,
     resizeMode: "contain"
   }
 });

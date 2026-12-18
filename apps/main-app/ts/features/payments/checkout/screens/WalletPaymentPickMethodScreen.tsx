@@ -1,6 +1,6 @@
 import { AmountEuroCents } from "@io-app/api-types/generated/definitions/pagopa/ecommerce/AmountEuroCents";
 import { FaultCodeCategoryEnum } from "@io-app/api-types/generated/definitions/pagopa/ecommerce/GatewayFaultPaymentProblemJson";
-import { H2, IOToast, VSpacer } from "@io-app/design-system";
+import { H2, IoToast, VSpacer } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { Millisecond } from "@pagopa/ts-commons/lib/units";
 import { useFocusEffect } from "@react-navigation/native";
@@ -11,7 +11,7 @@ import I18n from "i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, View } from "react-native";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { setAccessibilityFocus } from "../../../../utils/accessibility";
@@ -347,7 +347,7 @@ const WalletPaymentPickMethodScreen = () => {
   const createTransaction = (orderId?: string) => {
     const paymentDetails = pot.toUndefined(paymentDetailsPot);
     if (!paymentDetails) {
-      IOToast.error(I18n.t("global.genericError"));
+      IoToast.error(I18n.t("global.genericError"));
       return;
     }
     dispatch(
@@ -377,7 +377,7 @@ const WalletPaymentPickMethodScreen = () => {
   }, [transactionPot]);
 
   return (
-    <IOScrollView
+    <IoScrollView
       actions={
         canContinue
           ? {
@@ -402,7 +402,7 @@ const WalletPaymentPickMethodScreen = () => {
       ) : (
         <CheckoutPaymentMethodsList />
       )}
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

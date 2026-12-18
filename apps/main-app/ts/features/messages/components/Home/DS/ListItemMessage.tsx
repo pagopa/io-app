@@ -3,8 +3,8 @@ import {
   BodySmall,
   H6,
   HStack,
-  IODimensions,
-  IOListItemStyles,
+  IoDimensions,
+  IoListItemStyles,
   MessageCheckbox,
   Tag,
   triggerHaptic,
@@ -34,8 +34,8 @@ export const ListItemMessageEnhancedHeight = 133;
 
 const styles = StyleSheet.create({
   listItem: {
-    paddingVertical: IODimensions.padding.listItem.messages.vertical,
-    paddingHorizontal: IODimensions.padding.listItem.messages.horizontal
+    paddingVertical: IoDimensions.padding.listItem.messages.vertical,
+    paddingHorizontal: IoDimensions.padding.listItem.messages.horizontal
   },
   container: {
     flexDirection: "row"
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   },
   messageReadContainer: {
     justifyContent: "center",
-    marginLeft: IODimensions.gap.listItem.messages.trailing
+    marginLeft: IoDimensions.gap.listItem.messages.trailing
   },
   serviceNameAndMessageTitleContainer: {
     flexDirection: "row"
@@ -56,12 +56,12 @@ const styles = StyleSheet.create({
   serviceLogoContainer: {
     alignItems: "center",
     justifyContent: "center",
-    height: IODimensions.size.avatar.small,
-    width: IODimensions.size.avatar.small
+    height: IoDimensions.size.avatar.small,
+    width: IoDimensions.size.avatar.small
   },
   textContainer: {
     flex: 1,
-    marginLeft: IODimensions.gap.listItem.messages.leading
+    marginLeft: IoDimensions.gap.listItem.messages.leading
   }
 });
 
@@ -183,7 +183,7 @@ export const ListItemMessage = ({
         ]}
       >
         <Animated.View
-          style={[IOListItemStyles.listItemInner, scaleAnimatedStyle]}
+          style={[IoListItemStyles.listItemInner, scaleAnimatedStyle]}
         >
           <View style={styles.container}>
             <View style={styles.serviceLogoAndSelectionContainer}>
@@ -231,7 +231,7 @@ export const ListItemMessage = ({
                 <BodySmall
                   color={colors.listItem.preview}
                   style={{
-                    marginLeft: IODimensions.gap.listItem.messages.trailing
+                    marginLeft: IoDimensions.gap.listItem.messages.trailing
                   }}
                   weight="Regular"
                 >
@@ -253,9 +253,9 @@ export const ListItemMessage = ({
                 /* We add a `View` because we need to re-arrange block elements using
                `VStack` and/or `HStack` */
                 <View
-                  style={{ marginTop: IODimensions.gap.listItem.messages.tag }}
+                  style={{ marginTop: IoDimensions.gap.listItem.messages.tag }}
                 >
-                  <HStack space={IODimensions.gap.listItem.messages.tag}>
+                  <HStack space={IoDimensions.gap.listItem.messages.tag}>
                     <Tag text={tag.text} variant={tag.variant} />
                     {tag.variant === "legalMessage" && (
                       <Tag

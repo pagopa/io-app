@@ -7,7 +7,7 @@ import I18n from "i18next";
 import _ from "lodash";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { customEmailChannelSetEnabled } from "../../../../store/actions/persistedPreferences";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { usePrevious } from "../../../../utils/hooks/usePrevious";
@@ -21,7 +21,7 @@ import {
 const EmailForwardingScreen = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const isCustomChannelEnabledChoice = useRef<boolean | undefined>(undefined);
-  const IOToast = useIOToast();
+  const IoToast = useIOToast();
   const dispatch = useIODispatch();
   const profile = useIOSelector(profileSelector, _.isEqual);
   const prevProfile = usePrevious(profile);
@@ -86,7 +86,7 @@ const EmailForwardingScreen = () => {
       // if we got an error while updating the preference
       // show a toast
       if (pot.isError(profile)) {
-        IOToast.error(I18n.t("global.genericError"));
+        IoToast.error(I18n.t("global.genericError"));
         setIsLoading(false);
         return;
       }
@@ -96,17 +96,17 @@ const EmailForwardingScreen = () => {
         pot.isSome(profile) &&
         isCustomChannelEnabledChoice.current !== undefined
       ) {
-        IOToast.hideAll();
-        IOToast.success(I18n.t("profile.preferences.genericToastTitle"));
+        IoToast.hideAll();
+        IoToast.success(I18n.t("profile.preferences.genericToastTitle"));
         setCustomEmailChannelEnabled(isCustomChannelEnabledChoice.current);
         setIsLoading(false);
         return;
       }
     }
-  }, [IOToast, profile, prevProfile, setCustomEmailChannelEnabled]);
+  }, [IoToast, profile, prevProfile, setCustomEmailChannelEnabled]);
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       canGoback={true}
       description={description}
       headerActionsProp={{ showHelp: true }}
@@ -120,7 +120,7 @@ const EmailForwardingScreen = () => {
         onSwitchValueChange={handleSwitchValueChange}
         value={isEmailEnabled}
       />
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

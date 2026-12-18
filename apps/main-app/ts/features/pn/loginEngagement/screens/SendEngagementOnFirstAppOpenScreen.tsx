@@ -2,9 +2,9 @@ import { Body } from "@io-app/design-system";
 import I18n from "i18next";
 import { useEffect } from "react";
 
-import IOMarkdown from "../../../../components/IOMarkdown";
-import { getTxtNodeKey } from "../../../../components/IOMarkdown/renderRules";
-import { IOMarkdownRenderRules } from "../../../../components/IOMarkdown/types";
+import IoMarkdown from "../../../../components/IoMarkdown";
+import { getTxtNodeKey } from "../../../../components/IoMarkdown/renderRules";
+import { IoMarkdownRenderRules } from "../../../../components/IoMarkdown/types";
 import { WhatsNewScreenContent } from "../../../../components/screens/WhatsNewScreenContent";
 import { useAvoidHardwareBackButton } from "../../../../utils/useAvoidHardwareBackButton";
 import { NotificationModalFlow } from "../../../pushNotifications/analytics";
@@ -20,7 +20,7 @@ import { useSendAreYouSureBottomSheet } from "../hooks/useSendAreYouSureBottomSh
 
 const flow: NotificationModalFlow = "access";
 
-const customRules: Partial<IOMarkdownRenderRules> = {
+const customRules: Partial<IoMarkdownRenderRules> = {
   Paragraph: (param, render) => (
     <Body key={getTxtNodeKey(param)} style={{ textAlign: "center" }}>
       {param.children.map(render)}
@@ -73,7 +73,7 @@ export const SendEngagementOnFirstAppOpenScreen = () => {
         }}
         title={I18n.t("features.pn.loginEngagement.send.title")}
       >
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t("features.pn.loginEngagement.send.description")}
           rules={customRules}
         />

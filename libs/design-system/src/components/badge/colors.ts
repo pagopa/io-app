@@ -1,10 +1,10 @@
 import type {
-  IOColorSemantics,
-  IOComponentColors
+  IoColorSemantics,
+  IoComponentColors
 } from "../../core/tokens/colors/semantic";
 import type { Badge } from "./Badge";
 
-export const badgeColors = (s: IOColorSemantics) =>
+export const badgeColors = (s: IoColorSemantics) =>
   ({
     default: {
       background: { default: s.surface.accent },
@@ -30,4 +30,4 @@ export const badgeColors = (s: IOColorSemantics) =>
       background: { default: s.surface.highlight },
       foreground: { default: s.text.label.onTint.highlight }
     }
-  }) satisfies Record<Badge["variant"], IOComponentColors>;
+  }) satisfies Record<Badge["variant"], IoComponentColors>;

@@ -1,4 +1,4 @@
-import { IOThemeContextProvider } from "@io-app/design-system";
+import { IoThemeContextProvider } from "@io-app/design-system";
 import { fireEvent, render } from "@testing-library/react-native";
 import _ from "lodash";
 import MockDate from "mockdate";
@@ -94,7 +94,7 @@ const renderSection = (
   const dispatchSpy = jest.spyOn(store, "dispatch");
   const Wrapper = ({ children }: PropsWithChildren) => (
     <Provider store={store}>
-      <IOThemeContextProvider theme="light">{children}</IOThemeContextProvider>
+      <IoThemeContextProvider theme="light">{children}</IoThemeContextProvider>
     </Provider>
   );
 

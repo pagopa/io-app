@@ -1,5 +1,5 @@
 import {
-  IOColors,
+  IoColors,
   ListItemHeader,
   RadioGroup,
   useIONewTypeface,
@@ -15,7 +15,7 @@ import { ReactElement, useState } from "react";
 import { Appearance, Platform, useColorScheme, View } from "react-native";
 
 import { FONT_PERSISTENCE_KEY } from "../../../../common/context/DSTypefaceContext";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import {
   ColorModeChoice,
   THEME_PERSISTENCE_KEY
@@ -37,8 +37,8 @@ export const updateNavigationBarColor = (theme?: ColorModeChoice) => {
     const resolvedTheme = theme === "auto" ? "light" : theme;
     const backgroundColor =
       resolvedTheme === "dark"
-        ? IOColors.dark.background.default
-        : IOColors.light.background.default;
+        ? IoColors.dark.background.default
+        : IoColors.light.background.default;
 
     setNavigationBarColor(resolvedTheme, backgroundColor).catch(constVoid);
   }
@@ -145,7 +145,7 @@ const AppearancePreferenceScreen = (): ReactElement => {
   ];
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t("profile.preferences.list.appearance.subtitle")}
       headerActionsProp={{ showHelp: true }}
       includeContentMargins
@@ -189,7 +189,7 @@ const AppearancePreferenceScreen = (): ReactElement => {
           />
         </View>
       </VStack>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

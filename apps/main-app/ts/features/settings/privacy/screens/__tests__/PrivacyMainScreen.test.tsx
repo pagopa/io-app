@@ -125,8 +125,8 @@ describe("PrivacyMainScreen", () => {
       [UserDataProcessingChoiceEnum.DELETE]: pot.none
     });
 
-    const IOToast = require("@io-app/design-system").IOToast;
-    const toastSpy = jest.spyOn(IOToast, "error").mockImplementation(jest.fn());
+    const IoToast = require("@io-app/design-system").IoToast;
+    const toastSpy = jest.spyOn(IoToast, "error").mockImplementation(jest.fn());
 
     renderComponentMockStore({
       userDataProcessing: {

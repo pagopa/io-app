@@ -1,5 +1,5 @@
 import {
-  IODimensions,
+  IoDimensions,
   TabItem,
   TabNavigation,
   VSpacer
@@ -68,8 +68,8 @@ const ReceiptFilterTabs = ({ selectedCategory, onCategorySelected }: Props) => {
 
 const styles = StyleSheet.create({
   container: {
-    marginHorizontal: -IODimensions.padding.screen.default * 2,
-    paddingHorizontal: IODimensions.padding.screen.default
+    marginHorizontal: -IoDimensions.padding.screen.default * 2,
+    paddingHorizontal: IoDimensions.padding.screen.default
   }
 });
 

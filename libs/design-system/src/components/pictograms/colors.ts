@@ -1,11 +1,11 @@
 import type {
-  IOColorSemantics,
-  IOComponentColor
+  IoColorSemantics,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
-import type { IOPictogramsProps, PictogramPalette } from "./Pictogram";
+import type { IoPictogramsProps, PictogramPalette } from "./Pictogram";
 
 /* By SVG slot. `dark-content` is `default` in light mode, not a variant */
-export const pictogramColors = (s: IOColorSemantics) =>
+export const pictogramColors = (s: IoColorSemantics) =>
   ({
     default: {
       hands: s.pictogram.hand,
@@ -18,6 +18,6 @@ export const pictogramColors = (s: IOColorSemantics) =>
       secondary: s.pictogram.onAccent.highlight
     }
   }) satisfies Record<
-    Exclude<NonNullable<IOPictogramsProps["pictogramStyle"]>, "dark-content">,
-    Record<keyof PictogramPalette, IOComponentColor<"foreground">>
+    Exclude<NonNullable<IoPictogramsProps["pictogramStyle"]>, "dark-content">,
+    Record<keyof PictogramPalette, IoComponentColor<"foreground">>
   >;

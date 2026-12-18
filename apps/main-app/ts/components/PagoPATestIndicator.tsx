@@ -1,8 +1,8 @@
-import { Icon, IOColorPalette, withAlpha } from "@io-app/design-system";
+import { Icon, IoColorPalette, withAlpha } from "@io-app/design-system";
 import { StyleSheet, Text, View } from "react-native";
 
-const debugItemBgColor = withAlpha(IOColorPalette.greyscale.white, 0.4);
-const debugItemBorderColor = withAlpha(IOColorPalette.greyscale.black, 0.1);
+const debugItemBgColor = withAlpha(IoColorPalette.greyscale.white, 0.4);
+const debugItemBorderColor = withAlpha(IoColorPalette.greyscale.black, 0.1);
 
 const styles = StyleSheet.create({
   indicatoWrapper: {
@@ -21,14 +21,14 @@ const styles = StyleSheet.create({
 const PagoPATestIndicator = () => (
   <View style={styles.indicatoWrapper}>
     <Icon
-      color={IOColorPalette.greyscale[850]}
+      color={IoColorPalette.greyscale[850]}
       name="productPagoPA"
       size={20}
     />
     <Text
       style={{
         fontSize: 8,
-        color: IOColorPalette.greyscale[850],
+        color: IoColorPalette.greyscale[850],
         marginLeft: 4,
         textTransform: "uppercase"
       }}

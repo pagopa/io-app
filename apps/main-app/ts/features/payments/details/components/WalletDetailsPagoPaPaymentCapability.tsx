@@ -1,5 +1,5 @@
 import { WalletInfo } from "@io-app/api-types/generated/definitions/pagopa/walletv3/WalletInfo";
-import { IOToast, ListItemSwitch } from "@io-app/design-system";
+import { IoToast, ListItemSwitch } from "@io-app/design-system";
 import I18n from "i18next";
 import { FC, useState } from "react";
 
@@ -20,14 +20,14 @@ const WalletDetailsPagoPaPaymentCapability: FC<Props> = props => {
 
   const handleSwitchSuccess = () => {
     setLoading(false);
-    IOToast.success(
+    IoToast.success(
       I18n.t("wallet.methods.card.pagoPaCapability.operationCompleted")
     );
   };
 
   const handleSwitchError = () => {
     setLoading(false);
-    IOToast.error(
+    IoToast.error(
       I18n.t("wallet.methods.card.pagoPaCapability.operationError")
     );
   };

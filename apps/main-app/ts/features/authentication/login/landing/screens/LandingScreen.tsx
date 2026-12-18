@@ -1,6 +1,6 @@
 import {
   ContentWrapper,
-  IOButton,
+  IoButton,
   useIOToast,
   VSpacer
 } from "@io-app/design-system";
@@ -286,7 +286,7 @@ export const LandingScreen = () => {
 
         <SectionStatusComponent sectionKey={"login"} />
         <ContentWrapper>
-          <IOButton
+          <IoButton
             color={isCiePreprod ? "danger" : "primary"}
             fullWidth
             icon="cie"
@@ -296,7 +296,7 @@ export const LandingScreen = () => {
             variant="solid"
           />
           <VSpacer size={SPACE_BETWEEN_BUTTONS} />
-          <IOButton
+          <IoButton
             color="primary"
             fullWidth
             icon="spid"
@@ -314,7 +314,7 @@ export const LandingScreen = () => {
           <VSpacer size={SPACE_AROUND_BUTTON_LINK} />
           {itwOfflineAccessAvailable && isSessionExpired && (
             <View style={{ alignSelf: "center" }}>
-              <IOButton
+              <IoButton
                 accessibilityRole="link"
                 color="primary"
                 label={I18n.t("authentication.landing.show_wallet")}

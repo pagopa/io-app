@@ -4,14 +4,14 @@ import {
   H4,
   HSpacer,
   HStack,
-  IOColorPalette,
-  IODimensions,
-  IOLogoPaymentCardType,
-  IOLogoPaymentExtType,
-  IOLogoPaymentType,
-  IOPaymentCardLogos,
-  IOPaymentExtLogos,
-  IOPaymentLogos,
+  IoColorPalette,
+  IoDimensions,
+  IoLogoPaymentCardType,
+  IoLogoPaymentExtType,
+  IoLogoPaymentType,
+  IoPaymentCardLogos,
+  IoPaymentExtLogos,
+  IoPaymentLogos,
   LogoPayment,
   LogoPaymentCard,
   LogoPaymentExt,
@@ -41,9 +41,9 @@ const styles = StyleSheet.create({
     rowGap: 16
   },
   horizontalScroll: {
-    marginLeft: -IODimensions.padding.screen.default,
-    marginRight: -IODimensions.padding.screen.default,
-    paddingHorizontal: IODimensions.padding.screen.default
+    marginLeft: -IoDimensions.padding.screen.default,
+    marginRight: -IoDimensions.padding.screen.default,
+    paddingHorizontal: IoDimensions.padding.screen.default
   }
 });
 
@@ -176,10 +176,10 @@ const renderAvatar = () => (
 
 const renderPaymentLogosSmall = () => (
   <View style={styles.itemsWrapper}>
-    {Object.entries(IOPaymentLogos).map(([logoItemName]) => (
+    {Object.entries(IoPaymentLogos).map(([logoItemName]) => (
       <DSLogoPaymentViewerBox
         image={
-          <LogoPayment name={logoItemName as IOLogoPaymentType} size={"100%"} />
+          <LogoPayment name={logoItemName as IoLogoPaymentType} size={"100%"} />
         }
         key={logoItemName}
         name={logoItemName}
@@ -191,11 +191,11 @@ const renderPaymentLogosSmall = () => (
 
 const renderPaymentLogosBig = () => (
   <View style={styles.itemsWrapper}>
-    {Object.entries(IOPaymentExtLogos).map(([logoItemName]) => (
+    {Object.entries(IoPaymentExtLogos).map(([logoItemName]) => (
       <DSLogoPaymentViewerBox
         image={
           <LogoPaymentExt
-            name={logoItemName as IOLogoPaymentExtType}
+            name={logoItemName as IoLogoPaymentExtType}
             size={"100%"}
           />
         }
@@ -231,14 +231,14 @@ const renderLogoPaymentExtended = () => (
 
 const renderPaymentLogosCard = () => (
   <VStack space={24}>
-    {Object.entries(IOPaymentCardLogos).map(([logoItemName]) => (
+    {Object.entries(IoPaymentCardLogos).map(([logoItemName]) => (
       <DSLogoPaymentViewerBox
         image={
           <LogoPaymentCard
             accessibilityLabel={logoItemName}
             align="start"
             height={32}
-            name={logoItemName as IOLogoPaymentCardType}
+            name={logoItemName as IoLogoPaymentCardType}
           />
         }
         key={logoItemName}
@@ -254,8 +254,8 @@ const renderPaymentLogosCard = () => (
         style={{
           borderRadius: 16,
           padding: 16,
-          backgroundColor: IOColorPalette.greyscale.white,
-          borderColor: withAlpha(IOColorPalette.greyscale.black, 0.15),
+          backgroundColor: IoColorPalette.greyscale.white,
+          borderColor: withAlpha(IoColorPalette.greyscale.black, 0.15),
           borderWidth: 1
         }}
       >

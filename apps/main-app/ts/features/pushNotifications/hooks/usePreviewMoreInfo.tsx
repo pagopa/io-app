@@ -2,7 +2,7 @@ import { Body } from "@io-app/design-system";
 import I18n from "i18next";
 
 import {
-  IOBottomSheetModal,
+  IoBottomSheetModal,
   useIOBottomSheetModal
 } from "../../../utils/hooks/bottomSheet";
 
@@ -10,7 +10,7 @@ import {
  * Return on object to open an IO bottom sheet modal which content is shared
  * between the notification preferences views
  */
-export const usePreviewMoreInfo = (): IOBottomSheetModal => {
+export const usePreviewMoreInfo = (): IoBottomSheetModal => {
   const { bottomSheet, dismiss, present } = useIOBottomSheetModal({
     component: (
       <Body>

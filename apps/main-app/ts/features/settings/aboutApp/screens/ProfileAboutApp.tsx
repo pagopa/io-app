@@ -2,13 +2,13 @@ import {
   Banner,
   ContentWrapper,
   H4,
-  IOMarkdownLite,
+  IoMarkdownLite,
   VSpacer
 } from "@io-app/design-system";
 import I18n from "i18next";
 import { useCallback } from "react";
 
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import { useIOSelector } from "../../../../store/hooks";
 import { absolutePortalLinksSelector } from "../../../../store/reducers/backendStatus/remoteConfig";
 import { openWebUrl } from "../../../../utils/url";
@@ -22,7 +22,7 @@ const ProfileAboutApp = () => {
   );
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       description={I18n.t("profile.main.appInfo.subtitle")}
       headerActionsProp={{ showHelp: false }}
       title={{
@@ -33,7 +33,7 @@ const ProfileAboutApp = () => {
         <VSpacer size={16} />
         <H4>{I18n.t("profile.main.appInfo.paragraphTitle")}</H4>
         <VSpacer size={16} />
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={I18n.t("profile.main.appInfo.paragraphBody")}
         />
         <VSpacer size={32} />
@@ -45,7 +45,7 @@ const ProfileAboutApp = () => {
           pictogramName="charity"
         />
       </ContentWrapper>
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

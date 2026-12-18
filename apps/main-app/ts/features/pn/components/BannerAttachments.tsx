@@ -1,4 +1,4 @@
-import { Alert, Body, IOButton, VSpacer } from "@io-app/design-system";
+import { Alert, Body, IoButton, VSpacer } from "@io-app/design-system";
 import I18n from "i18next";
 import { View } from "react-native";
 
@@ -19,7 +19,7 @@ export const BannerAttachments = () => {
           {I18n.t("features.pn.details.attachmentsSection.bottomSheet.content")}
         </Body>
         <VSpacer size={16} />
-        <IOButton
+        <IoButton
           icon="calendar"
           label={I18n.t(
             "features.pn.details.attachmentsSection.bottomSheet.action"

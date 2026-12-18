@@ -3,7 +3,7 @@ import {
   CieIdErrorResult,
   isCieIdAvailable,
   openCieIdApp
-} from "@pagopa/io-react-native-cieid";
+} from "@io-app/expo-cieid";
 import {
   act,
   fireEvent,
@@ -29,11 +29,6 @@ import { testEidIssuanceDeps } from "../../../../machine/utils/testDeps";
 import { ITW_ROUTES } from "../../../../navigation/routes";
 import { CIEID_NOT_ALLOWED_URL_ERROR } from "../../../cie/utils/constants";
 import ItwCieIdLoginScreen from "../../../cieId/screens/ItwCieIdLoginScreen";
-
-jest.mock("@pagopa/io-react-native-cieid", () => ({
-  isCieIdAvailable: jest.fn(),
-  openCieIdApp: jest.fn()
-}));
 
 jest.mock("react-native-webview", () => {
   const { View } = require("react-native");
@@ -81,7 +76,7 @@ describe("ItwCieIdLoginScreen", () => {
   ) => {
     jest.mocked(isCieIdAvailable).mockReturnValue(true);
     jest.mocked(openCieIdApp).mockImplementation((_url, callback) => {
-      callback({ id: "ERROR", code, message, userInfo: null });
+      callback({ id: "ERROR", code, message });
     });
     mockIsAndroid = true;
     mockIsIOS = false;
@@ -146,8 +141,7 @@ describe("ItwCieIdLoginScreen", () => {
       callback({
         id: "ERROR",
         code: "CIEID_OPERATION_CANCEL",
-        message: "USER_CANCELLED",
-        userInfo: null
+        message: "USER_CANCELLED"
       });
     });
     mockIsAndroid = true;

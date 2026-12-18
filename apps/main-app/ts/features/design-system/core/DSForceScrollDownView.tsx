@@ -3,8 +3,8 @@ import {
   ContentWrapper,
   FooterActions,
   ForceScrollDownView,
-  IOButton,
-  IODimensions,
+  IoButton,
+  IoDimensions,
   VStack
 } from "@io-app/design-system";
 import { ComponentProps, useState } from "react";
@@ -50,7 +50,7 @@ export const DSForceScrollDownView = () => {
     <ForceScrollDownView
       buttonAccessibilityLabel="Scroll to bottom"
       contentContainerStyle={{
-        paddingTop: IODimensions.padding.screen.default
+        paddingTop: IoDimensions.padding.screen.default
       }}
       footerActions={footerActions}
     >
@@ -69,14 +69,14 @@ export const DSForceScrollDownView = () => {
             ))}
           </VStack>
           <VStack space={16} style={{ alignItems: "flex-start" }}>
-            <IOButton
+            <IoButton
               label="Change button configuration"
               onPress={() => {
                 setFooterActions(alternativeFooterActions);
               }}
               variant="outline"
             />
-            <IOButton
+            <IoButton
               label="Reset button configuration"
               onPress={() => {
                 setFooterActions(defaultFooterActions);

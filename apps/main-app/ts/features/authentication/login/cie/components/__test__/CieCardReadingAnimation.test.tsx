@@ -1,4 +1,4 @@
-import { IOColors } from "@io-app/design-system";
+import { IoColors } from "@io-app/design-system";
 import React from "react";
 import { processColor } from "react-native";
 import { createStore } from "redux";
@@ -86,7 +86,7 @@ describe("CieCardReadingAnimation", () => {
       );
       expect(track.props.stroke).toEqual({
         type: 0,
-        payload: processColor(IOColors.dark.stroke.default)
+        payload: processColor(IoColors.dark.stroke.default)
       });
     }
   );

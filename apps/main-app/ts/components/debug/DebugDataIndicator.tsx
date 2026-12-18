@@ -1,8 +1,8 @@
 import {
   HStack,
   Icon,
-  IOColorPalette,
-  IOText,
+  IoColorPalette,
+  IoText,
   withAlpha
 } from "@io-app/design-system";
 import _ from "lodash";
@@ -31,9 +31,9 @@ export const DebugDataIndicator = (props: DebugDataIndicatorProps) => {
       style={styles.wrapper}
     >
       <HStack space={4} style={{ alignItems: "center" }}>
-        <Icon color={IOColorPalette.yellow[850]} name="ladybug" size={16} />
-        <IOText
-          color={IOColorPalette.yellow[850]}
+        <Icon color={IoColorPalette.yellow[850]} name="ladybug" size={16} />
+        <IoText
+          color={IoColorPalette.yellow[850]}
           font={"TitilliumSansPro"}
           size={14}
           style={{
@@ -43,14 +43,14 @@ export const DebugDataIndicator = (props: DebugDataIndicatorProps) => {
           weight={"Semibold"}
         >
           {dataSize}
-        </IOText>
+        </IoText>
       </HStack>
     </Pressable>
   );
 };
 
-const debugItemBgColor = withAlpha(IOColorPalette.yellow[500], 0.4);
-const debugItemBorderColor = withAlpha(IOColorPalette.yellow[850], 0.1);
+const debugItemBgColor = withAlpha(IoColorPalette.yellow[500], 0.4);
+const debugItemBorderColor = withAlpha(IoColorPalette.yellow[850], 0.1);
 
 const styles = StyleSheet.create({
   wrapper: {

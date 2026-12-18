@@ -1,6 +1,6 @@
 import { ToolEnum } from "@io-app/api-types/generated/definitions/content/AssistanceToolConfig";
 import { SignatureRequestListView } from "@io-app/api-types/generated/definitions/fci/SignatureRequestListView";
-import { H2, IODimensions } from "@io-app/design-system";
+import { H2, IoDimensions } from "@io-app/design-system";
 import I18n from "i18next";
 import { useEffect } from "react";
 import { ScrollView, SectionList } from "react-native";
@@ -101,10 +101,10 @@ const FciSignatureRequestsScreenComponent = () => {
 
   return (
     <LoadingSpinnerOverlay isLoading={dataItems === undefined}>
-      {/* TODO: Replace with `IOScrollView` component. */}
+      {/* TODO: Replace with `IoScrollView` component. */}
       <ScrollView
         contentContainerStyle={{
-          paddingHorizontal: IODimensions.padding.screen.default
+          paddingHorizontal: IoDimensions.padding.screen.default
         }}
       >
         <H2>{I18n.t("features.fci.requests.title")}</H2>

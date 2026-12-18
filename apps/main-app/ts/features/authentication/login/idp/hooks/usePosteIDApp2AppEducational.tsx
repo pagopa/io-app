@@ -1,7 +1,7 @@
 import {
   Body,
   FeatureInfo,
-  IOMarkdownLite,
+  IoMarkdownLite,
   VSpacer
 } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
@@ -32,7 +32,7 @@ export const usePosteIDApp2AppEducational = ({
         <VSpacer size={24} />
         <FeatureInfo
           body={
-            <IOMarkdownLite
+            <IoMarkdownLite
               content={I18n.t(
                 "authentication.idp_login.poste_id.bottom_sheet.feature_1"
               )}
@@ -43,7 +43,7 @@ export const usePosteIDApp2AppEducational = ({
         <VSpacer size={24} />
         <FeatureInfo
           body={
-            <IOMarkdownLite
+            <IoMarkdownLite
               content={I18n.t(
                 "authentication.idp_login.poste_id.bottom_sheet.feature_2"
               )}
@@ -54,7 +54,7 @@ export const usePosteIDApp2AppEducational = ({
         <VSpacer size={24} />
         <FeatureInfo
           body={
-            <IOMarkdownLite
+            <IoMarkdownLite
               content={I18n.t(
                 "authentication.idp_login.poste_id.bottom_sheet.feature_3"
               )}

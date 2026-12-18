@@ -1,4 +1,4 @@
-import { IOToast, triggerHaptic } from "@io-app/design-system";
+import { IoToast, triggerHaptic } from "@io-app/design-system";
 import { useNavigation } from "@react-navigation/native";
 import * as A from "fp-ts/lib/Array";
 import { pipe } from "fp-ts/lib/function";
@@ -90,7 +90,7 @@ const PaymentsBarcodeScanScreen = () => {
   };
 
   const handleBarcodeError = (failure: BarcodeFailure) => {
-    IOToast.error(I18n.t("barcodeScan.error"));
+    IoToast.error(I18n.t("barcodeScan.error"));
     if (
       failure.reason === "UNKNOWN_CONTENT" &&
       failure.format === "DATA_MATRIX"
