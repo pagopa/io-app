@@ -1,6 +1,7 @@
 // eslint-disable-next-line functional/immutable-data
 module.exports = {
-  preset: "react-native",
+  preset: "@react-native/jest-preset",
+  resolver: "<rootDir>/../../scripts/jest/resolveReactNative.js",
   modulePathIgnorePatterns: [
     "<rootDir>/example/node_modules",
     "<rootDir>/lib/"

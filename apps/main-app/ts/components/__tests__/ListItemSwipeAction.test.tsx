@@ -1,7 +1,7 @@
 import { NavigationContainer } from "@react-navigation/native";
 import { fireEvent, render } from "@testing-library/react-native";
 import { Text } from "react-native";
-import { PanGesture, State } from "react-native-gesture-handler";
+import { LegacyPanGesture, State } from "react-native-gesture-handler";
 import {
   fireGestureHandler,
   getByGestureTestId
@@ -49,7 +49,7 @@ describe("ListItemSwipeAction", () => {
     renderWithNavigation();
     const gestureHandler = getByGestureTestId("swipe-gesture");
 
-    fireGestureHandler<PanGesture>(gestureHandler, [
+    fireGestureHandler<LegacyPanGesture>(gestureHandler, [
       { state: State.BEGAN, translationX: 0 },
       { state: State.ACTIVE, translationX: -250 },
       { state: State.END, translationX: -250, velocityX: -900 }
@@ -62,7 +62,7 @@ describe("ListItemSwipeAction", () => {
     renderWithNavigation();
     const gestureHandler = getByGestureTestId("swipe-gesture");
 
-    fireGestureHandler<PanGesture>(gestureHandler, [
+    fireGestureHandler<LegacyPanGesture>(gestureHandler, [
       { state: State.BEGAN, translationX: 0 },
       { state: State.ACTIVE, translationX: -10 },
       { state: State.END, translationX: -10, velocityX: -10 }
@@ -75,7 +75,7 @@ describe("ListItemSwipeAction", () => {
     renderWithNavigation();
     const gestureHandler = getByGestureTestId("swipe-gesture");
 
-    fireGestureHandler<PanGesture>(gestureHandler, [
+    fireGestureHandler<LegacyPanGesture>(gestureHandler, [
       { state: State.BEGAN, translationX: 0 },
       { state: State.ACTIVE, translationX: -100 },
       { state: State.END, translationX: -100, velocityX: 0 }

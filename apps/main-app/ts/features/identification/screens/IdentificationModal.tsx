@@ -367,11 +367,7 @@ export const IdentificationModal = () => {
       testID="identification-modal"
       transparent
     >
-      <StatusBar
-        backgroundColor={"transparent"}
-        barStyle={"light-content"}
-        translucent
-      />
+      <StatusBar barStyle="light-content" />
       <View
         style={[
           styles.contentWrapper,

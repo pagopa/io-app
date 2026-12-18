@@ -1,5 +1,6 @@
 module.exports = {
-  preset: "react-native",
+  preset: "@react-native/jest-preset",
+  resolver: "<rootDir>/../../scripts/jest/resolveReactNative.js",
   // Cap concurrency and recycle workers to keep RAM bounded.
   maxWorkers: "50%",
   // Above the per-worker baseline so only bloated workers recycle.

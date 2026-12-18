@@ -1,0 +1,14 @@
+diff --git a/android/build.gradle b/android/build.gradle
+--- a/android/build.gradle
++++ b/android/build.gradle
+@@ -5,6 +5,10 @@ apply plugin: 'maven-publish'
+ android {
+     compileSdkVersion 30
+ 
++    buildFeatures {
++        buildConfig = true
++    }
++
+     defaultConfig {
+         minSdkVersion 19
+         targetSdkVersion 30

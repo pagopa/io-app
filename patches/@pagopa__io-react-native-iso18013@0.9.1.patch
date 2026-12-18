@@ -1,0 +1,14 @@
+diff --git a/android/build.gradle b/android/build.gradle
+--- a/android/build.gradle
++++ b/android/build.gradle
+@@ -49,6 +49,10 @@ android {
+ 
+   compileSdkVersion getExtOrIntegerDefault("compileSdkVersion")
+ 
++  buildFeatures {
++    buildConfig = true
++  }
++
+   defaultConfig {
+     minSdkVersion getExtOrIntegerDefault("minSdkVersion")
+     targetSdkVersion getExtOrIntegerDefault("targetSdkVersion")

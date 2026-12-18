@@ -1,5 +1,5 @@
 import { IoToast } from "@io-app/design-system";
-import * as Calendar from "expo-calendar";
+import * as Calendar from "expo-calendar/legacy";
 import I18n from "i18next";
 import { Alert, AlertButton } from "react-native";
 import { expectSaga } from "redux-saga-test-plan";
@@ -13,7 +13,7 @@ jest.mock("@io-app/design-system", () => ({
   IoToast: { success: jest.fn(), error: jest.fn() }
 }));
 
-jest.mock("expo-calendar", () => ({
+jest.mock("expo-calendar/legacy", () => ({
   createEventAsync: jest.fn(),
   getEventsAsync: jest.fn()
 }));

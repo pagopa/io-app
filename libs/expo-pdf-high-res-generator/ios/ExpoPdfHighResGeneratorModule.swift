@@ -128,14 +128,14 @@ public class ExpoPdfHighResGeneratorModule: Module {
 }
 
 private final class PdfGenerationException: Exception {
-  private let message: String
+  private let detail: String
 
   init(_ message: String) {
-    self.message = message
+    self.detail = message
     super.init()
   }
 
   override var reason: String {
-    message
+    detail
   }
 }

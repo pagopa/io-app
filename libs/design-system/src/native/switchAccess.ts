@@ -1,4 +1,4 @@
-import { requireOptionalNativeModule } from "expo-modules-core";
+import { requireOptionalNativeModule } from "expo";
 
 type ExpoSwitchAccessModule = {
   isEnabled: () => Promise<boolean>;

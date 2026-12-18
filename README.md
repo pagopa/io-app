@@ -134,6 +134,8 @@ cp apps/main-app/.env.local apps/main-app/.env
 
 Run all commands from the **repository root**.
 
+Declare shared dependency versions in the `catalog` section of [`pnpm-workspace.yaml`](./pnpm-workspace.yaml) and reference them with `"catalog:"` in package manifests. Keep intentionally different ranges and published peer requirements explicit.
+
 ### Run the app
 
 ```bash

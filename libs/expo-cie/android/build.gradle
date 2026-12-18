@@ -12,6 +12,9 @@ android {
     versionCode 1
     versionName '1.3.6'
   }
+  buildFeatures {
+    buildConfig = true
+  }
 }
 
 repositories {

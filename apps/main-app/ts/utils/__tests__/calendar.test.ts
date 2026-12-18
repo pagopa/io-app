@@ -1,4 +1,4 @@
-import * as Calendar from "expo-calendar";
+import * as Calendar from "expo-calendar/legacy";
 import I18n from "i18next";
 
 import {
@@ -7,7 +7,7 @@ import {
   saveEventToDeviceCalendarTask
 } from "../calendar";
 
-jest.mock("expo-calendar", () => ({
+jest.mock("expo-calendar/legacy", () => ({
   EntityTypes: { EVENT: "event", REMINDER: "reminder" },
   createEventAsync: jest.fn(),
   getCalendarsAsync: jest.fn()

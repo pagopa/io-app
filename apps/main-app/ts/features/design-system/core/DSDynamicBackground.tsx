@@ -27,7 +27,6 @@ import { useCallback, useMemo, useState } from "react";
 import { Dimensions, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import FocusAwareStatusBar from "../../../components/ui/FocusAwareStatusBar";
 import { DEFAULT_CONTENT_REPO_URL } from "../../../config";
 
 const cdnPath = `${DEFAULT_CONTENT_REPO_URL}/logos/organizations/`;
@@ -100,7 +99,6 @@ export const DSDynamicBackground = () => {
 
   return (
     <>
-      <FocusAwareStatusBar backgroundColor="transparent" translucent />
       <Canvas
         style={{
           width: screenSize,

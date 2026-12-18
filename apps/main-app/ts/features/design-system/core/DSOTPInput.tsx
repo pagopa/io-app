@@ -125,9 +125,10 @@ const scrollVerticallyToView = (
   scrollViewRef: RefObject<null | ScrollView>,
   targetViewRef: RefObject<null | View>
 ) => {
-  if (targetViewRef.current && scrollViewRef.current) {
+  const scrollContent = scrollViewRef.current?.getInnerViewRef();
+  if (targetViewRef.current && scrollContent) {
     targetViewRef.current.measureLayout(
-      scrollViewRef.current.getInnerViewNode(),
+      scrollContent,
       (_: number, y: number, __: number) => {
         scrollViewRef.current?.scrollTo({ y, animated: true });
       }

@@ -3,7 +3,7 @@
 import "./shim";
 import "react-native-get-random-values";
 import "react-native-quick-base64";
-import { AlertStatic as Alert, AppRegistry } from "react-native";
+import { Alert, AppRegistry } from "react-native";
 import {
   setJSExceptionHandler,
   setNativeExceptionHandler

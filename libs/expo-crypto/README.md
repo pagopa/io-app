@@ -23,7 +23,7 @@ not supported.
 
 ## Installation
 
-This package requires Expo SDK 55 with `expo-modules-core` and a native rebuild.
+This package requires Expo SDK 58 and a native rebuild.
 Install `@pagopa/expo-crypto` in an Expo project, or configure Expo
 modules in an existing React Native project before installing it. Its
 TypeScript sources are consumed directly by Metro; no JavaScript build step is
