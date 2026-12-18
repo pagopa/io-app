@@ -55,7 +55,7 @@ describe("LandingBannerPicker", () => {
   it("should correctly render a banner if passed a valid id", () => {
     jest
       .spyOn(SELECTORS, "landingScreenBannerToRenderSelector")
-      .mockImplementation(_ => ({ type: "banner", id: bannerId }));
+      .mockImplementation(_ => bannerId);
     jest.spyOn(useIO, "useIODispatch").mockImplementation(() => jest.fn());
 
     const component = renderComponent();
@@ -66,7 +66,7 @@ describe("LandingBannerPicker", () => {
   it("should not render a banner if no id is passed", () => {
     jest
       .spyOn(SELECTORS, "landingScreenBannerToRenderSelector")
-      .mockImplementation(_ => ({ type: "none" }));
+      .mockImplementation(_ => undefined);
 
     const component = renderComponent();
     expect(component).toBeDefined();
@@ -76,7 +76,7 @@ describe("LandingBannerPicker", () => {
   it("should render the skeleton while a higher priority banner is loading", () => {
     jest
       .spyOn(SELECTORS, "landingScreenBannerToRenderSelector")
-      .mockImplementation(_ => ({ type: "loading" }));
+      .mockImplementation(_ => "loading");
 
     const component = renderComponent();
 
@@ -86,7 +86,7 @@ describe("LandingBannerPicker", () => {
   it("should correctly dispatch updateLandingScreenBannerVisibility on press", async () => {
     jest
       .spyOn(SELECTORS, "landingScreenBannerToRenderSelector")
-      .mockImplementation(_ => ({ type: "banner", id: bannerId }));
+      .mockImplementation(_ => bannerId);
     const testDispatch = jest.fn();
     jest.spyOn(useIO, "useIODispatch").mockImplementation(() => testDispatch);
 
@@ -103,7 +103,7 @@ describe("LandingBannerPicker", () => {
   it("should include 'usePushNotificationsBannerTracking'", () => {
     jest
       .spyOn(SELECTORS, "landingScreenBannerToRenderSelector")
-      .mockImplementation(_ => ({ type: "none" }));
+      .mockImplementation(_ => undefined);
     const spyUsePushNotificationsBannerTracking = jest.spyOn(
       hooks,
       "usePushNotificationsBannerTracking"

@@ -13,30 +13,27 @@ export const LandingScreenBannerPicker = () => {
   const bannerToRender = useIOSelector(landingScreenBannerToRenderSelector);
   usePushNotificationsBannerTracking();
 
-  const bannerId =
-    bannerToRender.type === "banner" ? bannerToRender.id : undefined;
-
   const content = useMemo(() => {
-    if (bannerToRender.type === "loading") {
+    if (bannerToRender === "loading") {
       return <LandingScreenBannerSkeleton />;
     }
-    if (bannerId === undefined) {
+    if (bannerToRender === undefined) {
       return null;
     }
-    const entry = landingScreenBannerMap[bannerId];
+    const entry = landingScreenBannerMap[bannerToRender];
     const closeHandler = () => {
       dispatch(
         updateLandingScreenBannerVisibility({
-          id: bannerId,
+          id: bannerToRender,
           enabled: false
         })
       );
     };
     return entry.component(closeHandler);
-  }, [bannerToRender.type, bannerId, dispatch]);
+  }, [bannerToRender, dispatch]);
 
   return (
-    <LandingScreenBannerTransition contentKey={bannerId ?? bannerToRender.type}>
+    <LandingScreenBannerTransition contentKey={bannerToRender ?? "none"}>
       {content}
     </LandingScreenBannerTransition>
   );
