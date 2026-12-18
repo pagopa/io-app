@@ -1,0 +1,14 @@
+# Same scenario as tests/spid-idp-selection.e2e.ts
+appId: it.pagopa.app.io
+name: SPID login opens the identity provider list
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: LandingScreen
+    timeout: 180000
+- tapOn:
+    id: landing-button-login-spid
+- assertVisible:
+    id: idps-grid

@@ -1,0 +1,17 @@
+{
+  "name": "@io-app/main-app-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "bench": "node benchmark/run.mjs",
+    "bench:e2e": "E2E_TELEMETRY_DISABLED=1 e2e run --retries 0",
+    "bench:maestro": "MAESTRO_CLI_NO_ANALYTICS=1 maestro test benchmark/maestro",
+    "doctor": "e2e doctor",
+    "test": "e2e run",
+    "tsc-noemit": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@e2e-dev/mobile": "0.12.9",
+    "e2e": "0.25.0"
+  }
+}
