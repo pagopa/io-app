@@ -16,6 +16,7 @@ import {
 import {
   trackIdNotMatch,
   trackItwCieIdCieNotRegistered,
+  trackItwIdRequestAuthTimeout,
   trackItwIdRequestFailure,
   trackItwIdRequestFederationFailed,
   trackItwIdRequestUnexpectedFailure,
@@ -59,6 +60,10 @@ export const useEidEventsTracking = ({
   const itwFlow: ItwFlow = mapIssuanceLevelToFlow(issuanceLevel);
 
   useEffect(() => {
+    if (failure.type === IssuanceFailureType.MRTD_AUTH_TIMEOUT) {
+      return trackItwIdRequestAuthTimeout(failure.reason);
+    }
+
     if (
       (failure.type === IssuanceFailureType.NOT_MATCHING_IDENTITY ||
         failure.type ===
