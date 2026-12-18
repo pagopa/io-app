@@ -1,7 +1,7 @@
 import { PaymentInfoResponse } from "@io-app/api-types/generated/definitions/communication/PaymentInfoResponse";
 import { ThirdPartyAttachment } from "@io-app/api-types/generated/definitions/communication/ThirdPartyAttachment";
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import * as Calendar from "expo-calendar";
+import * as Calendar from "expo-calendar/legacy";
 import {
   ActionType,
   createAction,

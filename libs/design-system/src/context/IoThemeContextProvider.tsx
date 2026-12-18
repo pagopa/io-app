@@ -17,9 +17,9 @@ export const IoThemeContextProvider = ({
   theme
 }: PropsWithChildren<IoThemeContextProviderProps>) => {
   const parentValue = useIoDsContext();
-  const [currentTheme, setCurrentTheme] = useState<ColorSchemeName>(
-    theme ?? "unspecified"
-  );
+  const [currentTheme, setCurrentTheme] = useState<
+    "unspecified" | ColorSchemeName
+  >(theme ?? "unspecified");
 
   const resolvedTheme =
     currentTheme === "unspecified"

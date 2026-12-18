@@ -22,7 +22,7 @@ export const useAppThemeConfiguration = () => {
           const timeoutId = setTimeout(() => {
             Appearance.setColorScheme("unspecified");
           }, 50);
-          setTheme(systemColorScheme);
+          setTheme(systemColorScheme ?? "light");
           return () => clearTimeout(timeoutId);
         }
         const colorScheme = value as ColorSchemeName;

@@ -55,10 +55,7 @@ export const DSItwBrandExploration = () => {
           height: SCREEN_HEIGHT * 0.8
         }}
       />
-      <FocusAwareStatusBar
-        backgroundColor={SCREEN_BGs.hero}
-        barStyle={"dark-content"}
-      />
+      <FocusAwareStatusBar barStyle={"dark-content"} />
       <Animated.ScrollView
         contentContainerStyle={{ backgroundColor: SCREEN_BGs.hero }}
         ref={scrollRef}

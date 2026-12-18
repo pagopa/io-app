@@ -63,7 +63,8 @@ describe("useHardwareBackButtonWhenFocused", () => {
     const listenerCallsBeforeReRender = spyOnBackHandlerListener.mock.calls;
     const registeredCallbackBeforeReRender =
       spyOnBackHandlerListener.mock.calls[0][1];
-    const result1 = registeredCallbackBeforeReRender();
+    const event = { type: "hardwareBackPress", timeStamp: 0 };
+    const result1 = registeredCallbackBeforeReRender(event);
 
     expect(handler1).toHaveBeenCalledTimes(1);
     expect(handler2).not.toHaveBeenCalled();
@@ -78,7 +79,7 @@ describe("useHardwareBackButtonWhenFocused", () => {
 
     const registeredCallbackAfterReRender =
       spyOnBackHandlerListener.mock.calls[0][1];
-    const result2 = registeredCallbackAfterReRender();
+    const result2 = registeredCallbackAfterReRender(event);
 
     expect(listenerCallsBeforeReRender).toBe(listenerCallsAfterReRender);
     expect(handler1).not.toHaveBeenCalled();

@@ -1,5 +1,5 @@
 import { IoToast } from "@io-app/design-system";
-import * as Calendar from "expo-calendar";
+import * as Calendar from "expo-calendar/legacy";
 import { pipe } from "fp-ts/lib/function";
 import * as TE from "fp-ts/lib/TaskEither";
 import I18n from "i18next";

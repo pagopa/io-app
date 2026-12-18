@@ -64,7 +64,7 @@ const ReceiptPreviewScreen = () => {
       `${I18n.t("features.payments.transactions.receipt.title")}.pdf`;
     const file = new File(Paths.cache, filename);
     // File.write requires binary data; decode the base64 string before writing
-    file.write(
+    await file.write(
       Uint8Array.from(atob(transactionReceiptFileInfo.base64File), c =>
         c.charCodeAt(0)
       )

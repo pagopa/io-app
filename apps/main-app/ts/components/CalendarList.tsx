@@ -1,5 +1,5 @@
 import { ContentWrapper, RadioGroup, RadioItem } from "@io-app/design-system";
-import * as Calendar from "expo-calendar";
+import * as Calendar from "expo-calendar/legacy";
 import * as A from "fp-ts/lib/Array";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";

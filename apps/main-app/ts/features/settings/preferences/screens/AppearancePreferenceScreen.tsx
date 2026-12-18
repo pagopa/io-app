@@ -89,10 +89,9 @@ const AppearancePreferenceScreen = (): ReactElement => {
       setSelectedColorMode(choice);
       if (choice === "auto") {
         Appearance.setColorScheme("unspecified");
-        setTheme(systemColorScheme);
-        updateNavigationBarColor(
-          systemColorScheme === "unspecified" ? "light" : systemColorScheme
-        );
+        const theme = systemColorScheme ?? "light";
+        setTheme(theme);
+        updateNavigationBarColor(theme);
         return;
       }
       Appearance.setColorScheme(choice);

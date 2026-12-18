@@ -1,5 +1,5 @@
 /** Action types and action creator related to persisted preferences */
-import * as Calendar from "expo-calendar";
+import * as Calendar from "expo-calendar/legacy";
 import { ActionType, createStandardAction } from "typesafe-actions";
 
 import { ColorModeChoice } from "../../hooks/useAppThemeConfiguration";

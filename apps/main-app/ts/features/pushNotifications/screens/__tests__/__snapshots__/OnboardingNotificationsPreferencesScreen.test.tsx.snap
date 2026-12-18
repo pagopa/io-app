@@ -58,7 +58,9 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -67,6 +69,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -74,12 +77,15 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -90,6 +96,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -451,7 +458,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
                                       bbHeight={36}
                                       bbWidth={36}
                                       collapsable={false}
-                                      color="#0E0F13"
+                                      color="rgba(14, 15, 19, 1)"
                                       focusable={false}
                                       height={36}
                                       importantForAccessibility="no-hide-descendants"
@@ -1805,7 +1812,9 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -1814,6 +1823,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -1821,12 +1831,15 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -1837,6 +1850,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -2198,7 +2212,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
                                       bbHeight={36}
                                       bbWidth={36}
                                       collapsable={false}
-                                      color="#0E0F13"
+                                      color="rgba(14, 15, 19, 1)"
                                       focusable={false}
                                       height={36}
                                       importantForAccessibility="no-hide-descendants"
@@ -3553,7 +3567,9 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -3562,6 +3578,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -3569,12 +3586,15 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -3585,6 +3605,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -3946,7 +3967,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
                                       bbHeight={36}
                                       bbWidth={36}
                                       collapsable={false}
-                                      color="#0E0F13"
+                                      color="rgba(14, 15, 19, 1)"
                                       focusable={false}
                                       height={36}
                                       importantForAccessibility="no-hide-descendants"
@@ -5301,7 +5322,9 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -5310,6 +5333,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -5317,12 +5341,15 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -5333,6 +5360,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -5694,7 +5722,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
                                       bbHeight={36}
                                       bbWidth={36}
                                       collapsable={false}
-                                      color="#0E0F13"
+                                      color="rgba(14, 15, 19, 1)"
                                       focusable={false}
                                       height={36}
                                       importantForAccessibility="no-hide-descendants"
@@ -7049,7 +7077,9 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when upd
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -7058,6 +7088,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when upd
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -7065,12 +7096,15 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when upd
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -7081,6 +7115,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when upd
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -7442,7 +7477,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when upd
                                       bbHeight={36}
                                       bbWidth={36}
                                       collapsable={false}
-                                      color="#0E0F13"
+                                      color="rgba(14, 15, 19, 1)"
                                       focusable={false}
                                       height={36}
                                       importantForAccessibility="no-hide-descendants"
@@ -8982,6 +9017,7 @@ Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dal
                               <View
                                 collapsable={false}
                                 exiting={[Function]}
+                                forwardedRef={[Function]}
                                 jestAnimatedProps={
                                   {
                                     "value": {},

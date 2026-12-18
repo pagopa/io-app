@@ -1,4 +1,4 @@
-jest.mock("expo-modules-core", () => ({
+jest.mock("expo", () => ({
   requireNativeModule: jest.fn(() => ({
     generate: jest.fn(),
     getPublicKey: jest.fn(),
@@ -10,7 +10,7 @@ jest.mock("expo-modules-core", () => ({
   }))
 }));
 
-import { requireNativeModule } from "expo-modules-core";
+import { requireNativeModule } from "expo";
 
 import {
   deleteKey,

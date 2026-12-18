@@ -13,7 +13,7 @@ const messageId = "01HSG6GR1JT2E23AJ5RBTAMZZP";
 
 jest.mock("rn-qr-generator", () => ({}));
 jest.mock("expo-screen-capture", () => ({}));
-jest.mock("expo-calendar", () => ({
+jest.mock("expo-calendar/legacy", () => ({
   getCalendarPermissionsAsync: () =>
     new Promise(resolve => resolve({ status: "granted" })),
   requestCalendarPermissionsAsync: () =>

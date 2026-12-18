@@ -1,8 +1,7 @@
 diff --git a/android/src/main/java/com/swmansion/rnscreens/ScreenContainer.kt b/android/src/main/java/com/swmansion/rnscreens/ScreenContainer.kt
-index 422b21bc60a713b142871aa6a109f11007f5e2aa..ecfee407fbb576877e4c7ee9ba21dccf24aac6d7 100644
 --- a/android/src/main/java/com/swmansion/rnscreens/ScreenContainer.kt
 +++ b/android/src/main/java/com/swmansion/rnscreens/ScreenContainer.kt
-@@ -360,14 +360,31 @@ open class ScreenContainer(
+@@ -379,14 +379,31 @@ open class ScreenContainer(
      }
  
      fun performUpdates() {
@@ -37,10 +36,9 @@ index 422b21bc60a713b142871aa6a109f11007f5e2aa..ecfee407fbb576877e4c7ee9ba21dccf
          createTransaction().let {
              // detach screens that are no longer active
 diff --git a/ios/RNSScreenContainer.mm b/ios/RNSScreenContainer.mm
-index 51809db..8c233e4 100644
 --- a/ios/RNSScreenContainer.mm
 +++ b/ios/RNSScreenContainer.mm
-@@ -162,10 +162,13 @@ - (void)attachScreen:(RNSScreenView *)screen atIndex:(NSInteger)index
+@@ -156,10 +156,13 @@ - (void)attachScreen:(RNSScreenView *)screen atIndex:(NSInteger)index
  
  - (void)updateContainer
  {
@@ -55,7 +53,7 @@ index 51809db..8c233e4 100644
      if (screen.activityState == RNSActivityStateInactive && [_activeScreens containsObject:screen]) {
        screenRemoved = YES;
        [self detachScreen:screen];
-@@ -179,7 +182,7 @@ - (void)updateContainer
+@@ -173,7 +176,7 @@ - (void)updateContainer
  
    // detect if new screen is going to be activated
    BOOL screenAdded = NO;
@@ -64,7 +62,7 @@ index 51809db..8c233e4 100644
      if (screen.activityState != RNSActivityStateInactive && ![_activeScreens containsObject:screen]) {
        screenAdded = YES;
      }
-@@ -188,7 +191,11 @@ - (void)updateContainer
+@@ -182,7 +185,11 @@ - (void)updateContainer
    if (screenAdded) {
      // add new screens in order they are placed in subviews array
      NSInteger index = 0;
@@ -77,7 +75,7 @@ index 51809db..8c233e4 100644
        if (screen.activityState != RNSActivityStateInactive) {
          if ([_activeScreens containsObject:screen] && screen.activityState == RNSActivityStateTransitioningOrBelowTop) {
            // for screens that were already active we want to mimick the effect UINavigationController
-@@ -202,7 +209,7 @@ - (void)updateContainer
+@@ -196,7 +203,7 @@ - (void)updateContainer
      }
    }
  

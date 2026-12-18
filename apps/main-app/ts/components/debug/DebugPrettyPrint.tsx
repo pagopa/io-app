@@ -78,7 +78,7 @@ export const DebugPrettyPrint = ({
   const shareData = async () => {
     try {
       const file = new File(Paths.cache, `${title}.json`);
-      file.write(JSON.stringify(data, debugInfoReplacer(), 2));
+      await file.write(JSON.stringify(data, debugInfoReplacer(), 2));
 
       await Sharing.shareAsync(`file://${file.uri}`, {
         mimeType: "application/json",

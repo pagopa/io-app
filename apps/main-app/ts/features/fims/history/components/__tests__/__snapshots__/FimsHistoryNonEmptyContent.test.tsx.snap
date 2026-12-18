@@ -191,7 +191,9 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -200,6 +202,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -207,12 +210,15 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -223,6 +229,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -326,6 +333,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                               "overflow": "hidden",
                             },
                             undefined,
+                            undefined,
                           ]
                         }
                       >
@@ -357,6 +365,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                             }
                           }
                           onScroll={[Function]}
+                          removeClippedSubviews={false}
                           scrollEventThrottle={0.0001}
                         >
                           <View>
@@ -370,7 +379,14 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                                 }
                               }
                             />
-                            <View>
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            >
                               <View>
                                 <Text
                                   accessibilityRole="header"
@@ -473,7 +489,14 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                                 </Text>
                               </View>
                             </View>
-                            <View />
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            />
                           </View>
                         </RCTScrollView>
                       </View>
@@ -1004,7 +1027,9 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -1013,6 +1038,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -1020,12 +1046,15 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -1036,6 +1065,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -1139,6 +1169,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                               "overflow": "hidden",
                             },
                             undefined,
+                            undefined,
                           ]
                         }
                       >
@@ -1170,6 +1201,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                             }
                           }
                           onScroll={[Function]}
+                          removeClippedSubviews={false}
                           scrollEventThrottle={0.0001}
                         >
                           <View>
@@ -1183,7 +1215,14 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                                 }
                               }
                             />
-                            <View>
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            >
                               <View>
                                 <Text
                                   accessibilityRole="header"
@@ -1286,7 +1325,14 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                                 </Text>
                               </View>
                             </View>
-                            <View />
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            />
                           </View>
                         </RCTScrollView>
                       </View>
@@ -1514,6 +1560,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                               <View
                                 collapsable={false}
                                 exiting={[Function]}
+                                forwardedRef={[Function]}
                                 jestAnimatedProps={
                                   {
                                     "value": {},
@@ -1958,7 +2005,9 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -1967,6 +2016,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -1974,12 +2024,15 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -1990,6 +2043,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -2093,6 +2147,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                               "overflow": "hidden",
                             },
                             undefined,
+                            undefined,
                           ]
                         }
                       >
@@ -2124,6 +2179,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                             }
                           }
                           onScroll={[Function]}
+                          removeClippedSubviews={false}
                           scrollEventThrottle={0.0001}
                         >
                           <View>
@@ -2137,7 +2193,14 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                                 }
                               }
                             />
-                            <View>
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            >
                               <View>
                                 <Text
                                   accessibilityRole="header"
@@ -2240,7 +2303,14 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                                 </Text>
                               </View>
                             </View>
-                            <View>
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            >
                               <Text
                                 testID="testing-footer"
                               >
@@ -2777,7 +2847,9 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -2786,6 +2858,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -2793,12 +2866,15 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -2809,6 +2885,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -2912,6 +2989,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                               "overflow": "hidden",
                             },
                             undefined,
+                            undefined,
                           ]
                         }
                       >
@@ -2943,6 +3021,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                             }
                           }
                           onScroll={[Function]}
+                          removeClippedSubviews={false}
                           scrollEventThrottle={0.0001}
                         >
                           <View>
@@ -2956,7 +3035,14 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                                 }
                               }
                             />
-                            <View>
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            >
                               <View>
                                 <Text
                                   accessibilityRole="header"
@@ -3059,7 +3145,14 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                                 </Text>
                               </View>
                             </View>
-                            <View>
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            >
                               <Text
                                 testID="testing-footer"
                               >
@@ -3293,6 +3386,7 @@ exports[`fimsHistoryNonEmptyContent should fetch automatically to try and fill t
                               <View
                                 collapsable={false}
                                 exiting={[Function]}
+                                forwardedRef={[Function]}
                                 jestAnimatedProps={
                                   {
                                     "value": {},
@@ -3737,7 +3831,9 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -3746,6 +3842,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -3753,12 +3850,15 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -3769,6 +3869,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -3872,6 +3973,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                               "overflow": "hidden",
                             },
                             undefined,
+                            undefined,
                           ]
                         }
                       >
@@ -3891,6 +3993,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                           }
                           onEndReached={[MockFunction]}
                           onScroll={[Function]}
+                          removeClippedSubviews={false}
                           scrollEventThrottle={0.0001}
                         >
                           <View>
@@ -3904,7 +4007,14 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                                 }
                               }
                             />
-                            <View>
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            >
                               <View>
                                 <Text
                                   accessibilityRole="header"
@@ -3975,7 +4085,14 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                             <View
                               style={false}
                             />
-                            <View />
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            />
                           </View>
                         </RCTScrollView>
                       </View>
@@ -4506,7 +4623,9 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -4515,6 +4634,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -4522,12 +4642,15 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -4538,6 +4661,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -4641,6 +4765,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                               "overflow": "hidden",
                             },
                             undefined,
+                            undefined,
                           ]
                         }
                       >
@@ -4660,6 +4785,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                           }
                           onEndReached={[MockFunction]}
                           onScroll={[Function]}
+                          removeClippedSubviews={false}
                           scrollEventThrottle={0.0001}
                         >
                           <View>
@@ -4673,7 +4799,14 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                                 }
                               }
                             />
-                            <View>
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            >
                               <View>
                                 <Text
                                   accessibilityRole="header"
@@ -4744,7 +4877,14 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                             <View
                               style={false}
                             />
-                            <View />
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            />
                           </View>
                         </RCTScrollView>
                       </View>
@@ -4972,6 +5112,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                               <View
                                 collapsable={false}
                                 exiting={[Function]}
+                                forwardedRef={[Function]}
                                 jestAnimatedProps={
                                   {
                                     "value": {},
@@ -5416,7 +5557,9 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -5425,6 +5568,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -5432,12 +5576,15 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -5448,6 +5595,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -5551,6 +5699,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                               "overflow": "hidden",
                             },
                             undefined,
+                            undefined,
                           ]
                         }
                       >
@@ -5570,6 +5719,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                           }
                           onEndReached={[MockFunction]}
                           onScroll={[Function]}
+                          removeClippedSubviews={false}
                           scrollEventThrottle={0.0001}
                         >
                           <View>
@@ -5583,7 +5733,14 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                                 }
                               }
                             />
-                            <View>
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            >
                               <View>
                                 <Text
                                   accessibilityRole="header"
@@ -5654,7 +5811,14 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                             <View
                               style={false}
                             />
-                            <View>
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            >
                               <Text
                                 testID="testing-footer"
                               >
@@ -5868,7 +6032,9 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -5877,6 +6043,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -5884,12 +6051,15 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -5900,6 +6070,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -6003,6 +6174,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                               "overflow": "hidden",
                             },
                             undefined,
+                            undefined,
                           ]
                         }
                       >
@@ -6022,6 +6194,7 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                           }
                           onEndReached={[MockFunction]}
                           onScroll={[Function]}
+                          removeClippedSubviews={false}
                           scrollEventThrottle={0.0001}
                         >
                           <View>
@@ -6035,7 +6208,14 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                                 }
                               }
                             />
-                            <View>
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            >
                               <View>
                                 <Text
                                   accessibilityRole="header"
@@ -6106,7 +6286,14 @@ exports[`fimsHistoryNonEmptyContent should not fetch automatically to try and fi
                             <View
                               style={false}
                             />
-                            <View>
+                            <View
+                              style={
+                                [
+                                  undefined,
+                                  undefined,
+                                ]
+                              }
+                            >
                               <Text
                                 testID="testing-footer"
                               >

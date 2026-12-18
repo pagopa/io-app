@@ -84,9 +84,9 @@ export const IoDsProvider = ({
   const [newTypefaceEnabled, setNewTypefaceEnabled] = useState(
     isNewTypefaceEnabled ?? true
   );
-  const [currentTheme, setCurrentTheme] = useState<ColorSchemeName>(
-    theme ?? "unspecified"
-  );
+  const [currentTheme, setCurrentTheme] = useState<
+    "unspecified" | ColorSchemeName
+  >(theme ?? "unspecified");
   const [switchAccessEnabled, setSwitchAccessEnabled] = useState(false);
   const toastId = useRef(1);
   const [toasts, setToasts] = useState<

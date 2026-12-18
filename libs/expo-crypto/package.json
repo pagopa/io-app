@@ -32,12 +32,13 @@
   },
   "devDependencies": {
     "@types/jest": "catalog:",
-    "expo-modules-core": "^55.0.25",
+    "expo": "catalog:",
+    "react": "catalog:",
     "react-native": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
-    "expo-modules-core": "^55.0.25",
+    "expo": "^58.1.4",
     "react": "*",
     "react-native": "*"
   }

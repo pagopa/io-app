@@ -95,11 +95,7 @@ const RootContainerInner = ({ store }: { store: Store }) => {
 
   return (
     <>
-      <StatusBar
-        backgroundColor={"transparent"}
-        barStyle={"dark-content"}
-        translucent
-      />
+      <StatusBar barStyle="dark-content" />
       <IONavigationContainer />
 
       {/* When debug mode is enabled, the following information

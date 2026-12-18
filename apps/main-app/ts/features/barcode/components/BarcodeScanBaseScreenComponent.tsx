@@ -326,7 +326,7 @@ const BarcodeScanBaseScreenComponent = ({
         style={styles.headerContainer}
       >
         <SafeAreaView>
-          <FocusAwareStatusBar barStyle={"light-content"} translucent={true} />
+          <FocusAwareStatusBar barStyle="light-content" />
           {!isTestEnv && <HeaderTransparent />}
         </SafeAreaView>
       </LinearGradient>
