@@ -1,4 +1,4 @@
-import { fireEvent } from "@testing-library/react-native";
+import { cleanupAsync, fireEvent } from "@testing-library/react-native";
 import I18n from "i18next";
 import configureMockStore from "redux-mock-store";
 import { createActor } from "xstate";
@@ -100,7 +100,9 @@ describe("ItwCardOnboardingL3Screen", () => {
     jest.spyOn(envSelectors, "selectItwEnv").mockReturnValue("prod" as EnvType);
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    // Unmount before restoring mocks, otherwise pending re-renders run with the real hooks
+    await cleanupAsync();
     jest.restoreAllMocks();
   });
 

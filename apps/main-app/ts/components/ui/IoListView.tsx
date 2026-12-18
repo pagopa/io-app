@@ -95,9 +95,11 @@ export const IoListView = <T,>({
   includeContentMargins = true,
   debugMode = false,
   animatedRef,
+  bottomInset,
   centerContent,
   refreshControlProps,
   contentContainerStyle,
+  contentInsetAdjustmentBehavior,
   ListHeaderComponent,
   ListFooterComponent,
   ListEmptyComponent,
@@ -114,9 +116,11 @@ export const IoListView = <T,>({
     setActionBlockHeight(event.nativeEvent.layout.height);
   };
 
-  const { bottomMargin, needSafeAreaMargin } = useFooterActionsMargin(
-    excludeSafeAreaMargins
-  );
+  const { bottomMargin, contentBottomMargin, needSafeAreaMargin } =
+    useFooterActionsMargin(excludeSafeAreaMargins, {
+      bottomInset,
+      contentInsetAdjustmentBehavior
+    });
 
   /* GENERATE EASING GRADIENT
        Background color should be app main background
@@ -141,7 +145,7 @@ export const IoListView = <T,>({
   /* Height of the safe bottom area, applied to the ScrollView:
        Actions + Content end margin */
   const safeBottomAreaHeight =
-    bottomMargin + actionBlockHeight + IoDimensions.padding.screen.end;
+    contentBottomMargin + actionBlockHeight + IoDimensions.padding.screen.end;
 
   const { colors, handleScroll, locations, opacityTransition } =
     useScrollHeaderAnimation({ snapOffset, headerConfig });
@@ -159,7 +163,8 @@ export const IoListView = <T,>({
             ? 0
             : actions
               ? safeBottomAreaHeight
-              : bottomMargin + IoDimensions.padding.screen.end,
+              : contentBottomMargin + IoDimensions.padding.screen.end,
+
           paddingHorizontal: includeContentMargins
             ? IoDimensions.padding.screen.default
             : 0,
@@ -167,6 +172,7 @@ export const IoListView = <T,>({
         },
         centerContent ? styles.centerContentWrapper : {}
       ]}
+      contentInsetAdjustmentBehavior={contentInsetAdjustmentBehavior}
       data={data}
       decelerationRate="normal"
       ItemSeparatorComponent={ItemSeparatorComponent}

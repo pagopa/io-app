@@ -55,6 +55,19 @@ describe("MessageList", () => {
     jest.restoreAllMocks();
     mockAccessibilityInfo(false);
   });
+  test.each([
+    { name: "inbox", category: "INBOX" as const },
+    { name: "archive", category: "ARCHIVE" as const }
+  ])(
+    "automatically insets the $name list above the native tab bar",
+    ({ name, category }) => {
+      const { getByTestId } = renderComponent(category);
+      expect(
+        getByTestId(`message_list_${name}`).props.contentInsetAdjustmentBehavior
+      ).toBe("automatic");
+    }
+  );
+
   test.each<{
     category: MessageListCategory;
     eligible: boolean;
@@ -123,6 +136,7 @@ describe("MessageList", () => {
       }
     }
   );
+
   test.each<MessageListCategory>(["INBOX", "ARCHIVE"])(
     "renders section tabs inside the scrollable %s list header",
     category => {
@@ -178,6 +192,7 @@ describe("MessageList", () => {
       expect(renderRow.mock.lastCall?.[0].selected).toBe(true);
     }
   );
+
   it("should dispatch 'loadNextPageMessages.request' when output from 'getLoadNextPageMessagesActionIfNeeded' is not undefined", () => {
     const expectedCategory: MessageListCategory = "INBOX";
     const expectedAction = loadNextPageMessages.request({
