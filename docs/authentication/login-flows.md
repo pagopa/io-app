@@ -77,7 +77,7 @@ The session length depends on the login type: standard (30 days) or fast login (
 
 The stack is chosen per device. The local flag in the Login Config Screen wins (section 7); if it is not set, the percentage rollout from remote config decides, computed on the deviceId (`isOneIdentityLoginEnabledSelector`). If the percentage is missing, or the remote config is not loaded yet, the rollout is 100% (OneIdentity stack). The stack the session was opened with is stored (`isOneIdentityLogin`).
 
-Remote config also carries a rollout percentage for SMpt4 (`SMpt4.rolloutPercentage`, read by `SMpt4RolloutPercentageSelector`). With the same rule, if it is missing or the remote config is not loaded yet, it is 100%. No flow reads it yet.
+Remote config also carries a rollout percentage for SMpt4 (`SMpt4.rolloutPercentage`, read by `SMpt4RolloutPercentageSelector`). With the same rule, if it is missing or the remote config is not loaded yet, it is 100%. SMpt4 is chosen per device too, independently of the stack: the local flag in the Login Config Screen wins (section 7); if it is not set, the percentage rollout decides, computed on the deviceId (`isSMpt4EnabledSelector`). The app does not tie SMpt4 to the OneIdentity stack: with SMpt4 on and the IO stack, the calls that can go to v2 still do, and the backend answers 404. No flow reads it yet.
 
 ### 4.2 IO stack (being phased out)
 
@@ -218,8 +218,9 @@ CIE reading errors (wrong PIN, invalid or expired card, APDU not supported) have
 
 ## 7. Configuring the app for testing
 
-The Login Config Screen (easter egg on the landing screen) sets three values. The stack and the OneIdentity environment are persisted; the CIE environment is not, and goes back to production when the app restarts.
+The Login Config Screen (easter egg on the landing screen) sets four values. SMpt4, the stack and the OneIdentity environment are persisted; the CIE environment is not, and goes back to production when the app restarts. Once logged in, the same values are shown in the settings, where only SMpt4 can be changed.
 
+- **SMpt4.** Forces SMpt4 on or off, instead of the rollout.
 - **Stack.** Forces the IO stack or the OneIdentity stack, instead of the rollout.
 - **OneIdentity environment.** PROD or UAT (`io.oneid.pagopa.it` / `uat.io.oneid.pagopa.it`); applies to the OneIdentity stack only.
 - **CIE environment.** Applies to both stacks, for CIE + PIN and CieID only. Production (default): real CIEs, `idserver.servizicie.interno.gov.it`, CieID app `production`. Pre-production: test CIEs, `preproduzione.idserver.servizicie.interno.gov.it`, CieID app `preprod`; when it is active, the CIE button on the landing screen is red.
