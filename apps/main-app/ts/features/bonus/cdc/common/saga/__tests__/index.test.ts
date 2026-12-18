@@ -9,7 +9,8 @@ import {
   walletAddCards,
   walletRemoveCards
 } from "../../../../../wallet/store/actions/cards";
-import { handleCdcAppVersionSupportChanged, watchCdcSaga } from "../index";
+import { isCdCWalletVisibilityEnabledSelector } from "../../store/selectors/remoteConfig";
+import { handleCdcWalletVisibilityConfigChanged, watchCdcSaga } from "../index";
 
 const cdcCard = {
   type: "cdc",
@@ -38,19 +39,40 @@ describe("watchCdcSaga", () => {
       .next()
       .select(isCdcAppVersionSupportedSelector)
       .next(false)
+      .select(isCdCWalletVisibilityEnabledSelector)
+      .next(true)
       .select()
       .next(stateWithCdcCard)
       .put(walletRemoveCards(["cdc_card"]))
       .next()
-      .takeEvery(backendStatusLoadSuccess, handleCdcAppVersionSupportChanged)
+      .takeEvery(
+        backendStatusLoadSuccess,
+        handleCdcWalletVisibilityConfigChanged
+      )
       .next()
       .isDone();
   });
 
-  it("removes the wallet card when an updated remote config disables the feature", () => {
-    testSaga(handleCdcAppVersionSupportChanged)
+  it("removes the wallet card when app version support is disabled", () => {
+    testSaga(handleCdcWalletVisibilityConfigChanged)
       .next()
       .select(isCdcAppVersionSupportedSelector)
+      .next(false)
+      .select(isCdCWalletVisibilityEnabledSelector)
+      .next(true)
+      .select()
+      .next(stateWithCdcCard)
+      .put(walletRemoveCards(["cdc_card"]))
+      .next()
+      .isDone();
+  });
+
+  it("removes the wallet card when wallet visibility is disabled", () => {
+    testSaga(handleCdcWalletVisibilityConfigChanged)
+      .next()
+      .select(isCdcAppVersionSupportedSelector)
+      .next(true)
+      .select(isCdCWalletVisibilityEnabledSelector)
       .next(false)
       .select()
       .next(stateWithCdcCard)
@@ -60,9 +82,11 @@ describe("watchCdcSaga", () => {
   });
 
   it("does not dispatch a removal when the wallet card is already absent", () => {
-    testSaga(handleCdcAppVersionSupportChanged)
+    testSaga(handleCdcWalletVisibilityConfigChanged)
       .next()
       .select(isCdcAppVersionSupportedSelector)
+      .next(false)
+      .select(isCdCWalletVisibilityEnabledSelector)
       .next(false)
       .select()
       .next(stateWithoutCdcCard)
@@ -70,9 +94,11 @@ describe("watchCdcSaga", () => {
   });
 
   it("keeps the wallet card when the updated remote config enables the feature", () => {
-    testSaga(handleCdcAppVersionSupportChanged)
+    testSaga(handleCdcWalletVisibilityConfigChanged)
       .next()
       .select(isCdcAppVersionSupportedSelector)
+      .next(true)
+      .select(isCdCWalletVisibilityEnabledSelector)
       .next(true)
       .next()
       .isDone();
