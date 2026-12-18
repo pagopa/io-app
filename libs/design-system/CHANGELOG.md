@@ -1,3 +1,27 @@
+## 10.2.0 (2026-12-18)
+
+### Bug Fixes
+
+- [IOPLT-2341] Stop header icons crowding at large text sizes ([#9003](https://github.com/pagopa/io-app/pull/9003))
+
+### Refactors
+
+- [IOPLT-2348] Rename IO-prefixed components to Io PascalCase ([#9013](https://github.com/pagopa/io-app/pull/9013))
+- [IOPLT-2334] Apply `IoDsProvider` ([#8974](https://github.com/pagopa/io-app/pull/8974))
+
+### Chores
+
+- [IOPLT-000] Revert DS version ([#9026](https://github.com/pagopa/io-app/pull/9026))
+- Design-system release ([7cb6d7118](https://github.com/pagopa/io-app/commit/7cb6d7118))
+- Design-system release ([b085a8f76](https://github.com/pagopa/io-app/commit/b085a8f76))
+- **IT-Wallet:** [SIW-5596] Upgrade credential banner reposition ([#8984](https://github.com/pagopa/io-app/pull/8984))
+
+### ❤️ Thank You
+
+- Damiano Plebani
+- DavideOnano @DavideOnano
+- Emanuele Dall'Ara @LeleDallas
+
 ## 10.1.0 (2026-12-07)
 
 ### Features
