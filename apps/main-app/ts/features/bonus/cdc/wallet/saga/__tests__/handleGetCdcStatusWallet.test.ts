@@ -7,6 +7,7 @@ import {
   walletAddCards,
   walletRemoveCards
 } from "../../../../../wallet/store/actions/cards";
+import * as analytics from "../../../analytics";
 import { getCdcStatusWallet } from "../../store/actions";
 import { handleGetCdcStatusWallet } from "../handleGetCdcStatusWallet";
 
@@ -44,24 +45,35 @@ describe("handleGetCdcStatusWallet", () => {
       .isDone();
   });
 
-  it("removes the expired wallet card", () => {
+  it("keeps the wallet card when the API returns an expired status", () => {
+    const cdcInfo = {
+      expiration_date: new Date("2000-01-01T00:00:00.000Z"),
+      number_of_cards: 1
+    };
+
     testSaga(handleGetCdcStatusWallet, getCdcStatus, request)
       .next()
       .next({
         _tag: "Right",
         right: {
           status: 200,
-          value: {
-            expiration_date: new Date("2000-01-01T00:00:00.000Z"),
-            number_of_cards: 1
-          }
+          value: cdcInfo
         }
       })
-      .select()
-      .next(stateWithCdcCard)
-      .put(walletRemoveCards(["cdc_card"]))
+      .put(
+        walletAddCards([
+          {
+            type: "cdc",
+            category: "bonus",
+            key: "cdc_card",
+            ...cdcInfo
+          }
+        ])
+      )
       .next()
-      .put(getCdcStatusWallet.cancel())
+      .put(getCdcStatusWallet.success(cdcInfo))
+      .next()
+      .call(analytics.trackCdcStatus)
       .next()
       .isDone();
   });
