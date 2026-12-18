@@ -7,7 +7,7 @@ module.exports = (request, options) => {
     /[/\\]node_modules[/\\]react-native-reanimated[/\\]/.test(
       options.basedir
     ) &&
-    /^(?:\.\.?\/)+.*\b(?:WorkletEventHandler|css\/component\/AnimatedComponent|initializers|mappers|mutables|updateProps|useAnimatedStyle)$/.test(
+    /^(?:\.\.?\/)+.*\b(?:WorkletEventHandler|css\/component\/AnimatedComponent|initializers|mappers|mutables|updateProps|useAnimatedRef|useAnimatedStyle)$/.test(
       request
     );
 
