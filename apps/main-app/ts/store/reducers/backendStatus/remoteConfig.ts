@@ -356,6 +356,32 @@ export const pnMinAppVersionSelector = (state: GlobalState) =>
     O.getOrElse(() => "-")
   );
 
+const messageDetailsMinAppVersion = (state: GlobalState) => {
+  const remoteConfig = O.toUndefined(remoteConfigSelector(state));
+  const minAppVersion = remoteConfig?.messageDetails?.min_app_version;
+
+  return Platform.select({
+    ios: minAppVersion?.ios,
+    android: minAppVersion?.android
+  });
+};
+
+/**
+ * Messages are not locked when the remote config or its `messageDetails` field
+ * are missing.
+ */
+export const isMessageDetailsAppVersionSupportedSelector = (
+  state: GlobalState
+) => {
+  const messagesMinAppVersion = messageDetailsMinAppVersion(state);
+  return messagesMinAppVersion != null
+    ? isVersionSupported(messagesMinAppVersion, getAppVersion())
+    : true;
+};
+
+export const messageDetailsMinAppVersionSelector = (state: GlobalState) =>
+  messageDetailsMinAppVersion(state) ?? "-";
+
 /** Return the url of the PN frontend. */
 export const pnFrontendUrlSelector = (state: GlobalState) =>
   pipe(
