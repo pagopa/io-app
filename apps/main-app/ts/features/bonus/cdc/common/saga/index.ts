@@ -3,16 +3,16 @@ import { fork, select, takeEvery } from "typed-redux-saga/macro";
 
 import { apiUrlPrefix } from "../../../../../config";
 import { backendStatusLoadSuccess } from "../../../../../store/actions/backendStatus";
+import { isCdcAppVersionSupportedSelector } from "../../../../../store/reducers/backendStatus/remoteConfig";
 import { handleRemoveMissingCards } from "../../../../wallet/saga/handleRemoveMissingCards";
 import { watchCdcWalletSaga } from "../../wallet/saga";
 import { createCdcClient } from "../api/client";
-import { isCdCWalletVisibilityEnabledSelector } from "../store/selectors/remoteConfig";
 
-export function* handleCdcWalletVisibilityConfigChanged(): SagaIterator {
-  const isCdcWalletVisibilityEnabled = yield* select(
-    isCdCWalletVisibilityEnabledSelector
+export function* handleCdcAppVersionSupportChanged(): SagaIterator {
+  const isCdcAppVersionSupported = yield* select(
+    isCdcAppVersionSupportedSelector
   );
-  if (!isCdcWalletVisibilityEnabled) {
+  if (!isCdcAppVersionSupported) {
     yield* handleRemoveMissingCards(new Set<string>(), "cdc");
   }
 }
@@ -20,17 +20,14 @@ export function* handleCdcWalletVisibilityConfigChanged(): SagaIterator {
 export function* watchCdcSaga(sessionToken: string): SagaIterator {
   const cdcClient = createCdcClient(apiUrlPrefix, sessionToken);
 
-  const isCdcWalletVisibilityEnabled = yield* select(
-    isCdCWalletVisibilityEnabledSelector
+  const isCdcAppVersionSupported = yield* select(
+    isCdcAppVersionSupportedSelector
   );
-  if (isCdcWalletVisibilityEnabled) {
+  if (isCdcAppVersionSupported) {
     yield* fork(watchCdcWalletSaga, cdcClient);
   } else {
     yield* handleRemoveMissingCards(new Set<string>(), "cdc");
   }
 
-  yield* takeEvery(
-    backendStatusLoadSuccess,
-    handleCdcWalletVisibilityConfigChanged
-  );
+  yield* takeEvery(backendStatusLoadSuccess, handleCdcAppVersionSupportChanged);
 }
