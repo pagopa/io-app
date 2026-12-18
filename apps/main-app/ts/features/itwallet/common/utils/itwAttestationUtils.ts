@@ -19,7 +19,7 @@ import {
   getIntegrityContext
 } from "./itwIntegrityUtils";
 import { getIoWallet } from "./itwIoWallet";
-import { withWalletProviderRetry } from "./itwRetryUtils";
+import { withWalletRetry } from "./itwRetryUtils";
 import { WalletInstanceAttestations } from "./itwTypesUtils.ts";
 
 /**
@@ -49,7 +49,7 @@ export const registerWalletInstance = async (
     WALLET_PROVIDER_BASE_URL
   );
 
-  return withWalletProviderRetry(async () => {
+  return withWalletRetry(async () => {
     const hardwareKeyTag = await generateIntegrityHardwareKeyTag();
     await ioWallet.WalletInstance.createWalletInstance({
       integrityContext: getIntegrityContext(hardwareKeyTag),
@@ -86,7 +86,7 @@ export const getWalletInstanceAttestation = async (
     WALLET_PROVIDER_BASE_URL
   );
 
-  const attestations = await withWalletProviderRetry(async () => {
+  const attestations = await withWalletRetry(async () => {
     await regenerateCryptoKey(WIA_KEYTAG);
     return ioWallet.WalletInstanceAttestation.getAttestation(
       {
@@ -173,7 +173,7 @@ export const getWalletInstanceStatus = (
   hardwareKeyTag: string,
   sessionToken: string
 ) =>
-  withWalletProviderRetry(() =>
+  withWalletRetry(() =>
     getIoWallet(itwVersion).WalletInstance.getWalletInstanceStatus({
       id: hardwareKeyTag,
       walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
@@ -202,7 +202,7 @@ export const getCurrentWalletInstanceStatus = (
 ) => {
   const ioWallet = getIoWallet(itwVersion);
 
-  return withWalletProviderRetry(() =>
+  return withWalletRetry(() =>
     ioWallet.WalletInstance.getCurrentWalletInstanceStatus({
       walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
       appFetch: createItWalletFetch(
@@ -235,7 +235,7 @@ export const getKeyAttestation = async (
     WALLET_PROVIDER_BASE_URL
   );
 
-  const { attestation } = await withWalletProviderRetry(async attempt => {
+  const { attestation } = await withWalletRetry(async attempt => {
     // Keys must be generated again with the new nonce, and generating a key
     // with an existing tag fails on iOS
     if (attempt > 0) {

@@ -3,7 +3,7 @@ import { Errors } from "@pagopa/io-react-native-wallet";
 import {
   isRetryableWalletProviderError,
   WALLET_PROVIDER_MAX_ATTEMPTS,
-  withWalletProviderRetry
+  withWalletRetry
 } from "../itwRetryUtils";
 
 const walletProviderError = (statusCode: number) =>
@@ -25,7 +25,7 @@ describe("isRetryableWalletProviderError", () => {
   });
 });
 
-describe("withWalletProviderRetry", () => {
+describe("withWalletRetry", () => {
   beforeEach(() => {
     jest.useFakeTimers();
   });
@@ -35,7 +35,7 @@ describe("withWalletProviderRetry", () => {
   });
 
   const run = async <T>(operation: (attempt: number) => Promise<T>) => {
-    const result = withWalletProviderRetry(operation);
+    const result = withWalletRetry(operation);
     // Avoid unhandled rejections while the timers are advanced
     result.catch(() => undefined);
     await jest.runAllTimersAsync();

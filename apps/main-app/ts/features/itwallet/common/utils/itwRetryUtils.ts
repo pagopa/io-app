@@ -51,7 +51,7 @@ export const isRetryableWalletProviderError = (error: unknown): boolean =>
  * @returns The result of the first successful attempt
  * @throws The last error if it is not retryable or no attempts are left
  */
-export const withWalletProviderRetry = async <T>(
+export const withWalletRetry = async <T>(
   operation: (attempt: number) => Promise<T>
 ): Promise<T> => {
   const run = async (attempt: number): Promise<T> => {
