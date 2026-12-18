@@ -66,7 +66,14 @@ describe("unifiedRenderabilitySelectors", () => {
 });
 
 describe("landingScreenBannerToRenderSelector", () => {
-  const testCases = [
+  type TestCase = {
+    backendStatus: Array<string>;
+    bannerMapVisibility: Record<string, boolean | undefined>;
+    expected: string | undefined;
+    reduxVisibility: Record<string, boolean>;
+    title: string;
+  };
+  const testCases: Array<TestCase> = [
     {
       // selector should correctly match the three selector's values
       title: " with a single one enabled, it should be returned",
@@ -149,7 +156,7 @@ describe("landingScreenBannerToRenderSelector", () => {
     },
     {
       title:
-        " in case of no enabled banner, undefined should be returned (both false) ",
+        " in case of no enabled banner, none should be returned (both false) ",
       expected: undefined,
       backendStatus: [
         "wrong_id",
@@ -168,8 +175,7 @@ describe("landingScreenBannerToRenderSelector", () => {
     },
     {
       // same should happen in case of a mismatch
-      title:
-        " in case of no enabled banner, undefined should be returned (1F 1T) ",
+      title: " in case of no enabled banner, none should be returned (1F 1T) ",
       expected: undefined,
       backendStatus: [
         "wrong_id",
@@ -188,7 +194,7 @@ describe("landingScreenBannerToRenderSelector", () => {
     },
     {
       title:
-        " in case of no enabled banner, undefined should be returned (undefined on bannerMap)",
+        " in case of no enabled banner, none should be returned (undefined on bannerMap)",
       expected: undefined,
       backendStatus: [
         "wrong_id",
@@ -205,7 +211,7 @@ describe("landingScreenBannerToRenderSelector", () => {
     },
     {
       title:
-        " in case of no enabled banner, undefined should be returned (undefined on reduxVis)",
+        " in case of no enabled banner, none should be returned (undefined on reduxVis)",
       expected: undefined,
       backendStatus: [
         "wrong_id",
@@ -223,7 +229,7 @@ describe("landingScreenBannerToRenderSelector", () => {
 
     {
       title:
-        " in case of no enabled banner, undefined should be returned (undefined on backendStatus)",
+        " in case of no enabled banner, none should be returned (undefined on backendStatus)",
       expected: undefined,
       backendStatus: [],
       reduxVisibility: {
@@ -232,20 +238,56 @@ describe("landingScreenBannerToRenderSelector", () => {
       bannerMapVisibility: {
         correct_id: true
       }
+    },
+    {
+      title:
+        " a higher priority banner still loading should show the loading state if a lower one is renderable",
+      expected: "loading",
+      backendStatus: ["async_id", "correct_id"],
+      reduxVisibility: { async_id: true, correct_id: true },
+      bannerMapVisibility: { async_id: undefined, correct_id: true }
+    },
+    {
+      title:
+        " a loading banner should not show the loading state if no lower one is renderable",
+      expected: undefined,
+      backendStatus: ["async_id", "correct_id"],
+      reduxVisibility: { async_id: true, correct_id: true },
+      bannerMapVisibility: { async_id: undefined, correct_id: false }
+    },
+    {
+      title:
+        " a lower priority banner still loading should not delay a higher one",
+      expected: "correct_id",
+      backendStatus: ["correct_id", "async_id"],
+      reduxVisibility: { correct_id: true, async_id: true },
+      bannerMapVisibility: { correct_id: true, async_id: undefined }
+    },
+    {
+      title: " a loading banner that is locally disabled should be ignored",
+      expected: "correct_id",
+      backendStatus: ["async_id", "correct_id"],
+      reduxVisibility: { async_id: false, correct_id: true },
+      bannerMapVisibility: { async_id: undefined, correct_id: true }
+    },
+    {
+      title:
+        " a locally enabled banner unknown to the banner map should not show the loading state",
+      expected: "correct_id",
+      backendStatus: ["removed_id", "correct_id"],
+      reduxVisibility: { removed_id: true, correct_id: true },
+      bannerMapVisibility: { correct_id: true }
     }
   ];
 
-  testCases.forEach(item => {
-    it(item.title, () => {
-      const resultFunc =
-        SELECTORS.landingScreenBannerToRenderSelector.resultFunc;
-      const result = resultFunc(
-        item.backendStatus,
-        item.reduxVisibility as LandingScreenBannerState,
-        item.bannerMapVisibility as LandingScreenBannerState
-      );
-      expect(result).toEqual(item.expected);
-    });
+  test.each<TestCase>(testCases)("$title", item => {
+    const resultFunc = SELECTORS.landingScreenBannerToRenderSelector.resultFunc;
+    const result = resultFunc(
+      item.backendStatus,
+      item.reduxVisibility as LandingScreenBannerState,
+      item.bannerMapVisibility as LandingScreenBannerState
+    );
+    expect(result).toEqual(item.expected);
   });
 });
 

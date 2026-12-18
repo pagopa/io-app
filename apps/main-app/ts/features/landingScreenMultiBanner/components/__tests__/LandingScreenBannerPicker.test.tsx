@@ -73,6 +73,16 @@ describe("LandingBannerPicker", () => {
 
     expect(component.toJSON()).toMatchSnapshot("noBanner");
   });
+  it("should render the skeleton while a higher priority banner is loading", () => {
+    jest
+      .spyOn(SELECTORS, "landingScreenBannerToRenderSelector")
+      .mockImplementation(_ => "loading");
+
+    const component = renderComponent();
+
+    expect(component.getByTestId("landingScreenBannerSkeleton")).toBeTruthy();
+    expect(component.queryByTestId("button-test")).toBeNull();
+  });
   it("should correctly dispatch updateLandingScreenBannerVisibility on press", async () => {
     jest
       .spyOn(SELECTORS, "landingScreenBannerToRenderSelector")
@@ -91,6 +101,9 @@ describe("LandingBannerPicker", () => {
     );
   });
   it("should include 'usePushNotificationsBannerTracking'", () => {
+    jest
+      .spyOn(SELECTORS, "landingScreenBannerToRenderSelector")
+      .mockImplementation(_ => undefined);
     const spyUsePushNotificationsBannerTracking = jest.spyOn(
       hooks,
       "usePushNotificationsBannerTracking"
