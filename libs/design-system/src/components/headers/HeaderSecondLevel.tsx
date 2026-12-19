@@ -136,6 +136,32 @@ const styles = StyleSheet.create({
   }
 });
 
+const getIsTitleAccessible = (title: string) => !!title.trim();
+
+const getIsTitleInitiallyVisible = (
+  enableDiscreteTransition: boolean,
+  hasScrollValues: boolean
+) => !enableDiscreteTransition && !hasScrollValues;
+
+const getInitialAccessibilityImportance = (
+  isTitleAccessible: boolean,
+  isTitleInitiallyVisible: boolean
+): "no-hide-descendants" | "yes" =>
+  isTitleAccessible && isTitleInitiallyVisible ? "yes" : "no-hide-descendants";
+
+const getIsTitleAccessibleToScreenReader = (
+  isTitleAccessible: boolean,
+  importantForAccessibility: "no-hide-descendants" | "yes"
+) => isTitleAccessible && importantForAccessibility === "yes";
+
+export const hasReachedTitleVisibilityThreshold = (
+  offset: number,
+  threshold: number
+) => {
+  "worklet";
+  return threshold > 0 ? offset >= threshold : offset > 0;
+};
+
 /**
  * HeaderSecondLevel component is used to display the header on pages on the
  * second level of navigation.
@@ -172,7 +198,11 @@ export const HeaderSecondLevel = ({
   const colors = useIOColors();
   const headerColors = colors.component.header;
   const insets = useSafeAreaInsets();
-  const isTitleAccessible = useMemo(() => !!title.trim(), [title]);
+  const isTitleAccessible = useMemo(() => getIsTitleAccessible(title), [title]);
+  const isTitleInitiallyVisible = getIsTitleInitiallyVisible(
+    enableDiscreteTransition,
+    scrollValues !== undefined
+  );
   const paddingTop = useSharedValue(ignoreSafeAreaMargin ? 0 : insets.top);
 
   // If the variant is not set, set a fallback color
@@ -201,7 +231,11 @@ export const HeaderSecondLevel = ({
   const borderColorTransparentState = withAlpha(borderColorSolidState, 0);
 
   useLayoutEffect(() => {
-    if (isTitleAccessible) {
+    if (
+      isTitleAccessible &&
+      isTitleInitiallyVisible &&
+      !ignoreAccessibilityCheck
+    ) {
       const reactNode = findNodeHandle(titleRef.current);
       if (reactNode !== null) {
         AccessibilityInfo.setAccessibilityFocus(reactNode);
@@ -268,7 +302,25 @@ export const HeaderSecondLevel = ({
 
   const [importantForAccessibility, setImportantForAccessibility] = useState<
     "no-hide-descendants" | "yes"
-  >("yes");
+  >(
+    getInitialAccessibilityImportance(
+      isTitleAccessible,
+      isTitleInitiallyVisible
+    )
+  );
+  const isTitleAccessibleToScreenReader = getIsTitleAccessibleToScreenReader(
+    isTitleAccessible,
+    importantForAccessibility
+  );
+
+  useEffect(() => {
+    setImportantForAccessibility(
+      getInitialAccessibilityImportance(
+        isTitleAccessible,
+        isTitleInitiallyVisible
+      )
+    );
+  }, [isTitleAccessible, isTitleInitiallyVisible]);
 
   // Updates accessibility state based on scroll position.
   useAnimatedReaction(
@@ -283,18 +335,21 @@ export const HeaderSecondLevel = ({
           : (scrollValues?.triggerOffset ?? 0);
         // Sets accessibility to "yes" when scrolled past the threshold, else hides it from screen readers.
         const newValue =
-          (currentOffset ?? 0) > offsetToCompare && !ignoreAccessibilityCheck
+          hasReachedTitleVisibilityThreshold(
+            currentOffset ?? 0,
+            offsetToCompare
+          ) && isTitleAccessible
             ? "yes"
             : "no-hide-descendants";
         scheduleOnRN(setImportantForAccessibility, newValue);
       }
     },
-    [scrollValues, enableDiscreteTransition]
+    [scrollValues, enableDiscreteTransition, isTitleAccessible]
   );
 
   return (
     <Animated.View
-      accessibilityRole="header"
+      accessible={false}
       style={[
         {
           borderBottomWidth: IoDimensions.stroke.default,
@@ -327,10 +382,10 @@ export const HeaderSecondLevel = ({
           <HSpacer size={IoDimensions.size.iconButton.small} />
         )}
         <View
-          accessibilityElementsHidden={!isTitleAccessible}
+          accessibilityElementsHidden={!isTitleAccessibleToScreenReader}
           accessibilityLabel={title}
           accessibilityRole="header"
-          accessible={isTitleAccessible}
+          accessible={isTitleAccessibleToScreenReader}
           importantForAccessibility={importantForAccessibility}
           ref={titleRef}
           style={styles.titleContainer}
