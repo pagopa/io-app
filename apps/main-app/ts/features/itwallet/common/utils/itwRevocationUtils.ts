@@ -3,6 +3,7 @@ import { type ItwVersion } from "@pagopa/io-react-native-wallet";
 import { createItWalletFetch } from "../../api/client";
 import { Env } from "./environment";
 import { getIoWallet } from "./itwIoWallet";
+import { withWalletRetry } from "./itwRetryUtils";
 
 /**
  * Revoke the current wallet instance.
@@ -28,9 +29,11 @@ export const revokeCurrentWalletInstance = async (
     WALLET_PROVIDER_BASE_URL
   );
 
-  await ioWallet.WalletInstance.revokeWalletInstance({
-    walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
-    id: integrityKeyTag,
-    appFetch
-  });
+  await withWalletRetry(() =>
+    ioWallet.WalletInstance.revokeWalletInstance({
+      walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
+      id: integrityKeyTag,
+      appFetch
+    })
+  );
 };

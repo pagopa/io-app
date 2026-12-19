@@ -17,7 +17,6 @@ import * as cieUtils from "../../../authentication/login/cie/utils/cie";
 import { trackItwRequest } from "../../analytics";
 import { toItwIdMethod } from "../../analytics/utils/types";
 import {
-  getIntegrityHardwareKeyTag,
   getWalletInstanceAttestation,
   registerWalletInstance
 } from "../../common/utils/itwAttestationUtils";
@@ -187,16 +186,9 @@ export const createWalletInstanceActor = fromPromise<
   // Await the integrity preparation before requesting the integrity key tag
   await ensureIntegrityServiceIsStoreReadyOrThrow(store);
 
-  const hardwareKeyTag = await getIntegrityHardwareKeyTag();
-  await registerWalletInstance(
-    env,
-    input.itwVersion,
-    hardwareKeyTag,
-    sessionToken,
-    { isRenewal: input.isRenewal }
-  );
-
-  return hardwareKeyTag;
+  return await registerWalletInstance(env, input.itwVersion, sessionToken, {
+    isRenewal: input.isRenewal
+  });
 });
 
 export const getWalletAttestationActor = fromPromise<
@@ -232,15 +224,13 @@ export const getWalletAttestationActor = fromPromise<
     // Otherwise, we attempt to recover by creating a new wallet instance,
     // which will generate a new hardware key tag,
     // and retrying the attestation with the new key tag.
-    const newHardwareKeyTag = await getIntegrityHardwareKeyTag();
-    store.dispatch(itwStoreIntegrityKeyTag(newHardwareKeyTag));
-    await registerWalletInstance(
+    const newHardwareKeyTag = await registerWalletInstance(
       env,
       input.itwVersion,
-      newHardwareKeyTag,
       sessionToken,
       { isRenewal: true }
     );
+    store.dispatch(itwStoreIntegrityKeyTag(newHardwareKeyTag));
 
     return await getWalletInstanceAttestation(
       env,

@@ -1,3 +1,4 @@
+import { deleteKey } from "@io-app/expo-crypto";
 import {
   createCryptoContextFor,
   type ItwVersion
@@ -18,47 +19,45 @@ import {
   getIntegrityContext
 } from "./itwIntegrityUtils";
 import { getIoWallet } from "./itwIoWallet";
+import { withWalletRetry } from "./itwRetryUtils";
 import { WalletInstanceAttestations } from "./itwTypesUtils.ts";
 
 /**
- * Getter for the integrity hardware keytag to be used for an
- * {@link IntegrityContext}.
- *
- * @returns The integrity hardware keytag to be persisted
- */
-export const getIntegrityHardwareKeyTag = async (): Promise<string> =>
-  await generateIntegrityHardwareKeyTag();
-
-/**
- * Register a new wallet instance with hardwareKeyTag.
+ * Register a new wallet instance bound to a newly generated integrity hardware
+ * key. Temporary Wallet Provider errors are retried with a new nonce and a new
+ * hardware key, since on iOS an App Attest key can be attested only once.
  *
  * @param env - The environment to use for the wallet provider base URL
  * @param itwVersion - IT-Wallet technical specs version
- * @param hardwareKeyTag - The hardware key tag of the integrity Context
  * @param sessionToken - The session token to use for the API calls
  * @param options - Options to specify if the registration is for a renewal or
  *   not
+ * @returns The hardware key tag of the registered wallet instance, to be
+ *   persisted
  */
 export const registerWalletInstance = async (
   { WALLET_PROVIDER_BASE_URL }: Env,
   itwVersion: ItwVersion,
-  hardwareKeyTag: string,
   sessionToken: string,
   options?: { isRenewal?: boolean }
-) => {
+): Promise<string> => {
   const ioWallet = getIoWallet(itwVersion);
-  const integrityContext = getIntegrityContext(hardwareKeyTag);
   // This must be used only for API calls mediated through our backend which are related to the wallet instance only
   const appFetch = createItWalletFetch(
     sessionToken,
     WALLET_PROVIDER_BASE_URL,
     WALLET_PROVIDER_BASE_URL
   );
-  await ioWallet.WalletInstance.createWalletInstance({
-    integrityContext,
-    walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
-    isRenewal: options?.isRenewal,
-    appFetch
+
+  return withWalletRetry(async () => {
+    const hardwareKeyTag = await generateIntegrityHardwareKeyTag();
+    await ioWallet.WalletInstance.createWalletInstance({
+      integrityContext: getIntegrityContext(hardwareKeyTag),
+      walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
+      isRenewal: options?.isRenewal,
+      appFetch
+    });
+    return hardwareKeyTag;
   });
 };
 
@@ -80,8 +79,6 @@ export const getWalletInstanceAttestation = async (
 ): Promise<WalletInstanceAttestations> => {
   const ioWallet = getIoWallet(itwVersion);
   const integrityContext = getIntegrityContext(hardwareKeyTag);
-
-  await regenerateCryptoKey(WIA_KEYTAG);
   const wiaCryptoContext = createCryptoContextFor(WIA_KEYTAG);
   const appFetch = createItWalletFetch(
     sessionToken,
@@ -89,18 +86,21 @@ export const getWalletInstanceAttestation = async (
     WALLET_PROVIDER_BASE_URL
   );
 
-  const attestations = await ioWallet.WalletInstanceAttestation.getAttestation(
-    {
-      walletSolutionId: WALLET_SOLUTION_ID,
-      walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
-      walletSolutionVersion: getAppVersion()
-    },
-    {
-      wiaCryptoContext,
-      integrityContext,
-      appFetch
-    }
-  );
+  const attestations = await withWalletRetry(async () => {
+    await regenerateCryptoKey(WIA_KEYTAG);
+    return ioWallet.WalletInstanceAttestation.getAttestation(
+      {
+        walletSolutionId: WALLET_SOLUTION_ID,
+        walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
+        walletSolutionVersion: getAppVersion()
+      },
+      {
+        wiaCryptoContext,
+        integrityContext,
+        appFetch
+      }
+    );
+  });
 
   return attestations.reduce(
     (acc, { format, attestation }) => ({
@@ -173,15 +173,17 @@ export const getWalletInstanceStatus = (
   hardwareKeyTag: string,
   sessionToken: string
 ) =>
-  getIoWallet(itwVersion).WalletInstance.getWalletInstanceStatus({
-    id: hardwareKeyTag,
-    walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
-    appFetch: createItWalletFetch(
-      sessionToken,
-      WALLET_PROVIDER_BASE_URL,
-      WALLET_PROVIDER_BASE_URL
-    )
-  });
+  withWalletRetry(() =>
+    getIoWallet(itwVersion).WalletInstance.getWalletInstanceStatus({
+      id: hardwareKeyTag,
+      walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
+      appFetch: createItWalletFetch(
+        sessionToken,
+        WALLET_PROVIDER_BASE_URL,
+        WALLET_PROVIDER_BASE_URL
+      )
+    })
+  );
 
 /**
  * Get the current wallet instance status from the Wallet Provider. This
@@ -200,14 +202,16 @@ export const getCurrentWalletInstanceStatus = (
 ) => {
   const ioWallet = getIoWallet(itwVersion);
 
-  return ioWallet.WalletInstance.getCurrentWalletInstanceStatus({
-    walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
-    appFetch: createItWalletFetch(
-      sessionToken,
-      WALLET_PROVIDER_BASE_URL,
-      WALLET_PROVIDER_BASE_URL
-    )
-  });
+  return withWalletRetry(() =>
+    ioWallet.WalletInstance.getCurrentWalletInstanceStatus({
+      walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
+      appFetch: createItWalletFetch(
+        sessionToken,
+        WALLET_PROVIDER_BASE_URL,
+        WALLET_PROVIDER_BASE_URL
+      )
+    })
+  );
 };
 
 export const getKeyAttestation = async (
@@ -217,10 +221,10 @@ export const getKeyAttestation = async (
   hardwareKeyTag: string,
   sessionToken: string
 ) => {
-  const ioWallet = getIoWallet(itwVersion);
+  const { KeyAttestation } = getIoWallet(itwVersion);
 
   assert(
-    ioWallet.KeyAttestation.isSupported,
+    KeyAttestation.isSupported,
     `Key Attestation is not supported by IT-Wallet v${itwVersion}`
   );
 
@@ -231,18 +235,27 @@ export const getKeyAttestation = async (
     WALLET_PROVIDER_BASE_URL
   );
 
-  const { attestation } = await ioWallet.KeyAttestation.getAttestation(
-    {
-      walletSolutionId: WALLET_SOLUTION_ID,
-      walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
-      walletSolutionVersion: getAppVersion()
-    },
-    {
-      keysToAttest: keyTags.map(createKeyAttestationCryptoContextFor),
-      integrityContext,
-      appFetch
+  const { attestation } = await withWalletRetry(async attempt => {
+    // Keys must be generated again with the new nonce, and generating a key
+    // with an existing tag fails on iOS
+    if (attempt > 0) {
+      await Promise.all(
+        keyTags.map(keyTag => deleteKey(keyTag).catch(() => undefined))
+      );
     }
-  );
+    return KeyAttestation.getAttestation(
+      {
+        walletSolutionId: WALLET_SOLUTION_ID,
+        walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
+        walletSolutionVersion: getAppVersion()
+      },
+      {
+        keysToAttest: keyTags.map(createKeyAttestationCryptoContextFor),
+        integrityContext,
+        appFetch
+      }
+    );
+  });
 
   return attestation;
 };
