@@ -52,6 +52,21 @@ const mockTransactions: ReadonlyArray<NoticeListItem> = [
   }
 ];
 describe("formatAmountText", () => {
+  it.each([
+    "12.34 EUR",
+    "1.000,50",
+    "1,2,3",
+    "1e3",
+    "Infinity",
+    "9".repeat(400)
+  ])("rejects malformed or overflowing amount %s", amount => {
+    expect(formatAmountText(amount)).toBe("");
+  });
+
+  it("accepts whitespace around signed decimal amounts", () => {
+    expect(formatAmountText(" -2,50 ")).toBe("-2,50 €");
+  });
+
   it('should format "1000.00" as "1.000,00 €"', () => {
     const result = formatAmountText("1000.00");
     expect(result).toBe("1.000,00 €");
