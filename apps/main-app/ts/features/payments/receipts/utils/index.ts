@@ -56,9 +56,12 @@ export const groupTransactionsByMonth = (
 
 // This function formats the text of the amount that is a string composed by "1000.00" in the format "1.000,00 €" allowing only two decimal digits
 export const formatAmountText = (amount: string): string => {
-  const normalizedAmount = amount.replace(",", ".");
-  const amountNumber = parseFloat(normalizedAmount);
-  if (isNaN(amountNumber)) {
+  const normalizedAmount = amount.trim().replace(",", ".");
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalizedAmount)) {
+    return "";
+  }
+  const amountNumber = Number(normalizedAmount);
+  if (!Number.isFinite(amountNumber)) {
     return "";
   }
   return amountNumber.toLocaleString("it-IT", {
