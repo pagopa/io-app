@@ -8,6 +8,7 @@ import {
   filterTransactionsByIdAndGetIndex,
   formatAmountText,
   getPayerInfoLabel,
+  groupTransactionsByMonth,
   isValidPspName,
   mapDownloadReceiptErrorToOutcomeProps,
   removeAsterisks,
@@ -521,5 +522,27 @@ describe("mapDownloadReceiptErrorToOutcomeProps", () => {
         }
       });
     });
+  });
+});
+
+describe("groupTransactionsByMonth", () => {
+  it("preserves order across years and skips undated receipts", () => {
+    const first = { ...mockTransactions[0], noticeDate: "2025-01-15" };
+    const previous = { ...mockTransactions[0], noticeDate: "2024-01-15" };
+    const last = { ...mockTransactions[0], noticeDate: "2025-01-10" };
+    const sections = groupTransactionsByMonth([
+      first,
+      { ...first, noticeDate: undefined },
+      previous,
+      last
+    ]);
+    expect(sections.map(section => section.data)).toEqual([
+      [first, last],
+      [previous]
+    ]);
+  });
+
+  it("returns no sections for an empty list", () => {
+    expect(groupTransactionsByMonth([])).toEqual([]);
   });
 });
