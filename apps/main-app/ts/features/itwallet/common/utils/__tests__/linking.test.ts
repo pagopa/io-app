@@ -23,6 +23,11 @@ describe("parseItwDeepLink", () => {
       "itw/credential/issuance"
     ],
     [
+      "launcher shortcut for the driving licence",
+      "https://continua.io.pagopa.it/itw/presentation/credential-detail/mDL",
+      "itw/presentation/credential-detail/mDL"
+    ],
+    [
       "credential detail",
       "ioit://itw/presentation/credential-detail/mDL",
       "itw/presentation/credential-detail/mDL"
