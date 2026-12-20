@@ -284,12 +284,10 @@ export const toAndroidCacheTimestamp = () =>
  * @param expiryDate
  */
 export const getDateFromExpiryDate = (expiryDate: string): Date | undefined => {
-  try {
-    const year = +expiryDate.slice(0, 4);
-    const month = +expiryDate.slice(4, 6);
-    const date = new Date(year, month - 1);
-    return isNaN(date.getDate()) ? undefined : date;
-  } catch {
+  if (!/^[1-9]\d{3}(?:0[1-9]|1[0-2])$/.test(expiryDate)) {
+    return undefined;
+  }
+  return new Date(Number(expiryDate.slice(0, 4)), Number(expiryDate.slice(4)) - 1); catch {
     return undefined;
   }
 };
