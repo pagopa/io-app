@@ -9,7 +9,7 @@ import {
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import I18n from "i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LayoutChangeEvent, SectionList, SectionListData } from "react-native";
+import { Alert, LayoutChangeEvent, SectionList, SectionListData } from "react-native";
 import Animated, {
   useAnimatedScrollHandler,
   useSharedValue
@@ -165,11 +165,17 @@ const ReceiptListScreen = () => {
     if (!collecting || isLoading) {
       return;
     }
-    if (!continuationToken || pot.isError(transactionsPot)) {
+    if (pot.isError(transactionsPot)) {
+      Alert.alert(I18n.t("features.payments.transactions.csv.error"));
+      setCollecting(false);
+      return;
+    }
+    if (!continuationToken) {
       setCollecting(false);
       return;
     }
     if (requested.current.has(continuationToken)) {
+      Alert.alert(I18n.t("features.payments.transactions.csv.error"));
       setCollecting(false);
       return;
     }
@@ -241,28 +247,32 @@ const ReceiptListScreen = () => {
       ListFooterComponent={renderLoadingFooter}
       ListHeaderComponent={
         <>
-        <ReceiptSectionListHeader
-          onCategorySelected={handleCategorySelected}
-          onLayout={getTitleHeight}
-          selectedCategory={noticeCategory}
-        />
-        {pot.isSome(transactionsPot) && transactionsPot.value.length > 0 &&
-          (collecting || continuationToken ? (
-            <IoButton
-              label={
-                collecting
-                  ? I18n.t("features.payments.transactions.csv.cancel")
-                  : I18n.t("features.payments.transactions.csv.load")
-              }
-              variant="outline"
-              onPress={() => {
-                requested.current.clear();
-                setCollecting(!collecting);
-              }}
-            />
-          ) : !isLoading && !pot.isError(transactionsPot) ? (
-            <ReceiptExport key={noticeCategory} receipts={transactionsPot.value} />
-          ) : null)}
+          <ReceiptSectionListHeader
+            onCategorySelected={handleCategorySelected}
+            onLayout={getTitleHeight}
+            selectedCategory={noticeCategory}
+          />
+          {pot.isSome(transactionsPot) &&
+            transactionsPot.value.length > 0 &&
+            (collecting || continuationToken ? (
+              <IoButton
+                label={
+                  collecting
+                    ? I18n.t("features.payments.transactions.csv.cancel")
+                    : I18n.t("features.payments.transactions.csv.load")
+                }
+                onPress={() => {
+                  requested.current.clear();
+                  setCollecting(!collecting);
+                }}
+                variant="outline"
+              />
+            ) : !isLoading && !pot.isError(transactionsPot) ? (
+              <ReceiptExport
+                key={noticeCategory}
+                receipts={transactionsPot.value}
+              />
+            ) : null)}
         </>
       }
       onEndReached={collecting ? undefined : fetchNextPage}
