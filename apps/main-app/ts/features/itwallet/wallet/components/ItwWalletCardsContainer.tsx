@@ -45,6 +45,9 @@ import {
   ITW_TOUR_GROUP_ID,
   ITW_TOUR_STEP_CREDENTIALS
 } from "../../tour/utils/constants.ts";
+import { itwDocumentOrderSelector } from "../../common/store/selectors/preferences";
+import { orderDocuments } from "../utils/documentOrder";
+import { ItwDocumentOrder } from "./ItwDocumentOrder";
 import { ItwWalletIdCard } from "./ItwWalletIdCard.tsx";
 
 const LIFECYCLE_STATUS: Array<ItwEidStatus> = [
@@ -72,9 +75,14 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
     !shouldRenderDocSuIOEngagementBanner && !shouldRenderUpgradeBanner;
 
   // Cards of other categories rebuild this array even when ITW cards are unchanged
-  const cards = useIOSelector(
+  const availableCards = useIOSelector(
     state => selectWalletCardsByCategory(state, "itw"),
     shallowEqual
+  );
+  const order = useIOSelector(itwDocumentOrderSelector);
+  const cards = useMemo(
+    () => orderDocuments(availableCards, order),
+    [availableCards, order]
   );
   const hasCards = cards.length > 0;
   const eidStatus = useIOSelector(itwCredentialsEidStatusSelector);
@@ -234,6 +242,10 @@ export const ItwWalletCardsContainer = withWalletCategoryFilter("itw", () => {
               testID={`itwWalletCardsContainerTestID`}
             />
           </GuidedTour>
+        )}
+
+        {cards.length > 1 && cards.every(card => card.type === "itw") && (
+          <ItwDocumentOrder cards={cards} />
         )}
 
         {shouldRenderDocSuIOEngagementBanner && <DocSuIOEngagementBanner />}
