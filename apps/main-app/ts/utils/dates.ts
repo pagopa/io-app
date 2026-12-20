@@ -287,7 +287,7 @@ export const getDateFromExpiryDate = (expiryDate: string): Date | undefined => {
   if (!/^[1-9]\d{3}(?:0[1-9]|1[0-2])$/.test(expiryDate)) {
     return undefined;
   }
-  return new Date(Number(expiryDate.slice(0, 4)), Number(expiryDate.slice(4)) - 1); catch {
-    return undefined;
-  }
+  const year = Number(expiryDate.slice(0, 4));
+  const month = Number(expiryDate.slice(4));
+  return new Date(year, month - 1);
 };
