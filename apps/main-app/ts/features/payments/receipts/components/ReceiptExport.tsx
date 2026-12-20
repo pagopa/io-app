@@ -1,5 +1,5 @@
 import { NoticeListItem } from "@io-app/api-types/generated/definitions/pagopa/biz-events/NoticeListItem";
-import { ButtonOutline, VSpacer } from "@io-app/design-system";
+import { IoButton, VSpacer } from "@io-app/design-system";
 import { File, Paths } from "expo-file-system";
 import { shareAsync } from "expo-sharing";
 import I18n from "i18next";
@@ -76,9 +76,10 @@ export const ReceiptExport = ({ receipts }: Props) => {
         style={{ minHeight: 48 }}
         value={year}
       />
-      <ButtonOutline
+      <IoButton
         disabled={busy || (year.length > 0 && year.length !== 4)}
         label={label}
+        variant="outline"
         onPress={() => void share()}
       />
       <VSpacer size={16} />
