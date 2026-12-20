@@ -3,6 +3,7 @@ import {
   AccessibilityRole,
   ColorValue,
   GestureResponderEvent,
+  Platform,
   Pressable,
   PressableProps,
   StyleSheet,
@@ -167,10 +168,12 @@ export const IoButton = ({
 }: IoButtonProps) => {
   const colors = useIOColors();
   const buttonColors = colors.component.button[variant][color];
-  const { progress, onPressIn, onPressOut, scaleAnimatedStyle } =
+  const { isPressed, progress, onPressIn, onPressOut, scaleAnimatedStyle } =
     useScaleAnimation();
+  // On Android, show the pressed colors without waiting for the scale spring.
+  const colorProgress = Platform.OS === "android" ? isPressed : progress;
   const { buttonAnimatedStyle, labelAnimatedStyle, iconColorAnimatedStyle } =
-    useButtonAnimatedStyles(variant, buttonColors, progress);
+    useButtonAnimatedStyles(variant, buttonColors, colorProgress);
   const reducedMotion = useReducedMotion();
 
   const isLinkButton = variant === "link";
