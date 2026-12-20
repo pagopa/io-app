@@ -107,7 +107,7 @@ describe("handleDisableReceipt", () => {
 
   it(`should put ${getType(
     hidePaymentsReceiptAction.success
-  )} without refreshing list when there are no remaining transactions`, () => {
+  )} and refill an empty list when more pages exist`, () => {
     testSaga(
       handleDisableReceipt,
       mockDisablePaidNotice,
@@ -124,6 +124,9 @@ describe("handleDisableReceipt", () => {
       .next(pot.some([]))
       .select(latestTransactionsContinuationTokenSelector)
       .next(mockContinuationToken)
+      .put(setNeedsHomeListRefreshAction(true))
+      .next()
+      .put(getPaymentsLatestReceiptAction.request())
       .next()
       .isDone();
   });
