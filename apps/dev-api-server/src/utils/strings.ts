@@ -27,6 +27,7 @@ const createNamespaceVersionPrefixer =
 
 export const addApiV1Prefix = (path: string) => `${basePath}${path}`;
 export const addApiAuthV1Prefix = createNamespaceVersionPrefixer("auth");
+export const addApiAuthV2Prefix = createNamespaceVersionPrefixer("auth", "v2");
 export const addApiCatalogV1Prefix = createNamespaceVersionPrefixer("catalog");
 export const addApiCommunicationV1Prefix =
   createNamespaceVersionPrefixer("communication");
