@@ -1,5 +1,15 @@
 {
   "$schema": "./node_modules/knip/schema-jsonc.json",
+  "workspaces": {
+    "apps/main-app": {
+      // Knip's Expo context lacks _internal.projectRoot. Read plugin names from
+      // app.json and trace the local plugins without executing app.config.ts.
+      "expo": {
+        "config": ["app.json"],
+        "entry": ["app.config.ts"]
+      }
+    }
+  },
   // Metro picks the platform variant of a module at bundle time, so nothing
   // ever imports `*.ios.tsx` / `*.android.tsx` by path. Knip resolves the
   // plain specifier only and would report every variant as an unused file.
