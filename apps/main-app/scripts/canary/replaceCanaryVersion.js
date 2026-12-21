@@ -1,5 +1,6 @@
 /* eslint-disable functional/immutable-data */
 /* eslint-disable @typescript-eslint/no-var-requires */
+const { execFileSync } = require("child_process");
 const fs = require("fs-extra");
 
 const packagePath = "package.json";
@@ -27,6 +28,10 @@ const replaceCanaryVersion = () => {
 
   fs.writeFileSync(packagePath, JSON.stringify(package, undefined, 2));
   fs.writeFileSync(appJsonPath, `${JSON.stringify(appJson, undefined, 2)}\n`);
+  // The version code commit skips the hooks, so the files must be formatted here
+  execFileSync("pnpm", ["oxfmt", packagePath, appJsonPath], {
+    stdio: "inherit"
+  });
 };
 
 replaceCanaryVersion();

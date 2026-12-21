@@ -39,6 +39,14 @@ for (const [relativePath, writeVersion] of versionUpdates) {
   const contents = fs.readFileSync(filePath, "utf8");
   fs.writeFileSync(filePath, writeVersion(contents, version));
 }
+// The commit below skips the hooks, so the rewritten files must be formatted here
+// oxfmt rejects paths containing `..`, hence the absolute paths
+run("pnpm", [
+  "oxfmt",
+  ...versionUpdates.map(([relativePath]) =>
+    path.resolve(projectRoot, relativePath)
+  )
+]);
 
 if (preid === "canary") {
   const lastCanary = process.env.LAST_CANARY;
