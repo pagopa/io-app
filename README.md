@@ -41,6 +41,7 @@ The mobile app lives in [`apps/main-app`](apps/main-app/README.md). The root of 
 - [Prerequisites](#prerequisites)
 - [Getting started](#getting-started)
 - [Daily development commands](#daily-development-commands)
+- [Releasing libraries](#releasing-libraries)
 - [Architecture](#architecture)
 - [Contributing](#contributing)
 - [License](#license)
@@ -76,6 +77,7 @@ Each project contains its own `README.md` with project-specific instructions:
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Node.js**        | Version pinned in [`.node-version`](.node-version); use [nodenv](https://github.com/nodenv/nodenv) or [nvm](https://github.com/nvm-sh/nvm) |
 | **pnpm**           | Managed via [Corepack](https://nodejs.org/api/corepack.html); version pinned in `package.json`                                             |
+| **GitHub CLI**     | [`gh`](https://cli.github.com), used to authenticate to GitHub Packages                                                                    |
 | **Ruby**           | Version pinned in `apps/main-app/.ruby-version`; use [rbenv](https://github.com/rbenv/rbenv)                                               |
 | **Xcode**          | Required for iOS builds (macOS only)                                                                                                       |
 | **Android Studio** | Required for Android builds                                                                                                                |
@@ -95,18 +97,24 @@ cd io-app
 corepack enable
 corepack prepare --activate
 
-# 3. Install Ruby gems (from apps/main-app)
+# 3. Authenticate to GitHub Packages, which hosts @pagopa/oxlint-config:
+#    pnpm asks the GitHub CLI for the token on demand (one-time, per machine)
+gh auth login -h github.com -s read:packages      # first time using gh
+gh auth refresh -h github.com -s read:packages    # or, if already logged in
+pnpm config set '//npm.pkg.github.com/:tokenHelper' 'gh auth token'
+
+# 4. Install Ruby gems (from apps/main-app)
 cd apps/main-app
 gem install bundler
 bundle install
 cd ../..
 
-# 4. Full project bootstrap (installs JS deps, pods, and generates code)
+# 5. Full project bootstrap (installs JS deps, pods, and generates code)
 pnpm nx run main-app:sync
 ```
 
 > [!NOTE]
-> `main-app:sync` runs `pnpm install`, gem setup, iOS pod install, and code generation from OpenAPI specs and localisation files. Re-run it after pulling changes that affect any of those layers.
+> `main-app:sync` runs `pnpm install`, gem setup, native project generation (`expo prebuild`) with iOS pod install, and code generation from OpenAPI specs and localisation files. Re-run it after pulling changes that affect any of those layers.
 
 ### Environment variables
 
@@ -135,8 +143,11 @@ pnpm nx run main-app:start
 # iOS simulator
 pnpm nx run main-app:run-ios
 
-# Android emulator (productionDebug, active architecture only)
+# Android emulator (debug, active architecture only)
 pnpm nx run main-app:dev-run-android
+
+# Regenerate the native projects after changing the app config, plugins or native dependencies
+pnpm nx run main-app:prebuild
 ```
 
 > [!IMPORTANT]
@@ -184,6 +195,20 @@ pnpm format
 ```
 
 ---
+
+## Releasing libraries
+
+On `master`, run the [Release libraries workflow](.github/workflows/release-libraries.yml)
+and select the npm package name and a `major`, `minor`, or `patch` bump. It creates
+a GitHub release and dispatches npm and GitHub Packages publishing on the new tag.
+
+To onboard a public `@pagopa` workspace package under `libs/<directory>`, configure
+an Nx release group named `<directory>` with tags `<directory>-v{version}` and
+GitHub releases. The workflow uses that group unless the package provides its own
+`release` script. Use npm's `prepack` script if the package needs a build before
+publishing. Configure npm trusted publishing for `publish-libraries-npm.yml`
+in the `prod-libs` environment. In the workflows, only add the exact `name` from
+the package manifest to the `library` options in **Release libraries**.
 
 ## Architecture
 

@@ -1,4 +1,4 @@
-import { Banner, IOToast } from "@io-app/design-system";
+import { Banner, IoToast } from "@io-app/design-system";
 import I18n from "i18next";
 
 import { useIODispatch, useIOSelector } from "../../../../../store/hooks";
@@ -18,7 +18,7 @@ export const ItwPresentationAgeVerificationUsageBanner = () => {
 
   const handleOnPress = () =>
     openWebUrl(AGE_VERIFICATION_HELP_CENTER_URL, () =>
-      IOToast.error(I18n.t("genericError"))
+      IoToast.error(I18n.t("genericError"))
     );
 
   if (!shouldRender) {

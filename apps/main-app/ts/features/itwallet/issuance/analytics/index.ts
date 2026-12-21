@@ -7,7 +7,10 @@ import {
   MixPanelCredential
 } from "../../analytics/utils/types";
 import { isWebViewError } from "../../common/utils/itwFailureUtils";
-import { IssuanceFailure } from "../../machine/eid/failure";
+import {
+  IssuanceFailure,
+  IssuanceFailureType
+} from "../../machine/eid/failure";
 import {
   ITW_ISSUANCE_ACTIONS_EVENTS,
   ITW_ISSUANCE_ERRORS_EVENTS,
@@ -114,6 +117,18 @@ export const trackItwIdRequestFailure = (properties: IdRequestFailure) => {
       })
     );
   }
+};
+
+export const trackItwIdRequestAuthTimeout = (
+  reason: Extract<
+    IssuanceFailure,
+    { type: IssuanceFailureType.MRTD_AUTH_TIMEOUT }
+  >["reason"]
+) => {
+  void mixpanelTrack(
+    ITW_ISSUANCE_ERRORS_EVENTS.ITW_ID_REQUEST_AUTH_TIMEOUT,
+    buildEventProperties("KO", "error", { reason })
+  );
 };
 
 export const trackItwUnsupportedDevice = (properties: IssuanceFailure) => {
@@ -278,6 +293,16 @@ export const trackWalletInstanceRenewalFailure = (reason: unknown) => {
 };
 
 // Tech events
+
+export const trackItwCredentialReissuingSuccess = (
+  credential: MixPanelCredential,
+  itw_flow: Exclude<ItwFlow, "not_available">
+) => {
+  void mixpanelTrack(
+    ITW_ISSUANCE_TECH_EVENTS.ITW_CREDENTIAL_REISSUING_SUCCESS,
+    buildEventProperties("TECH", undefined, { credential, itw_flow })
+  );
+};
 
 export const trackItwRequestSuccess = (
   method?: ItwIdMethod,

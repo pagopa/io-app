@@ -4,12 +4,12 @@ import {
   H3,
   H4,
   HStack,
-  IOButton,
-  IOButtonBlockSpecificProps,
-  IOButtonLinkSpecificProps,
-  IODimensions,
-  IOPictograms,
-  IOSpringValues,
+  IoButton,
+  IoButtonBlockSpecificProps,
+  IoButtonLinkSpecificProps,
+  IoDimensions,
+  IoPictograms,
+  IoSpringValues,
   Pictogram,
   useIOColors,
   VSpacer,
@@ -25,17 +25,17 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { CircularProgress } from "../../../../components/ui/CircularProgress";
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { isDevEnv } from "../../../../utils/environment";
 import { platformSelect } from "../../utils";
 
 export type CieCardReadContentProps = {
   /** @platform iOS */
   hiddenProgressBar?: boolean;
-  pictogram: IOPictograms;
-  primaryAction?: Omit<IOButtonBlockSpecificProps, "variant">;
+  pictogram: IoPictograms;
+  primaryAction?: Omit<IoButtonBlockSpecificProps, "variant">;
   progress?: number;
-  secondaryAction?: Omit<IOButtonLinkSpecificProps, "variant">;
+  secondaryAction?: Omit<IoButtonLinkSpecificProps, "variant">;
   subtitle?: string;
   title: string;
 };
@@ -95,11 +95,11 @@ const Actions = (
     ios: (
       <VStack space={16}>
         {props.primaryAction ? (
-          <IOButton {...props.primaryAction} fullWidth={true} variant="solid" />
+          <IoButton {...props.primaryAction} fullWidth={true} variant="solid" />
         ) : null}
         {props.secondaryAction ? (
           <View style={{ alignSelf: "center" }}>
-            <IOButton {...props.secondaryAction} variant="link" />
+            <IoButton {...props.secondaryAction} variant="link" />
           </View>
         ) : null}
       </VStack>
@@ -109,14 +109,14 @@ const Actions = (
         {props.primaryAction && (
           <View style={{ alignItems: "center" }}>
             <View>
-              <IOButton variant="solid" {...props.primaryAction} />
+              <IoButton variant="solid" {...props.primaryAction} />
             </View>
           </View>
         )}
         {props.secondaryAction && (
           <View style={{ alignItems: "center" }}>
             <View>
-              <IOButton variant="link" {...props.secondaryAction} />
+              <IoButton variant="link" {...props.secondaryAction} />
             </View>
           </View>
         )}
@@ -149,7 +149,7 @@ const LinearProgressBar = (
   const animatedWidth = useDerivedValue(() =>
     withSpring(
       Math.round((progressPercent * width) / 100),
-      IOSpringValues.accordion
+      IoSpringValues.accordion
     )
   );
 
@@ -207,7 +207,7 @@ const ContentIos = (props: CieCardReadContentProps) => (
         </View>
         <Pictogram
           name={props.pictogram}
-          size={IODimensions.size.pictogram.screen}
+          size={IoDimensions.size.pictogram.screen}
         />
       </HStack>
     </VStack>
@@ -236,7 +236,7 @@ const ContentAndroid = (props: CieCardReadContentProps) => {
   }, [stepped]);
 
   return (
-    <IOScrollView centerContent>
+    <IoScrollView centerContent>
       <ContentWrapper>
         <VStack space={24}>
           <CircularProgress
@@ -259,7 +259,7 @@ const ContentAndroid = (props: CieCardReadContentProps) => {
           />
         </VStack>
       </ContentWrapper>
-    </IOScrollView>
+    </IoScrollView>
   );
 };
 

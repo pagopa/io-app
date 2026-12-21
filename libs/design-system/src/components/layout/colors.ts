@@ -1,14 +1,14 @@
 import type {
-  IOColorSemantics,
-  IOComponentColor
+  IoColorSemantics,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 
-export const footerColors = (s: IOColorSemantics) =>
+export const footerColors = (s: IoColorSemantics) =>
   ({ background: s.background.default }) satisfies {
-    background: IOComponentColor<"background">;
+    background: IoComponentColor<"background">;
   };
 
-export const dividerColors = (s: IOColorSemantics) =>
+export const dividerColors = (s: IoColorSemantics) =>
   ({ border: s.stroke.divider }) satisfies {
-    border: IOComponentColor<"stroke">;
+    border: IoComponentColor<"stroke">;
   };

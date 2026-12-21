@@ -1,9 +1,9 @@
 import type {
-  IOColorSemantics,
-  IOComponentColor
+  IoColorSemantics,
+  IoComponentColor
 } from "../../core/tokens/colors/semantic";
 
-export const searchInputColors = (s: IOColorSemantics) =>
+export const searchInputColors = (s: IoColorSemantics) =>
   ({
     background: {
       default: s.surface.secondary,
@@ -13,13 +13,13 @@ export const searchInputColors = (s: IOColorSemantics) =>
     placeholder: s.text.content.tertiary,
     icon: s.text.content.tertiary,
     caret: s.text.content.action,
-    /* An `IOButton` link, outside it: same ink */
+    /* An `IoButton` link, outside it: same ink */
     cancel: s.foreground.action.primary.default
   }) satisfies {
-    background: Record<"default" | "focused", IOComponentColor<"background">>;
-    cancel: IOComponentColor<"foreground">;
-    caret: IOComponentColor<"foreground">;
-    foreground: IOComponentColor<"foreground">;
-    icon: IOComponentColor<"foreground">;
-    placeholder: IOComponentColor<"foreground">;
+    background: Record<"default" | "focused", IoComponentColor<"background">>;
+    cancel: IoComponentColor<"foreground">;
+    caret: IoComponentColor<"foreground">;
+    foreground: IoComponentColor<"foreground">;
+    icon: IoComponentColor<"foreground">;
+    placeholder: IoComponentColor<"foreground">;
   };

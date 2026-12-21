@@ -3,7 +3,7 @@ import {
   CieIdErrorResult,
   isCieIdAvailable,
   openCieIdApp
-} from "@pagopa/io-react-native-cieid";
+} from "@io-app/expo-cieid";
 import {
   act,
   fireEvent,
@@ -20,6 +20,7 @@ import { applicationChangeState } from "../../../../../../store/actions/applicat
 import { appReducer } from "../../../../../../store/reducers";
 import { GlobalState } from "../../../../../../store/reducers/types";
 import { renderScreenWithNavigationStoreContext } from "../../../../../../utils/testWrapper";
+import { defaultUserAgent } from "../../../../../authentication/common/utils/cie";
 import { ITW_ISSUANCE_ERRORS_EVENTS } from "../../../../issuance/analytics/enum";
 import { useEidEventsTracking } from "../../../../issuance/hooks/useEidEventsTracking";
 import { IssuanceFailureType } from "../../../../machine/eid/failure";
@@ -29,11 +30,6 @@ import { testEidIssuanceDeps } from "../../../../machine/utils/testDeps";
 import { ITW_ROUTES } from "../../../../navigation/routes";
 import { CIEID_NOT_ALLOWED_URL_ERROR } from "../../../cie/utils/constants";
 import ItwCieIdLoginScreen from "../../../cieId/screens/ItwCieIdLoginScreen";
-
-jest.mock("@pagopa/io-react-native-cieid", () => ({
-  isCieIdAvailable: jest.fn(),
-  openCieIdApp: jest.fn()
-}));
 
 jest.mock("react-native-webview", () => {
   const { View } = require("react-native");
@@ -81,7 +77,7 @@ describe("ItwCieIdLoginScreen", () => {
   ) => {
     jest.mocked(isCieIdAvailable).mockReturnValue(true);
     jest.mocked(openCieIdApp).mockImplementation((_url, callback) => {
-      callback({ id: "ERROR", code, message, userInfo: null });
+      callback({ id: "ERROR", code, message });
     });
     mockIsAndroid = true;
     mockIsIOS = false;
@@ -146,8 +142,7 @@ describe("ItwCieIdLoginScreen", () => {
       callback({
         id: "ERROR",
         code: "CIEID_OPERATION_CANCEL",
-        message: "USER_CANCELLED",
-        userInfo: null
+        message: "USER_CANCELLED"
       });
     });
     mockIsAndroid = true;
@@ -164,10 +159,12 @@ describe("ItwCieIdLoginScreen", () => {
     });
   });
 
-  it("should start the webview in incognito mode", () => {
+  it("uses the same webview user agent as the IO CieID login", () => {
+    (isCieIdAvailable as jest.Mock).mockImplementation(() => false);
+
     const { getByTestId } = renderComponent();
 
-    expect(getByTestId("cieid-webview").props.incognito).toBe(true);
+    expect(getByTestId("cieid-webview").props.userAgent).toBe(defaultUserAgent);
   });
 
   it("should continue in the webview when CieID is not installed", () => {

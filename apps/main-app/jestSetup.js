@@ -152,7 +152,7 @@ jest.mock("@io-app/expo-nfc-antenna-info", () => ({
   isHceSupported: jest.fn()
 }));
 
-jest.mock("@io-app/expo-switch-access", () => ({
+jest.mock("../../libs/design-system/src/native/switchAccess", () => ({
   isSwitchAccessEnabled: () => Promise.resolve(false)
 }));
 
@@ -175,6 +175,11 @@ jest.mock("@io-app/expo-http-client/src/ExpoHttpClientModule", () => ({
     removeAllCookiesForDomain: jest.fn().mockResolvedValue(undefined),
     setCookieForDomain: jest.fn().mockResolvedValue(undefined)
   }
+}));
+
+jest.mock("@io-app/expo-cieid", () => ({
+  isCieIdAvailable: jest.fn(),
+  openCieIdApp: jest.fn()
 }));
 
 /* `@expo/ui` renders SwiftUI views, which cannot run under the Jest environment.
@@ -265,8 +270,8 @@ jest.mock("@io-app/design-system", () => {
   const { Text } = require("react-native");
   return {
     ...actual,
-    IOMarkdown: ({ content }) => React.createElement(Text, null, content),
-    IOMarkdownLite: ({ content }) => React.createElement(Text, null, content)
+    IoMarkdown: ({ content }) => React.createElement(Text, null, content),
+    IoMarkdownLite: ({ content }) => React.createElement(Text, null, content)
   };
 });
 
@@ -410,7 +415,7 @@ jest.mock("@pagopa/io-react-native-iso18013", () => ({
   }
 }));
 
-jest.mock("@pagopa/io-react-native-cie", () => ({
+jest.mock("@io-app/expo-cie", () => ({
   CieManager: jest.fn()
 }));
 

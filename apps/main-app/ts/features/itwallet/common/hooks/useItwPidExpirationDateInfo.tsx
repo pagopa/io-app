@@ -1,6 +1,6 @@
 import {
-  IOButton,
-  IOMarkdownLite,
+  IoButton,
+  IoMarkdownLite,
   ListItemInfo,
   VStack
 } from "@io-app/design-system";
@@ -19,12 +19,12 @@ export const useItwPidExpirationDateInfo = (
     ),
     component: (
       <VStack space={24}>
-        <IOMarkdownLite
+        <IoMarkdownLite
           content={I18n.t(
             "features.itWallet.presentation.itWalletId.expirationDateInfo.content"
           )}
         />
-        <IOButton
+        <IoButton
           fullWidth
           label={I18n.t(
             "features.itWallet.presentation.itWalletId.expirationDateInfo.primaryAction"

@@ -5,7 +5,7 @@ import {
 import {
   Alert,
   Divider,
-  IOLogoPaymentType,
+  IoLogoPaymentType,
   ListItemHeader,
   ListItemInfo,
   ListItemInfoCopy,
@@ -67,7 +67,7 @@ const IdPayTimelineTransactionDetailsComponent = (props: Props) => {
       <ListItemInfo
         label={I18n.t("transaction.details.info.paymentMethod")}
         paymentLogoIcon={
-          getLabelForCircuitType(transaction.circuitType) as IOLogoPaymentType
+          getLabelForCircuitType(transaction.circuitType) as IoLogoPaymentType
         }
         value={I18n.t(
           "idpay.initiative.operationDetails.transaction.maskedPan",

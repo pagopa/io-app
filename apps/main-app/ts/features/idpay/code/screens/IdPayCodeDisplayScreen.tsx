@@ -2,7 +2,7 @@ import {
   Banner,
   Body,
   H3,
-  IOMarkdownLite,
+  IoMarkdownLite,
   useIOColors,
   VSpacer,
   VStack
@@ -13,7 +13,7 @@ import { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 
 import LoadingSpinnerOverlay from "../../../../components/LoadingSpinnerOverlay";
-import { IOScrollViewWithLargeHeader } from "../../../../components/ui/IOScrollViewWithLargeHeader";
+import { IoScrollViewWithLargeHeader } from "../../../../components/ui/IoScrollViewWithLargeHeader";
 import {
   AppParamsList,
   IOStackNavigationProp
@@ -72,7 +72,7 @@ const IdPayCodeDisplayScreen = () => {
     : I18n.t("global.buttons.close");
 
   return (
-    <IOScrollViewWithLargeHeader
+    <IoScrollViewWithLargeHeader
       actions={{
         type: "SingleButton",
         primary: {
@@ -88,7 +88,7 @@ const IdPayCodeDisplayScreen = () => {
       }}
     >
       <VStack space={8}>
-        <IOMarkdownLite content={I18n.t("idpay.code.onboarding.body")} />
+        <IoMarkdownLite content={I18n.t("idpay.code.onboarding.body")} />
         <Body asLink onPress={presentCieBottomSheet} weight="Semibold">
           {I18n.t("idpay.code.onboarding.buttons.howItWorks")}
         </Body>
@@ -105,7 +105,7 @@ const IdPayCodeDisplayScreen = () => {
         />
       </LoadingSpinnerOverlay>
       {bottomSheet}
-    </IOScrollViewWithLargeHeader>
+    </IoScrollViewWithLargeHeader>
   );
 };
 

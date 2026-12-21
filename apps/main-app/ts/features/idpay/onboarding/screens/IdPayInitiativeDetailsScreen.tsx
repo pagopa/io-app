@@ -12,12 +12,12 @@ import I18n from "i18next";
 import { useEffect } from "react";
 
 import { useAppRequiredUpdate } from "../../../../components/helpers/withAppRequiredUpdate";
-import IOMarkdown from "../../../../components/IOMarkdown";
+import IoMarkdown from "../../../../components/IoMarkdown";
 import { UpdateAppAlert } from "../../../../components/UpdateAppAlert";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
-import { generateMessagesAndServicesRules } from "../../../common/components/IOMarkdown/customRules";
+import { generateMessagesAndServicesRules } from "../../../common/components/IoMarkdown/customRules";
 import { loadServicePreference } from "../../../services/details/store/actions/preference";
 import { servicePreferenceResponseSuccessByIdSelector } from "../../../services/details/store/selectors";
 import { IdPayEnabledSubFeatureGuard } from "../../common/components/IdPayEnabledFeatureFlagGuard";
@@ -88,7 +88,7 @@ const IdPayInitiativeDetailsScreenComponent = () => {
     O.fold(
       () => null,
       ({ privacyLink, tcLink }) => (
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t("idpay.onboarding.beforeContinue.adviseText", {
             ctaText: I18n.t("idpay.onboarding.beforeContinue.requestBonus"),
             privacyUrl: privacyLink,
@@ -107,7 +107,7 @@ const IdPayInitiativeDetailsScreenComponent = () => {
     O.fold(
       () => <IdPayOnboardingDescriptionSkeleton />,
       ({ description }) => (
-        <IOMarkdown
+        <IoMarkdown
           content={description}
           rules={generateMessagesAndServicesRules(linkTo)}
         />

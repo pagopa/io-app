@@ -1,7 +1,7 @@
-export { IOMarkdown } from "./IOMarkdown";
+export { IoMarkdown } from "./IoMarkdown";
 
-export type { IOMarkdownProps } from "./IOMarkdown";
-export { IOMarkdownLite } from "./IOMarkdownLite";
+export type { IoMarkdownProps } from "./IoMarkdown";
+export { IoMarkdownLite } from "./IoMarkdownLite";
 
-export type { IOMarkdownLiteProps } from "./IOMarkdownLite";
-export type { IOMarkdownRenderRules, MarkdownNodeType } from "./types";
+export type { IoMarkdownLiteProps } from "./IoMarkdownLite";
+export type { IoMarkdownRenderRules, MarkdownNodeType } from "./types";

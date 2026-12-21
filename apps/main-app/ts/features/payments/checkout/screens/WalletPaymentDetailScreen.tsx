@@ -4,8 +4,8 @@ import { RptId } from "@io-app/api-types/generated/definitions/pagopa/ecommerce/
 import {
   Divider,
   H3,
-  IODimensionScale,
-  IOMarkdown,
+  IoDimensionScale,
+  IoMarkdown,
   ListItemInfo,
   ListItemInfoCopy,
   VSpacer
@@ -28,7 +28,7 @@ import { ComponentProps, useCallback, useLayoutEffect, useState } from "react";
 import { AccessibilityInfo, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { IOScrollView } from "../../../../components/ui/IOScrollView";
+import { IoScrollView } from "../../../../components/ui/IoScrollView";
 import { LoadingIndicator } from "../../../../components/ui/LoadingIndicator";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import {
@@ -217,7 +217,7 @@ const WalletPaymentDetailContent = ({
     title: I18n.t("wallet.firstTransactionSummary.amountInfo.title"),
     component: (
       <>
-        <IOMarkdown
+        <IoMarkdown
           content={I18n.t("wallet.firstTransactionSummary.amountInfo.message")}
         />
         <VSpacer size={16} />
@@ -300,7 +300,7 @@ const WalletPaymentDetailContent = ({
       }
       style={{ flex: 1 }}
     >
-      <IOScrollView
+      <IoScrollView
         actions={{
           type: "SingleButton",
           primary: {
@@ -359,13 +359,13 @@ const WalletPaymentDetailContent = ({
           onPress={() => handleOnCopy(orgFiscalCode)}
           value={orgFiscalCode}
         />
-      </IOScrollView>
+      </IoScrollView>
       {amountInfoBottomSheet.bottomSheet}
     </View>
   );
 };
 
-const loadingContainerHorizontalMargin: IODimensionScale = 48;
+const loadingContainerHorizontalMargin: IoDimensionScale = 48;
 
 const styles = StyleSheet.create({
   loadingContainer: {

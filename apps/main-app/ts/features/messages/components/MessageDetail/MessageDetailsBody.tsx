@@ -5,10 +5,10 @@ import I18n from "i18next";
 import { useMemo, useState } from "react";
 import Animated, { FadeInUp } from "react-native-reanimated";
 
-import IOMarkdown from "../../../../components/IOMarkdown";
+import IoMarkdown from "../../../../components/IoMarkdown";
 import { trackAppCaughtError } from "../../../../utils/analytics";
 import { unknownToString } from "../../../../utils/errors";
-import { generateMessagesAndServicesRules } from "../../../common/components/IOMarkdown/customRules";
+import { generateMessagesAndServicesRules } from "../../../common/components/IoMarkdown/customRules";
 import { removeCTAsFromMarkdown } from "../../utils/ctas";
 
 export type MessageDetailsBodyProps = {
@@ -52,7 +52,7 @@ export const MessageDetailsBody = ({
     );
   }
   return (
-    <IOMarkdown
+    <IoMarkdown
       content={markdownWithNoCta}
       onError={(error, _stack) => {
         const errorString = unknownToString(error);

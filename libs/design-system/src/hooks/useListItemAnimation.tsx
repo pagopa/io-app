@@ -9,7 +9,7 @@ import {
 } from "react-native-reanimated";
 
 import { useIOColors } from "../context";
-import { IOScaleEffect } from "../core";
+import { IoScaleEffect } from "../core";
 import { useSpringPressProgressValue } from "../utils/hooks";
 
 export const useListItemAnimation = (): {
@@ -31,7 +31,7 @@ export const useListItemAnimation = (): {
         scale: interpolate(
           progress.value,
           [0, 1],
-          [1, IOScaleEffect.slight],
+          [1, IoScaleEffect.slight],
           Extrapolation.CLAMP
         )
       }
