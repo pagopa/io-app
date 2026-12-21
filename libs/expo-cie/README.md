@@ -38,7 +38,7 @@ The main app declares `@io-app/expo-cie` as a workspace dependency. Install depe
 After changing native module code or configuration, regenerate iOS pods from the app's iOS directory:
 
 ```sh
-cd apps/main-app/ios && bundle exec pod install
+cd apps/main-app && pnpm sync
 ```
 
 The module requires a native app build and is not available in Expo Go.

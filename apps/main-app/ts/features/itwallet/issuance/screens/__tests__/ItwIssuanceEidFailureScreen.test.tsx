@@ -5,6 +5,7 @@ import I18n from "i18next";
 import { createStore } from "redux";
 import { createActor } from "xstate";
 
+import * as Mixpanel from "../../../../../mixpanel";
 import { applicationChangeState } from "../../../../../store/actions/application";
 import { appReducer } from "../../../../../store/reducers";
 import { GlobalState } from "../../../../../store/reducers/types";
@@ -180,6 +181,50 @@ describe("ItwIssuanceEidFailureScreen", () => {
       expect(supportModalSpy).toHaveBeenCalledWith(
         expect.objectContaining({ zendeskCategory: expectedCategory })
       );
+    }
+  );
+
+  test.each([
+    { name: "retry", category: "custom_1" },
+    { name: "close", category: "custom_2" }
+  ] as const)(
+    "tracks the MRTD timeout and the $name action",
+    ({ name, category }) => {
+      const track = jest.spyOn(Mixpanel, "mixpanelTrack").mockImplementation();
+      const reason = {
+        error: "invalid_request",
+        error_code: "expired_request",
+        error_description: "MRTD Validation nonce is expired"
+      } as const;
+      const { getByText } = renderComponent({
+        type: IssuanceFailureType.MRTD_AUTH_TIMEOUT,
+        reason
+      });
+
+      expect(
+        getByText(I18n.t("features.itWallet.issuance.mrtdAuthTimeout.title"))
+      ).toBeTruthy();
+      expect(
+        getByText(I18n.t("features.itWallet.issuance.mrtdAuthTimeout.subtitle"))
+      ).toBeTruthy();
+      expect(track).toHaveBeenCalledWith(
+        "ITW_ID_REQUEST_AUTH_TIMEOUT",
+        expect.objectContaining({ reason })
+      );
+
+      const label = I18n.t(`global.buttons.${name}`);
+      fireEvent.press(getByText(label));
+
+      expect(mockSend).toHaveBeenCalledWith({ type: name });
+      expect(track).toHaveBeenCalledWith(
+        "ITW_KO_STATE_ACTION_SELECTED",
+        expect.objectContaining({
+          reason,
+          cta_category: category,
+          cta_id: label
+        })
+      );
+      track.mockRestore();
     }
   );
 });
