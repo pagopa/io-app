@@ -92,8 +92,3 @@ catalog:
   react-native-reanimated: "4.3.1"
   react-native-safe-area-context: "^5.6.2"
   react-native-svg: "^15.14.0"
-
-minimumReleaseAgeExclude:
-  - "@pagopa/io-react-native-wallet@4.0.0"
-  - "@pagopa/io-react-native-iso18013@0.9.1"
-  - "@pagopa/io-react-native-integrity@1.1.0"
