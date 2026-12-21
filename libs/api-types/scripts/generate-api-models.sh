@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 # Merge of apps/main-app and apps/dev-api-server generate-api-models scripts.
 # On conflicting definitions (same output dir, different source/version), main-app's
@@ -28,15 +29,12 @@ declare -a apis=(
   "./generated/definitions/pagopa/ecommerce https://raw.githubusercontent.com/pagopa/pagopa-infra/v1.731.1/src/domains/ecommerce-app/api/ecommerce-io/v2/_openapi.json.tpl"
   "./generated/definitions/pagopa/biz-events https://raw.githubusercontent.com/pagopa/pagopa-biz-events-service/refs/tags/0.3.5/openapi/openapi_lap_jwt.json"
   "./generated/definitions/pagopa/platform https://raw.githubusercontent.com/pagopa/pagopa-infra/v1.64.0/src/domains/shared-app/api/session-wallet/v1/_openapi.json.tpl"
-  "./generated/definitions/pagopa/cobadge/configuration https://raw.githubusercontent.com/pagopa/io-services-metadata/$IO_SERVICES_METADATA_VERSION/pagopa/cobadge/abi_definitions.yml"
-  "./generated/definitions/pagopa/privative/configuration https://raw.githubusercontent.com/pagopa/io-services-metadata/$IO_SERVICES_METADATA_VERSION/pagopa/privative/definitions.yml"
   "./generated/definitions/identity https://raw.githubusercontent.com/pagopa/io-backend/$IO_BACKEND_VERSION/openapi/generated/api_identity.yaml"
   "./generated/definitions/communication https://raw.githubusercontent.com/pagopa/io-backend/$IO_BACKEND_VERSION/openapi/generated/api_communication.yaml"
   "./generated/definitions/idpay https://raw.githubusercontent.com/pagopa/cstar-securehub-infra-api-spec/refs/tags/v3.93.0/src/idpay/apim/api/idpay_appio_full/openapi.appio.full.yml"
   "./generated/definitions/services https://raw.githubusercontent.com/pagopa/io-services-cms/io-services-app-backend@$IO_SERVICES_APP_BACKEND/apps/app-backend/api/external.yaml"
   "./generated/definitions/fims_history https://raw.githubusercontent.com/pagopa/io-backend/$IO_BACKEND_VERSION/openapi/generated/api_fims_platform.yaml"
   "./generated/definitions/fims_sso https://raw.githubusercontent.com/pagopa/io-fims/a93f1a1abf5230f103d9f489b139902b87288061/apps/op-app/openapi.yaml"
-  "./generated/definitions/content https://raw.githubusercontent.com/pagopa/io-services-metadata/$IO_SERVICES_METADATA_VERSION/definitions.yml"
   "./generated/definitions/session_manager https://raw.githubusercontent.com/pagopa/io-auth-n-identity-domain/io-session-manager@$IO_SESSION_MANAGER_VERSION/apps/io-session-manager/api/external.yaml"
   "./generated/definitions/cgn https://raw.githubusercontent.com/pagopa/io-backend/$IO_BACKEND_VERSION_CGN_CDC/openapi/generated/api_cgn_card_platform.yaml"
   "./generated/definitions/cgn/merchants https://raw.githubusercontent.com/pagopa/io-backend/$IO_BACKEND_VERSION_CGN_CDC/openapi/generated/api_cgn_search_platform.yaml"
@@ -46,6 +44,13 @@ declare -a apis=(
   "./generated/definitions/itw https://raw.githubusercontent.com/pagopa/io-wallet/io-wallet-user-func@$IO_WALLET_USER_FUNC_VERSION/apps/io-wallet-user-func/openapi-external/user_v1/swagger.yaml"
   "./generated/definitions/connectivity https://raw.githubusercontent.com/pagopa/io-backend/$IO_BACKEND_VERSION/api_public.yaml"
   "./generated/definitions/cdc https://raw.githubusercontent.com/pagopa/io-backend/refs/tags/$IO_BACKEND_VERSION_CGN_CDC/openapi/generated/api_cdc_support_platform.yaml"
+)
+
+# Definitions with paths: null, generate Generate models with --no-strict
+declare -a modelsOnly=(
+  "./generated/definitions/pagopa/cobadge/configuration https://raw.githubusercontent.com/pagopa/io-services-metadata/$IO_SERVICES_METADATA_VERSION/pagopa/cobadge/abi_definitions.yml"
+  "./generated/definitions/pagopa/privative/configuration https://raw.githubusercontent.com/pagopa/io-services-metadata/$IO_SERVICES_METADATA_VERSION/pagopa/privative/definitions.yml"
+  "./generated/definitions/content https://raw.githubusercontent.com/pagopa/io-services-metadata/$IO_SERVICES_METADATA_VERSION/definitions.yml"
 )
 
 # Definitions used only by dev-api-server, kept without --client
@@ -63,23 +68,40 @@ declare -a apisNoClientNoRM=(
   "./generated/definitions/pn https://raw.githubusercontent.com/pagopa/io-backend/$IO_BACKEND_VERSION/openapi/consumed/api-piattaforma-notifiche.yaml"
 )
 
+pids=()
+start_generation() {
+  local dir spec
+  read -r dir spec <<<"$1"
+  shift
+  echo "$dir"
+  rm -rf "$dir"
+  mkdir -p "$dir"
+  pnpm exec gen-api-models --api-spec "$spec" --out-dir "$dir" --no-strict "$@" &
+  pids+=("$!")
+}
+
+wait_for_generation() {
+  local pid status=0
+  # Reap every writer before exiting; a bare wait discards individual failures.
+  for pid in "${pids[@]}"; do
+    wait "$pid" || status=$?
+  done
+  pids=()
+  return "$status"
+}
+
 for elem in "${apis[@]}"; do
-  read -a strarr <<<"$elem" # uses default whitespace IFS
-  echo ${strarr[0]}
-  rm -rf ${strarr[0]}
-  mkdir -p ${strarr[0]}
-  pnpm exec gen-api-models --api-spec ${strarr[1]} --out-dir ${strarr[0]} --no-strict --response-decoders --request-types --client &
+  start_generation "$elem" --response-decoders --request-types --client
 done
-wait
+for elem in "${modelsOnly[@]}"; do
+  start_generation "$elem"
+done
+wait_for_generation
 
 for elem in "${apisNoClient[@]}"; do
-  read -a strarr <<<"$elem" # uses default whitespace IFS
-  echo ${strarr[0]}
-  rm -rf ${strarr[0]}
-  mkdir -p ${strarr[0]}
-  pnpm exec gen-api-models --api-spec ${strarr[1]} --out-dir ${strarr[0]} --no-strict --response-decoders --request-types &
+  start_generation "$elem" --response-decoders --request-types
 done
-wait
+wait_for_generation
 
 for elem in "${apisNoClientNoRM[@]}"; do
   read -a strarr <<<"$elem" # uses default whitespace IFS
