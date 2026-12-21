@@ -48,7 +48,7 @@ const mockResponseSuccess = {
 } as TimelineDTO;
 
 const validationErrors = [
-  { value: 11, context: [{ key: "totalElements", type: {} as never }] }
+  { value: 201, context: [{ key: "totalElements", type: {} as never }] }
 ];
 
 const startSaga = () => {

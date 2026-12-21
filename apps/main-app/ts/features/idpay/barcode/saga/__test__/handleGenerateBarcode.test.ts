@@ -3,9 +3,9 @@ import {
   TransactionBarCodeResponse
 } from "@io-app/api-types/generated/definitions/idpay/TransactionBarCodeResponse";
 import {
-  CodeEnum,
-  TransactionErrorDTO
-} from "@io-app/api-types/generated/definitions/idpay/TransactionErrorDTO";
+  CodeEnum as BarcodeErrorCodeEnum,
+  TransactionErrorDTO1
+} from "@io-app/api-types/generated/definitions/idpay/TransactionErrorDTO1";
 import * as E from "fp-ts/lib/Either";
 import { testSaga } from "redux-saga-test-plan";
 import { getType } from "typesafe-actions";
@@ -29,8 +29,8 @@ describe("handleGenerateBarcode test", () => {
     trxExpirationSeconds: 1000
   } as TransactionBarCodeResponse;
 
-  const mockError: TransactionErrorDTO = {
-    code: CodeEnum.PAYMENT_GENERIC_ERROR,
+  const mockError: TransactionErrorDTO1 = {
+    code: BarcodeErrorCodeEnum.PAYMENT_GENERIC_ERROR,
     message: "error"
   };
 

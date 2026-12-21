@@ -3,6 +3,7 @@ import {
   getTimelineDecoder,
   GetTimelineT
 } from "@io-app/api-types/generated/definitions/idpay/requestTypes";
+import { TimelineDTO } from "@io-app/api-types/generated/definitions/idpay/TimelineDTO";
 import {
   createFetchRequestForApi,
   MapResponseType,
@@ -13,7 +14,6 @@ import { withoutUndefinedValues } from "@pagopa/ts-commons/lib/types";
 import { OutputOf } from "io-ts";
 
 import { defaultRetryingFetch } from "../../../../utils/fetch";
-import { TimelineDTO } from "./timeline";
 
 type GetTimelineRequest = ReplaceRequestParams<
   MapResponseType<GetTimelineT, 200, TimelineDTO>,

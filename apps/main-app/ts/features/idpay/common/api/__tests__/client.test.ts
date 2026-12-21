@@ -78,9 +78,9 @@ describe("createIDPayClient timeline", () => {
   it.each([
     { name: "zero", totalElements: 0 },
     { name: "the previous upper bound", totalElements: 10 },
-    { name: "just above the previous upper bound", totalElements: 11 },
+    { name: "more than one page", totalElements: 11 },
     { name: "the reported total", totalElements: 16 },
-    { name: "a large total", totalElements: 1000 }
+    { name: "the API maximum", totalElements: 200 }
   ])("decodes $name without changing the total", async ({ totalElements }) => {
     const payload = { ...timeline, totalElements };
     fetchMock.mockResolvedValue(
@@ -121,6 +121,7 @@ describe("createIDPayClient timeline", () => {
 
   it.each([
     { name: "a negative total", changes: { totalElements: -1 } },
+    { name: "a total above the API maximum", changes: { totalElements: 201 } },
     { name: "a fractional total", changes: { totalElements: 1.5 } },
     { name: "a string total", changes: { totalElements: "16" } },
     { name: "a missing total", changes: { totalElements: undefined } },
