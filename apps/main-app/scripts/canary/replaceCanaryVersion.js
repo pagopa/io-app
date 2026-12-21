@@ -28,7 +28,8 @@ const replaceCanaryVersion = () => {
 
   fs.writeFileSync(packagePath, JSON.stringify(package, undefined, 2));
   fs.writeFileSync(appJsonPath, `${JSON.stringify(appJson, undefined, 2)}\n`);
-  // The version code commit skips the hooks, so the files must be formatted here
+
+  // After updating the version and the version code, we must format the modified files to avoid drifting from the formatting rules
   execFileSync("pnpm", ["oxfmt", packagePath, appJsonPath], {
     stdio: "inherit"
   });

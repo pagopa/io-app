@@ -39,8 +39,8 @@ for (const [relativePath, writeVersion] of versionUpdates) {
   const contents = fs.readFileSync(filePath, "utf8");
   fs.writeFileSync(filePath, writeVersion(contents, version));
 }
-// The commit below skips the hooks, so the rewritten files must be formatted here
-// oxfmt rejects paths containing `..`, hence the absolute paths
+
+// After updating the version, we must format the modified files to avoid drifting from the formatting rules
 run("pnpm", [
   "oxfmt",
   ...versionUpdates.map(([relativePath]) =>
