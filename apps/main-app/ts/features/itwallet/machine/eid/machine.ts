@@ -215,7 +215,9 @@ export const itwEidIssuanceMachine = itwEidIssuanceMachineSetup.createMachine({
         onDone: {
           actions: [
             assign(({ event }) => ({
-              integrityKeyTag: event.output
+              integrityKeyTag: event.output,
+              // Clear any previous wallet instance attestation, as it is tied to the old key tag.
+              walletInstanceAttestation: undefined
             })),
             "storeIntegrityKeyTag"
           ],

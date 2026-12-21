@@ -32,12 +32,20 @@ describe("itwIsLegacyWalletInstanceSelector", () => {
     {
       name: "the wallet instance is revoked",
       actions: [
-        itwUpdateWalletInstanceStatus.success({ id, is_revoked: true, status })
+        itwUpdateWalletInstanceStatus.success({ id, is_revoked: true })
       ],
       expected: false
     },
     {
-      name: "the last fetch failed",
+      name: "the status has no entry and the last fetch failed",
+      actions: [
+        itwUpdateWalletInstanceStatus.success({ id, is_revoked: false }),
+        itwUpdateWalletInstanceStatus.failure({ kind: "timeout" })
+      ],
+      expected: true
+    },
+    {
+      name: "the status has an entry and the last fetch failed",
       actions: [
         itwUpdateWalletInstanceStatus.success({
           id,
@@ -52,7 +60,7 @@ describe("itwIsLegacyWalletInstanceSelector", () => {
       name: "the wallet instance was just replaced",
       actions: [
         itwUpdateWalletInstanceStatus.success({ id, is_revoked: false }),
-        itwStoreIntegrityKeyTag("new-key-tag")
+        itwStoreIntegrityKeyTag("new-key-tag") // A new key tag should clear the stored status belonging to the previous wallet instance
       ],
       expected: false
     }

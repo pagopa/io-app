@@ -19,10 +19,13 @@ import { ItwStoredCredentialsMocks } from "../../../common/utils/itwMocksUtils";
 import {
   CredentialAccessToken,
   CredentialBundle,
-  CredentialMetadata
+  CredentialMetadata,
+  WalletInstanceStatus
 } from "../../../common/utils/itwTypesUtils";
 import { itwFetchCredentialsCatalogue } from "../../../credentialsCatalogue/store/actions";
 import { CieWarningType } from "../../../identification/cie/utils/types";
+import { itwStoreIntegrityKeyTag } from "../../../issuance/store/actions";
+import { itwUpdateWalletInstanceStatus } from "../../../walletInstance/store/actions";
 import { ItwTags } from "../../tags";
 import { itwCredentialUpgradeMachine } from "../../upgrade/machine";
 import { testEidIssuanceDeps } from "../../utils/testDeps";
@@ -47,6 +50,7 @@ import {
   AuthenticationContext,
   CieContext,
   Context,
+  EidIssuanceMode,
   InitialContext,
   MrtdPoPContext
 } from "../context";
@@ -153,7 +157,6 @@ const waitForSessionRefresh = jest.fn();
 const issuedEidMatchesAuthenticatedUser = jest.fn();
 const isSessionExpired = jest.fn();
 const hasValidWalletInstanceAttestation = jest.fn();
-const isWalletInstanceReusable = jest.fn();
 const revokeWalletInstance = jest.fn();
 const isWalletValid = jest.fn();
 
@@ -256,7 +259,6 @@ describe("itwEidIssuanceMachine", () => {
       issuedEidMatchesAuthenticatedUser,
       isSessionExpired,
       hasValidWalletInstanceAttestation,
-      isWalletInstanceReusable,
       isWalletValid
     }
   });
@@ -265,7 +267,6 @@ describe("itwEidIssuanceMachine", () => {
     jest.clearAllMocks();
     jest.resetAllMocks();
     jest.useFakeTimers();
-    isWalletInstanceReusable.mockReturnValue(true);
     obtainStatusList.mockResolvedValue(undefined);
     obtainEidStatusList.mockImplementation(({ input }) =>
       Promise.resolve(input.eid)
@@ -378,7 +379,6 @@ describe("itwEidIssuanceMachine", () => {
     expect(actor.getSnapshot().tags).toStrictEqual(new Set([ItwTags.Loading]));
 
     expect(createWalletInstance).toHaveBeenCalledTimes(1);
-    expect(createWalletInstance.mock.lastCall?.[0].input.isRenewal).toBe(false);
 
     await waitFor(() => expect(getWalletAttestation).toHaveBeenCalledTimes(1));
     await waitFor(() =>
@@ -2552,21 +2552,22 @@ describe("itwEidIssuanceMachine", () => {
     expect(actor.getSnapshot().tags).toStrictEqual(new Set([ItwTags.Loading]));
 
     expect(createWalletInstance).toHaveBeenCalledTimes(1);
-    expect(createWalletInstance.mock.lastCall?.[0].input.isRenewal).toBe(false);
 
     await waitFor(() => expect(getWalletAttestation).toHaveBeenCalledTimes(1));
 
+    // The attestation of the previous wallet instance is dropped until the new one is obtained
     expect(actor.getSnapshot().context).toMatchObject<Partial<Context>>({
-      walletInstanceAttestation: { jwt: T_WIA },
+      walletInstanceAttestation: undefined,
       integrityKeyTag: T_INTEGRITY_KEY
     });
-
-    // Wallet instance creation and attestation obtainment success
 
     // Navigate to ipzs privacy screen
     await waitFor(() =>
       expect(actor.getSnapshot().value).toStrictEqual("IpzsPrivacyAcceptance")
     );
+    expect(actor.getSnapshot().context.walletInstanceAttestation).toEqual({
+      jwt: T_WIA
+    });
   });
 
   it("Should navigate to CieWarning screen when 'go-to-cie-warning' event is received", async () => {
@@ -3335,56 +3336,55 @@ describe("itwEidIssuanceMachine", () => {
     });
   });
 
-  it("Should re-create the Wallet Instance in the upgrade flow", async () => {
-    onInit.mockImplementation(() => ({
-      integrityKeyTag: T_INTEGRITY_KEY,
-      credentialsToUpgrade: {}
-    }));
+  describe("with an existing Wallet Instance", () => {
+    const statusWithoutEntry = { id: T_INTEGRITY_KEY, is_revoked: false };
 
-    const actor = createActor(mockedMachine, { input: { deps: T_DEPS } });
-    actor.start();
-    actor.send({ type: "start", mode: "upgrade", level: "l3" });
-    actor.send({ type: "accept-tos" });
+    const startIssuance = (
+      status: WalletInstanceStatus,
+      mode: EidIssuanceMode
+    ) => {
+      const store = createStore(appReducer);
+      store.dispatch(itwStoreIntegrityKeyTag(T_INTEGRITY_KEY));
+      store.dispatch(itwUpdateWalletInstanceStatus.success(status));
 
-    await waitForActor(actor, s => s.matches("WalletInstanceCreation"));
-    expect(createWalletInstance).toHaveBeenCalledTimes(1);
-    expect(createWalletInstance.mock.lastCall?.[0].input.isRenewal).toBe(true);
-  });
+      onInit.mockImplementation(() => ({
+        integrityKeyTag: T_INTEGRITY_KEY,
+        credentialsToUpgrade: []
+      }));
 
-  it("Should re-create the Wallet Instance when it is not reusable", async () => {
-    onInit.mockImplementation(() => ({
-      integrityKeyTag: T_INTEGRITY_KEY,
-      walletInstanceAttestation: { jwt: T_WIA },
-      credentialsToUpgrade: {}
-    }));
-    isWalletInstanceReusable.mockReturnValue(false);
+      const actor = createActor(mockedMachine, {
+        input: { deps: testEidIssuanceDeps({ store }) }
+      });
+      actor.start();
+      actor.send({ type: "start", mode, level: "l3" });
+      actor.send({ type: "accept-tos" });
+      return actor;
+    };
 
-    const actor = createActor(mockedMachine, { input: { deps: T_DEPS } });
-    actor.start();
-    actor.send({ type: "start", mode: "issuance", level: "l3" });
-    actor.send({ type: "accept-tos" });
+    describe.each(["issuance", "reissuance", "upgrade"] as const)(
+      "in %s mode",
+      mode => {
+        it("re-creates a Wallet Instance without a status list entry", async () => {
+          const actor = startIssuance(statusWithoutEntry, mode);
+          await waitForActor(actor, s => s.matches("WalletInstanceCreation"));
+          expect(createWalletInstance).toHaveBeenCalledTimes(1);
+        });
 
-    await waitForActor(actor, s => s.matches("WalletInstanceCreation"));
-    expect(createWalletInstance).toHaveBeenCalledTimes(1);
-    expect(createWalletInstance.mock.lastCall?.[0].input.isRenewal).toBe(false);
-  });
-
-  it("Should NOT re-create the Wallet Instance in the regular flow (no upgrade)", async () => {
-    onInit.mockImplementation(() => ({
-      integrityKeyTag: T_INTEGRITY_KEY,
-      credentialsToUpgrade: {}
-    }));
-
-    const actor = createActor(mockedMachine, { input: { deps: T_DEPS } });
-    actor.start();
-    actor.send({ type: "start", mode: "issuance", level: "l3" });
-    actor.send({ type: "accept-tos" });
-
-    // Wait for the state immediately after WalletInstanceCreation
-    await waitForActor(actor, s =>
-      s.matches("WalletInstanceAttestationObtainment")
+        it("keeps a Wallet Instance with a status list entry", async () => {
+          const actor = startIssuance(
+            {
+              ...statusWithoutEntry,
+              status: { index: 1, statusListId: "status-list-id" }
+            },
+            mode
+          );
+          await waitForActor(actor, s =>
+            s.matches("WalletInstanceAttestationObtainment")
+          );
+          expect(createWalletInstance).not.toHaveBeenCalled();
+        });
+      }
     );
-    expect(createWalletInstance).not.toHaveBeenCalled();
   });
 
   it("Should transition to the Issuer generic failure state if a WebView error is received during CIE PIN identification", () => {

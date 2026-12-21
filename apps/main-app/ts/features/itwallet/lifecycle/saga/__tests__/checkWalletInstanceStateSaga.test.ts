@@ -328,7 +328,11 @@ describe("checkWalletInstanceStateOfflineSaga - Status List [1.3.3+]", () => {
           itwUpdateWalletInstanceStatus.success({
             id: integrityKeyTag,
             is_revoked: isRevoked,
-            status: storedStatus,
+            // The stored status is replaced with the Status List entry
+            status: {
+              index: statusListEntry.idx,
+              statusListId: statusListEntry.uri
+            },
             ...(isRevoked && {
               revocation_reason: "CERTIFICATE_REVOKED_BY_ISSUER" as const
             })
