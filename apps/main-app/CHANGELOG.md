@@ -1,3 +1,46 @@
+## 3.46.0-rc.5 (2026-12-18)
+
+### Features
+
+- [[IOPLT-2208](https://pagopa.atlassian.net/browse/IOPLT-2208)] Enables Expo Continuous Native Generation ([#8842](https://github.com/pagopa/io-app/pull/8842))
+
+### Chores
+
+- **IT-Wallet:** [[SIW-5598](https://pagopa.atlassian.net/browse/SIW-5598)] Add handling for MRTD authentication timeout and related tracking ([#8970](https://github.com/pagopa/io-app/pull/8970))
+
+### ❤️ Thank You
+
+- Cristiano Tofani
+- Damiano Plebani
+- DavideOnano @DavideOnano
+
+## 3.46.0-rc.4 (2026-12-17)
+
+### Features
+
+- [[IOCOM-3405](https://pagopa.atlassian.net/browse/IOCOM-3405)] minimum version for message details ([#9010](https://github.com/pagopa/io-app/pull/9010))
+- [[IOPLT-2288](https://pagopa.atlassian.net/browse/IOPLT-2288)] Handle OTA update of locales through remote enabled namespaces ([#8989](https://github.com/pagopa/io-app/pull/8989))
+- [[IOPID-4402](https://pagopa.atlassian.net/browse/IOPID-4402)] default OneIdentity and SMpt4 rollout to 100% when missing ([#9021](https://github.com/pagopa/io-app/pull/9021))
+
+### Bug Fixes
+
+- [[SIW-0000](https://pagopa.atlassian.net/browse/SIW-0000)] prevent CIE reading loader from jumping ([#9012](https://github.com/pagopa/io-app/pull/9012))
+
+### Chores
+
+- [[IOPLT-2352](https://pagopa.atlassian.net/browse/IOPLT-2352)] Upgrade Nx to `v24.1.0` ([#9024](https://github.com/pagopa/io-app/pull/9024))
+- [[IOPLT-000](https://pagopa.atlassian.net/browse/IOPLT-000)] Add naming convention to `AGENTS.MD` ([#9018](https://github.com/pagopa/io-app/pull/9018))
+
+### ❤️ Thank You
+
+- Alessandra Lerteri @Leerti
+- Alessandro Dell'Oste @adelloste
+- Cristiano Tofani
+- Emanuele Dall'Ara @LeleDallas
+- Federico Mastrini @mastro993
+- Martino Cesari Tomba @forrest57
+- Simone Bartolini @s-bartolini
+
 ## 3.46.0-rc.3 (2026-12-16)
 
 ### Features
