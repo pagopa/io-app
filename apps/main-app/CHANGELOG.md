@@ -1,3 +1,19 @@
+## 3.46.0-rc.5 (2026-12-18)
+
+### Features
+
+- [[IOPLT-2208](https://pagopa.atlassian.net/browse/IOPLT-2208)] Enables Expo Continuous Native Generation ([#8842](https://github.com/pagopa/io-app/pull/8842))
+
+### Chores
+
+- **IT-Wallet:** [[SIW-5598](https://pagopa.atlassian.net/browse/SIW-5598)] Add handling for MRTD authentication timeout and related tracking ([#8970](https://github.com/pagopa/io-app/pull/8970))
+
+### ❤️ Thank You
+
+- Cristiano Tofani
+- Damiano Plebani
+- DavideOnano @DavideOnano
+
 ## 3.46.0-rc.4 (2026-12-17)
 
 ### Features
