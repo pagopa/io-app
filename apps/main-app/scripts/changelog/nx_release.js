@@ -27,18 +27,26 @@ run("pnpm", [
 const version = JSON.parse(
   fs.readFileSync(path.join(projectRoot, "package.json"), "utf8")
 ).version;
+const { writeVersion: writeAppJson } = require("./app_json_updater.js");
+const { writeVersion: writePubliccode } = require("./publiccode_updater.js");
 const versionUpdates = [
-  ["ios/IO/Info.plist", require("./plist_updater.js")],
-  ["ios/IO.xcodeproj/project.pbxproj", require("./pbxproj_updater.js")],
-  ["android/app/build.gradle", require("./gradle_updater.js")],
-  ["../../publiccode.yml", require("./publiccode_updater.js")]
+  ["app.json", writeAppJson],
+  ["../../publiccode.yml", writePubliccode]
 ];
 
-for (const [relativePath, updater] of versionUpdates) {
+for (const [relativePath, writeVersion] of versionUpdates) {
   const filePath = path.resolve(projectRoot, relativePath);
   const contents = fs.readFileSync(filePath, "utf8");
-  fs.writeFileSync(filePath, updater.writeVersion(contents, version));
+  fs.writeFileSync(filePath, writeVersion(contents, version));
 }
+
+// After updating the version, we must format the modified files to avoid drifting from the formatting rules
+run("pnpm", [
+  "oxfmt",
+  ...versionUpdates.map(([relativePath]) =>
+    path.resolve(projectRoot, relativePath)
+  )
+]);
 
 if (preid === "canary") {
   const lastCanary = process.env.LAST_CANARY;
@@ -78,9 +86,7 @@ run("git", [
   "--",
   "package.json",
   "CHANGELOG.md",
-  "ios/IO/Info.plist",
-  "ios/IO.xcodeproj/project.pbxproj",
-  "android/app/build.gradle",
+  "app.json",
   "../../publiccode.yml",
   "../../pnpm-lock.yaml"
 ]);
