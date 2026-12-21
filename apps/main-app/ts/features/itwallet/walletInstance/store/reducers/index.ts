@@ -10,6 +10,7 @@ import { getType } from "typesafe-actions";
 
 import { Action } from "../../../../../store/actions/types";
 import createSecureStorage from "../../../../../store/storages/secureStorage";
+import { PotTransform } from "../../../../../store/transforms/potTransform";
 import { isDevEnv } from "../../../../../utils/environment";
 import { NetworkError } from "../../../../../utils/errors";
 import {
@@ -217,7 +218,8 @@ const itwWalletInstancePersistConfig: PersistConfig = {
   storage: createSecureStorage(),
   version: CURRENT_REDUX_ITW_WALLET_INSTANCE_STORE_VERSION,
   migrate: createMigrate(migrations, { debug: isDevEnv }),
-  blacklist: ["isRemotelyActive"] satisfies Array<keyof ItwWalletInstanceState>
+  blacklist: ["isRemotelyActive"] satisfies Array<keyof ItwWalletInstanceState>,
+  transforms: [PotTransform]
 };
 
 const persistedReducer = persistReducer(

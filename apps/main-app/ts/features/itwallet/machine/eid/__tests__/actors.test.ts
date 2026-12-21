@@ -389,7 +389,7 @@ describe("eID issuance actors", () => {
   });
 
   describe("createWalletInstanceActor", () => {
-    const NEW_KEY_TAG = "9556271b-2e1c-414d-b9a5-50ed8c2743e3";
+    const NEW_KEY_TAG = "key-tag-01";
 
     beforeEach(() => {
       jest.mocked(getIntegrityHardwareKeyTag).mockResolvedValue(NEW_KEY_TAG);
@@ -426,8 +426,8 @@ describe("eID issuance actors", () => {
   });
 
   describe("getWalletAttestationActor", () => {
-    const KEY_TAG = "7408c9b7-5f23-4ca6-8960-58305cff5b7e";
-    const NEW_KEY_TAG = "9556271b-2e1c-414d-b9a5-50ed8c2743e3";
+    const KEY_TAG = "key-tag-01";
+    const NEW_KEY_TAG = "key-tag-02";
     const WIA = { jwt: "wia-jwt" };
     const input = {
       deps: testEidIssuanceDeps(),

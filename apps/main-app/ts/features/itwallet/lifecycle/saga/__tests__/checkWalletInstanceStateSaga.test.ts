@@ -267,10 +267,6 @@ describe("checkWalletInstanceStateOfflineSaga - Status List [1.3.3+]", () => {
     idx: 4,
     uri: "https://wallet-provider.example/status/1"
   };
-  const storedStatus = {
-    index: 4672,
-    statusListId: "e2b3229b-07c1-43b4-9713-47ec03f8df51"
-  };
   const statusListToken = {
     sub: statusListEntry.uri,
     iat: 1690000000,
@@ -295,7 +291,7 @@ describe("checkWalletInstanceStateOfflineSaga - Status List [1.3.3+]", () => {
           status: pot.some({
             id: integrityKeyTag,
             is_revoked: false,
-            status: storedStatus
+            status: { index: 0, statusListId: "status-list-id" }
           })
         }
       }
