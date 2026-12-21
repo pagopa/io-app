@@ -5,7 +5,8 @@ import { getType } from "typesafe-actions";
 import { Action } from "../../../../../store/actions/types";
 import {
   setOneIdentityEnv,
-  setOneIdentityLocalFeatureFlag
+  setOneIdentityLocalFeatureFlag,
+  setSMpt4LocalFeatureFlag
 } from "../actions/loginConfig";
 
 export type LoginConfigState = {
@@ -18,6 +19,13 @@ export type LoginConfigState = {
    * - `undefined`: Indicates no local setting, deferring to the remote rollout.
    */
   oneIdentityLocalFeatureFlag: boolean | undefined;
+  /**
+   * The local feature flag for SMpt4.
+   *
+   * - `true` / `false`: Forces the feature on or off locally.
+   * - `undefined`: Indicates no local setting, deferring to the remote rollout.
+   */
+  SMpt4LocalFeatureFlag: boolean | undefined;
 };
 
 export const ONE_IDENTITY_ENVS = {
@@ -30,7 +38,8 @@ export type OneIdentityEnv =
 
 const loginConfigInitialState: LoginConfigState = {
   oneIdentityLocalFeatureFlag: undefined,
-  oneIdentityEnv: ONE_IDENTITY_ENVS.PROD
+  oneIdentityEnv: ONE_IDENTITY_ENVS.PROD,
+  SMpt4LocalFeatureFlag: undefined
 };
 
 export const loginConfigReducer = (
@@ -48,6 +57,11 @@ export const loginConfigReducer = (
         ...state,
         oneIdentityLocalFeatureFlag: action.payload
       };
+    case getType(setSMpt4LocalFeatureFlag):
+      return {
+        ...state,
+        SMpt4LocalFeatureFlag: action.payload
+      };
     default:
       return state;
   }
@@ -59,7 +73,11 @@ export const persistConfig: PersistConfig = {
   key: "loginConfig",
   storage: AsyncStorage,
   version: CURRENT_REDUX_LOGIN_CONFIG_STORE_VERSION,
-  whitelist: ["oneIdentityLocalFeatureFlag", "oneIdentityEnv"]
+  whitelist: [
+    "oneIdentityLocalFeatureFlag",
+    "oneIdentityEnv",
+    "SMpt4LocalFeatureFlag"
+  ]
 };
 
 export const loginConfigPersistor = persistReducer<LoginConfigState, Action>(
