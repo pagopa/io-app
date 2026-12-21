@@ -46,23 +46,28 @@ export const isRetryableWalletProviderError = (error: unknown): boolean =>
  * (keys, attestations, signatures) must be recreated inside the operation as
  * well.
  *
- * @param operation - The operation to run. It receives the 0-based attempt
- *   index.
+ * @param operation - The operation to run
+ * @param options.onRetry - Runs right before each retry, after the backoff
+ *   delay, to release resources left by the failed attempt. It is not called
+ *   when no retry follows. If it throws, no further attempts are made and its
+ *   error is propagated.
  * @returns The result of the first successful attempt
  * @throws The last error if it is not retryable or no attempts are left
  */
 export const withWalletRetry = async <T>(
-  operation: (attempt: number) => Promise<T>
+  operation: () => Promise<T>,
+  options?: { onRetry?: () => Promise<unknown> }
 ): Promise<T> => {
   const run = async (attempt: number): Promise<T> => {
     try {
-      return await operation(attempt);
+      return await operation();
     } catch (error) {
       const hasAttemptsLeft = attempt + 1 < WALLET_PROVIDER_MAX_ATTEMPTS;
       if (!hasAttemptsLeft || !isRetryableWalletProviderError(error)) {
         throw error;
       }
       await sleep(getBackoffDelay(attempt));
+      await options?.onRetry?.();
       return run(attempt + 1);
     }
   };

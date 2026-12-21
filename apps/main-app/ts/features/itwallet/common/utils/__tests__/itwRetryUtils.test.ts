@@ -34,8 +34,11 @@ describe("withWalletRetry", () => {
     jest.useRealTimers();
   });
 
-  const run = async <T>(operation: (attempt: number) => Promise<T>) => {
-    const result = withWalletRetry(operation);
+  const run = async <T>(
+    operation: () => Promise<T>,
+    options?: Parameters<typeof withWalletRetry>[1]
+  ) => {
+    const result = withWalletRetry(operation, options);
     // Avoid unhandled rejections while the timers are advanced
     result.catch(() => undefined);
     await jest.runAllTimersAsync();
@@ -51,8 +54,7 @@ describe("withWalletRetry", () => {
         .mockResolvedValueOnce("ok");
 
       await expect(run(operation)).resolves.toBe("ok");
-      expect(operation).toHaveBeenNthCalledWith(1, 0);
-      expect(operation).toHaveBeenNthCalledWith(2, 1);
+      expect(operation).toHaveBeenCalledTimes(2);
     }
   );
 
@@ -71,6 +73,56 @@ describe("withWalletRetry", () => {
     const operation = jest.fn().mockRejectedValue(error);
 
     await expect(run(operation)).rejects.toBe(error);
+    expect(operation).toHaveBeenCalledTimes(1);
+  });
+
+  test.each([
+    { name: "a first-attempt success", errors: [], expectedCalls: 0 },
+    {
+      name: "a non-retryable error",
+      errors: [walletProviderError(403)],
+      expectedCalls: 0
+    },
+    {
+      name: "a retryable error followed by a success",
+      errors: [walletProviderError(503)],
+      expectedCalls: 1
+    },
+    {
+      name: "exhausted attempts",
+      errors: Array.from({ length: WALLET_PROVIDER_MAX_ATTEMPTS }, () =>
+        walletProviderError(503)
+      ),
+      expectedCalls: WALLET_PROVIDER_MAX_ATTEMPTS - 1
+    }
+  ])(
+    "should call onRetry only before each retry on $name",
+    async ({ errors, expectedCalls }) => {
+      const operation = errors
+        .reduce(
+          (mock, error) => mock.mockRejectedValueOnce(error),
+          jest.fn<Promise<string>, []>()
+        )
+        .mockResolvedValue("ok");
+      const onRetry = jest.fn(() => Promise.resolve());
+
+      await run(operation, { onRetry }).catch(() => undefined);
+
+      expect(onRetry).toHaveBeenCalledTimes(expectedCalls);
+      onRetry.mock.invocationCallOrder.forEach((order, index) =>
+        expect(order).toBeLessThan(
+          operation.mock.invocationCallOrder[index + 1]
+        )
+      );
+    }
+  );
+
+  it("should stop retrying and throw the onRetry error when it fails", async () => {
+    const onRetryError = new Error("onRetry failed");
+    const operation = jest.fn().mockRejectedValue(walletProviderError(503));
+    const onRetry = jest.fn(() => Promise.reject(onRetryError));
+
+    await expect(run(operation, { onRetry })).rejects.toBe(onRetryError);
     expect(operation).toHaveBeenCalledTimes(1);
   });
 });

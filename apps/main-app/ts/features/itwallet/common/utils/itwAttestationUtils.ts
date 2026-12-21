@@ -235,27 +235,29 @@ export const getKeyAttestation = async (
     WALLET_PROVIDER_BASE_URL
   );
 
-  const { attestation } = await withWalletRetry(async attempt => {
-    // Keys must be generated again with the new nonce, and generating a key
-    // with an existing tag fails on iOS
-    if (attempt > 0) {
-      await Promise.all(
-        keyTags.map(keyTag => deleteKey(keyTag).catch(() => undefined))
-      );
+  const { attestation } = await withWalletRetry(
+    () =>
+      KeyAttestation.getAttestation(
+        {
+          walletSolutionId: WALLET_SOLUTION_ID,
+          walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
+          walletSolutionVersion: getAppVersion()
+        },
+        {
+          keysToAttest: keyTags.map(createKeyAttestationCryptoContextFor),
+          integrityContext,
+          appFetch
+        }
+      ),
+    {
+      // Keys must be generated again with the new nonce, and generating a key
+      // with an existing tag fails on iOS
+      onRetry: () =>
+        Promise.all(
+          keyTags.map(keyTag => deleteKey(keyTag).catch(() => undefined))
+        )
     }
-    return KeyAttestation.getAttestation(
-      {
-        walletSolutionId: WALLET_SOLUTION_ID,
-        walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
-        walletSolutionVersion: getAppVersion()
-      },
-      {
-        keysToAttest: keyTags.map(createKeyAttestationCryptoContextFor),
-        integrityContext,
-        appFetch
-      }
-    );
-  });
+  );
 
   return attestation;
 };
