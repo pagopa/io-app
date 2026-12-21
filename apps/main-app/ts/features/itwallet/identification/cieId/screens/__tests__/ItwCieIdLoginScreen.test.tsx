@@ -20,6 +20,7 @@ import { applicationChangeState } from "../../../../../../store/actions/applicat
 import { appReducer } from "../../../../../../store/reducers";
 import { GlobalState } from "../../../../../../store/reducers/types";
 import { renderScreenWithNavigationStoreContext } from "../../../../../../utils/testWrapper";
+import { defaultUserAgent } from "../../../../../authentication/common/utils/cie";
 import { ITW_ISSUANCE_ERRORS_EVENTS } from "../../../../issuance/analytics/enum";
 import { useEidEventsTracking } from "../../../../issuance/hooks/useEidEventsTracking";
 import { IssuanceFailureType } from "../../../../machine/eid/failure";
@@ -156,6 +157,14 @@ describe("ItwCieIdLoginScreen", () => {
     expect(getMachineState()).toEqual({
       UserIdentification: "Identification"
     });
+  });
+
+  it("uses the same webview user agent as the IO CieID login", () => {
+    (isCieIdAvailable as jest.Mock).mockImplementation(() => false);
+
+    const { getByTestId } = renderComponent();
+
+    expect(getByTestId("cieid-webview").props.userAgent).toBe(defaultUserAgent);
   });
 
   it("should continue in the webview when CieID is not installed", () => {
