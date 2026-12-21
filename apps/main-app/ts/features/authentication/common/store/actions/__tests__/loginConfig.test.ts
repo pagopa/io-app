@@ -1,7 +1,8 @@
 import { ONE_IDENTITY_ENVS } from "../../reducers/loginConfig";
 import {
   setOneIdentityEnv,
-  setOneIdentityLocalFeatureFlag
+  setOneIdentityLocalFeatureFlag,
+  setSMpt4LocalFeatureFlag
 } from "../loginConfig";
 
 describe("setOneIdentityLocalFeatureFlag", () => {
@@ -21,6 +22,17 @@ describe("setOneIdentityEnv", () => {
     value => {
       const action = setOneIdentityEnv(value);
       expect(action.type).toBe("SET_ONE_IDENTITY_ENV");
+      expect(action.payload).toBe(value);
+    }
+  );
+});
+
+describe("setSMpt4LocalFeatureFlag", () => {
+  it.each([true, false, undefined])(
+    "should match expected values with %s",
+    value => {
+      const action = setSMpt4LocalFeatureFlag(value);
+      expect(action.type).toBe("SET_SMPT4_LOCAL_FEATURE_FLAG");
       expect(action.payload).toBe(value);
     }
   );

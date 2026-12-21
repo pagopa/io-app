@@ -12,7 +12,8 @@ import { CIE_ENVS } from "../../../login/cie/utils";
 import { ONE_IDENTITY_ENVS } from "../../store/reducers/loginConfig";
 import {
   oneIdentityEnvSelector,
-  oneIdentityLocalFeatureFlagSelector
+  oneIdentityLocalFeatureFlagSelector,
+  SMpt4LocalFeatureFlagSelector
 } from "../../store/selectors/loginConfig";
 import { LoginConfigScreenContent } from "../LoginConfigScreenContent";
 
@@ -103,6 +104,43 @@ describe("LoginConfigScreenContent", () => {
     expect(state).toBe(store.getState());
     expect(oneIdentityLocalFeatureFlagSelector(state)).toBe(true);
   });
+
+  it.each([true, false])(
+    "should render the SMpt4 options as enabled when disabled is %s",
+    disabled => {
+      const { getByLabelText } = renderComponent({ disabled });
+
+      expect(getByLabelText("Session Manager pt4 disabilitato")).toBeEnabled();
+      expect(getByLabelText("Session Manager pt4 attivo")).toBeEnabled();
+      expect(getByLabelText("Session Manager pt4 automatico")).toBeEnabled();
+    }
+  );
+
+  it("should select the SMpt4 automatic option by default", () => {
+    const { getByLabelText } = renderComponent();
+
+    expect(getByLabelText("Session Manager pt4 automatico")).toBeChecked();
+    expect(getByLabelText("Session Manager pt4 attivo")).not.toBeChecked();
+    expect(
+      getByLabelText("Session Manager pt4 disabilitato")
+    ).not.toBeChecked();
+  });
+
+  it.each([false, true])(
+    "should dispatch the SMpt4 local feature flag action when a radio option is selected and disabled is %s",
+    disabled => {
+      const { store, getByLabelText } = renderComponent({ disabled });
+
+      fireEvent.press(getByLabelText("Session Manager pt4 attivo"));
+      expect(SMpt4LocalFeatureFlagSelector(store.getState())).toBe(true);
+
+      fireEvent.press(getByLabelText("Session Manager pt4 disabilitato"));
+      expect(SMpt4LocalFeatureFlagSelector(store.getState())).toBe(false);
+
+      fireEvent.press(getByLabelText("Session Manager pt4 automatico"));
+      expect(SMpt4LocalFeatureFlagSelector(store.getState())).toBeUndefined();
+    }
+  );
 
   it("should dispatch the debug mode action when the switch is toggled", () => {
     const { store, getByLabelText } = renderComponent();
