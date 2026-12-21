@@ -2512,7 +2512,6 @@ exports[`ItwPresentationClaimsSection should match the snapshot when claims are 
                         <View
                           accessibilityElementsHidden={false}
                           accessibilityLabel="Numero identificativo dell'istituzione (TEAM) 500001"
-                          accessibilityRole="button"
                           accessibilityState={
                             {
                               "busy": undefined,
@@ -2705,7 +2704,6 @@ exports[`ItwPresentationClaimsSection should match the snapshot when claims are 
                         <View
                           accessibilityElementsHidden={false}
                           accessibilityLabel="Data di Nascita; 06/01/1991"
-                          accessibilityRole="button"
                           accessibilityState={
                             {
                               "busy": undefined,
@@ -2898,7 +2896,6 @@ exports[`ItwPresentationClaimsSection should match the snapshot when claims are 
                         <View
                           accessibilityElementsHidden={false}
                           accessibilityLabel="Provincia Rome"
-                          accessibilityRole="button"
                           accessibilityState={
                             {
                               "busy": undefined,
@@ -3091,7 +3088,6 @@ exports[`ItwPresentationClaimsSection should match the snapshot when claims are 
                         <View
                           accessibilityElementsHidden={false}
                           accessibilityLabel="Nazione IT"
-                          accessibilityRole="button"
                           accessibilityState={
                             {
                               "busy": undefined,
@@ -3284,7 +3280,6 @@ exports[`ItwPresentationClaimsSection should match the snapshot when claims are 
                         <View
                           accessibilityElementsHidden={false}
                           accessibilityLabel="Sesso M"
-                          accessibilityRole="button"
                           accessibilityState={
                             {
                               "busy": undefined,
@@ -3477,7 +3472,6 @@ exports[`ItwPresentationClaimsSection should match the snapshot when claims are 
                         <View
                           accessibilityElementsHidden={false}
                           accessibilityLabel="Data di Scadenza; 22/02/2025; Scaduta"
-                          accessibilityRole="button"
                           accessibilityState={
                             {
                               "busy": undefined,
@@ -3724,7 +3718,6 @@ exports[`ItwPresentationClaimsSection should match the snapshot when claims are 
                         <View
                           accessibilityElementsHidden={false}
                           accessibilityLabel="Numero identificativo della tessera (TEAM) 80380000000000000001"
-                          accessibilityRole="button"
                           accessibilityState={
                             {
                               "busy": undefined,
@@ -3917,7 +3910,6 @@ exports[`ItwPresentationClaimsSection should match the snapshot when claims are 
                         <View
                           accessibilityElementsHidden={false}
                           accessibilityLabel="Nome Casimira"
-                          accessibilityRole="button"
                           accessibilityState={
                             {
                               "busy": undefined,
@@ -4110,7 +4102,6 @@ exports[`ItwPresentationClaimsSection should match the snapshot when claims are 
                         <View
                           accessibilityElementsHidden={false}
                           accessibilityLabel="Codice Fiscale RSSMRA80A10H501A"
-                          accessibilityRole="button"
                           accessibilityState={
                             {
                               "busy": undefined,
@@ -4303,7 +4294,6 @@ exports[`ItwPresentationClaimsSection should match the snapshot when claims are 
                         <View
                           accessibilityElementsHidden={false}
                           accessibilityLabel="Cognome Savoia"
-                          accessibilityRole="button"
                           accessibilityState={
                             {
                               "busy": undefined,
