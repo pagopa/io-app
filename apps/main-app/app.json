@@ -9,7 +9,7 @@
     "de": "./app-config/locales/de.json"
   },
   "ios": {
-    "buildNumber": "4",
+    "buildNumber": "5",
     "appleTeamId": "M2X5YQ4BJ7",
     "supportsTablet": false,
     "userInterfaceStyle": "automatic",
@@ -39,10 +39,22 @@
           ]
         }
       ],
-      "LSApplicationQueriesSchemes": ["http", "https", "CIEID"],
-      "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
-      "UIRequiredDeviceCapabilities": ["arm64"],
-      "UIBackgroundModes": ["processing", "fetch", "remote-notification"],
+      "LSApplicationQueriesSchemes": [
+        "http",
+        "https",
+        "CIEID"
+      ],
+      "UISupportedInterfaceOrientations": [
+        "UIInterfaceOrientationPortrait"
+      ],
+      "UIRequiredDeviceCapabilities": [
+        "arm64"
+      ],
+      "UIBackgroundModes": [
+        "processing",
+        "fetch",
+        "remote-notification"
+      ],
       "BGTaskSchedulerPermittedIdentifiers": [
         "com.expo.modules.backgroundtask.processing"
       ],
@@ -90,19 +102,32 @@
       "NSPrivacyAccessedAPITypes": [
         {
           "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategorySystemBootTime",
-          "NSPrivacyAccessedAPITypeReasons": ["35F9.1"]
+          "NSPrivacyAccessedAPITypeReasons": [
+            "35F9.1"
+          ]
         },
         {
           "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryFileTimestamp",
-          "NSPrivacyAccessedAPITypeReasons": ["C617.1", "0A2A.1", "3B52.1"]
+          "NSPrivacyAccessedAPITypeReasons": [
+            "C617.1",
+            "0A2A.1",
+            "3B52.1"
+          ]
         },
         {
           "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
-          "NSPrivacyAccessedAPITypeReasons": ["CA92.1", "1C8F.1"]
+          "NSPrivacyAccessedAPITypeReasons": [
+            "CA92.1",
+            "1C8F.1"
+          ]
         },
         {
           "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryDiskSpace",
-          "NSPrivacyAccessedAPITypeReasons": ["E174.1", "85F4.1", "7D9E.1"]
+          "NSPrivacyAccessedAPITypeReasons": [
+            "E174.1",
+            "85F4.1",
+            "7D9E.1"
+          ]
         }
       ],
       "NSPrivacyCollectedDataTypes": [
@@ -241,8 +266,8 @@
     }
   },
   "android": {
-    "version": "3.46.0.4",
-    "versionCode": 100155356,
+    "version": "3.46.0.5",
+    "versionCode": 100155357,
     "allowBackup": false,
     "predictiveBackGestureEnabled": false,
     "permissions": [
@@ -270,7 +295,10 @@
       {
         "action": "VIEW",
         "autoVerify": false,
-        "category": ["BROWSABLE", "DEFAULT"],
+        "category": [
+          "BROWSABLE",
+          "DEFAULT"
+        ],
         "data": [
           {
             "scheme": "ioit"
@@ -280,7 +308,10 @@
       {
         "action": "VIEW",
         "autoVerify": false,
-        "category": ["BROWSABLE", "DEFAULT"],
+        "category": [
+          "BROWSABLE",
+          "DEFAULT"
+        ],
         "data": [
           {
             "scheme": "iowalletcie"
@@ -290,7 +321,10 @@
       {
         "action": "VIEW",
         "autoVerify": false,
-        "category": ["BROWSABLE", "DEFAULT"],
+        "category": [
+          "BROWSABLE",
+          "DEFAULT"
+        ],
         "data": [
           {
             "scheme": "openid-credential-offer"
@@ -300,7 +334,10 @@
       {
         "action": "VIEW",
         "autoVerify": false,
-        "category": ["BROWSABLE", "DEFAULT"],
+        "category": [
+          "BROWSABLE",
+          "DEFAULT"
+        ],
         "data": [
           {
             "scheme": "haip-vci"
@@ -310,7 +347,10 @@
       {
         "action": "VIEW",
         "autoVerify": false,
-        "category": ["BROWSABLE", "DEFAULT"],
+        "category": [
+          "BROWSABLE",
+          "DEFAULT"
+        ],
         "data": [
           {
             "scheme": "iologin"
@@ -320,7 +360,10 @@
       {
         "action": "VIEW",
         "autoVerify": false,
-        "category": ["BROWSABLE", "DEFAULT"],
+        "category": [
+          "BROWSABLE",
+          "DEFAULT"
+        ],
         "data": [
           {
             "scheme": "iossoapi"
@@ -330,7 +373,10 @@
       {
         "action": "VIEW",
         "autoVerify": false,
-        "category": ["BROWSABLE", "DEFAULT"],
+        "category": [
+          "BROWSABLE",
+          "DEFAULT"
+        ],
         "data": [
           {
             "scheme": "iowallet"
@@ -340,7 +386,10 @@
       {
         "action": "VIEW",
         "autoVerify": true,
-        "category": ["BROWSABLE", "DEFAULT"],
+        "category": [
+          "BROWSABLE",
+          "DEFAULT"
+        ],
         "data": [
           {
             "scheme": "https"
@@ -353,7 +402,10 @@
       {
         "action": "VIEW",
         "autoVerify": true,
-        "category": ["BROWSABLE", "DEFAULT"],
+        "category": [
+          "BROWSABLE",
+          "DEFAULT"
+        ],
         "data": [
           {
             "scheme": "https"
@@ -366,7 +418,10 @@
       {
         "action": "VIEW",
         "autoVerify": true,
-        "category": ["BROWSABLE", "DEFAULT"],
+        "category": [
+          "BROWSABLE",
+          "DEFAULT"
+        ],
         "data": [
           {
             "scheme": "https"
@@ -390,7 +445,9 @@
       {
         "android": {
           "minSdkVersion": 26,
-          "extraMavenRepos": ["https://zendesk.jfrog.io/zendesk/repo"],
+          "extraMavenRepos": [
+            "https://zendesk.jfrog.io/zendesk/repo"
+          ],
           "packagingOptions": {
             "pickFirst": [
               "lib/x86/libc++_shared.so",
@@ -400,7 +457,9 @@
               "lib/x86_64/libc++_shared.so",
               "lib/armeabi-v7a/libc++_shared.so"
             ],
-            "exclude": ["lib/riscv64/**"]
+            "exclude": [
+              "lib/riscv64/**"
+            ]
           },
           "extraProguardRules": "\n# devsupport\n-keep class com.facebook.react.devsupport.** { *; }\n-dontwarn com.facebook.react.devsupport.**\n\n# MixPanel\n-keep class com.kevinejohn.RNMixpanel.** { *; }\n-dontwarn com.kevinejohn.RNMixpanel.**\n\n# React Native Config must referencing to BuildConfig\n-keep class it.pagopa.io.app.BuildConfig { *; }\n\n# React-native svg\n-keep public class com.horcrux.svg.** {*;}\n-dontwarn com.horcrux.svg.**\n\n# React-native cie\n-keep public class it.ipzs.** {*;}\n-dontwarn it.ipzs.**\n\n-keep class com.google.android.gms.** { *; }\n-dontwarn com.google.android.gms.**\n\n# React-native Keychain\n-keep class com.facebook.crypto.** { *; }\n\n# Hermes\n-keep class com.facebook.hermes.unicode.** { *; }\n\n# React Native Skia\n-keep class com.shopify.reactnative.skia.** { *; }\n"
         },
@@ -421,7 +480,10 @@
     [
       "react-native-permissions",
       {
-        "iosPermissions": ["PhotoLibrary", "Bluetooth"]
+        "iosPermissions": [
+          "PhotoLibrary",
+          "Bluetooth"
+        ]
       }
     ],
     [
