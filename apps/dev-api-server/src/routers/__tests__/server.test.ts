@@ -70,13 +70,10 @@ const testForPng = async (url: string) => {
   expect(response.get("content-type")).toBe("image/png");
 };
 
-it.each(authPrefixers)(
-  "login ($version) should response with a welcome page",
-  async ({ addAuthPrefix }) => {
-    const response = await request.get(addAuthPrefix("/login"));
-    expect(response.status).toBe(302);
-  }
-);
+it("login should response with a welcome page", async () => {
+  const response = await request.get(addApiAuthV1Prefix("/login"));
+  expect(response.status).toBe(302);
+});
 
 describe("login with auth should response with a redirect url", () => {
   it.each([

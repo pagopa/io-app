@@ -61,44 +61,48 @@ export const DEFAULT_LOLLIPOP_HASH_ALGORITHM = "sha256";
 const DEFAULT_HEADER_LOLLIPOP_PUB_KEY = "x-pagopa-lollipop-pub-key";
 const DEFAULT_HEADER_LOLLIPOP_ASSERTION_REF = "x-pagopa-lollipop-assertion-ref";
 
-const handleLogin = async (req: Request, res: Response) => {
-  setAppInfo(req);
-  setSessionLoginType(req);
-  setSessionAuthenticationProvider(req);
+addHandler(
+  publicRouter,
+  "get",
+  addApiAuthV1Prefix("/login"),
+  async (req, res) => {
+    setAppInfo(req);
+    setSessionLoginType(req);
+    setSessionAuthenticationProvider(req);
 
-  const lollipopPublicKeyHeaderValue = req.get(DEFAULT_HEADER_LOLLIPOP_PUB_KEY);
-  const lollipopHashAlgorithmHeaderValue = req.get(
-    "x-pagopa-lollipop-pub-key-hash-algo"
-  );
-  if (!lollipopPublicKeyHeaderValue || !lollipopHashAlgorithmHeaderValue) {
-    const samlRequest = getSamlRequest();
-    handleLollipopLoginRedirect(res, samlRequest);
-    return;
+    const lollipopPublicKeyHeaderValue = req.get(
+      DEFAULT_HEADER_LOLLIPOP_PUB_KEY
+    );
+    const lollipopHashAlgorithmHeaderValue = req.get(
+      "x-pagopa-lollipop-pub-key-hash-algo"
+    );
+    if (!lollipopPublicKeyHeaderValue || !lollipopHashAlgorithmHeaderValue) {
+      const samlRequest = getSamlRequest();
+      handleLollipopLoginRedirect(res, samlRequest);
+      return;
+    }
+
+    const jwkPK = parseJwkOrError(lollipopPublicKeyHeaderValue);
+
+    if (E.isLeft(jwkPK) || !JwkPublicKey.is(jwkPK.right)) {
+      res.sendStatus(400);
+      return;
+    }
+
+    const thumbprint = await calculateJwkThumbprint(
+      jwkPK.right,
+      DEFAULT_LOLLIPOP_HASH_ALGORITHM
+    );
+
+    setLollipopInfoEphemeral(thumbprint, jwkPK.right);
+
+    const samlRequest = getSamlRequest(
+      DEFAULT_LOLLIPOP_HASH_ALGORITHM,
+      thumbprint
+    );
+    handleLollipopLoginRedirect(res, samlRequest, thumbprint);
   }
-
-  const jwkPK = parseJwkOrError(lollipopPublicKeyHeaderValue);
-
-  if (E.isLeft(jwkPK) || !JwkPublicKey.is(jwkPK.right)) {
-    res.sendStatus(400);
-    return;
-  }
-
-  const thumbprint = await calculateJwkThumbprint(
-    jwkPK.right,
-    DEFAULT_LOLLIPOP_HASH_ALGORITHM
-  );
-
-  setLollipopInfoEphemeral(thumbprint, jwkPK.right);
-
-  const samlRequest = getSamlRequest(
-    DEFAULT_LOLLIPOP_HASH_ALGORITHM,
-    thumbprint
-  );
-  handleLollipopLoginRedirect(res, samlRequest, thumbprint);
-};
-
-addHandler(publicRouter, "get", addApiAuthV1Prefix("/login"), handleLogin);
-addHandler(publicRouter, "get", addApiAuthV2Prefix("/login"), handleLogin);
+);
 
 /** Prefix of the ACR values, followed by the auth level (e.g. `SpidL2`) */
 const ACR_VALUES_PREFIX = "https://www.spid.gov.it/";
