@@ -29,7 +29,9 @@
       "!{projectRoot}/coverage/**",
       "!{projectRoot}/dist/**",
       "!{projectRoot}/**/Pods/**",
-      { "externalDependencies": ["typescript"] }
+      {
+        "externalDependencies": ["typescript"]
+      }
     ]
   },
   "targetDefaults": {
@@ -181,6 +183,14 @@
       "options": {
         "targetName": "oxlint"
       }
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": ["libs/expo-cieid/**/*"]
     }
   ]
 }

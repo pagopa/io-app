@@ -25,7 +25,8 @@ export type MessageGetStatusFailurePhaseType =
   | "preconditions"
   | "readStatusUpdate"
   | "serviceDetails"
-  | "thirdPartyMessageDetails";
+  | "thirdPartyMessageDetails"
+  | "updateRequired";
 
 type BlockedOrErrorState = {
   failurePhase: MessageGetStatusFailurePhaseType;

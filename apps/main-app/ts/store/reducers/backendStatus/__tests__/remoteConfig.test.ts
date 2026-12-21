@@ -2,6 +2,7 @@ import { ServiceId } from "@io-app/api-types/generated/definitions/services/Serv
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 import { identity } from "lodash";
+import { Platform } from "react-native";
 
 import * as appVersion from "../../../../utils/appVersion";
 import { GlobalState } from "../../types";
@@ -19,10 +20,12 @@ import {
   isAarRemoteEnabled,
   isCGNDiscoveryBannerEnabledSelector,
   isFseDiscoveryBannerDismissableSelector,
+  isMessageDetailsAppVersionSupportedSelector,
   isPnAppVersionSupportedSelector,
   isPremiumMessagesOptInOutEnabledSelector,
   isSendLollipopPlaygroundEnabledSelector,
   landingScreenBannerOrderSelector,
+  messageDetailsMinAppVersionSelector,
   messageSurveyBannerUriSelector,
   pnAarQRCodeRegexSelector,
   pnMessagingServiceIdSelector,
@@ -163,6 +166,68 @@ describe("remoteConfig", () => {
       const output = generateDynamicUrlSelector(noneStore, "io_web", "path");
       expect(output).toBe("https://ioapp.it/path");
     });
+  });
+
+  describe("message details min app version selectors", () => {
+    const stateWithMinAppVersion = (ios: string, android = ios) =>
+      ({
+        remoteConfig: O.some({
+          messageDetails: {
+            min_app_version: {
+              android,
+              ios
+            }
+          }
+        })
+      }) as GlobalState;
+
+    test.each([
+      { name: "ios", minimum: "2.0.0.0", supported: false },
+      { name: "android", minimum: "1.0.0.0", supported: true }
+    ] as const)(
+      "uses the $name minimum when platform versions differ",
+      ({ name, minimum, supported }) => {
+        jest
+          .spyOn(Platform, "select")
+          .mockImplementation(options => options[name]);
+        jest.spyOn(appVersion, "getAppVersion").mockReturnValue("1.0.0.0");
+        const state = stateWithMinAppVersion("2.0.0.0", "1.0.0.0");
+        expect(messageDetailsMinAppVersionSelector(state)).toBe(minimum);
+        expect(isMessageDetailsAppVersionSupportedSelector(state)).toBe(
+          supported
+        );
+      }
+    );
+
+    test.each([
+      { name: "the remote config is not loaded", state: noneStore },
+      {
+        name: "the messageDetails field is missing",
+        state: { remoteConfig: O.some({}) } as GlobalState
+      }
+    ])("should support the app version when $name", ({ state }) => {
+      expect(messageDetailsMinAppVersionSelector(state)).toBe("-");
+      expect(isMessageDetailsAppVersionSupportedSelector(state)).toBe(true);
+    });
+
+    test.each([
+      { minAppVersion: "2.0.0.0", expected: false },
+      { minAppVersion: "1.0.0.0", expected: true },
+      { minAppVersion: "0.5.0.0", expected: true },
+      { minAppVersion: "0", expected: true }
+    ])(
+      "should return $expected when min_app_version is $minAppVersion and the app version is 1.0.0.0",
+      ({ minAppVersion, expected }) => {
+        jest
+          .spyOn(appVersion, "getAppVersion")
+          .mockImplementation(() => "1.0.0.0");
+        const state = stateWithMinAppVersion(minAppVersion);
+        expect(messageDetailsMinAppVersionSelector(state)).toBe(minAppVersion);
+        expect(isMessageDetailsAppVersionSupportedSelector(state)).toBe(
+          expected
+        );
+      }
+    );
   });
 
   describe("isPnAppVersionSupportedSelector", () => {
