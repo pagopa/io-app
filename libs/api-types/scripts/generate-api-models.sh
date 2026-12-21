@@ -20,6 +20,7 @@ IO_WALLET_USER_FUNC_VERSION=4.1.11
 IO_SERVICES_APP_BACKEND=3.1.0
 # CGN and CDC APIs are generated with a different version of io-backend, so we need to specify it separately
 IO_BACKEND_VERSION_CGN_CDC=v19.0.0
+IDPAY_API_SPEC_VERSION=v3.130.0
 
 # Definitions generated with --client --no-strict --response-decoders --request-types
 declare -a apis=(
@@ -31,7 +32,6 @@ declare -a apis=(
   "./generated/definitions/pagopa/platform https://raw.githubusercontent.com/pagopa/pagopa-infra/v1.64.0/src/domains/shared-app/api/session-wallet/v1/_openapi.json.tpl"
   "./generated/definitions/identity https://raw.githubusercontent.com/pagopa/io-backend/$IO_BACKEND_VERSION/openapi/generated/api_identity.yaml"
   "./generated/definitions/communication https://raw.githubusercontent.com/pagopa/io-backend/$IO_BACKEND_VERSION/openapi/generated/api_communication.yaml"
-  "./generated/definitions/idpay https://raw.githubusercontent.com/pagopa/cstar-securehub-infra-api-spec/refs/tags/v3.93.0/src/idpay/apim/api/idpay_appio_full/openapi.appio.full.yml"
   "./generated/definitions/services https://raw.githubusercontent.com/pagopa/io-services-cms/io-services-app-backend@$IO_SERVICES_APP_BACKEND/apps/app-backend/api/external.yaml"
   "./generated/definitions/fims_history https://raw.githubusercontent.com/pagopa/io-backend/$IO_BACKEND_VERSION/openapi/generated/api_fims_platform.yaml"
   "./generated/definitions/fims_sso https://raw.githubusercontent.com/pagopa/io-fims/a93f1a1abf5230f103d9f489b139902b87288061/apps/op-app/openapi.yaml"
@@ -97,6 +97,42 @@ for elem in "${modelsOnly[@]}"; do
   start_generation "$elem"
 done
 wait_for_generation
+
+idpay_spec_dir=$(mktemp -d)
+trap 'rm -f "$idpay_spec_dir/source.yml" "$idpay_spec_dir/patched.yml"; rmdir "$idpay_spec_dir"' EXIT
+idpay_spec_url="https://raw.githubusercontent.com/pagopa/cstar-securehub-infra-api-spec/refs/tags/$IDPAY_API_SPEC_VERSION/src/idpay/apim/api/idpay_appio_full/openapi.appio.full.yml"
+curl --fail --location --silent --show-error "$idpay_spec_url" -o "$idpay_spec_dir/source.yml"
+
+# The spec omits residualBudgetCents.type, which makes the model generator fail.
+python3 - "$idpay_spec_dir/source.yml" "$idpay_spec_dir/patched.yml" <<'PY'
+from pathlib import Path
+import sys
+
+source = Path(sys.argv[1]).read_text()
+start_marker = "    TransactionBarCodeCreationResponse:\n"
+end_marker = "\n    TransactionBarCodeResponse:"
+start = source.index(start_marker)
+end = source.index(end_marker, start)
+section = source[start:end]
+property_line = "            residualBudgetCents:\n"
+if section.count(property_line) != 1:
+    raise SystemExit("Expected exactly one residualBudgetCents property")
+section = section.replace(
+    property_line,
+    property_line + "              type: integer\n              format: int64\n",
+)
+Path(sys.argv[2]).write_text(source[:start] + section + source[end:])
+PY
+
+rm -rf ./generated/definitions/idpay
+mkdir -p ./generated/definitions/idpay
+pnpm exec gen-api-models \
+  --api-spec "$idpay_spec_dir/patched.yml" \
+  --out-dir ./generated/definitions/idpay \
+  --no-strict \
+  --response-decoders \
+  --request-types \
+  --client
 
 for elem in "${apisNoClient[@]}"; do
   start_generation "$elem" --response-decoders --request-types

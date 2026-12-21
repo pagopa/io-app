@@ -1,3 +1,4 @@
+import { TimelineDTO } from "@io-app/api-types/generated/definitions/idpay/TimelineDTO";
 import { act, renderHook } from "@testing-library/react-native";
 import { PropsWithChildren } from "react";
 import { Provider } from "react-redux";
@@ -7,7 +8,6 @@ import { applicationChangeState } from "../../../../../store/actions/application
 import { Action } from "../../../../../store/actions/types";
 import { appReducer } from "../../../../../store/reducers";
 import { GlobalState } from "../../../../../store/reducers/types";
-import { TimelineDTO } from "../../../common/api/timeline";
 import { idpayTimelinePageGet } from "../../store/actions";
 import { useInitiativeTimelineFetcher } from "../useInitiativeTimelineFetcher";
 

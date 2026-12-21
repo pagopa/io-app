@@ -1,3 +1,4 @@
+import { TimelineDTO } from "@io-app/api-types/generated/definitions/idpay/TimelineDTO";
 import { act, fireEventAsync } from "@testing-library/react-native";
 import I18n from "i18next";
 import { FlatList, Text as MockText, RefreshControl } from "react-native";
@@ -8,7 +9,6 @@ import { Action } from "../../../../../store/actions/types";
 import { appReducer } from "../../../../../store/reducers";
 import { GlobalState } from "../../../../../store/reducers/types";
 import { renderScreenWithNavigationStoreContextAsync } from "../../../../../utils/testWrapper";
-import { TimelineDTO } from "../../../common/api/timeline";
 import { IDPayDetailsRoutes } from "../../navigation";
 import { idpayTimelinePageGet } from "../../store/actions";
 import { IdPayOperationsListScreen } from "../IdPayOperationsListScreen";
