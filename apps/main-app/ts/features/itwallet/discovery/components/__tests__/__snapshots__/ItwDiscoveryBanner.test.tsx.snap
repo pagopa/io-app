@@ -699,14 +699,7 @@ exports[`ItwDiscoveryBanner snapshots should match snapshot for MDL upgrade bann
                         }
                       }
                     >
-                      <View
-                        accessibilityLabel="Dimostra chi sei col tuo dispositivo
-Attiva ora il nuovo portafoglio IT-⁠Wallet per usare la tua patente digitale come documento di riconoscimento.
-Attiva IT-⁠Wallet"
-                        accessibilityRole="button"
-                        accessible={true}
-                        onAccessibilityTap={[Function]}
-                      >
+                      <View>
                         <View
                           onLayout={[Function]}
                           style={
@@ -1764,14 +1757,7 @@ exports[`ItwDiscoveryBanner snapshots should match snapshot for activation banne
                         }
                       }
                     >
-                      <View
-                        accessibilityLabel="Aggiungi i nuovi documenti digitali
-Attiva ora IT-⁠Wallet per aggiungere Patente, Tessera sanitaria, attestato di residenza e altri documenti in arrivo.
-Attiva IT-⁠Wallet"
-                        accessibilityRole="button"
-                        accessible={true}
-                        onAccessibilityTap={[Function]}
-                      >
+                      <View>
                         <View
                           onLayout={[Function]}
                           style={
@@ -2829,14 +2815,7 @@ exports[`ItwDiscoveryBanner snapshots should match snapshot for default upgrade 
                         }
                       }
                     >
-                      <View
-                        accessibilityLabel="Novità: passa al nuovo portafoglio IT-⁠Wallet
-Semplice, sicuro, tuo. Scopri le funzionalità evolute e i nuovi documenti digitali che puoi aggiungere!
-Passa a IT-⁠Wallet"
-                        accessibilityRole="button"
-                        accessible={true}
-                        onAccessibilityTap={[Function]}
-                      >
+                      <View>
                         <View
                           onLayout={[Function]}
                           style={
@@ -3894,14 +3873,7 @@ exports[`ItwDiscoveryBanner snapshots should match snapshot for empty wallet ban
                         }
                       }
                     >
-                      <View
-                        accessibilityLabel="Scopri i nuovi documenti digitali
-Attiva ora IT-⁠Wallet per aggiungere Patente, Tessera sanitaria, attestato di residenza e altri documenti in arrivo.
-Attiva IT-⁠Wallet"
-                        accessibilityRole="button"
-                        accessible={true}
-                        onAccessibilityTap={[Function]}
-                      >
+                      <View>
                         <View
                           onLayout={[Function]}
                           style={
