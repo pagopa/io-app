@@ -1,15 +1,19 @@
 import { MessageCategory } from "@io-app/api-types/generated/definitions/communication/MessageCategory";
 import { TagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryBase";
+import { TagEnum as SENDTagEnum } from "@io-app/api-types/generated/definitions/communication/MessageCategoryPN";
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import { fireEvent } from "@testing-library/react-native";
+import { act, fireEvent } from "@testing-library/react-native";
 import I18n from "i18next";
 import { AccessibilityInfo } from "react-native";
 import { createStore } from "redux";
 
 import { applicationChangeState } from "../../../../../store/actions/application";
+import { backendStatusLoadSuccess } from "../../../../../store/actions/backendStatus";
 import { appReducer } from "../../../../../store/reducers";
+import { baseRawBackendStatus } from "../../../../../store/reducers/__mock__/backendStatus";
 import { PaidReason } from "../../../../../store/reducers/entities/payments";
 import { GlobalState } from "../../../../../store/reducers/types";
+import * as appVersion from "../../../../../utils/appVersion";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
 import { MESSAGES_ROUTES } from "../../../navigation/routes";
 import { toggleScheduledMessageArchivingAction } from "../../../store/actions/archiving";
@@ -105,25 +109,23 @@ describe("WrappedListItemMessage", () => {
       )
     )
   );
-  it("should trigger navigation to Message Routing when the component is pressed and the message has no preconditions", () => {
-    const message = generateMessage(
-      { tag: "GENERIC" } as MessageCategory,
-      false,
-      true
-    );
+  it("opens the message router when there is no minimum version or disclaimer", () => {
+    const message = {
+      ...generateMessage({ tag: "GENERIC" } as MessageCategory, false, true),
+      id: "01J1PVGMXAZ2SGCQ4H3341MARC"
+    };
     const component = renderComponent(0, message, false, "INBOX");
-    const pressable = component.getByTestId("wrapped_message_list_item_0");
-    expect(pressable).toBeDefined();
-    fireEvent.press(pressable);
-    expect(mockNavigate.mock.calls.length).toBe(1);
-    expect(mockNavigate.mock.calls[0][1]).toStrictEqual({
-      screen: MESSAGES_ROUTES.MESSAGE_ROUTER,
-      params: {
-        messageId: message.id,
-        fromNotification: false
+    expect(mockNavigate).toHaveBeenCalledTimes(0);
+    fireEvent.press(component.getByTestId("wrapped_message_list_item_0"));
+    expect(mockNavigate).toHaveBeenCalledTimes(1);
+    expect(mockNavigate).toHaveBeenCalledWith(
+      MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
+      {
+        screen: MESSAGES_ROUTES.MESSAGE_ROUTER,
+        params: { messageId: message.id, fromNotification: false }
       }
-    });
-    expect(mockDispatch.mock.calls.length).toBe(0);
+    );
+    expect(mockDispatch).not.toHaveBeenCalled();
   });
   it("should dispatch 'scheduledPreconditionStatusAction' when the message has preconditions", () => {
     const message = generateMessage(
@@ -141,6 +143,77 @@ describe("WrappedListItemMessage", () => {
       scheduledPreconditionStatusAction(
         toScheduledPayload(message.id, message.category.tag)
       )
+    );
+  });
+  const pressInboxMessage = (
+    tag: SENDTagEnum | TagEnum,
+    hasPrecondition: boolean,
+    version: string
+  ) => {
+    jest.spyOn(appVersion, "getAppVersion").mockReturnValue(version);
+    const message = {
+      ...generateMessage({ tag } as MessageCategory, hasPrecondition, true),
+      id: "01J1PVGMXAZ2SGCQ4H3341MARC"
+    };
+    const component = renderComponent(0, message, false, "INBOX");
+    act(() => {
+      component.store.dispatch(
+        backendStatusLoadSuccess({
+          ...baseRawBackendStatus,
+          config: {
+            ...baseRawBackendStatus.config,
+            messageDetails: {
+              min_app_version: { ios: "2.0.0.0", android: "2.0.0.0" }
+            }
+          }
+        })
+      );
+    });
+
+    fireEvent.press(component.getByTestId("wrapped_message_list_item_0"));
+    return message;
+  };
+
+  test.each([
+    { name: "without a disclaimer", hasPrecondition: false },
+    { name: "with a disclaimer", hasPrecondition: true }
+  ])(
+    "schedules one sheet below the minimum for a regular inbox message $name",
+    ({ hasPrecondition }) => {
+      const message = pressInboxMessage(
+        TagEnum.GENERIC,
+        hasPrecondition,
+        "1.0.0.0"
+      );
+      expect(mockNavigate).not.toHaveBeenCalled();
+      expect(mockDispatch).toHaveBeenCalledTimes(1);
+      expect(mockDispatch).toHaveBeenCalledWith(
+        scheduledPreconditionStatusAction(
+          toScheduledPayload(message.id, message.category.tag)
+        )
+      );
+    }
+  );
+  test.each([
+    {
+      name: "a regular message at the minimum",
+      tag: TagEnum.GENERIC,
+      version: "2.0.0.0"
+    },
+    {
+      name: "a SEND message below the regular minimum",
+      tag: SENDTagEnum.PN,
+      version: "1.0.0.0"
+    }
+  ])("opens the router for $name without a disclaimer", ({ tag, version }) => {
+    const message = pressInboxMessage(tag, false, version);
+    expect(mockDispatch).not.toHaveBeenCalled();
+    expect(mockNavigate).toHaveBeenCalledWith(
+      MESSAGES_ROUTES.MESSAGES_NAVIGATOR,
+      {
+        screen: MESSAGES_ROUTES.MESSAGE_ROUTER,
+        params: { messageId: message.id, fromNotification: false }
+      }
     );
   });
   const commonAccessibilityTestCode = (
