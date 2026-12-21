@@ -40,6 +40,14 @@ for (const [relativePath, writeVersion] of versionUpdates) {
   fs.writeFileSync(filePath, writeVersion(contents, version));
 }
 
+// After updating the version, we must format the modified files to avoid drifting from the formatting rules
+run("pnpm", [
+  "oxfmt",
+  ...versionUpdates.map(([relativePath]) =>
+    path.resolve(projectRoot, relativePath)
+  )
+]);
+
 if (preid === "canary") {
   const lastCanary = process.env.LAST_CANARY;
   if (!lastCanary) {
