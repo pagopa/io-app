@@ -75,7 +75,9 @@ The session length depends on the login type: standard (30 days) or fast login (
 
 ### 4.1 Stack selection
 
-The stack is chosen per device. The local flag in the Login Config Screen wins (section 7); if it is not set, the percentage rollout from remote config decides, computed on the deviceId (`isOneIdentityLoginEnabledSelector`). The stack the session was opened with is stored (`isOneIdentityLogin`).
+The stack is chosen per device. The local flag in the Login Config Screen wins (section 7); if it is not set, the percentage rollout from remote config decides, computed on the deviceId (`isOneIdentityLoginEnabledSelector`). If the percentage is missing, or the remote config is not loaded yet, the rollout is 100% (OneIdentity stack). The stack the session was opened with is stored (`isOneIdentityLogin`).
+
+Remote config also carries a rollout percentage for SMpt4 (`SMpt4.rolloutPercentage`, read by `SMpt4RolloutPercentageSelector`). With the same rule, if it is missing or the remote config is not loaded yet, it is 100%. No flow reads it yet.
 
 ### 4.2 IO stack (being phased out)
 

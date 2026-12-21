@@ -1,4 +1,5 @@
 import { OneIdentityConfig } from "@io-app/api-types/generated/definitions/content/OneIdentityConfig";
+import { SMpt4Config } from "@io-app/api-types/generated/definitions/content/SMpt4Config";
 import * as O from "fp-ts/lib/Option";
 
 import { GlobalState } from "../../../../../../store/reducers/types";
@@ -10,6 +11,7 @@ import {
   oneIdentityIdpFriendlyNamesUrlSelector,
   oneIdentityIdpsUrlSelector,
   oneIdentityRolloutPercentageSelector,
+  SMpt4RolloutPercentageSelector,
   testable
 } from "../remoteConfig";
 
@@ -31,12 +33,12 @@ const makeState = (
   }) as GlobalState;
 
 describe("oneIdentityRolloutPercentageSelector", () => {
-  it("should return 0 when remoteConfig is none", () => {
-    expect(oneIdentityRolloutPercentageSelector(makeState())).toBe(0);
+  it("should return 100 when remoteConfig is none", () => {
+    expect(oneIdentityRolloutPercentageSelector(makeState())).toBe(100);
   });
 
-  it("should return 0 when rolloutPercentage is absent", () => {
-    expect(oneIdentityRolloutPercentageSelector(makeState({}))).toBe(0);
+  it("should return 100 when rolloutPercentage is absent", () => {
+    expect(oneIdentityRolloutPercentageSelector(makeState({}))).toBe(100);
   });
 
   it("should return the remote rolloutPercentage when present", () => {
@@ -266,6 +268,32 @@ describe("oneIdentityIdpFriendlyNamesUrlSelector", () => {
           makeState(statePayload, env as OneIdentityEnv)
         )
       ).toBe(expected);
+    }
+  );
+});
+
+const makeSMpt4State = (SMpt4?: SMpt4Config): GlobalState =>
+  ({
+    remoteConfig: SMpt4 === undefined ? O.none : O.some({ SMpt4 })
+  }) as GlobalState;
+
+describe("SMpt4RolloutPercentageSelector", () => {
+  const scenarios = [
+    { name: "remoteConfig is none", statePayload: undefined, expected: 100 },
+    { name: "rolloutPercentage is absent", statePayload: {}, expected: 100 },
+    {
+      name: "rolloutPercentage is present",
+      statePayload: { rolloutPercentage: 75 },
+      expected: 75
+    }
+  ];
+
+  it.each(scenarios)(
+    "should return $expected when $name",
+    ({ statePayload, expected }) => {
+      expect(SMpt4RolloutPercentageSelector(makeSMpt4State(statePayload))).toBe(
+        expected
+      );
     }
   );
 });
