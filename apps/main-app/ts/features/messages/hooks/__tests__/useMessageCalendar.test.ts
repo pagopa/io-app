@@ -1,5 +1,4 @@
 import { renderHook } from "@testing-library/react-native";
-import * as Calendar from "expo-calendar/legacy";
 
 import { addCalendarEventRequest } from "../../store/actions";
 import { useMessageCalendar } from "../useMessageCalendar";
@@ -15,10 +14,8 @@ const title = "Promemoria per: Pagamento TARI";
 const dueDate = new Date("2026-10-20T00:00:00.000Z");
 const calendar = {
   id: "calendar-id",
-  title: "Personale",
-  allowsModifications: true,
-  source: { name: "iCloud" }
-} as Calendar.Calendar;
+  title: "Personale"
+};
 
 describe("useMessageCalendar", () => {
   afterEach(() => {

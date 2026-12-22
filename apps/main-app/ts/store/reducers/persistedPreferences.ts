@@ -1,6 +1,6 @@
+import type * as Calendar from "expo-calendar";
+
 import * as pot from "@pagopa/ts-commons/lib/pot";
-import * as Calendar from "expo-calendar/legacy";
-/** A reducer for persisted preferences. */
 import * as O from "fp-ts/lib/Option";
 import { createSelector } from "reselect";
 import { isActionOf } from "typesafe-actions";
@@ -46,7 +46,7 @@ export type PersistedPreferencesState = Readonly<{
   isMixpanelEnabled: boolean | null;
   isPagoPATestEnabled: boolean;
   isPnTestEnabled: boolean;
-  preferredCalendar?: Calendar.Calendar;
+  preferredCalendar?: Pick<Calendar.ExpoCalendar, "id" | "title">;
   preferredLanguage?: Locales;
   themePreference: ColorModeChoice;
   wasServiceAlertDisplayedOnce?: boolean;
@@ -68,6 +68,7 @@ export const initialPreferencesState: PersistedPreferencesState = {
   themePreference: "light"
 };
 
+/** A reducer for persisted preferences. */
 export default function preferencesReducer(
   state: PersistedPreferencesState = initialPreferencesState,
   action: Action

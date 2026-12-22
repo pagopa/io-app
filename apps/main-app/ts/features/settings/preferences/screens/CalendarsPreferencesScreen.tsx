@@ -1,4 +1,4 @@
-import * as Calendar from "expo-calendar/legacy";
+import * as Calendar from "expo-calendar";
 import I18n from "i18next";
 import { useCallback, useState } from "react";
 
@@ -17,10 +17,10 @@ const CalendarsPreferencesScreen = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   const preferredCalendarSaveSuccessDispatch = useCallback(
-    (calendar: Calendar.Calendar) =>
+    (calendar: Calendar.ExpoCalendar) =>
       dispatch(
         preferredCalendarSaveSuccess({
-          preferredCalendar: calendar
+          preferredCalendar: { id: calendar.id, title: calendar.title }
         })
       ),
     [dispatch]

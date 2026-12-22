@@ -1,4 +1,4 @@
-import * as Calendar from "expo-calendar/legacy";
+import * as Calendar from "expo-calendar";
 import I18n from "i18next";
 
 import {
@@ -7,10 +7,20 @@ import {
   saveEventToDeviceCalendarTask
 } from "../calendar";
 
-jest.mock("expo-calendar/legacy", () => ({
+jest.mock("expo-calendar", () => ({
   EntityTypes: { EVENT: "event", REMINDER: "reminder" },
-  createEventAsync: jest.fn(),
-  getCalendarsAsync: jest.fn()
+  ExpoCalendar: class {
+    static get = jest.fn();
+
+    createEvent = jest.fn();
+  },
+  ExpoCalendarEvent: class {
+    static get = jest.fn();
+
+    delete = jest.fn();
+  },
+  getCalendars: jest.fn(),
+  listEvents: jest.fn()
 }));
 
 describe("Convert calendar title to readable string", () => {
@@ -45,28 +55,37 @@ describe("saveEventToDeviceCalendarTask", () => {
   const calendarId = "calendar-id";
   const title = "Promemoria per: Pagamento TARI";
   const dueDate = new Date("2026-10-20T00:00:00.000Z");
+  const calendar = new Calendar.ExpoCalendar(calendarId);
+  const createEvent = jest.mocked(calendar.createEvent);
 
   beforeEach(() => {
-    jest.mocked(Calendar.createEventAsync).mockResolvedValue("event-id");
+    createEvent.mockResolvedValue({
+      id: "event-id"
+    } as Calendar.ExpoCalendarEvent);
+    jest.mocked(Calendar.ExpoCalendar.get).mockResolvedValue(calendar);
   });
 
   afterEach(() => {
     jest.clearAllMocks();
   });
 
-  // expo-calendar expects the calendar id as first argument, unlike the
-  // former react-native-calendar-events which expected the event title
   it("should create the event in the selected calendar, passing the title in the event details", async () => {
-    await saveEventToDeviceCalendarTask(calendarId, dueDate, title)();
+    const result = await saveEventToDeviceCalendarTask(
+      calendarId,
+      dueDate,
+      title
+    )();
 
-    expect(Calendar.createEventAsync).toHaveBeenCalledTimes(1);
-    expect(Calendar.createEventAsync).toHaveBeenCalledWith(calendarId, {
+    expect(Calendar.ExpoCalendar.get).toHaveBeenCalledWith(calendarId);
+    expect(createEvent).toHaveBeenCalledTimes(1);
+    expect(createEvent).toHaveBeenCalledWith({
       title,
       startDate: dueDate.toISOString(),
       endDate: dueDate.toISOString(),
       allDay: true,
       alarms: []
     });
+    expect(result).toEqual({ _tag: "Right", right: "event-id" });
   });
 });
 
@@ -78,11 +97,11 @@ describe("findDeviceCalendarsTask", () => {
   // On iOS, omitting the entity type also returns Reminders lists, which
   // cannot host events
   it("should request only the calendars that can host events", async () => {
-    jest.mocked(Calendar.getCalendarsAsync).mockResolvedValue([]);
+    jest.mocked(Calendar.getCalendars).mockResolvedValue([]);
 
     await findDeviceCalendarsTask();
 
-    expect(Calendar.getCalendarsAsync).toHaveBeenCalledWith(
+    expect(Calendar.getCalendars).toHaveBeenCalledWith(
       Calendar.EntityTypes.EVENT
     );
   });

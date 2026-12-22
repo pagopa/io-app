@@ -1,4 +1,4 @@
-import * as Calendar from "expo-calendar/legacy";
+import * as Calendar from "expo-calendar";
 import * as E from "fp-ts/lib/Either";
 import { identity, pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
@@ -22,7 +22,7 @@ type CalendarAuthorization = { asked: boolean; authorized: boolean };
  */
 export async function checkAndRequestPermission(): Promise<CalendarAuthorization> {
   try {
-    const { status } = await Calendar.getCalendarPermissionsAsync();
+    const { status } = await Calendar.getCalendarPermissions();
     switch (status) {
       case "denied":
         // the user explicitly denied access to the service for the app
@@ -51,7 +51,7 @@ export async function checkAndRequestPermission(): Promise<CalendarAuthorization
 
     // if not returned yet, we can ask for the authorization
     const { status: calendarStatus } =
-      await Calendar.requestCalendarPermissionsAsync();
+      await Calendar.requestCalendarPermissions();
     return {
       authorized: calendarStatus === "granted",
       asked: true
@@ -84,12 +84,12 @@ export function convertLocalCalendarName(calendarTitle: string) {
  * Return the event id if it is found
  */
 export const searchEventInCalendar = async (
-  ids: Array<Calendar.Calendar["id"]>,
+  ids: Array<Calendar.ExpoCalendar["id"]>,
   endDate: Date,
   title: string
 ): Promise<O.Option<string>> => {
   const startDate = new Date(endDate.getTime());
-  return Calendar.getEventsAsync(
+  return Calendar.listEvents(
     ids,
     new Date(startDate.setDate(endDate.getDate() - 1)),
     endDate
@@ -122,15 +122,14 @@ export const searchEventInCalendar = async (
  * @returns A boolean that is true if the permission is granted
  */
 export const requestCalendarPermission = async (): Promise<boolean> => {
-  const { status: calendarResult } =
-    await Calendar.getCalendarPermissionsAsync();
+  const { status: calendarResult } = await Calendar.getCalendarPermissions();
 
   if (calendarResult === "granted") {
     return true;
   }
 
   const { status: requestCalendarStatus } =
-    await Calendar.requestCalendarPermissionsAsync();
+    await Calendar.requestCalendarPermissions();
   return requestCalendarStatus === "granted";
 };
 
@@ -140,7 +139,7 @@ export const isEventInCalendar = (eventId: string) =>
     TE.tryCatch(() => requestCalendarPermission(), E.toError),
     TE.chain(TE.fromPredicate(identity, () => Error("Permission not granted"))),
     TE.chain(() =>
-      TE.tryCatch(() => Calendar.getEventAsync(eventId), E.toError)
+      TE.tryCatch(() => Calendar.ExpoCalendarEvent.get(eventId), E.toError)
     ),
     TE.map(ev => ev !== null)
   );
@@ -151,22 +150,25 @@ export const saveEventToDeviceCalendarTask = (
   dueDate: Date,
   title: string
 ) =>
-  TE.tryCatch(
-    () =>
-      Calendar.createEventAsync(calendarId, {
-        title,
-        startDate: dueDate.toISOString(),
-        endDate: dueDate.toISOString(),
-        allDay: true,
-        alarms: []
-      }),
-    E.toError
-  );
+  TE.tryCatch(async () => {
+    const calendar = await Calendar.ExpoCalendar.get(calendarId);
+    const event = await calendar.createEvent({
+      title,
+      startDate: dueDate.toISOString(),
+      endDate: dueDate.toISOString(),
+      allDay: true,
+      alarms: []
+    });
+    return event.id;
+  }, E.toError);
 
 /** Remove an event from the device calendar */
 export const removeEventFromDeviceCalendarTask = (eventId: string) =>
   pipe(
-    TE.tryCatch(() => Calendar.deleteEventAsync(eventId), E.toError),
+    TE.tryCatch(async () => {
+      const event = await Calendar.ExpoCalendarEvent.get(eventId);
+      await event.delete();
+    }, E.toError),
     TE.map(_ => eventId)
   );
 
@@ -175,6 +177,8 @@ export const removeEventFromDeviceCalendarTask = (eventId: string) =>
  * also returns Reminders lists, which reject event creation.
  */
 export const findDeviceCalendarsTask = TE.tryCatch(
-  () => Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT),
+  () => Calendar.getCalendars(Calendar.EntityTypes.EVENT),
   E.toError
 );
+
+export type CalendarSelection = Pick<Calendar.ExpoCalendar, "id" | "title">;
