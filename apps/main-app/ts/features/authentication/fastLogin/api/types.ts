@@ -6,5 +6,3 @@ const NONCE_REGEX =
 export const NonceResponseSchema = z.object({
   nonce: z.string().regex(NONCE_REGEX)
 });
-
-export type NonceResponse = z.output<typeof NonceResponseSchema>;

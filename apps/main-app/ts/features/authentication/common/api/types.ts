@@ -8,15 +8,13 @@ const ASSERTION_REF_SHA384_REGEX = /^sha384-[\w=-]{1,66}$/;
 const ASSERTION_REF_SHA512_REGEX = /^sha512-[\w=-]{1,88}$/;
 
 /** Lollipop assertion reference: the hash algorithm followed by the thumbprint. */
-export const AssertionRefSchema = z.union([
+const AssertionRefSchema = z.union([
   z.string().regex(ASSERTION_REF_SHA512_REGEX),
   z.string().regex(ASSERTION_REF_SHA384_REGEX),
   z.string().regex(ASSERTION_REF_SHA256_REGEX)
 ]);
 
-export type AssertionRef = z.infer<typeof AssertionRefSchema>;
-
-export const SpidLevelSchema = z.enum([
+const SpidLevelSchema = z.enum([
   "https://www.spid.gov.it/SpidL1",
   "https://www.spid.gov.it/SpidL2",
   "https://www.spid.gov.it/SpidL3"
@@ -48,13 +46,9 @@ export const SuccessResponseSchema = z.object({
   message: z.string().optional()
 });
 
-export type SuccessResponse = z.output<typeof SuccessResponseSchema>;
-
 export const AccessTokenSchema = z.object({
   token: z.string().min(1)
 });
-
-export type AccessToken = z.output<typeof AccessTokenSchema>;
 
 export type ReserveRequestBody = {
   current_user?: string;

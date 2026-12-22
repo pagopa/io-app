@@ -53,13 +53,6 @@ export function* checkSession(
   }
 }
 
-export function* checkSessionRequest(
-  getSession: AuthenticatedSessionManagerClient["getSessionState"],
-  fields: string | undefined
-) {
-  yield* call(checkSession, getSession, fields);
-}
-
 export function* checkSessionResult(
   action: ReturnType<(typeof checkCurrentSession)["success"]>
 ) {
@@ -80,6 +73,13 @@ export function* watchCheckSessionSaga(
     fields
   );
   yield* takeLatest(getType(checkCurrentSession.success), checkSessionResult);
+}
+
+function* checkSessionRequest(
+  getSession: AuthenticatedSessionManagerClient["getSessionState"],
+  fields: string | undefined
+) {
+  yield* call(checkSession, getSession, fields);
 }
 
 export const testableCheckSession = isTestEnv ? checkSession : undefined;
