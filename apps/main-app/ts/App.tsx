@@ -1,4 +1,3 @@
-import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { IoDsProvider } from "@io-app/design-system";
 import { BottomSheetProvider } from "@swmansion/react-native-bottom-sheet";
 import { JSX } from "react";
@@ -32,22 +31,20 @@ const App = (): JSX.Element => (
             <PersistGate loading={undefined} persistor={persistor}>
               <TourProvider>
                 <IoAlertVisibleContextProvider>
-                  <BottomSheetModalProvider>
-                    <LightModalProvider>
-                      <AppFeedbackProvider>
-                        <StatusMessages>
-                          {/*
+                  <LightModalProvider>
+                    <AppFeedbackProvider>
+                      <StatusMessages>
+                        {/*
                             Software Mansion bottom-sheet portal host.
                             Mounted above the navigators so modal sheets
                             overlay the navigation header.
                           */}
-                          <BottomSheetProvider>
-                            <RootContainer store={store} />
-                          </BottomSheetProvider>
-                        </StatusMessages>
-                      </AppFeedbackProvider>
-                    </LightModalProvider>
-                  </BottomSheetModalProvider>
+                        <BottomSheetProvider>
+                          <RootContainer store={store} />
+                        </BottomSheetProvider>
+                      </StatusMessages>
+                    </AppFeedbackProvider>
+                  </LightModalProvider>
                 </IoAlertVisibleContextProvider>
               </TourProvider>
             </PersistGate>
