@@ -3,7 +3,14 @@ import {
   BottomSheetScrollView
 } from "@expo/ui/community/bottom-sheet";
 import { IoDimensions, useIOColors, VSpacer } from "@io-app/design-system";
-import { JSX, ReactElement, ReactNode, useCallback, useRef } from "react";
+import {
+  JSX,
+  ReactElement,
+  ReactNode,
+  useCallback,
+  useRef,
+  useState
+} from "react";
 import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -49,10 +56,14 @@ export const useIOBottomSheetModal = ({
   const colors = useIOColors();
   const backgroundColor = colors.background.default;
 
-  const header = <BottomSheetHeader onClose={dismiss} title={title} />;
+  // Expo can't render a custom handle, so the header is part of the content.
+  // Mount it only once presented, to not duplicate the texts of a closed sheet
+  const [hasBeenPresented, setHasBeenPresented] = useState(false);
   const bottomSheetContent = (
     <>
-      {header}
+      {hasBeenPresented && (
+        <BottomSheetHeader onClose={dismiss} title={title} />
+      )}
       <BottomSheetScrollView
         overScrollMode={"never"}
         style={{
@@ -83,6 +94,7 @@ export const useIOBottomSheetModal = ({
   };
 
   const present = useCallback(() => {
+    setHasBeenPresented(true);
     bottomSheetModalRef.current?.present();
     onOpen();
   }, [onOpen]);

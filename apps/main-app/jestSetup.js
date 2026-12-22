@@ -247,7 +247,7 @@ global.fetch = nodeFetch;
 global.__reanimatedWorkletInit = () => jest.fn();
 
 jest.mock("@expo/ui/community/bottom-sheet", () =>
-  require("./ts/__mocks__/@expo/ui/community/bottom-sheet")
+  jest.requireActual("./ts/__mocks__/@expo/ui/community/bottom-sheet")
 );
 
 jest.mock("@io-app/design-system", () => {

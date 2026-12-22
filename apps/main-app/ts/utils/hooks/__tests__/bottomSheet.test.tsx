@@ -1,6 +1,6 @@
-import { render } from "@testing-library/react-native";
+import { fireEvent, render } from "@testing-library/react-native";
 import { ComponentType, PropsWithChildren } from "react";
-import { View } from "react-native";
+import { Text, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { useIOBottomSheetModal } from "../bottomSheet";
@@ -36,6 +36,15 @@ describe(useIOBottomSheetModal, () => {
     });
   });
 
+  it("renders the header only once the sheet is presented", () => {
+    const { queryByText, getByText } = renderBottomSheet();
+    expect(queryByText("Title")).toBeNull();
+
+    fireEvent.press(getByText("Present"));
+
+    expect(queryByText("Title")).not.toBeNull();
+  });
+
   it("passes explicit snap points to the Expo bottom sheet", () => {
     renderBottomSheet(true);
 
@@ -48,14 +57,19 @@ describe(useIOBottomSheetModal, () => {
 
 const renderBottomSheet = (withSnapPoints = false) => {
   const Component = () => {
-    const { bottomSheet } = useIOBottomSheetModal({
+    const { bottomSheet, present } = useIOBottomSheetModal({
       component: <View />,
       snapPoint: withSnapPoints
         ? ([300, "80%"] as [number, string])
         : undefined,
       title: "Title"
     });
-    return bottomSheet;
+    return (
+      <>
+        <Text onPress={present}>Present</Text>
+        {bottomSheet}
+      </>
+    );
   };
 
   return render(
