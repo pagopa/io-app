@@ -1,37 +1,31 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`useSendActivationBottomSheet should match the snapshot 1`] = `
-<React.Fragment>
-  <Modal
-    accessible={false}
-    backdropComponent={[Function]}
-    backgroundComponent={[Function]}
-    backgroundStyle={
-      {
-        "backgroundColor": "#FFFFFF",
-      }
+<BottomSheetModal
+  backgroundStyle={
+    {
+      "backgroundColor": "#FFFFFF",
     }
-    enableDismissOnClose={true}
-    enableDynamicSizing={true}
-    footerComponent={[Function]}
-    handleComponent={[Function]}
-    importantForAccessibility="yes"
-    maxDynamicContentSize={NaN}
-    onDismiss={[Function]}
-    ref={
-      {
-        "current": null,
-      }
+  }
+  enableDynamicSizing={true}
+  enablePanDownToClose={true}
+  handleComponent={null}
+  onDismiss={[Function]}
+  ref={
+    {
+      "current": null,
     }
-    style={
-      {
-        "borderCurve": "continuous",
-        "borderTopLeftRadius": 24,
-        "borderTopRightRadius": 24,
-        "overflow": "hidden",
-      }
+  }
+  style={
+    {
+      "borderCurve": "continuous",
+      "borderTopLeftRadius": 24,
+      "borderTopRightRadius": 24,
+      "overflow": "hidden",
     }
-  >
+  }
+>
+  <React.Fragment>
     <ScrollView
       overScrollMode="never"
       style={
@@ -54,14 +48,14 @@ exports[`useSendActivationBottomSheet should match the snapshot 1`] = `
         />
         <View />
       </VStack>
-      <View
-        style={
-          {
-            "height": 0,
-          }
-        }
-      />
     </ScrollView>
-  </Modal>
-</React.Fragment>
+    <View
+      style={
+        {
+          "height": 0,
+        }
+      }
+    />
+  </React.Fragment>
+</BottomSheetModal>
 `;

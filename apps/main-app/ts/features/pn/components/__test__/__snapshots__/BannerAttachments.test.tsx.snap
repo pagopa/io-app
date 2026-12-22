@@ -546,116 +546,164 @@ exports[`BannerAttachments BannerAttachments component should match snapshot 1`]
                           }
                         }
                       />
-                      <Modal
-                        accessible={false}
-                        backdropComponent={[Function]}
-                        backgroundComponent={[Function]}
-                        backgroundStyle={
-                          {
-                            "backgroundColor": "#FFFFFF",
-                          }
-                        }
-                        enableDismissOnClose={true}
-                        enableDynamicSizing={true}
-                        footerComponent={[Function]}
-                        handleComponent={[Function]}
-                        importantForAccessibility="yes"
-                        maxDynamicContentSize={1334}
-                        onDismiss={[Function]}
+                      <RCTScrollView
+                        overScrollMode="never"
                         style={
                           {
-                            "borderCurve": "continuous",
-                            "borderTopLeftRadius": 24,
-                            "borderTopRightRadius": 24,
-                            "overflow": "hidden",
+                            "paddingHorizontal": 24,
                           }
                         }
                       >
-                        <RCTScrollView
-                          overScrollMode="never"
-                          style={
-                            {
-                              "paddingHorizontal": 24,
-                            }
-                          }
-                        >
+                        <View>
                           <View>
-                            <View>
-                              <Text
-                                allowFontScaling={true}
-                                dynamicTypeRamp="body"
-                                maxFontSizeMultiplier={1.5}
-                                style={
-                                  [
-                                    {},
-                                    {
-                                      "color": "#555C70",
-                                      "fontFamily": "Titillio",
-                                      "fontSize": 16,
-                                      "fontStyle": "normal",
-                                      "fontWeight": "400",
-                                      "lineHeight": 24,
-                                    },
-                                  ]
-                                }
-                              >
-                                Gli atti sono disponibili su SEND per un periodo limitato: scarica i documenti allegati per conservarli sul tuo dispositivo.
+                            <Text
+                              allowFontScaling={true}
+                              dynamicTypeRamp="body"
+                              maxFontSizeMultiplier={1.5}
+                              style={
+                                [
+                                  {},
+                                  {
+                                    "color": "#555C70",
+                                    "fontFamily": "Titillio",
+                                    "fontSize": 16,
+                                    "fontStyle": "normal",
+                                    "fontWeight": "400",
+                                    "lineHeight": 24,
+                                  },
+                                ]
+                              }
+                            >
+                              Gli atti sono disponibili su SEND per un periodo limitato: scarica i documenti allegati per conservarli sul tuo dispositivo.
 
 Se i documenti non sono più disponibili, contatta l'ente che li ha inviati.
-                              </Text>
+                            </Text>
+                            <View
+                              style={
+                                {
+                                  "height": 16,
+                                }
+                              }
+                            />
+                            <View
+                              accessibilityLabel="Come calcolare i tempi?"
+                              accessibilityRole="button"
+                              accessibilityState={
+                                {
+                                  "busy": false,
+                                  "checked": undefined,
+                                  "disabled": false,
+                                  "expanded": undefined,
+                                  "selected": undefined,
+                                }
+                              }
+                              accessibilityValue={
+                                {
+                                  "max": undefined,
+                                  "min": undefined,
+                                  "now": undefined,
+                                  "text": undefined,
+                                }
+                              }
+                              accessible={true}
+                              collapsable={false}
+                              focusable={true}
+                              hitSlop={
+                                {
+                                  "bottom": 14,
+                                  "left": 24,
+                                  "right": 24,
+                                  "top": 14,
+                                }
+                              }
+                              onBlur={[Function]}
+                              onClick={[Function]}
+                              onFocus={[Function]}
+                              onResponderGrant={[Function]}
+                              onResponderMove={[Function]}
+                              onResponderRelease={[Function]}
+                              onResponderTerminate={[Function]}
+                              onResponderTerminationRequest={[Function]}
+                              onStartShouldSetResponder={[Function]}
+                              style={
+                                {
+                                  "alignSelf": "flex-start",
+                                }
+                              }
+                              testID="banner-attachment-bottomsheet-cta"
+                            >
                               <View
-                                style={
-                                  {
-                                    "height": 16,
-                                  }
-                                }
-                              />
-                              <View
-                                accessibilityLabel="Come calcolare i tempi?"
-                                accessibilityRole="button"
-                                accessibilityState={
-                                  {
-                                    "busy": false,
-                                    "checked": undefined,
-                                    "disabled": false,
-                                    "expanded": undefined,
-                                    "selected": undefined,
-                                  }
-                                }
-                                accessibilityValue={
-                                  {
-                                    "max": undefined,
-                                    "min": undefined,
-                                    "now": undefined,
-                                    "text": undefined,
-                                  }
-                                }
-                                accessible={true}
                                 collapsable={false}
-                                focusable={true}
-                                hitSlop={
+                                jestAnimatedProps={
                                   {
-                                    "bottom": 14,
-                                    "left": 24,
-                                    "right": 24,
-                                    "top": 14,
+                                    "value": {},
                                   }
                                 }
-                                onBlur={[Function]}
-                                onClick={[Function]}
-                                onFocus={[Function]}
-                                onResponderGrant={[Function]}
-                                onResponderMove={[Function]}
-                                onResponderRelease={[Function]}
-                                onResponderTerminate={[Function]}
-                                onResponderTerminationRequest={[Function]}
-                                onStartShouldSetResponder={[Function]}
+                                jestAnimatedStyle={
+                                  {
+                                    "value": {
+                                      "transform": [
+                                        {
+                                          "scale": 1,
+                                        },
+                                      ],
+                                    },
+                                  }
+                                }
+                                jestInlineStyle={
+                                  [
+                                    {
+                                      "alignItems": "center",
+                                      "borderCurve": "continuous",
+                                      "flexDirection": "row",
+                                      "justifyContent": "center",
+                                      "overflow": "hidden",
+                                      "textAlignVertical": "center",
+                                    },
+                                    {
+                                      "paddingHorizontal": 0,
+                                    },
+                                    {
+                                      "backgroundColor": "transparent",
+                                      "borderColor": "#0B3EE3",
+                                      "borderRadius": 0,
+                                      "borderWidth": 0,
+                                      "height": undefined,
+                                    },
+                                    {},
+                                  ]
+                                }
                                 style={
-                                  {
-                                    "alignSelf": "flex-start",
-                                  }
+                                  [
+                                    {
+                                      "alignItems": "center",
+                                      "borderCurve": "continuous",
+                                      "flexDirection": "row",
+                                      "justifyContent": "center",
+                                      "overflow": "hidden",
+                                      "textAlignVertical": "center",
+                                    },
+                                    {
+                                      "transform": [
+                                        {
+                                          "scale": 1,
+                                        },
+                                      ],
+                                    },
+                                    {},
+                                    {
+                                      "paddingHorizontal": 0,
+                                    },
+                                    {
+                                      "backgroundColor": "transparent",
+                                      "borderColor": "#0B3EE3",
+                                      "borderRadius": 0,
+                                      "borderWidth": 0,
+                                      "height": undefined,
+                                    },
+                                    {},
+                                  ]
                                 }
-                                testID="banner-attachment-bottomsheet-cta"
                               >
                                 <View
                                   collapsable={false}
@@ -666,75 +714,53 @@ Se i documenti non sono più disponibili, contatta l'ente che li ha inviati.
                                   }
                                   jestAnimatedStyle={
                                     {
-                                      "value": {
-                                        "transform": [
-                                          {
-                                            "scale": 1,
-                                          },
-                                        ],
-                                      },
+                                      "value": {},
                                     }
                                   }
                                   jestInlineStyle={
                                     [
                                       {
                                         "alignItems": "center",
-                                        "borderCurve": "continuous",
                                         "flexDirection": "row",
                                         "justifyContent": "center",
-                                        "overflow": "hidden",
-                                        "textAlignVertical": "center",
                                       },
                                       {
-                                        "paddingHorizontal": 0,
+                                        "columnGap": 8,
                                       },
-                                      {
-                                        "backgroundColor": "transparent",
-                                        "borderColor": "#0B3EE3",
-                                        "borderRadius": 0,
-                                        "borderWidth": 0,
-                                        "height": undefined,
-                                      },
-                                      {},
+                                      false,
                                     ]
                                   }
                                   style={
                                     [
                                       {
                                         "alignItems": "center",
-                                        "borderCurve": "continuous",
                                         "flexDirection": "row",
                                         "justifyContent": "center",
-                                        "overflow": "hidden",
-                                        "textAlignVertical": "center",
                                       },
                                       {
-                                        "transform": [
-                                          {
-                                            "scale": 1,
-                                          },
-                                        ],
+                                        "columnGap": 8,
                                       },
-                                      {},
-                                      {
-                                        "paddingHorizontal": 0,
-                                      },
-                                      {
-                                        "backgroundColor": "transparent",
-                                        "borderColor": "#0B3EE3",
-                                        "borderRadius": 0,
-                                        "borderWidth": 0,
-                                        "height": undefined,
-                                      },
-                                      {},
+                                      false,
                                     ]
                                   }
                                 >
-                                  <View
+                                  <RNSVGSvgView
+                                    accessibilityElementsHidden={true}
+                                    accessibilityLabel=""
+                                    accessible={false}
+                                    align="xMidYMid"
+                                    bbHeight={36}
+                                    bbWidth={36}
                                     collapsable={false}
+                                    color="rgba(11, 62, 227, 1)"
+                                    focusable={false}
+                                    height={36}
+                                    importantForAccessibility="no-hide-descendants"
                                     jestAnimatedProps={
                                       {
-                                        "value": {},
+                                        "value": {
+                                          "color": "rgba(11, 62, 227, 1)",
+                                        },
                                       }
                                     }
                                     jestAnimatedStyle={
@@ -742,124 +768,95 @@ Se i documenti non sono più disponibili, contatta l'ente che li ha inviati.
                                         "value": {},
                                       }
                                     }
-                                    jestInlineStyle={
-                                      [
-                                        {
-                                          "alignItems": "center",
-                                          "flexDirection": "row",
-                                          "justifyContent": "center",
-                                        },
-                                        {
-                                          "columnGap": 8,
-                                        },
-                                        false,
-                                      ]
-                                    }
+                                    meetOrSlice={0}
+                                    minX={0}
+                                    minY={0}
+                                    pointerEvents="none"
                                     style={
                                       [
                                         {
-                                          "alignItems": "center",
-                                          "flexDirection": "row",
-                                          "justifyContent": "center",
+                                          "backgroundColor": "transparent",
+                                          "borderWidth": 0,
                                         },
                                         {
-                                          "columnGap": 8,
+                                          "flex": 0,
+                                          "height": 36,
+                                          "width": 36,
                                         },
-                                        false,
                                       ]
                                     }
+                                    vbHeight={24}
+                                    vbWidth={24}
+                                    width={36}
                                   >
-                                    <RNSVGSvgView
-                                      accessibilityElementsHidden={true}
-                                      accessibilityLabel=""
-                                      accessible={false}
-                                      align="xMidYMid"
-                                      bbHeight={36}
-                                      bbWidth={36}
-                                      collapsable={false}
-                                      color="rgba(11, 62, 227, 1)"
-                                      focusable={false}
-                                      height={36}
-                                      importantForAccessibility="no-hide-descendants"
-                                      jestAnimatedProps={
+                                    <RNSVGGroup
+                                      fill={
                                         {
-                                          "value": {
-                                            "color": "rgba(11, 62, 227, 1)",
-                                          },
+                                          "payload": 4278190080,
+                                          "type": 0,
                                         }
                                       }
-                                      jestAnimatedStyle={
-                                        {
-                                          "value": {},
-                                        }
-                                      }
-                                      meetOrSlice={0}
-                                      minX={0}
-                                      minY={0}
-                                      pointerEvents="none"
-                                      style={
-                                        [
-                                          {
-                                            "backgroundColor": "transparent",
-                                            "borderWidth": 0,
-                                          },
-                                          {
-                                            "flex": 0,
-                                            "height": 36,
-                                            "width": 36,
-                                          },
-                                        ]
-                                      }
-                                      vbHeight={24}
-                                      vbWidth={24}
-                                      width={36}
                                     >
-                                      <RNSVGGroup
+                                      <RNSVGPath
+                                        clipRule={0}
+                                        d="M7 0c.55228 0 1 .44771 1 1v1h8V1c0-.55229.4477-1 1-1s1 .44771 1 1v1h1c2.7614 0 5 2.23858 5 5v11c0 2.7614-2.2386 5-5 5H5c-2.76142 0-5-2.2386-5-5V7c0-2.76142 2.23858-5 5-5h1V1c0-.55229.44772-1 1-1Zm9 4v1c0 .55228.4477 1 1 1s1-.44772 1-1V4h1c1.6569 0 3 1.34315 3 3v1H2V7c0-1.65685 1.34315-3 3-3h1v1c0 .55228.44772 1 1 1s1-.44772 1-1V4h8Zm6 6H2v8c0 1.6569 1.34315 3 3 3h14c1.6569 0 3-1.3431 3-3v-8Zm-4 9c1.1046 0 2-.8954 2-2s-.8954-2-2-2-2 .8954-2 2 .8954 2 2 2Z"
                                         fill={
                                           {
-                                            "payload": 4278190080,
-                                            "type": 0,
+                                            "type": 2,
                                           }
                                         }
-                                      >
-                                        <RNSVGPath
-                                          clipRule={0}
-                                          d="M7 0c.55228 0 1 .44771 1 1v1h8V1c0-.55229.4477-1 1-1s1 .44771 1 1v1h1c2.7614 0 5 2.23858 5 5v11c0 2.7614-2.2386 5-5 5H5c-2.76142 0-5-2.2386-5-5V7c0-2.76142 2.23858-5 5-5h1V1c0-.55229.44772-1 1-1Zm9 4v1c0 .55228.4477 1 1 1s1-.44772 1-1V4h1c1.6569 0 3 1.34315 3 3v1H2V7c0-1.65685 1.34315-3 3-3h1v1c0 .55228.44772 1 1 1s1-.44772 1-1V4h8Zm6 6H2v8c0 1.6569 1.34315 3 3 3h14c1.6569 0 3-1.3431 3-3v-8Zm-4 9c1.1046 0 2-.8954 2-2s-.8954-2-2-2-2 .8954-2 2 .8954 2 2 2Z"
-                                          fill={
-                                            {
-                                              "type": 2,
-                                            }
-                                          }
-                                          fillRule={0}
-                                          propList={
-                                            [
-                                              "fill",
-                                              "fillRule",
-                                            ]
-                                          }
-                                        />
-                                      </RNSVGGroup>
-                                    </RNSVGSvgView>
-                                    <Text
-                                      accessibilityElementsHidden={true}
-                                      accessible={false}
-                                      allowFontScaling={true}
-                                      collapsable={false}
-                                      ellipsizeMode="tail"
-                                      importantForAccessibility="no-hide-descendants"
-                                      jestAnimatedProps={
-                                        {
-                                          "value": {},
+                                        fillRule={0}
+                                        propList={
+                                          [
+                                            "fill",
+                                            "fillRule",
+                                          ]
                                         }
+                                      />
+                                    </RNSVGGroup>
+                                  </RNSVGSvgView>
+                                  <Text
+                                    accessibilityElementsHidden={true}
+                                    accessible={false}
+                                    allowFontScaling={true}
+                                    collapsable={false}
+                                    ellipsizeMode="tail"
+                                    importantForAccessibility="no-hide-descendants"
+                                    jestAnimatedProps={
+                                      {
+                                        "value": {},
                                       }
-                                      jestAnimatedStyle={
-                                        {
-                                          "value": {
-                                            "color": "rgba(11, 62, 227, 1)",
-                                          },
-                                        }
+                                    }
+                                    jestAnimatedStyle={
+                                      {
+                                        "value": {
+                                          "color": "rgba(11, 62, 227, 1)",
+                                        },
                                       }
-                                      jestInlineStyle={
+                                    }
+                                    jestInlineStyle={
+                                      [
+                                        {
+                                          "textAlign": "auto",
+                                        },
+                                        {
+                                          "color": "#0B3EE3",
+                                        },
+                                      ]
+                                    }
+                                    maxFontSizeMultiplier={1.5}
+                                    numberOfLines={1}
+                                    style={
+                                      [
+                                        {},
+                                        {
+                                          "color": undefined,
+                                          "fontFamily": "Titillio",
+                                          "fontSize": 16,
+                                          "fontStyle": "normal",
+                                          "fontWeight": "600",
+                                          "lineHeight": 20,
+                                        },
                                         [
                                           {
                                             "textAlign": "auto",
@@ -867,58 +864,35 @@ Se i documenti non sono più disponibili, contatta l'ente che li ha inviati.
                                           {
                                             "color": "#0B3EE3",
                                           },
-                                        ]
-                                      }
-                                      maxFontSizeMultiplier={1.5}
-                                      numberOfLines={1}
-                                      style={
-                                        [
-                                          {},
                                           {
-                                            "color": undefined,
-                                            "fontFamily": "Titillio",
-                                            "fontSize": 16,
-                                            "fontStyle": "normal",
-                                            "fontWeight": "600",
-                                            "lineHeight": 20,
+                                            "color": "rgba(11, 62, 227, 1)",
                                           },
-                                          [
-                                            {
-                                              "textAlign": "auto",
-                                            },
-                                            {
-                                              "color": "#0B3EE3",
-                                            },
-                                            {
-                                              "color": "rgba(11, 62, 227, 1)",
-                                            },
-                                          ],
-                                        ]
-                                      }
-                                    >
-                                      Come calcolare i tempi?
-                                    </Text>
-                                  </View>
+                                        ],
+                                      ]
+                                    }
+                                  >
+                                    Come calcolare i tempi?
+                                  </Text>
                                 </View>
                               </View>
-                              <View
-                                style={
-                                  {
-                                    "height": 32,
-                                  }
-                                }
-                              />
                             </View>
                             <View
                               style={
                                 {
-                                  "height": 0,
+                                  "height": 32,
                                 }
                               }
                             />
                           </View>
-                        </RCTScrollView>
-                      </Modal>
+                        </View>
+                      </RCTScrollView>
+                      <View
+                        style={
+                          {
+                            "height": 0,
+                          }
+                        }
+                      />
                     </View>
                   </View>
                 </View>

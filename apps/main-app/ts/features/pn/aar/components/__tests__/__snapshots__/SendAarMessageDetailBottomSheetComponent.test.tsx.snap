@@ -323,128 +323,102 @@ exports[`SendAarMessageDetailBottomSheetComponent should match snapshot 1`] = `
                         }
                       }
                     >
-                      <Modal
-                        accessible={false}
-                        backdropComponent={[Function]}
-                        backgroundComponent={[Function]}
-                        backgroundStyle={
-                          {
-                            "backgroundColor": "#FFFFFF",
-                          }
-                        }
-                        enableDismissOnClose={true}
-                        enableDynamicSizing={true}
-                        footerComponent={[Function]}
-                        handleComponent={[Function]}
-                        importantForAccessibility="yes"
-                        maxDynamicContentSize={1334}
-                        onDismiss={[Function]}
+                      <RCTScrollView
+                        overScrollMode="never"
                         style={
                           {
-                            "borderCurve": "continuous",
-                            "borderTopLeftRadius": 24,
-                            "borderTopRightRadius": 24,
-                            "overflow": "hidden",
+                            "paddingHorizontal": 24,
                           }
                         }
                       >
-                        <RCTScrollView
-                          overScrollMode="never"
-                          style={
-                            {
-                              "paddingHorizontal": 24,
-                            }
-                          }
-                        >
+                        <View>
                           <View>
                             <View>
-                              <View>
-                                Mock SendAarMessageDetailBottomSheet
-                              </View>
-                              <View>
-                                Send user type: not_set
-                              </View>
-                              <View
-                                accessibilityLabel=""
-                                accessibilityState={
-                                  {
-                                    "busy": undefined,
-                                    "checked": undefined,
-                                    "disabled": undefined,
-                                    "expanded": undefined,
-                                    "selected": undefined,
-                                  }
-                                }
-                                accessibilityValue={
-                                  {
-                                    "max": undefined,
-                                    "min": undefined,
-                                    "now": undefined,
-                                    "text": undefined,
-                                  }
-                                }
-                                accessible={true}
-                                collapsable={false}
-                                focusable={true}
-                                onBlur={[Function]}
-                                onClick={[Function]}
-                                onFocus={[Function]}
-                                onResponderGrant={[Function]}
-                                onResponderMove={[Function]}
-                                onResponderRelease={[Function]}
-                                onResponderTerminate={[Function]}
-                                onResponderTerminationRequest={[Function]}
-                                onStartShouldSetResponder={[Function]}
-                                testID="primary_button"
-                              >
-                                Mock Primary Action
-                              </View>
-                              <View
-                                accessibilityLabel=""
-                                accessibilityState={
-                                  {
-                                    "busy": undefined,
-                                    "checked": undefined,
-                                    "disabled": undefined,
-                                    "expanded": undefined,
-                                    "selected": undefined,
-                                  }
-                                }
-                                accessibilityValue={
-                                  {
-                                    "max": undefined,
-                                    "min": undefined,
-                                    "now": undefined,
-                                    "text": undefined,
-                                  }
-                                }
-                                accessible={true}
-                                collapsable={false}
-                                focusable={true}
-                                onBlur={[Function]}
-                                onClick={[Function]}
-                                onFocus={[Function]}
-                                onResponderGrant={[Function]}
-                                onResponderMove={[Function]}
-                                onResponderRelease={[Function]}
-                                onResponderTerminate={[Function]}
-                                onResponderTerminationRequest={[Function]}
-                                onStartShouldSetResponder={[Function]}
-                                testID="secondary_button"
-                              >
-                                Mock Secondary Action
-                              </View>
+                              Mock SendAarMessageDetailBottomSheet
+                            </View>
+                            <View>
+                              Send user type: not_set
                             </View>
                             <View
-                              style={
+                              accessibilityLabel=""
+                              accessibilityState={
                                 {
-                                  "height": 0,
+                                  "busy": undefined,
+                                  "checked": undefined,
+                                  "disabled": undefined,
+                                  "expanded": undefined,
+                                  "selected": undefined,
                                 }
                               }
-                            />
+                              accessibilityValue={
+                                {
+                                  "max": undefined,
+                                  "min": undefined,
+                                  "now": undefined,
+                                  "text": undefined,
+                                }
+                              }
+                              accessible={true}
+                              collapsable={false}
+                              focusable={true}
+                              onBlur={[Function]}
+                              onClick={[Function]}
+                              onFocus={[Function]}
+                              onResponderGrant={[Function]}
+                              onResponderMove={[Function]}
+                              onResponderRelease={[Function]}
+                              onResponderTerminate={[Function]}
+                              onResponderTerminationRequest={[Function]}
+                              onStartShouldSetResponder={[Function]}
+                              testID="primary_button"
+                            >
+                              Mock Primary Action
+                            </View>
+                            <View
+                              accessibilityLabel=""
+                              accessibilityState={
+                                {
+                                  "busy": undefined,
+                                  "checked": undefined,
+                                  "disabled": undefined,
+                                  "expanded": undefined,
+                                  "selected": undefined,
+                                }
+                              }
+                              accessibilityValue={
+                                {
+                                  "max": undefined,
+                                  "min": undefined,
+                                  "now": undefined,
+                                  "text": undefined,
+                                }
+                              }
+                              accessible={true}
+                              collapsable={false}
+                              focusable={true}
+                              onBlur={[Function]}
+                              onClick={[Function]}
+                              onFocus={[Function]}
+                              onResponderGrant={[Function]}
+                              onResponderMove={[Function]}
+                              onResponderRelease={[Function]}
+                              onResponderTerminate={[Function]}
+                              onResponderTerminationRequest={[Function]}
+                              onStartShouldSetResponder={[Function]}
+                              testID="secondary_button"
+                            >
+                              Mock Secondary Action
+                            </View>
                           </View>
-                        </RCTScrollView>
-                      </Modal>
+                        </View>
+                      </RCTScrollView>
+                      <View
+                        style={
+                          {
+                            "height": 0,
+                          }
+                        }
+                      />
                     </View>
                   </View>
                 </View>

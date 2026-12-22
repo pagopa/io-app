@@ -3287,15 +3287,15 @@ exports[`LandingScreen Should match the snapshot 1`] = `
                                   }
                                 />
                               </View>
-                              <View
-                                style={
-                                  {
-                                    "height": 0,
-                                  }
-                                }
-                              />
                             </View>
                           </RCTScrollView>
+                          <View
+                            style={
+                              {
+                                "height": 0,
+                              }
+                            }
+                          />
                           <RCTScrollView
                             overScrollMode="never"
                             style={
@@ -4030,15 +4030,15 @@ exports[`LandingScreen Should match the snapshot 1`] = `
                                   </View>
                                 </View>
                               </View>
-                              <View
-                                style={
-                                  {
-                                    "height": 0,
-                                  }
-                                }
-                              />
                             </View>
                           </RCTScrollView>
+                          <View
+                            style={
+                              {
+                                "height": 0,
+                              }
+                            }
+                          />
                         </View>
                       </RNCSafeAreaView>
                     </View>

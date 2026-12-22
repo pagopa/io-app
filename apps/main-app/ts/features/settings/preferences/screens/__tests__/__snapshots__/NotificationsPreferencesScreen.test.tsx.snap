@@ -1367,76 +1367,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -2820,76 +2789,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -4273,76 +4211,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -5726,76 +5633,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -7179,76 +7055,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -8632,76 +8477,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -10085,76 +9899,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -11538,76 +11321,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -12991,76 +12743,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -14444,76 +14165,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -15897,76 +15587,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -17350,76 +17009,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -18803,76 +18431,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -20256,76 +19853,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -21709,76 +21275,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -23162,76 +22697,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -24615,76 +24119,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>
@@ -26068,76 +25541,45 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                                 }
                               }
                             />
-                            <Modal
-                              accessible={false}
-                              backdropComponent={[Function]}
-                              backgroundComponent={[Function]}
-                              backgroundStyle={
-                                {
-                                  "backgroundColor": "#FFFFFF",
-                                }
-                              }
-                              enableDismissOnClose={true}
-                              enableDynamicSizing={false}
-                              footerComponent={[Function]}
-                              handleComponent={[Function]}
-                              importantForAccessibility="yes"
-                              maxDynamicContentSize={1334}
-                              onDismiss={[Function]}
-                              snapPoints={
-                                [
-                                  340,
-                                ]
-                              }
+                            <RCTScrollView
+                              overScrollMode="never"
                               style={
                                 {
-                                  "borderCurve": "continuous",
-                                  "borderTopLeftRadius": 24,
-                                  "borderTopRightRadius": 24,
-                                  "overflow": "hidden",
+                                  "paddingHorizontal": 24,
                                 }
                               }
                             >
-                              <RCTScrollView
-                                overScrollMode="never"
-                                style={
-                                  {
-                                    "paddingHorizontal": 24,
-                                  }
-                                }
-                              >
-                                <View>
-                                  <Text
-                                    allowFontScaling={true}
-                                    dynamicTypeRamp="body"
-                                    maxFontSizeMultiplier={1.5}
-                                    style={
-                                      [
-                                        {},
-                                        {
-                                          "color": "#555C70",
-                                          "fontFamily": "Titillio",
-                                          "fontSize": 16,
-                                          "fontStyle": "normal",
-                                          "fontWeight": "400",
-                                          "lineHeight": 24,
-                                        },
-                                      ]
-                                    }
-                                  >
-                                    Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
-Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
-                                  </Text>
-                                  <View
-                                    style={
+                              <View>
+                                <Text
+                                  allowFontScaling={true}
+                                  dynamicTypeRamp="body"
+                                  maxFontSizeMultiplier={1.5}
+                                  style={
+                                    [
+                                      {},
                                       {
-                                        "height": 0,
-                                      }
-                                    }
-                                  />
-                                </View>
-                              </RCTScrollView>
-                            </Modal>
+                                        "color": "#555C70",
+                                        "fontFamily": "Titillio",
+                                        "fontSize": 16,
+                                        "fontStyle": "normal",
+                                        "fontWeight": "400",
+                                        "lineHeight": 24,
+                                      },
+                                    ]
+                                  }
+                                >
+                                  Una notifica push è un messaggio che ricevi sul tuo dispositivo anche quando non usi l'app. Se attivi questa opzione, riceverai notifiche push che ti mostreranno il mittente e l'oggetto del messaggio.
+Queste informazioni sono gestite dal sistema operativo del tuo dispositivo e dalle eventuali app di terze parti che stai utilizzando.
+                                </Text>
+                              </View>
+                            </RCTScrollView>
+                            <View
+                              style={
+                                {
+                                  "height": 0,
+                                }
+                              }
+                            />
                           </View>
                         </View>
                       </RCTScrollView>

@@ -752,86 +752,383 @@ exports[`ItwProximityFailureScreen should render failure screen for RELYING_PART
                           </View>
                         </RCTScrollView>
                       </RNCSafeAreaView>
-                      <Modal
-                        accessible={false}
-                        backdropComponent={[Function]}
-                        backgroundComponent={[Function]}
-                        backgroundStyle={
-                          {
-                            "backgroundColor": "#FFFFFF",
-                          }
-                        }
-                        enableDismissOnClose={true}
-                        enableDynamicSizing={true}
-                        footerComponent={[Function]}
-                        handleComponent={[Function]}
-                        importantForAccessibility="yes"
-                        maxDynamicContentSize={1334}
-                        onDismiss={[Function]}
+                      <RCTScrollView
+                        overScrollMode="never"
                         style={
                           {
-                            "borderCurve": "continuous",
-                            "borderTopLeftRadius": 24,
-                            "borderTopRightRadius": 24,
-                            "overflow": "hidden",
+                            "paddingHorizontal": 24,
                           }
                         }
                       >
-                        <RCTScrollView
-                          overScrollMode="never"
-                          style={
-                            {
-                              "paddingHorizontal": 24,
+                        <View>
+                          <Text
+                            allowFontScaling={true}
+                            dynamicTypeRamp="body"
+                            maxFontSizeMultiplier={1.5}
+                            style={
+                              [
+                                {},
+                                {
+                                  "color": "#555C70",
+                                  "fontFamily": "Titillio",
+                                  "fontSize": 16,
+                                  "fontStyle": "normal",
+                                  "fontWeight": "400",
+                                  "lineHeight": 24,
+                                },
+                              ]
                             }
-                          }
-                        >
-                          <View>
-                            <Text
-                              allowFontScaling={true}
-                              dynamicTypeRamp="body"
-                              maxFontSizeMultiplier={1.5}
-                              style={
-                                [
-                                  {},
-                                  {
-                                    "color": "#555C70",
-                                    "fontFamily": "Titillio",
-                                    "fontSize": 16,
-                                    "fontStyle": "normal",
-                                    "fontWeight": "400",
-                                    "lineHeight": 24,
-                                  },
-                                ]
-                              }
-                            >
-                              IO controlla sempre chi sta richiedendo la lettura dei tuoi dati e non ti permette di continuare se non riconosce il sistema utilizzato per la verifica.
+                          >
+                            IO controlla sempre chi sta richiedendo la lettura dei tuoi dati e non ti permette di continuare se non riconosce il sistema utilizzato per la verifica.
 
 L'app può condividere i tuoi dati solo con enti e soggetti autorizzati.
-                            </Text>
-                            <View
-                              style={
+                          </Text>
+                          <View
+                            style={
+                              {
+                                "height": 24,
+                              }
+                            }
+                          />
+                        </View>
+                      </RCTScrollView>
+                      <View
+                        style={
+                          {
+                            "backgroundColor": "#FFFFFF",
+                            "paddingBottom": 0,
+                          }
+                        }
+                      >
+                        <View
+                          collapsable={false}
+                          jestAnimatedProps={
+                            {
+                              "value": {},
+                            }
+                          }
+                          jestAnimatedStyle={
+                            {
+                              "value": {},
+                            }
+                          }
+                          jestInlineStyle={
+                            [
+                              {
+                                "paddingBottom": 24,
+                                "width": "100%",
+                              },
+                              {
+                                "bottom": 0,
+                                "position": "absolute",
+                              },
+                              undefined,
+                            ]
+                          }
+                          style={
+                            [
+                              {
+                                "paddingBottom": 24,
+                                "width": "100%",
+                              },
+                              {
+                                "bottom": 0,
+                                "position": "absolute",
+                              },
+                              undefined,
+                            ]
+                          }
+                        >
+                          <View
+                            collapsable={false}
+                            jestAnimatedProps={
+                              {
+                                "value": {},
+                              }
+                            }
+                            jestAnimatedStyle={
+                              {
+                                "value": {},
+                              }
+                            }
+                            jestInlineStyle={
+                              [
                                 {
-                                  "height": 24,
+                                  "backgroundColor": "#FFFFFF",
+                                  "bottom": 0,
+                                  "boxShadow": [
+                                    {
+                                      "blurRadius": 32,
+                                      "color": "rgba(14,15,19,0.1)",
+                                      "offsetX": 0,
+                                      "offsetY": 0,
+                                    },
+                                  ],
+                                  "height": 0,
+                                  "position": "absolute",
+                                  "width": "100%",
+                                },
+                                undefined,
+                              ]
+                            }
+                            pointerEvents="none"
+                            style={
+                              [
+                                {
+                                  "backgroundColor": "#FFFFFF",
+                                  "bottom": 0,
+                                  "boxShadow": [
+                                    {
+                                      "blurRadius": 32,
+                                      "color": "rgba(14,15,19,0.1)",
+                                      "offsetX": 0,
+                                      "offsetY": 0,
+                                    },
+                                  ],
+                                  "height": 0,
+                                  "position": "absolute",
+                                  "width": "100%",
+                                },
+                                undefined,
+                              ]
+                            }
+                          />
+                          <View
+                            onLayout={[Function]}
+                            pointerEvents="box-none"
+                            style={
+                              {
+                                "flexShrink": 0,
+                                "paddingHorizontal": 24,
+                                "width": "100%",
+                              }
+                            }
+                          >
+                            <View
+                              accessibilityLabel="Scopri di più"
+                              accessibilityRole="button"
+                              accessibilityState={
+                                {
+                                  "busy": false,
+                                  "checked": undefined,
+                                  "disabled": false,
+                                  "expanded": undefined,
+                                  "selected": undefined,
                                 }
                               }
-                            />
-                            <View
-                              style={
+                              accessibilityValue={
                                 {
-                                  "height": 48,
+                                  "max": undefined,
+                                  "min": undefined,
+                                  "now": undefined,
+                                  "text": undefined,
                                 }
                               }
-                            />
-                            <View
+                              accessible={true}
+                              collapsable={false}
+                              focusable={true}
+                              onBlur={[Function]}
+                              onClick={[Function]}
+                              onFocus={[Function]}
+                              onResponderGrant={[Function]}
+                              onResponderMove={[Function]}
+                              onResponderRelease={[Function]}
+                              onResponderTerminate={[Function]}
+                              onResponderTerminationRequest={[Function]}
+                              onStartShouldSetResponder={[Function]}
                               style={
                                 {
-                                  "height": 48,
+                                  "alignSelf": "stretch",
+                                  "flexShrink": 0,
                                 }
                               }
-                            />
+                            >
+                              <View
+                                collapsable={false}
+                                jestAnimatedProps={
+                                  {
+                                    "value": {},
+                                  }
+                                }
+                                jestAnimatedStyle={
+                                  {
+                                    "value": {
+                                      "backgroundColor": "rgba(11, 62, 227, 1)",
+                                      "transform": [
+                                        {
+                                          "scale": 1,
+                                        },
+                                      ],
+                                    },
+                                  }
+                                }
+                                jestInlineStyle={
+                                  [
+                                    {
+                                      "alignItems": "center",
+                                      "borderCurve": "continuous",
+                                      "flexDirection": "row",
+                                      "justifyContent": "center",
+                                      "overflow": "hidden",
+                                      "textAlignVertical": "center",
+                                    },
+                                    {
+                                      "paddingHorizontal": 16,
+                                    },
+                                    {
+                                      "backgroundColor": "#0B3EE3",
+                                      "borderColor": "#FFFFFF",
+                                      "borderRadius": 8,
+                                      "borderWidth": 0,
+                                      "height": 48,
+                                    },
+                                    {},
+                                  ]
+                                }
+                                style={
+                                  [
+                                    {
+                                      "alignItems": "center",
+                                      "borderCurve": "continuous",
+                                      "flexDirection": "row",
+                                      "justifyContent": "center",
+                                      "overflow": "hidden",
+                                      "textAlignVertical": "center",
+                                    },
+                                    {
+                                      "transform": [
+                                        {
+                                          "scale": 1,
+                                        },
+                                      ],
+                                    },
+                                    {
+                                      "backgroundColor": "rgba(11, 62, 227, 1)",
+                                    },
+                                    {
+                                      "paddingHorizontal": 16,
+                                    },
+                                    {
+                                      "backgroundColor": "#0B3EE3",
+                                      "borderColor": "#FFFFFF",
+                                      "borderRadius": 8,
+                                      "borderWidth": 0,
+                                      "height": 48,
+                                    },
+                                    {},
+                                  ]
+                                }
+                              >
+                                <View
+                                  collapsable={false}
+                                  jestAnimatedProps={
+                                    {
+                                      "value": {},
+                                    }
+                                  }
+                                  jestAnimatedStyle={
+                                    {
+                                      "value": {},
+                                    }
+                                  }
+                                  jestInlineStyle={
+                                    [
+                                      {
+                                        "alignItems": "center",
+                                        "flexDirection": "row",
+                                        "justifyContent": "center",
+                                      },
+                                      {
+                                        "columnGap": 8,
+                                      },
+                                      false,
+                                    ]
+                                  }
+                                  style={
+                                    [
+                                      {
+                                        "alignItems": "center",
+                                        "flexDirection": "row",
+                                        "justifyContent": "center",
+                                      },
+                                      {
+                                        "columnGap": 8,
+                                      },
+                                      false,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    accessibilityElementsHidden={true}
+                                    accessible={false}
+                                    allowFontScaling={true}
+                                    collapsable={false}
+                                    ellipsizeMode="tail"
+                                    importantForAccessibility="no-hide-descendants"
+                                    jestAnimatedProps={
+                                      {
+                                        "value": {},
+                                      }
+                                    }
+                                    jestAnimatedStyle={
+                                      {
+                                        "value": {
+                                          "color": "rgba(255, 255, 255, 1)",
+                                        },
+                                      }
+                                    }
+                                    jestInlineStyle={
+                                      [
+                                        {
+                                          "textAlign": "auto",
+                                        },
+                                        {
+                                          "color": "#FFFFFF",
+                                        },
+                                      ]
+                                    }
+                                    maxFontSizeMultiplier={1.5}
+                                    numberOfLines={1}
+                                    style={
+                                      [
+                                        {},
+                                        {
+                                          "color": undefined,
+                                          "fontFamily": "Titillio",
+                                          "fontSize": 16,
+                                          "fontStyle": "normal",
+                                          "fontWeight": "600",
+                                          "lineHeight": undefined,
+                                        },
+                                        [
+                                          {
+                                            "textAlign": "auto",
+                                          },
+                                          {
+                                            "color": "#FFFFFF",
+                                          },
+                                          {
+                                            "color": "rgba(255, 255, 255, 1)",
+                                          },
+                                        ],
+                                      ]
+                                    }
+                                  >
+                                    Scopri di più
+                                  </Text>
+                                </View>
+                              </View>
+                            </View>
                           </View>
-                        </RCTScrollView>
-                      </Modal>
+                        </View>
+                        <View
+                          style={
+                            {
+                              "height": 48,
+                            }
+                          }
+                        />
+                      </View>
                     </View>
                   </View>
                 </View>
@@ -1638,86 +1935,383 @@ exports[`ItwProximityFailureScreen should render failure screen for TIMEOUT 1`] 
                           </View>
                         </RCTScrollView>
                       </RNCSafeAreaView>
-                      <Modal
-                        accessible={false}
-                        backdropComponent={[Function]}
-                        backgroundComponent={[Function]}
-                        backgroundStyle={
-                          {
-                            "backgroundColor": "#FFFFFF",
-                          }
-                        }
-                        enableDismissOnClose={true}
-                        enableDynamicSizing={true}
-                        footerComponent={[Function]}
-                        handleComponent={[Function]}
-                        importantForAccessibility="yes"
-                        maxDynamicContentSize={1334}
-                        onDismiss={[Function]}
+                      <RCTScrollView
+                        overScrollMode="never"
                         style={
                           {
-                            "borderCurve": "continuous",
-                            "borderTopLeftRadius": 24,
-                            "borderTopRightRadius": 24,
-                            "overflow": "hidden",
+                            "paddingHorizontal": 24,
                           }
                         }
                       >
-                        <RCTScrollView
-                          overScrollMode="never"
-                          style={
-                            {
-                              "paddingHorizontal": 24,
+                        <View>
+                          <Text
+                            allowFontScaling={true}
+                            dynamicTypeRamp="body"
+                            maxFontSizeMultiplier={1.5}
+                            style={
+                              [
+                                {},
+                                {
+                                  "color": "#555C70",
+                                  "fontFamily": "Titillio",
+                                  "fontSize": 16,
+                                  "fontStyle": "normal",
+                                  "fontWeight": "400",
+                                  "lineHeight": 24,
+                                },
+                              ]
                             }
-                          }
-                        >
-                          <View>
-                            <Text
-                              allowFontScaling={true}
-                              dynamicTypeRamp="body"
-                              maxFontSizeMultiplier={1.5}
-                              style={
-                                [
-                                  {},
-                                  {
-                                    "color": "#555C70",
-                                    "fontFamily": "Titillio",
-                                    "fontSize": 16,
-                                    "fontStyle": "normal",
-                                    "fontWeight": "400",
-                                    "lineHeight": 24,
-                                  },
-                                ]
-                              }
-                            >
-                              IO controlla sempre chi sta richiedendo la lettura dei tuoi dati e non ti permette di continuare se non riconosce il sistema utilizzato per la verifica.
+                          >
+                            IO controlla sempre chi sta richiedendo la lettura dei tuoi dati e non ti permette di continuare se non riconosce il sistema utilizzato per la verifica.
 
 L'app può condividere i tuoi dati solo con enti e soggetti autorizzati.
-                            </Text>
-                            <View
-                              style={
+                          </Text>
+                          <View
+                            style={
+                              {
+                                "height": 24,
+                              }
+                            }
+                          />
+                        </View>
+                      </RCTScrollView>
+                      <View
+                        style={
+                          {
+                            "backgroundColor": "#FFFFFF",
+                            "paddingBottom": 0,
+                          }
+                        }
+                      >
+                        <View
+                          collapsable={false}
+                          jestAnimatedProps={
+                            {
+                              "value": {},
+                            }
+                          }
+                          jestAnimatedStyle={
+                            {
+                              "value": {},
+                            }
+                          }
+                          jestInlineStyle={
+                            [
+                              {
+                                "paddingBottom": 24,
+                                "width": "100%",
+                              },
+                              {
+                                "bottom": 0,
+                                "position": "absolute",
+                              },
+                              undefined,
+                            ]
+                          }
+                          style={
+                            [
+                              {
+                                "paddingBottom": 24,
+                                "width": "100%",
+                              },
+                              {
+                                "bottom": 0,
+                                "position": "absolute",
+                              },
+                              undefined,
+                            ]
+                          }
+                        >
+                          <View
+                            collapsable={false}
+                            jestAnimatedProps={
+                              {
+                                "value": {},
+                              }
+                            }
+                            jestAnimatedStyle={
+                              {
+                                "value": {},
+                              }
+                            }
+                            jestInlineStyle={
+                              [
                                 {
-                                  "height": 24,
+                                  "backgroundColor": "#FFFFFF",
+                                  "bottom": 0,
+                                  "boxShadow": [
+                                    {
+                                      "blurRadius": 32,
+                                      "color": "rgba(14,15,19,0.1)",
+                                      "offsetX": 0,
+                                      "offsetY": 0,
+                                    },
+                                  ],
+                                  "height": 0,
+                                  "position": "absolute",
+                                  "width": "100%",
+                                },
+                                undefined,
+                              ]
+                            }
+                            pointerEvents="none"
+                            style={
+                              [
+                                {
+                                  "backgroundColor": "#FFFFFF",
+                                  "bottom": 0,
+                                  "boxShadow": [
+                                    {
+                                      "blurRadius": 32,
+                                      "color": "rgba(14,15,19,0.1)",
+                                      "offsetX": 0,
+                                      "offsetY": 0,
+                                    },
+                                  ],
+                                  "height": 0,
+                                  "position": "absolute",
+                                  "width": "100%",
+                                },
+                                undefined,
+                              ]
+                            }
+                          />
+                          <View
+                            onLayout={[Function]}
+                            pointerEvents="box-none"
+                            style={
+                              {
+                                "flexShrink": 0,
+                                "paddingHorizontal": 24,
+                                "width": "100%",
+                              }
+                            }
+                          >
+                            <View
+                              accessibilityLabel="Scopri di più"
+                              accessibilityRole="button"
+                              accessibilityState={
+                                {
+                                  "busy": false,
+                                  "checked": undefined,
+                                  "disabled": false,
+                                  "expanded": undefined,
+                                  "selected": undefined,
                                 }
                               }
-                            />
-                            <View
-                              style={
+                              accessibilityValue={
                                 {
-                                  "height": 48,
+                                  "max": undefined,
+                                  "min": undefined,
+                                  "now": undefined,
+                                  "text": undefined,
                                 }
                               }
-                            />
-                            <View
+                              accessible={true}
+                              collapsable={false}
+                              focusable={true}
+                              onBlur={[Function]}
+                              onClick={[Function]}
+                              onFocus={[Function]}
+                              onResponderGrant={[Function]}
+                              onResponderMove={[Function]}
+                              onResponderRelease={[Function]}
+                              onResponderTerminate={[Function]}
+                              onResponderTerminationRequest={[Function]}
+                              onStartShouldSetResponder={[Function]}
                               style={
                                 {
-                                  "height": 48,
+                                  "alignSelf": "stretch",
+                                  "flexShrink": 0,
                                 }
                               }
-                            />
+                            >
+                              <View
+                                collapsable={false}
+                                jestAnimatedProps={
+                                  {
+                                    "value": {},
+                                  }
+                                }
+                                jestAnimatedStyle={
+                                  {
+                                    "value": {
+                                      "backgroundColor": "rgba(11, 62, 227, 1)",
+                                      "transform": [
+                                        {
+                                          "scale": 1,
+                                        },
+                                      ],
+                                    },
+                                  }
+                                }
+                                jestInlineStyle={
+                                  [
+                                    {
+                                      "alignItems": "center",
+                                      "borderCurve": "continuous",
+                                      "flexDirection": "row",
+                                      "justifyContent": "center",
+                                      "overflow": "hidden",
+                                      "textAlignVertical": "center",
+                                    },
+                                    {
+                                      "paddingHorizontal": 16,
+                                    },
+                                    {
+                                      "backgroundColor": "#0B3EE3",
+                                      "borderColor": "#FFFFFF",
+                                      "borderRadius": 8,
+                                      "borderWidth": 0,
+                                      "height": 48,
+                                    },
+                                    {},
+                                  ]
+                                }
+                                style={
+                                  [
+                                    {
+                                      "alignItems": "center",
+                                      "borderCurve": "continuous",
+                                      "flexDirection": "row",
+                                      "justifyContent": "center",
+                                      "overflow": "hidden",
+                                      "textAlignVertical": "center",
+                                    },
+                                    {
+                                      "transform": [
+                                        {
+                                          "scale": 1,
+                                        },
+                                      ],
+                                    },
+                                    {
+                                      "backgroundColor": "rgba(11, 62, 227, 1)",
+                                    },
+                                    {
+                                      "paddingHorizontal": 16,
+                                    },
+                                    {
+                                      "backgroundColor": "#0B3EE3",
+                                      "borderColor": "#FFFFFF",
+                                      "borderRadius": 8,
+                                      "borderWidth": 0,
+                                      "height": 48,
+                                    },
+                                    {},
+                                  ]
+                                }
+                              >
+                                <View
+                                  collapsable={false}
+                                  jestAnimatedProps={
+                                    {
+                                      "value": {},
+                                    }
+                                  }
+                                  jestAnimatedStyle={
+                                    {
+                                      "value": {},
+                                    }
+                                  }
+                                  jestInlineStyle={
+                                    [
+                                      {
+                                        "alignItems": "center",
+                                        "flexDirection": "row",
+                                        "justifyContent": "center",
+                                      },
+                                      {
+                                        "columnGap": 8,
+                                      },
+                                      false,
+                                    ]
+                                  }
+                                  style={
+                                    [
+                                      {
+                                        "alignItems": "center",
+                                        "flexDirection": "row",
+                                        "justifyContent": "center",
+                                      },
+                                      {
+                                        "columnGap": 8,
+                                      },
+                                      false,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    accessibilityElementsHidden={true}
+                                    accessible={false}
+                                    allowFontScaling={true}
+                                    collapsable={false}
+                                    ellipsizeMode="tail"
+                                    importantForAccessibility="no-hide-descendants"
+                                    jestAnimatedProps={
+                                      {
+                                        "value": {},
+                                      }
+                                    }
+                                    jestAnimatedStyle={
+                                      {
+                                        "value": {
+                                          "color": "rgba(255, 255, 255, 1)",
+                                        },
+                                      }
+                                    }
+                                    jestInlineStyle={
+                                      [
+                                        {
+                                          "textAlign": "auto",
+                                        },
+                                        {
+                                          "color": "#FFFFFF",
+                                        },
+                                      ]
+                                    }
+                                    maxFontSizeMultiplier={1.5}
+                                    numberOfLines={1}
+                                    style={
+                                      [
+                                        {},
+                                        {
+                                          "color": undefined,
+                                          "fontFamily": "Titillio",
+                                          "fontSize": 16,
+                                          "fontStyle": "normal",
+                                          "fontWeight": "600",
+                                          "lineHeight": undefined,
+                                        },
+                                        [
+                                          {
+                                            "textAlign": "auto",
+                                          },
+                                          {
+                                            "color": "#FFFFFF",
+                                          },
+                                          {
+                                            "color": "rgba(255, 255, 255, 1)",
+                                          },
+                                        ],
+                                      ]
+                                    }
+                                  >
+                                    Scopri di più
+                                  </Text>
+                                </View>
+                              </View>
+                            </View>
                           </View>
-                        </RCTScrollView>
-                      </Modal>
+                        </View>
+                        <View
+                          style={
+                            {
+                              "height": 48,
+                            }
+                          }
+                        />
+                      </View>
                     </View>
                   </View>
                 </View>
@@ -2783,86 +3377,383 @@ exports[`ItwProximityFailureScreen should render failure screen for UNTRUSTED_RP
                           </View>
                         </RCTScrollView>
                       </RNCSafeAreaView>
-                      <Modal
-                        accessible={false}
-                        backdropComponent={[Function]}
-                        backgroundComponent={[Function]}
-                        backgroundStyle={
-                          {
-                            "backgroundColor": "#FFFFFF",
-                          }
-                        }
-                        enableDismissOnClose={true}
-                        enableDynamicSizing={true}
-                        footerComponent={[Function]}
-                        handleComponent={[Function]}
-                        importantForAccessibility="yes"
-                        maxDynamicContentSize={1334}
-                        onDismiss={[Function]}
+                      <RCTScrollView
+                        overScrollMode="never"
                         style={
                           {
-                            "borderCurve": "continuous",
-                            "borderTopLeftRadius": 24,
-                            "borderTopRightRadius": 24,
-                            "overflow": "hidden",
+                            "paddingHorizontal": 24,
                           }
                         }
                       >
-                        <RCTScrollView
-                          overScrollMode="never"
-                          style={
-                            {
-                              "paddingHorizontal": 24,
+                        <View>
+                          <Text
+                            allowFontScaling={true}
+                            dynamicTypeRamp="body"
+                            maxFontSizeMultiplier={1.5}
+                            style={
+                              [
+                                {},
+                                {
+                                  "color": "#555C70",
+                                  "fontFamily": "Titillio",
+                                  "fontSize": 16,
+                                  "fontStyle": "normal",
+                                  "fontWeight": "400",
+                                  "lineHeight": 24,
+                                },
+                              ]
                             }
-                          }
-                        >
-                          <View>
-                            <Text
-                              allowFontScaling={true}
-                              dynamicTypeRamp="body"
-                              maxFontSizeMultiplier={1.5}
-                              style={
-                                [
-                                  {},
-                                  {
-                                    "color": "#555C70",
-                                    "fontFamily": "Titillio",
-                                    "fontSize": 16,
-                                    "fontStyle": "normal",
-                                    "fontWeight": "400",
-                                    "lineHeight": 24,
-                                  },
-                                ]
-                              }
-                            >
-                              IO controlla sempre chi sta richiedendo la lettura dei tuoi dati e non ti permette di continuare se non riconosce il sistema utilizzato per la verifica.
+                          >
+                            IO controlla sempre chi sta richiedendo la lettura dei tuoi dati e non ti permette di continuare se non riconosce il sistema utilizzato per la verifica.
 
 L'app può condividere i tuoi dati solo con enti e soggetti autorizzati.
-                            </Text>
-                            <View
-                              style={
+                          </Text>
+                          <View
+                            style={
+                              {
+                                "height": 24,
+                              }
+                            }
+                          />
+                        </View>
+                      </RCTScrollView>
+                      <View
+                        style={
+                          {
+                            "backgroundColor": "#FFFFFF",
+                            "paddingBottom": 0,
+                          }
+                        }
+                      >
+                        <View
+                          collapsable={false}
+                          jestAnimatedProps={
+                            {
+                              "value": {},
+                            }
+                          }
+                          jestAnimatedStyle={
+                            {
+                              "value": {},
+                            }
+                          }
+                          jestInlineStyle={
+                            [
+                              {
+                                "paddingBottom": 24,
+                                "width": "100%",
+                              },
+                              {
+                                "bottom": 0,
+                                "position": "absolute",
+                              },
+                              undefined,
+                            ]
+                          }
+                          style={
+                            [
+                              {
+                                "paddingBottom": 24,
+                                "width": "100%",
+                              },
+                              {
+                                "bottom": 0,
+                                "position": "absolute",
+                              },
+                              undefined,
+                            ]
+                          }
+                        >
+                          <View
+                            collapsable={false}
+                            jestAnimatedProps={
+                              {
+                                "value": {},
+                              }
+                            }
+                            jestAnimatedStyle={
+                              {
+                                "value": {},
+                              }
+                            }
+                            jestInlineStyle={
+                              [
                                 {
-                                  "height": 24,
+                                  "backgroundColor": "#FFFFFF",
+                                  "bottom": 0,
+                                  "boxShadow": [
+                                    {
+                                      "blurRadius": 32,
+                                      "color": "rgba(14,15,19,0.1)",
+                                      "offsetX": 0,
+                                      "offsetY": 0,
+                                    },
+                                  ],
+                                  "height": 0,
+                                  "position": "absolute",
+                                  "width": "100%",
+                                },
+                                undefined,
+                              ]
+                            }
+                            pointerEvents="none"
+                            style={
+                              [
+                                {
+                                  "backgroundColor": "#FFFFFF",
+                                  "bottom": 0,
+                                  "boxShadow": [
+                                    {
+                                      "blurRadius": 32,
+                                      "color": "rgba(14,15,19,0.1)",
+                                      "offsetX": 0,
+                                      "offsetY": 0,
+                                    },
+                                  ],
+                                  "height": 0,
+                                  "position": "absolute",
+                                  "width": "100%",
+                                },
+                                undefined,
+                              ]
+                            }
+                          />
+                          <View
+                            onLayout={[Function]}
+                            pointerEvents="box-none"
+                            style={
+                              {
+                                "flexShrink": 0,
+                                "paddingHorizontal": 24,
+                                "width": "100%",
+                              }
+                            }
+                          >
+                            <View
+                              accessibilityLabel="Scopri di più"
+                              accessibilityRole="button"
+                              accessibilityState={
+                                {
+                                  "busy": false,
+                                  "checked": undefined,
+                                  "disabled": false,
+                                  "expanded": undefined,
+                                  "selected": undefined,
                                 }
                               }
-                            />
-                            <View
-                              style={
+                              accessibilityValue={
                                 {
-                                  "height": 48,
+                                  "max": undefined,
+                                  "min": undefined,
+                                  "now": undefined,
+                                  "text": undefined,
                                 }
                               }
-                            />
-                            <View
+                              accessible={true}
+                              collapsable={false}
+                              focusable={true}
+                              onBlur={[Function]}
+                              onClick={[Function]}
+                              onFocus={[Function]}
+                              onResponderGrant={[Function]}
+                              onResponderMove={[Function]}
+                              onResponderRelease={[Function]}
+                              onResponderTerminate={[Function]}
+                              onResponderTerminationRequest={[Function]}
+                              onStartShouldSetResponder={[Function]}
                               style={
                                 {
-                                  "height": 48,
+                                  "alignSelf": "stretch",
+                                  "flexShrink": 0,
                                 }
                               }
-                            />
+                            >
+                              <View
+                                collapsable={false}
+                                jestAnimatedProps={
+                                  {
+                                    "value": {},
+                                  }
+                                }
+                                jestAnimatedStyle={
+                                  {
+                                    "value": {
+                                      "backgroundColor": "rgba(11, 62, 227, 1)",
+                                      "transform": [
+                                        {
+                                          "scale": 1,
+                                        },
+                                      ],
+                                    },
+                                  }
+                                }
+                                jestInlineStyle={
+                                  [
+                                    {
+                                      "alignItems": "center",
+                                      "borderCurve": "continuous",
+                                      "flexDirection": "row",
+                                      "justifyContent": "center",
+                                      "overflow": "hidden",
+                                      "textAlignVertical": "center",
+                                    },
+                                    {
+                                      "paddingHorizontal": 16,
+                                    },
+                                    {
+                                      "backgroundColor": "#0B3EE3",
+                                      "borderColor": "#FFFFFF",
+                                      "borderRadius": 8,
+                                      "borderWidth": 0,
+                                      "height": 48,
+                                    },
+                                    {},
+                                  ]
+                                }
+                                style={
+                                  [
+                                    {
+                                      "alignItems": "center",
+                                      "borderCurve": "continuous",
+                                      "flexDirection": "row",
+                                      "justifyContent": "center",
+                                      "overflow": "hidden",
+                                      "textAlignVertical": "center",
+                                    },
+                                    {
+                                      "transform": [
+                                        {
+                                          "scale": 1,
+                                        },
+                                      ],
+                                    },
+                                    {
+                                      "backgroundColor": "rgba(11, 62, 227, 1)",
+                                    },
+                                    {
+                                      "paddingHorizontal": 16,
+                                    },
+                                    {
+                                      "backgroundColor": "#0B3EE3",
+                                      "borderColor": "#FFFFFF",
+                                      "borderRadius": 8,
+                                      "borderWidth": 0,
+                                      "height": 48,
+                                    },
+                                    {},
+                                  ]
+                                }
+                              >
+                                <View
+                                  collapsable={false}
+                                  jestAnimatedProps={
+                                    {
+                                      "value": {},
+                                    }
+                                  }
+                                  jestAnimatedStyle={
+                                    {
+                                      "value": {},
+                                    }
+                                  }
+                                  jestInlineStyle={
+                                    [
+                                      {
+                                        "alignItems": "center",
+                                        "flexDirection": "row",
+                                        "justifyContent": "center",
+                                      },
+                                      {
+                                        "columnGap": 8,
+                                      },
+                                      false,
+                                    ]
+                                  }
+                                  style={
+                                    [
+                                      {
+                                        "alignItems": "center",
+                                        "flexDirection": "row",
+                                        "justifyContent": "center",
+                                      },
+                                      {
+                                        "columnGap": 8,
+                                      },
+                                      false,
+                                    ]
+                                  }
+                                >
+                                  <Text
+                                    accessibilityElementsHidden={true}
+                                    accessible={false}
+                                    allowFontScaling={true}
+                                    collapsable={false}
+                                    ellipsizeMode="tail"
+                                    importantForAccessibility="no-hide-descendants"
+                                    jestAnimatedProps={
+                                      {
+                                        "value": {},
+                                      }
+                                    }
+                                    jestAnimatedStyle={
+                                      {
+                                        "value": {
+                                          "color": "rgba(255, 255, 255, 1)",
+                                        },
+                                      }
+                                    }
+                                    jestInlineStyle={
+                                      [
+                                        {
+                                          "textAlign": "auto",
+                                        },
+                                        {
+                                          "color": "#FFFFFF",
+                                        },
+                                      ]
+                                    }
+                                    maxFontSizeMultiplier={1.5}
+                                    numberOfLines={1}
+                                    style={
+                                      [
+                                        {},
+                                        {
+                                          "color": undefined,
+                                          "fontFamily": "Titillio",
+                                          "fontSize": 16,
+                                          "fontStyle": "normal",
+                                          "fontWeight": "600",
+                                          "lineHeight": undefined,
+                                        },
+                                        [
+                                          {
+                                            "textAlign": "auto",
+                                          },
+                                          {
+                                            "color": "#FFFFFF",
+                                          },
+                                          {
+                                            "color": "rgba(255, 255, 255, 1)",
+                                          },
+                                        ],
+                                      ]
+                                    }
+                                  >
+                                    Scopri di più
+                                  </Text>
+                                </View>
+                              </View>
+                            </View>
                           </View>
-                        </RCTScrollView>
-                      </Modal>
+                        </View>
+                        <View
+                          style={
+                            {
+                              "height": 48,
+                            }
+                          }
+                        />
+                      </View>
                     </View>
                   </View>
                 </View>
