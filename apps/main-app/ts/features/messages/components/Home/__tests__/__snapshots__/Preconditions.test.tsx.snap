@@ -323,65 +323,36 @@ exports[`Preconditions should match snapshot with mocked components 1`] = `
                         }
                       }
                     >
-                      <Modal
-                        accessible={false}
-                        backdropComponent={[Function]}
-                        backgroundComponent={[Function]}
-                        backgroundStyle={
-                          {
-                            "backgroundColor": "#FFFFFF",
-                          }
-                        }
-                        enableDismissOnClose={true}
-                        enableDynamicSizing={false}
-                        footerComponent={[Function]}
-                        handleComponent={[Function]}
-                        importantForAccessibility="yes"
-                        maxDynamicContentSize={1334}
-                        onDismiss={[Function]}
-                        snapPoints={
-                          [
-                            550,
-                          ]
-                        }
+                      <RCTScrollView
+                        overScrollMode="never"
                         style={
                           {
-                            "borderCurve": "continuous",
-                            "borderTopLeftRadius": 24,
-                            "borderTopRightRadius": 24,
-                            "overflow": "hidden",
+                            "paddingHorizontal": 24,
                           }
                         }
                       >
-                        <RCTScrollView
-                          overScrollMode="never"
+                        <View>
+                          <View>
+                            Mock Preconditions Content
+                          </View>
+                        </View>
+                      </RCTScrollView>
+                      <View
+                        style={
+                          {
+                            "backgroundColor": "#FFFFFF",
+                            "paddingBottom": 0,
+                          }
+                        }
+                      >
+                        <View
                           style={
                             {
-                              "paddingHorizontal": 24,
+                              "height": 48,
                             }
                           }
-                        >
-                          <View>
-                            <View>
-                              Mock Preconditions Content
-                            </View>
-                            <View
-                              style={
-                                {
-                                  "height": 48,
-                                }
-                              }
-                            />
-                            <View
-                              style={
-                                {
-                                  "height": 48,
-                                }
-                              }
-                            />
-                          </View>
-                        </RCTScrollView>
-                      </Modal>
+                        />
+                      </View>
                     </View>
                   </View>
                 </View>

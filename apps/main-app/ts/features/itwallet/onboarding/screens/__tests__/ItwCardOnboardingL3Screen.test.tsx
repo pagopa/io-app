@@ -1,4 +1,4 @@
-import { fireEvent } from "@testing-library/react-native";
+import { cleanup, fireEvent } from "@testing-library/react-native";
 import I18n from "i18next";
 import configureMockStore from "redux-mock-store";
 import { createActor } from "xstate";
@@ -101,6 +101,9 @@ describe("ItwCardOnboardingL3Screen", () => {
   });
 
   afterEach(() => {
+    // Unmount before restoring the bottom sheet stub: a later re-render would
+    // call the real hook and break the hooks order
+    cleanup();
     jest.restoreAllMocks();
   });
 

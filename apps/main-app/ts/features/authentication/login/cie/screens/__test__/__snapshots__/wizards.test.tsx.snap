@@ -1528,15 +1528,15 @@ Mettile insieme e inseriscile in quest’ordine.
               </View>
             </View>
           </View>
-          <View
-            style={
-              {
-                "height": undefined,
-              }
-            }
-          />
         </View>
       </RCTScrollView>
+      <View
+        style={
+          {
+            "height": undefined,
+          }
+        }
+      />
     </View>
   </RCTScrollView>,
   <View

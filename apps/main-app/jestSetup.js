@@ -246,23 +246,9 @@ global.fetch = nodeFetch;
 // eslint-disable-next-line no-underscore-dangle, functional/immutable-data
 global.__reanimatedWorkletInit = () => jest.fn();
 
-jest.mock("@gorhom/bottom-sheet", () => {
-  const rn = require("react-native");
-
-  return {
-    __esModule: true,
-    BottomSheetModal: rn.Modal,
-    BottomSheetScrollView: rn.ScrollView,
-    TouchableWithoutFeedback: rn.TouchableWithoutFeedback,
-    useBottomSheetModal: () => ({
-      dismissAll: jest.fn()
-    }),
-    namedExport: {
-      ...require("react-native-reanimated/mock"),
-      ...jest.requireActual("@gorhom/bottom-sheet")
-    }
-  };
-});
+jest.mock("@expo/ui/community/bottom-sheet", () =>
+  jest.requireActual("./ts/__mocks__/@expo/ui/community/bottom-sheet")
+);
 
 jest.mock("@io-app/design-system", () => {
   const actual = jest.requireActual("@io-app/design-system");
