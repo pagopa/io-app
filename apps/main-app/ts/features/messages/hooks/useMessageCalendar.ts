@@ -1,5 +1,4 @@
 import { IoToast } from "@io-app/design-system";
-import * as Calendar from "expo-calendar";
 import { pipe } from "fp-ts/lib/function";
 import * as TE from "fp-ts/lib/TaskEither";
 import I18n from "i18next";
@@ -28,7 +27,7 @@ export const useMessageCalendar = (messageId: string) => {
   );
 
   const setPreferredCalendar = useCallback(
-    (calendar: Calendar.ExpoCalendar) =>
+    (calendar: CalendarSelection) =>
       dispatch(
         preferredCalendarSaveSuccess({
           preferredCalendar: { id: calendar.id, title: calendar.title }

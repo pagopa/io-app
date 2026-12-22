@@ -1,4 +1,3 @@
-import * as Calendar from "expo-calendar/legacy";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 import * as TE from "fp-ts/lib/TaskEither";
@@ -10,6 +9,7 @@ import { useIOSelector } from "../../../store/hooks";
 import { calendarEventByMessageIdSelector } from "../../../store/reducers/entities/calendarEvents/calendarEventsByMessageId";
 import { openAppSettings } from "../../../utils/appSettings";
 import {
+  type CalendarSelection,
   isEventInCalendar,
   requestCalendarPermission
 } from "../../../utils/calendar";
@@ -44,7 +44,7 @@ export const useMessageReminder = (
   const upsertReminder = async (
     dueDate: Date,
     subject: string,
-    preferredCalendar: Calendar.Calendar | undefined
+    preferredCalendar: CalendarSelection | undefined
   ) => {
     const permissionGranted = await requestCalendarPermission();
 
