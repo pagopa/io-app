@@ -6,7 +6,10 @@ import {
   getKeyAttestation,
   registerWalletInstance
 } from "../itwAttestationUtils";
-import { generateIntegrityHardwareKeyTag } from "../itwIntegrityUtils";
+import {
+  deleteIntegrityHardwareKey,
+  generateIntegrityHardwareKeyTag
+} from "../itwIntegrityUtils";
 import { getIoWallet } from "../itwIoWallet";
 
 jest.mock("@io-app/expo-crypto", () => ({
@@ -14,6 +17,7 @@ jest.mock("@io-app/expo-crypto", () => ({
 }));
 jest.mock("../itwIoWallet", () => ({ getIoWallet: jest.fn() }));
 jest.mock("../itwIntegrityUtils", () => ({
+  deleteIntegrityHardwareKey: jest.fn(() => Promise.resolve()),
   generateIntegrityHardwareKeyTag: jest.fn(),
   getIntegrityContext: jest.fn((hardwareKeyTag: string) => ({
     getHardwareKeyTag: () => hardwareKeyTag
@@ -64,6 +68,25 @@ describe("itwAttestationUtils retry", () => {
       ([{ integrityContext }]) => integrityContext.getHardwareKeyTag()
     );
     expect(usedKeyTags).toEqual(["first-key", "second-key"]);
+    expect(deleteIntegrityHardwareKey).toHaveBeenCalledTimes(1);
+    expect(deleteIntegrityHardwareKey).toHaveBeenCalledWith("first-key");
+  });
+
+  it("should delete the hardware key and throw the registration error when the last attempt fails", async () => {
+    (generateIntegrityHardwareKeyTag as jest.Mock).mockResolvedValue("key");
+    (deleteIntegrityHardwareKey as jest.Mock).mockRejectedValue(
+      new Error("deletion failed")
+    );
+    createWalletInstance.mockRejectedValue(serviceUnavailableError);
+
+    const result = registerWalletInstance(env, "1.4.6", "token");
+    result.catch(() => undefined);
+    await jest.runAllTimersAsync();
+
+    await expect(result).rejects.toBe(serviceUnavailableError);
+    expect(deleteIntegrityHardwareKey).toHaveBeenCalledTimes(
+      createWalletInstance.mock.calls.length
+    );
   });
 
   it("should delete the keys to attest before retrying the key attestation", async () => {

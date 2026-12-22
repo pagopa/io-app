@@ -15,6 +15,7 @@ import {
   WIA_KEYTAG
 } from "./itwCryptoContextUtils";
 import {
+  deleteIntegrityHardwareKey,
   generateIntegrityHardwareKeyTag,
   getIntegrityContext
 } from "./itwIntegrityUtils";
@@ -51,13 +52,20 @@ export const registerWalletInstance = async (
 
   return withWalletRetry(async () => {
     const hardwareKeyTag = await generateIntegrityHardwareKeyTag();
-    await ioWallet.WalletInstance.createWalletInstance({
-      integrityContext: getIntegrityContext(hardwareKeyTag),
-      walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
-      isRenewal: options?.isRenewal,
-      appFetch
-    });
-    return hardwareKeyTag;
+    try {
+      await ioWallet.WalletInstance.createWalletInstance({
+        integrityContext: getIntegrityContext(hardwareKeyTag),
+        walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
+        isRenewal: options?.isRenewal,
+        appFetch
+      });
+      return hardwareKeyTag;
+    } catch (error) {
+      // The key tag of a failed attempt is discarded, so its key would be left
+      // orphaned. A failed deletion must not hide the registration error.
+      await deleteIntegrityHardwareKey(hardwareKeyTag).catch(() => undefined);
+      throw error;
+    }
   });
 };
 
