@@ -32,29 +32,66 @@ describe("dataById reducer", () => {
     expect(state.features.services.details.dataById).toStrictEqual({});
   });
 
-  it("should handle loadServiceDetail action", () => {
-    const state = appReducer(undefined, applicationChangeState("active"));
-    const store = createStore(appReducer, state as any);
+  describe("should handle loadServiceDetail action", () => {
+    const error = new Error("load failed");
 
-    store.dispatch(loadServiceDetail.request(serviceId));
+    test.each([
+      {
+        description:
+          "set noneLoading when requesting a service without an existing entry",
+        actions: [loadServiceDetail.request(serviceId)],
+        expected: pot.noneLoading
+      },
+      {
+        description:
+          "set someLoading when requesting an already loaded service",
+        actions: [
+          loadServiceDetail.success(service),
+          loadServiceDetail.request(serviceId)
+        ],
+        expected: pot.someLoading(service)
+      },
+      {
+        description: "store service details on success",
+        actions: [loadServiceDetail.success(service)],
+        expected: pot.some(service)
+      },
+      {
+        description:
+          "set noneError when loading fails without an existing entry",
+        actions: [
+          loadServiceDetail.failure({
+            error,
+            service_id: serviceId
+          })
+        ],
+        expected: pot.noneError(error)
+      },
+      {
+        description:
+          "set someError when loading an already loaded service fails",
+        actions: [
+          loadServiceDetail.success(service),
+          loadServiceDetail.failure({
+            error,
+            service_id: serviceId
+          })
+        ],
+        expected: pot.someError(service, error)
+      }
+    ])("should $description", ({ actions, expected }) => {
+      const state = appReducer(undefined, applicationChangeState("active"));
+      const store = createStore(appReducer, state as any);
 
-    expect(store.getState().features.services.details.dataById).toStrictEqual({
-      serviceId: pot.noneLoading
-    });
+      actions.forEach(action => {
+        store.dispatch(action);
+      });
 
-    store.dispatch(loadServiceDetail.success(service));
-    expect(store.getState().features.services.details.dataById).toStrictEqual({
-      serviceId: pot.some(service)
-    });
-
-    const tError = {
-      error: new Error("load failed"),
-      service_id: serviceId
-    };
-
-    store.dispatch(loadServiceDetail.failure(tError));
-    expect(store.getState().features.services.details.dataById).toStrictEqual({
-      serviceId: pot.someError(service, new Error("load failed"))
+      expect(store.getState().features.services.details.dataById).toStrictEqual(
+        {
+          [serviceId]: expected
+        }
+      );
     });
   });
 
