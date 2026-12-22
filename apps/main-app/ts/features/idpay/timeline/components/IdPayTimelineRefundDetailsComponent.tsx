@@ -1,4 +1,4 @@
-import { useBottomSheet } from "@gorhom/bottom-sheet";
+import { useBottomSheet } from "@expo/ui/community/bottom-sheet";
 import { RefundDetailDTO } from "@io-app/api-types/generated/definitions/idpay/RefundDetailDTO";
 import { OperationTypeEnum } from "@io-app/api-types/generated/definitions/idpay/RefundOperationDTO";
 import {
