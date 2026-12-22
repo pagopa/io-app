@@ -94,10 +94,7 @@ const PaymentsMethodDetailsBaseScreenComponent = ({
       snapToEnd={false}
       snapToOffsets={[0, titleHeight]}
     >
-      <FocusAwareStatusBar
-        backgroundColor={blueHeaderColor}
-        barStyle="light-content"
-      />
+      <FocusAwareStatusBar barStyle="light-content" />
       <View style={[styles.blueHeader, { backgroundColor: blueHeaderColor }]}>
         <View onLayout={getTitleHeight} style={styles.cardContainer}>
           <View accessibilityRole="summary" accessible>

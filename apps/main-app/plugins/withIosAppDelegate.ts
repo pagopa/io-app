@@ -1,33 +1,18 @@
 /* eslint-disable functional/immutable-data -- config plugins edit the parsed native files in place */
 import {
   type ConfigPlugin,
+  IOSConfig,
   withAppDelegate,
-  withInfoPlist
+  withDangerousMod
 } from "expo/config-plugins";
+import fs from "fs";
+import path from "path";
 
-import { insertOnce, replaceOnce } from "./utils";
+import { insertOnce } from "./utils";
 
 const FILE_NAME = "AppDelegate.swift";
-const MAIN_COMPONENT_NAME = "IO";
-
-const LAUNCH_STATE = `
-  private(set) var launchOptions: [UIApplication.LaunchOptionsKey: Any]?
-  private(set) var hasStartedReactNative = false
-`;
-
-// Expo starts React Native right away: it is deferred until a scene connects
-// or iOS delivers background work (see SceneDelegate and startReactNative).
-const EXPO_START_REACT_NATIVE = `#if os(iOS) || os(tvOS)
-    window = UIWindow(frame: UIScreen.main.bounds)
-    factory.startReactNative(
-      withModuleName: "main",
-      in: window,
-      launchOptions: launchOptions)
-#endif
-`;
-
-const DEFERRED_START_REACT_NATIVE = `    self.launchOptions = launchOptions
-    window = UIWindow(frame: UIScreen.main.bounds)
+const FACTORY_CONFIGURATION = `  let reactNativeFactoryModuleName = "IO"
+private var backgroundLaunchOptions: [UIApplication.LaunchOptionsKey: Any]?
 `;
 
 const BACKGROUND_START = `  // With scenes, .background during didFinishLaunching does not identify a background launch.
@@ -37,7 +22,7 @@ const BACKGROUND_START = `  // With scenes, .background during didFinishLaunchin
     didReceiveRemoteNotification userInfo: [AnyHashable: Any],
     fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
   ) {
-    startReactNative(launchOptions: launchOptions)
+    startReactNativeForBackgroundWork()
     super.application(application, didReceiveRemoteNotification: userInfo, fetchCompletionHandler: completionHandler)
   }
 
@@ -45,7 +30,7 @@ const BACKGROUND_START = `  // With scenes, .background during didFinishLaunchin
     _ application: UIApplication,
     performFetchWithCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
   ) {
-    startReactNative(launchOptions: launchOptions)
+    startReactNativeForBackgroundWork()
     super.application(application, performFetchWithCompletionHandler: completionHandler)
   }
 
@@ -54,105 +39,55 @@ const BACKGROUND_START = `  // With scenes, .background during didFinishLaunchin
     handleEventsForBackgroundURLSession identifier: String,
     completionHandler: @escaping () -> Void
   ) {
-    startReactNative(launchOptions: launchOptions)
+    startReactNativeForBackgroundWork()
     super.application(application, handleEventsForBackgroundURLSession: identifier, completionHandler: completionHandler)
   }
 
-  func startReactNative(launchOptions: [UIApplication.LaunchOptionsKey: Any]?) {
-    guard !hasStartedReactNative else {
+  private func startReactNativeForBackgroundWork() {
+    guard window == nil else {
       return
     }
     guard let factory = reactNativeFactory else {
       preconditionFailure("React Native factory must be configured before starting")
     }
 
-    hasStartedReactNative = true
+    let window = UIWindow(frame: .zero)
+    self.window = window
     factory.startReactNative(
-      withModuleName: "${MAIN_COMPONENT_NAME}",
+      withModuleName: reactNativeFactoryModuleName,
       in: window,
-      launchOptions: launchOptions
+      launchOptions: backgroundLaunchOptions
     )
-    self.launchOptions = nil
+    backgroundLaunchOptions = nil
   }
-
 `;
 
-const EXPO_OPEN_URL =
-  "return super.application(app, open: url, options: options) || RCTLinkingManager.application(app, open: url, options: options)";
-const OPEN_URL =
-  "return RCTLinkingManager.application(app, open: url, options: options)";
-
-const EXPO_CONTINUE_USER_ACTIVITY = `    let result = RCTLinkingManager.application(application, continue: userActivity, restorationHandler: restorationHandler)
-    return super.application(application, continue: userActivity, restorationHandler: restorationHandler) || result
-`;
-const CONTINUE_USER_ACTIVITY = `    return RCTLinkingManager.application(application, continue: userActivity, restorationHandler: restorationHandler)
-`;
-
-const SCENE_DELEGATE = `
-class SceneDelegate: UIResponder, UIWindowSceneDelegate {
-  var window: UIWindow?
-
-  func scene(
+const REUSE_BACKGROUND_WINDOW = `
+  override func scene(
     _ scene: UIScene,
     willConnectTo session: UISceneSession,
     options connectionOptions: UIScene.ConnectionOptions
   ) {
-    guard let windowScene = scene as? UIWindowScene,
-          let appDelegate = UIApplication.shared.delegate as? AppDelegate else {
-      return
-    }
-
-    appDelegate.window?.windowScene = windowScene
-    window = appDelegate.window
-
-    if appDelegate.hasStartedReactNative {
-      connectionOptions.userActivities.forEach(forwardUniversalLink)
-      self.scene(scene, openURLContexts: connectionOptions.urlContexts)
-    } else {
-      // Initial links must reach getInitialURL(), not an event before JS subscribes.
-      var launchOptions = appDelegate.launchOptions ?? [:]
-      let initialURL = connectionOptions.urlContexts.first?.url
-        ?? connectionOptions.userActivities.first(where: {
-          $0.activityType == NSUserActivityTypeBrowsingWeb && $0.webpageURL != nil
-        })?.webpageURL
-      if let initialURL {
-        launchOptions[.url] = initialURL
-      }
-      appDelegate.startReactNative(launchOptions: launchOptions)
-    }
-  }
-
-  func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
-    forwardUniversalLink(userActivity)
-  }
-
-  func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-    guard let urlContext = URLContexts.first else {
-      return
-    }
-
-    _ = (UIApplication.shared.delegate as? AppDelegate)?.application(
-      UIApplication.shared,
-      open: urlContext.url,
-      options: [:]
-    )
-  }
-
-  private func forwardUniversalLink(_ userActivity: NSUserActivity) {
     guard
-      userActivity.activityType == NSUserActivityTypeBrowsingWeb,
-      let appDelegate = UIApplication.shared.delegate as? AppDelegate
+      let windowScene = scene as? UIWindowScene,
+      let appDelegate = UIApplication.shared.delegate as? AppDelegate,
+      let backgroundWindow = appDelegate.window,
+      backgroundWindow.windowScene == nil
     else {
+      super.scene(scene, willConnectTo: session, options: connectionOptions)
       return
     }
 
-    _ = appDelegate.application(
-      UIApplication.shared,
-      continue: userActivity,
-      restorationHandler: { _ in }
-    )
+    backgroundWindow.windowScene = windowScene
+    backgroundWindow.frame = windowScene.coordinateSpace.bounds
+    window = backgroundWindow
+    backgroundWindow.makeKeyAndVisible()
+    self.scene(scene, openURLContexts: connectionOptions.urlContexts)
+    connectionOptions.userActivities.forEach { self.scene(scene, continue: $0) }
+    if let shortcutItem = connectionOptions.shortcutItem {
+      self.windowScene(windowScene, performActionFor: shortcutItem) { _ in }
+    }
   }
-}
 `;
 
 const editAppDelegate = (contents: string): string => {
@@ -161,46 +96,34 @@ const editAppDelegate = (contents: string): string => {
       insertOnce(source, {
         anchor: "  var reactNativeFactory: RCTReactNativeFactory?\n",
         fileName: FILE_NAME,
-        marker: "hasStartedReactNative = false",
+        marker: "let reactNativeFactoryModuleName",
         position: "after",
-        snippet: LAUNCH_STATE
+        snippet: FACTORY_CONFIGURATION
       }),
-    source =>
-      replaceOnce(
-        source,
-        EXPO_START_REACT_NATIVE,
-        DEFERRED_START_REACT_NATIVE,
-        FILE_NAME
-      ),
     source =>
       insertOnce(source, {
-        anchor: "  // Linking API\n",
+        anchor: "    reactNativeFactory = factory\n",
         fileName: FILE_NAME,
-        marker: "func startReactNative(",
-        position: "before",
-        snippet: BACKGROUND_START
+        marker: "backgroundLaunchOptions = launchOptions",
+        position: "after",
+        snippet: "    backgroundLaunchOptions = launchOptions\n"
       }),
-    source => replaceOnce(source, EXPO_OPEN_URL, OPEN_URL, FILE_NAME),
     source =>
-      replaceOnce(
-        source,
-        EXPO_CONTINUE_USER_ACTIVITY,
-        CONTINUE_USER_ACTIVITY,
-        FILE_NAME
-      ),
-    source =>
-      source.includes("class SceneDelegate")
-        ? source
-        : `${source}${SCENE_DELEGATE}`
+      insertOnce(source, {
+        anchor: "\n}\n\nclass ReactNativeDelegate:",
+        fileName: FILE_NAME,
+        marker: "func startReactNativeForBackgroundWork()",
+        position: "before",
+        snippet: `\n\n${BACKGROUND_START.trimEnd()}`
+      })
   ];
   return steps.reduce((source, step) => step(source), contents);
 };
 
 /**
  * Registers the "IO" JS component, defers the React Native start until a scene
- * connects (forwarding the launch link to getInitialURL) or background work
- * arrives, and adopts the UIScene life cycle with a single scene that reuses
- * the AppDelegate window.
+ * connects or background work arrives. Expo handles scene events and links; a
+ * scene connecting after background work reuses the already-started window.
  */
 const withIosAppDelegate: ConfigPlugin = config => {
   const withDelegate = withAppDelegate(config, delegateConfig => {
@@ -213,20 +136,33 @@ const withIosAppDelegate: ConfigPlugin = config => {
     return delegateConfig;
   });
 
-  return withInfoPlist(withDelegate, plistConfig => {
-    plistConfig.modResults.UIApplicationSceneManifest = {
-      UIApplicationSupportsMultipleScenes: false,
-      UISceneConfigurations: {
-        UIWindowSceneSessionRoleApplication: [
-          {
-            UISceneConfigurationName: "Default Configuration",
-            UISceneDelegateClassName: "$(PRODUCT_MODULE_NAME).SceneDelegate"
-          }
-        ]
-      }
-    };
-    return plistConfig;
-  });
+  return withDangerousMod(withDelegate, [
+    "ios",
+    modConfig => {
+      const fileName = "SceneDelegate.swift";
+      const appDelegatePath = IOSConfig.Paths.getAppDelegateFilePath(
+        modConfig.modRequest.projectRoot
+      );
+      const delegatePath = path.join(path.dirname(appDelegatePath), fileName);
+      const source = fs.readFileSync(delegatePath, "utf8");
+      const withUIKit = insertOnce(source, {
+        anchor: "internal import Expo\n",
+        marker: "import UIKit",
+        position: "after",
+        snippet: "import UIKit\n",
+        fileName
+      });
+      const withBackgroundWindow = insertOnce(withUIKit, {
+        anchor: "class SceneDelegate: ExpoAppSceneDelegate {\n",
+        marker: "let backgroundWindow",
+        position: "after",
+        snippet: REUSE_BACKGROUND_WINDOW,
+        fileName
+      });
+      fs.writeFileSync(delegatePath, withBackgroundWindow);
+      return modConfig;
+    }
+  ]);
 };
 
 export default withIosAppDelegate;

@@ -1,4 +1,5 @@
 import { fireEvent, render } from "@testing-library/react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import { ReceiptsCategoryFilter, receiptsCategoryFilters } from "../../types";
 import { ReceiptFilterTabs } from "../ReceiptFilterTabs";
@@ -8,10 +9,12 @@ describe("ReceiptFilterTabs", () => {
 
   const renderComponent = (selectedCategory: ReceiptsCategoryFilter) =>
     render(
-      <ReceiptFilterTabs
-        onCategorySelected={mockOnCategorySelected}
-        selectedCategory={selectedCategory}
-      />
+      <GestureHandlerRootView>
+        <ReceiptFilterTabs
+          onCategorySelected={mockOnCategorySelected}
+          selectedCategory={selectedCategory}
+        />
+      </GestureHandlerRootView>
     );
 
   beforeEach(() => {

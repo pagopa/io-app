@@ -1,4 +1,6 @@
-import MarkdownIt, { Token } from "markdown-it";
+import type Token from "markdown-it/lib/token.mjs";
+
+import MarkdownIt from "markdown-it";
 
 import { pipe } from "../../utils/pipe";
 import { MarkdownNode, MarkdownNodeType } from "./types";

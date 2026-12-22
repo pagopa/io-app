@@ -1,13 +1,16 @@
 {
   "extends": ["../../tsconfig.base.json"],
   "compilerOptions": {
+    "customConditions": ["react-native", "react-native-legacy-deep-imports"],
     "composite": true,
     "paths": {
       "@pagopa/io-app-design-system": ["./src/index"],
       "*": ["./*"]
     },
     "target": "esnext",
-    "module": "commonjs",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "moduleSuffixes": [".native", ""],
     "lib": ["es6", "dom", "es2019"],
     "jsx": "react-jsx",
     "importHelpers": true,

@@ -205,11 +205,7 @@ const CgnMerchantsListByCategory = () => {
 
   return (
     <>
-      <FocusAwareStatusBar
-        animated
-        backgroundColor={categorySpecs?.colors}
-        barStyle={categorySpecs?.statusBarStyle}
-      />
+      <FocusAwareStatusBar animated barStyle={categorySpecs?.statusBarStyle} />
       {isError(onlineMerchants) && isError(offlineMerchants) ? (
         <OperationResultScreenContent
           action={{

@@ -25,7 +25,6 @@ import {
   Dimensions,
   Modal,
   Platform,
-  StatusBar,
   StyleSheet,
   View
 } from "react-native";
@@ -181,14 +180,6 @@ export const useIOBottomSheetModal = ({
 
   const bottomSheet = (
     <>
-      {/*
-        This is necessary to avoid the status bar overlaying the backdrop
-        of the bottom sheet on Android devices. For reference, see:
-        https://github.com/gorhom/react-native-bottom-sheet/issues/813
-      */}
-      {Platform.OS === "android" && (
-        <StatusBar backgroundColor={"transparent"} translucent />
-      )}
       <BottomSheetModal
         accessible={false}
         backdropComponent={BackdropElement}

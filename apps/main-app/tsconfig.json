@@ -1,6 +1,7 @@
 {
   "extends": ["@react-native/typescript-config", "../../tsconfig.base.json"],
   "compilerOptions": {
+    "customConditions": ["react-native", "react-native-legacy-deep-imports"],
     "jsx": "react-jsx",
     "types": ["jest"]
   },

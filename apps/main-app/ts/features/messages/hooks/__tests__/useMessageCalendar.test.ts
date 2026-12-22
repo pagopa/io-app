@@ -1,5 +1,5 @@
 import { renderHook } from "@testing-library/react-native";
-import * as Calendar from "expo-calendar";
+import * as Calendar from "expo-calendar/legacy";
 
 import { addCalendarEventRequest } from "../../store/actions";
 import { useMessageCalendar } from "../useMessageCalendar";

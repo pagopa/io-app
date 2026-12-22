@@ -191,7 +191,9 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -200,6 +202,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -207,12 +210,15 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -223,6 +229,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -1266,7 +1273,9 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -1275,6 +1284,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -1282,12 +1292,15 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -1298,6 +1311,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -2341,7 +2355,9 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -2350,6 +2366,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -2357,12 +2374,15 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -2373,6 +2393,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -3416,7 +3437,9 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -3425,6 +3448,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -3432,12 +3456,15 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -3448,6 +3475,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -4442,7 +4470,9 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -4451,6 +4481,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -4458,12 +4489,15 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -4474,6 +4508,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -5412,7 +5447,9 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -5421,6 +5458,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -5428,12 +5466,15 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -5444,6 +5485,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -6382,7 +6424,9 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -6391,6 +6435,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -6398,12 +6443,15 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -6414,6 +6462,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -7352,7 +7401,9 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -7361,6 +7412,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -7368,12 +7420,15 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -7384,6 +7439,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -8322,7 +8378,9 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -8331,6 +8389,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -8338,12 +8397,15 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -8354,6 +8416,7 @@ exports[`SendAarCieCardReadingComponent should match the snapshot for readState:
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}

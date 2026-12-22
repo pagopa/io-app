@@ -429,9 +429,7 @@ export const getCredentialCardConfig = (
     if (isThemeAwareCredentialCardConfig(staticConfig)) {
       // Selects the appropriate credential card configuration based on the
       // current color scheme.
-      return staticConfig[
-        colorScheme && colorScheme !== "unspecified" ? colorScheme : "light"
-      ];
+      return staticConfig[colorScheme === "dark" ? "dark" : "light"];
     }
     return staticConfig;
   }

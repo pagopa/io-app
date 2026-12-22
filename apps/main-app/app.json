@@ -1,6 +1,5 @@
 {
   "name": "IO",
-  "displayName": "IO",
   "slug": "io-app",
   "version": "3.46.0",
   "locales": {
@@ -9,6 +8,7 @@
     "de": "./app-config/locales/de.json"
   },
   "ios": {
+    "deploymentTarget": "16.4",
     "buildNumber": "6",
     "appleTeamId": "M2X5YQ4BJ7",
     "supportsTablet": false,
@@ -25,7 +25,6 @@
     "infoPlist": {
       "CFBundleDevelopmentRegion": "en",
       "CFBundlePackageType": "APPL",
-      "RCTNewArchEnabled": true,
       "CFBundleURLTypes": [
         {
           "CFBundleTypeRole": "Editor",
@@ -390,6 +389,7 @@
       {
         "android": {
           "minSdkVersion": 26,
+          "enableMinifyInReleaseBuilds": false,
           "extraMavenRepos": ["https://zendesk.jfrog.io/zendesk/repo"],
           "packagingOptions": {
             "pickFirst": [
@@ -405,7 +405,6 @@
           "extraProguardRules": "\n# devsupport\n-keep class com.facebook.react.devsupport.** { *; }\n-dontwarn com.facebook.react.devsupport.**\n\n# MixPanel\n-keep class com.kevinejohn.RNMixpanel.** { *; }\n-dontwarn com.kevinejohn.RNMixpanel.**\n\n# React Native Config must referencing to BuildConfig\n-keep class it.pagopa.io.app.BuildConfig { *; }\n\n# React-native svg\n-keep public class com.horcrux.svg.** {*;}\n-dontwarn com.horcrux.svg.**\n\n# React-native cie\n-keep public class it.ipzs.** {*;}\n-dontwarn it.ipzs.**\n\n-keep class com.google.android.gms.** { *; }\n-dontwarn com.google.android.gms.**\n\n# React-native Keychain\n-keep class com.facebook.crypto.** { *; }\n\n# Hermes\n-keep class com.facebook.hermes.unicode.** { *; }\n\n# React Native Skia\n-keep class com.shopify.reactnative.skia.** { *; }\n"
         },
         "ios": {
-          "deploymentTarget": "15.1",
           "buildReactNativeFromSource": true
         }
       }
@@ -427,7 +426,8 @@
     [
       "react-native-vision-camera",
       {
-        "enableCodeScanner": true
+        "enableCodeScanner": true,
+        "enableFrameProcessors": false
       }
     ],
     "expo-background-task",

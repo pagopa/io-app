@@ -8,7 +8,6 @@ import { Platform, View } from "react-native";
 import Animated, { useAnimatedRef } from "react-native-reanimated";
 
 import { isLoading, isReady } from "../../../../../common/model/RemoteValue";
-import FocusAwareStatusBar from "../../../../../components/ui/FocusAwareStatusBar";
 import {
   IoScrollView,
   IoScrollViewActions
@@ -238,7 +237,6 @@ const CgnDiscountDetailScreen = () => {
   if (discountDetails && merchantDetails) {
     return (
       <>
-        <FocusAwareStatusBar backgroundColor={backgroundColor} />
         <IoScrollView
           actions={renderActions()}
           animatedRef={animatedScrollViewRef}

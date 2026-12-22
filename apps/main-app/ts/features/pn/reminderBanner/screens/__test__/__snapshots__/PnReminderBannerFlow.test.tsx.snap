@@ -191,7 +191,9 @@ exports[`error screens should display an error screen in case of missing_sid err
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -200,6 +202,7 @@ exports[`error screens should display an error screen in case of missing_sid err
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -207,12 +210,15 @@ exports[`error screens should display an error screen in case of missing_sid err
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -223,6 +229,7 @@ exports[`error screens should display an error screen in case of missing_sid err
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -951,7 +958,9 @@ exports[`error screens should display an error screen in case of preferences err
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -960,6 +969,7 @@ exports[`error screens should display an error screen in case of preferences err
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -967,12 +977,15 @@ exports[`error screens should display an error screen in case of preferences err
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -983,6 +996,7 @@ exports[`error screens should display an error screen in case of preferences err
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -1752,7 +1766,9 @@ exports[`loading screens + error interop should render the correct loading scree
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -1761,6 +1777,7 @@ exports[`loading screens + error interop should render the correct loading scree
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -1768,12 +1785,15 @@ exports[`loading screens + error interop should render the correct loading scree
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -1784,6 +1804,7 @@ exports[`loading screens + error interop should render the correct loading scree
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -2594,7 +2615,9 @@ exports[`loading screens + error interop should render the correct loading scree
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -2603,6 +2626,7 @@ exports[`loading screens + error interop should render the correct loading scree
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -2610,12 +2634,15 @@ exports[`loading screens + error interop should render the correct loading scree
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -2626,6 +2653,7 @@ exports[`loading screens + error interop should render the correct loading scree
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -3212,7 +3240,9 @@ exports[`loading screens + error interop should render the correct loading scree
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -3221,6 +3251,7 @@ exports[`loading screens + error interop should render the correct loading scree
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -3228,12 +3259,15 @@ exports[`loading screens + error interop should render the correct loading scree
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -3244,6 +3278,7 @@ exports[`loading screens + error interop should render the correct loading scree
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -3830,7 +3865,9 @@ exports[`loading screens + error interop should render the correct loading scree
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -3839,6 +3876,7 @@ exports[`loading screens + error interop should render the correct loading scree
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -3846,12 +3884,15 @@ exports[`loading screens + error interop should render the correct loading scree
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -3862,6 +3903,7 @@ exports[`loading screens + error interop should render the correct loading scree
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -4448,7 +4490,9 @@ exports[`loading screens + error interop should render the correct loading scree
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -4457,6 +4501,7 @@ exports[`loading screens + error interop should render the correct loading scree
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -4464,12 +4509,15 @@ exports[`loading screens + error interop should render the correct loading scree
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -4480,6 +4528,7 @@ exports[`loading screens + error interop should render the correct loading scree
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}
@@ -5066,7 +5115,9 @@ exports[`loading screens + error interop should render the correct loading scree
       >
         <RNSScreen
           activityState={2}
+          androidResetScreenShadowStateOnOrientationChangeEnabled={true}
           collapsable={false}
+          fullScreenSwipeEnabled="undefined"
           gestureResponseDistance={
             {
               "bottom": -1,
@@ -5075,6 +5126,7 @@ exports[`loading screens + error interop should render the correct loading scree
               "top": -1,
             }
           }
+          iosOrientationInheritanceFixEnabled={true}
           onGestureCancel={[Function]}
           pointerEvents="box-none"
           sheetAllowedDetents={
@@ -5082,12 +5134,15 @@ exports[`loading screens + error interop should render the correct loading scree
               1,
             ]
           }
+          sheetBackgroundEffect="automatic"
           sheetCornerRadius={-1}
+          sheetDefaultResizeAnimationEnabled={true}
           sheetElevation={24}
           sheetExpandsWhenScrolledToEdge={true}
           sheetGrabberVisible={false}
           sheetInitialDetent={0}
           sheetLargestUndimmedDetent={-1}
+          sheetShouldOverflowTopInset={false}
           style={
             {
               "bottom": 0,
@@ -5098,6 +5153,7 @@ exports[`loading screens + error interop should render the correct loading scree
               "zIndex": undefined,
             }
           }
+          synchronousShadowStateUpdatesEnabled={true}
         >
           <View
             aria-hidden={false}

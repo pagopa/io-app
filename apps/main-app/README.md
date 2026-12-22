@@ -150,6 +150,8 @@ The table lists the purpose strings in the generated `ios/IO/Info.plist`. A purp
 
 Follow the [official React Native environment setup](https://reactnative.dev/docs/environment-setup?guide=native) for your OS.
 
+The app uses [Expo SDK 58](https://expo.dev/changelog/sdk-58) with React Native 0.88. Use Xcode 27 for iOS development; the minimum supported iOS version is 16.4.
+
 ### Full bootstrap
 
 ```bash
@@ -229,8 +231,6 @@ cp .env.local .env
 ## Run the app
 
 ### iOS simulator
-
-> Current version of Expo cli doesn't support Xcode 27 and Device Hub to run ios project, run the app directly through Xcode until Expo hasn't been updated to Expo 56+ version.
 
 ```bash
 # From repository root

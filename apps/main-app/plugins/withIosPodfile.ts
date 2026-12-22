@@ -9,14 +9,23 @@ const DEPLOYMENT_TARGET_OVERRIDE = `
     # Aligns every pod to the app deployment target
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |build_configuration|
-        build_configuration.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = podfile_properties['ios.deploymentTarget'] || '15.1'
+        build_configuration.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = podfile_properties.fetch('ios.deploymentTarget')
       end
     end`;
 
-const FMT_WORKAROUND = `
-  # TODO: Remove when https://github.com/expo/expo/issues/44229 gets resolved.
-  # Workaround for fmt compilation error with Xcode 26 / newer Apple Clang
+const POST_INTEGRATE_WORKAROUNDS = `
   post_integrate do |installer|
+    # React Native flattens static SwiftPM pods into the same build directory.
+    # Keep their public headers without making each module claim that directory.
+    %w[ExpoHttpClient IoReactNativeIso18013].each do |pod_name|
+      module_map = File.join(installer.sandbox.target_support_files_dir(pod_name), "#{pod_name}.modulemap")
+      content = File.read(module_map)
+      patched = content.sub('umbrella header ', 'header ').sub(/^\\s*module \\* \\{ export \\* \\}\\n/, '')
+      File.write(module_map, patched) if patched != content
+    end
+
+    # TODO: Remove when https://github.com/expo/expo/issues/44229 gets resolved.
+    # Workaround for fmt compilation error with Xcode 26 / newer Apple Clang
     fmt_base_h = File.join(installer.sandbox.root, 'fmt', 'include', 'fmt', 'base.h')
     if File.exist?(fmt_base_h)
       content = File.read(fmt_base_h)
@@ -36,7 +45,7 @@ const FMT_WORKAROUND = `
 /**
  * Restores the Podfile hooks of the former committed project. Permissions are
  * handled by the react-native-permissions plugin and the deployment target by
- * expo-build-properties.
+ * the Expo app config.
  */
 const withIosPodfile: ConfigPlugin = config =>
   withDangerousMod(config, [
@@ -63,7 +72,7 @@ const withIosPodfile: ConfigPlugin = config =>
         anchor: /\nend\s*$/,
         marker: "post_integrate do |installer|",
         position: "before",
-        snippet: `\n${FMT_WORKAROUND.trimEnd()}`,
+        snippet: `\n${POST_INTEGRATE_WORKAROUNDS.trimEnd()}`,
         fileName
       });
       fs.writeFileSync(podfilePath, patched);

@@ -88,7 +88,6 @@ const ItwPresentationDetailsHeader = ({
   return (
     <>
       <FocusAwareStatusBar
-        backgroundColor={color}
         barStyle={isLight ? "dark-content" : "light-content"}
       />
 
@@ -153,10 +152,7 @@ const ItwPresentationDetailsHeaderLegacy = ({
 
   return (
     <>
-      <FocusAwareStatusBar
-        backgroundColor={backgroundColor}
-        barStyle={statusBarStyle}
-      />
+      <FocusAwareStatusBar barStyle={statusBarStyle} />
       {headerContent}
     </>
   );

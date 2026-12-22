@@ -5,7 +5,7 @@ import {
   VSpacer
 } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
-import * as Calendar from "expo-calendar";
+import * as Calendar from "expo-calendar/legacy";
 import I18n from "i18next";
 import _ from "lodash";
 import { Fragment, memo, useCallback, useEffect, useState } from "react";

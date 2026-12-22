@@ -13,7 +13,7 @@ class FileSystemFile {
   bytesSync() {}
   open() {}
   info() {}
-  write() {}
+  async write() {}
   delete() {}
   create() {}
   copy() {}

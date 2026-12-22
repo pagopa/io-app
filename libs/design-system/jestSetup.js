@@ -4,18 +4,6 @@
 import nodeFetch from "node-fetch";
 import { NativeModules } from "react-native";
 
-// eslint-disable-next-line functional/immutable-data
-NativeModules.RNGestureHandlerModule = {
-  attachGestureHandler: jest.fn(),
-  createGestureHandler: jest.fn(),
-  dropGestureHandler: jest.fn(),
-  updateGestureHandler: jest.fn(),
-  forceTouchAvailable: jest.fn(),
-  flushOperations: jest.fn(),
-  State: {},
-  Directions: {}
-};
-
 // Mock react-native-worklets for tests (must be before reanimated)
 jest.mock("react-native-worklets", () =>
   require("react-native-worklets/lib/module/mock")

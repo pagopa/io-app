@@ -1,4 +1,4 @@
-import * as Calendar from "expo-calendar";
+import * as Calendar from "expo-calendar/legacy";
 import I18n from "i18next";
 import { useCallback, useState } from "react";
 

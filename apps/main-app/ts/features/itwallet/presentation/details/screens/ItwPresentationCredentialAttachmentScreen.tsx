@@ -96,7 +96,7 @@ export const ItwPresentationCredentialAttachmentScreen = ({
 
       try {
         const base64Data = uri.replace(PDF_DATA_URI_PREFIX, "");
-        file.write(
+        await file.write(
           Uint8Array.from(atob(base64Data), character =>
             character.charCodeAt(0)
           )

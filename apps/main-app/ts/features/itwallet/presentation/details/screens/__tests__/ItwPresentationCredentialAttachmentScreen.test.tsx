@@ -48,6 +48,7 @@ jest.mock("@io-app/design-system", () => ({
 describe("ItwPresentationCredentialAttachmentScreen", () => {
   beforeEach(() => {
     jest.mocked(File).mockReturnValue(mockFile as unknown as File);
+    mockFile.write.mockResolvedValue(undefined);
     jest.mocked(Sharing.shareAsync).mockResolvedValue(undefined);
   });
 
@@ -112,27 +113,39 @@ describe("ItwPresentationCredentialAttachmentScreen", () => {
     expect(component).toMatchSnapshot();
   });
 
-  it("shows a toast and cleans up the temporary file when sharing fails", async () => {
-    jest.mocked(Sharing.shareAsync).mockRejectedValueOnce(new Error("fail"));
+  it.each([
+    { name: "writing", failsBeforeSharing: true },
+    { name: "sharing", failsBeforeSharing: false }
+  ])(
+    "shows a toast and cleans up when $name fails",
+    async ({ failsBeforeSharing }) => {
+      const failingOperation = failsBeforeSharing
+        ? mockFile.write
+        : jest.mocked(Sharing.shareAsync);
+      failingOperation.mockRejectedValueOnce(new Error("fail"));
 
-    const { getByText } = renderComponent({
-      attachmentClaim: {
-        name: "attachment.pdf",
-        value: pdfDataUri
-      }
-    });
+      const { getByText } = renderComponent({
+        attachmentClaim: {
+          name: "attachment.pdf",
+          value: pdfDataUri
+        }
+      });
 
-    fireEvent.press(
-      getByText(I18n.t("features.itWallet.presentation.ctas.shareButton"))
-    );
-
-    await waitFor(() => {
-      expect(mockToastError).toHaveBeenCalledWith(
-        I18n.t("messagePDFPreview.errors.sharing")
+      fireEvent.press(
+        getByText(I18n.t("features.itWallet.presentation.ctas.shareButton"))
       );
-      expect(mockFile.delete).toHaveBeenCalled();
-    });
-  });
+
+      await waitFor(() => {
+        expect(mockToastError).toHaveBeenCalledWith(
+          I18n.t("messagePDFPreview.errors.sharing")
+        );
+        expect(mockFile.delete).toHaveBeenCalled();
+      });
+      if (failsBeforeSharing) {
+        expect(Sharing.shareAsync).not.toHaveBeenCalled();
+      }
+    }
+  );
 });
 
 const renderComponent = (
