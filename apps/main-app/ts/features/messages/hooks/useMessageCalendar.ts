@@ -1,5 +1,5 @@
 import { IoToast } from "@io-app/design-system";
-import * as Calendar from "expo-calendar/legacy";
+import * as Calendar from "expo-calendar";
 import { pipe } from "fp-ts/lib/function";
 import * as TE from "fp-ts/lib/TaskEither";
 import I18n from "i18next";
@@ -10,7 +10,10 @@ import { preferredCalendarSaveSuccess } from "../../../store/actions/persistedPr
 import { useIODispatch, useIOSelector } from "../../../store/hooks";
 import { CalendarEvent } from "../../../store/reducers/entities/calendarEvents/calendarEventsByMessageId";
 import { preferredCalendarSelector } from "../../../store/reducers/persistedPreferences";
-import { removeEventFromDeviceCalendarTask } from "../../../utils/calendar";
+import {
+  type CalendarSelection,
+  removeEventFromDeviceCalendarTask
+} from "../../../utils/calendar";
 import { addCalendarEventRequest } from "../store/actions";
 
 export const useMessageCalendar = (messageId: string) => {
@@ -25,10 +28,10 @@ export const useMessageCalendar = (messageId: string) => {
   );
 
   const setPreferredCalendar = useCallback(
-    (calendar: Calendar.Calendar) =>
+    (calendar: Calendar.ExpoCalendar) =>
       dispatch(
         preferredCalendarSaveSuccess({
-          preferredCalendar: calendar
+          preferredCalendar: { id: calendar.id, title: calendar.title }
         })
       ),
     [dispatch]
@@ -37,14 +40,14 @@ export const useMessageCalendar = (messageId: string) => {
   const addEventToCalendar = (
     dueDate: Date,
     eventTitle: string,
-    calendar: Calendar.Calendar
+    calendar: CalendarSelection
   ) => {
     dispatch(
       addCalendarEventRequest({
         messageId,
         dueDate,
         title: eventTitle,
-        calendar
+        calendar: { id: calendar.id, title: calendar.title }
       })
     );
   };

@@ -1,13 +1,14 @@
 import { PaymentInfoResponse } from "@io-app/api-types/generated/definitions/communication/PaymentInfoResponse";
 import { ThirdPartyAttachment } from "@io-app/api-types/generated/definitions/communication/ThirdPartyAttachment";
 import { ServiceId } from "@io-app/api-types/generated/definitions/services/ServiceId";
-import * as Calendar from "expo-calendar/legacy";
 import {
   ActionType,
   createAction,
   createAsyncAction,
   createStandardAction
 } from "typesafe-actions";
+
+import type { CalendarSelection } from "../../../../utils/calendar";
 
 import { UIMessage, UIMessageDetails } from "../../types";
 import { MessageListCategory } from "../../types/messageListCategory";
@@ -297,7 +298,7 @@ export const setMessageSagasRegisteredAction = createStandardAction(
 )();
 
 export type AddCalendarEventRequestPayload = {
-  calendar: Calendar.Calendar;
+  calendar: CalendarSelection;
   dueDate: Date;
   messageId: string;
   title: string;
