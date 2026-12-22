@@ -1,4 +1,4 @@
-import { sign } from "@io-app/expo-crypto";
+import { deleteKey, sign } from "@io-app/expo-crypto";
 import {
   generateHardwareKey,
   generateHardwareSignatureWithAssertion,
@@ -101,6 +101,21 @@ const generateIntegrityHardwareKeyTag = () =>
   })();
 
 /**
+ * Deletes the hardware key created for an integrity key tag that will not be
+ * used, e.g. after a failed wallet instance registration. On Android the key is
+ * stored in the Android Keystore and must be deleted to avoid leaving orphan
+ * keys. On iOS it is a no-op, since App Attest keys cannot be deleted.
+ *
+ * @param hardwareKeyTag - The hardware key tag of the key to delete
+ */
+const deleteIntegrityHardwareKey = (hardwareKeyTag: string): Promise<void> =>
+  Platform.select({
+    ios: () => Promise.resolve(),
+    android: () => deleteKey(hardwareKeyTag),
+    default: () => Promise.reject(new Error("Unsupported platform"))
+  })();
+
+/**
  * Ensures the integrity service is ready on the device.
  *
  * @param env - The environment to use for the Google Cloud Project Number
@@ -140,6 +155,7 @@ const getIntegrityContext = (hardwareKeyTag: string): IntegrityContext => ({
 });
 
 export {
+  deleteIntegrityHardwareKey,
   ensureIntegrityServiceIsReady,
   generateIntegrityHardwareKeyTag,
   getIntegrityContext
