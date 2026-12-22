@@ -1,7 +1,10 @@
 import { GlobalState } from "../../../../../store/reducers/types";
 import { getDeviceId } from "../../../../../utils/device";
 import { isFeatureEnabled } from "../../../../../utils/featureRollout";
-import { oneIdentityRolloutPercentageSelector } from "./remoteConfig";
+import {
+  oneIdentityRolloutPercentageSelector,
+  SMpt4RolloutPercentageSelector
+} from "./remoteConfig";
 
 export const oneIdentityEnvSelector = (state: GlobalState) =>
   state.features.loginFeatures.loginConfig.oneIdentityEnv;
@@ -27,5 +30,29 @@ export const isOneIdentityLoginEnabledSelector = (state: GlobalState) => {
   return (
     localFeatureFlag ??
     isFeatureEnabled(getDeviceId(), rolloutPercentage, "OneIdentityRollout")
+  );
+};
+
+/**
+ * Retrieves the local feature flag for SMpt4.
+ *
+ * - `true` / `false`: Forces the feature on or off locally.
+ * - `undefined`: Indicates no local setting, deferring to the remote rollout.
+ */
+export const SMpt4LocalFeatureFlagSelector = (state: GlobalState) =>
+  state.features.loginFeatures.loginConfig.SMpt4LocalFeatureFlag;
+
+/**
+ * Determines whether SMpt4 should be used.
+ *
+ * Evaluates the local flag (`true` or `false`) first. If undefined, it falls
+ * back to the deterministic remote rollout percentage for this device.
+ */
+export const isSMpt4EnabledSelector = (state: GlobalState) => {
+  const localFeatureFlag = SMpt4LocalFeatureFlagSelector(state);
+  const rolloutPercentage = SMpt4RolloutPercentageSelector(state);
+  return (
+    localFeatureFlag ??
+    isFeatureEnabled(getDeviceId(), rolloutPercentage, "SMpt4Rollout")
   );
 };

@@ -24,10 +24,16 @@ import {
   getLoginSessionToken
 } from "../../persistence/sessionInfo";
 import app from "../../server";
-import { addApiAuthV1Prefix } from "../../utils/strings";
+import { addApiAuthV1Prefix, addApiAuthV2Prefix } from "../../utils/strings";
 import { DEFAULT_LOLLIPOP_HASH_ALGORITHM } from "../public";
 
 const request = supertest(app);
+
+/** The Session Manager endpoints served under both `v1` and `v2`. */
+const authPrefixers = [
+  { version: "v1", addAuthPrefix: addApiAuthV1Prefix },
+  { version: "v2", addAuthPrefix: addApiAuthV2Prefix }
+];
 
 const lollipopAssertionRefHeader = "x-pagopa-lollipop-assertion-ref";
 
@@ -108,99 +114,109 @@ describe("login with auth should response with a redirect url", () => {
   });
 });
 
-it("session should return a valid session", async () => {
-  const response = await request.get(addApiAuthV1Prefix("/session"));
-  expect(response.status).toBe(200);
-  const session = PublicSession.decode(response.body);
-  expect(E.isRight(session)).toBeTruthy();
-});
-
-it("test-login for LEGACY /test-login should always return sessionToken", async () => {
-  const result = await request
-    .post(addApiAuthV1Prefix("/test-login"))
-    .set("x-pagopa-lollipop-pub-key-hash-algo", "sha256")
-    .set(
-      "x-pagopa-lollipop-pub-key",
-      "eyJrdHkiOiJFQyIsInkiOiJuYkFGd0JLT3AvRnh4VHpITGgvbVdUL3NtSjllY0lxaElkK0dBemQxTFB3PSIsIngiOiJkdHhFZU5PK1B2RFdoVkM2ZnQyTFRLMlZvWHoxektpQmI4bkRyUy9sZGY4PSIsImNydiI6IlAtMjU2In0="
-    )
-    .set("x-pagopa-idp-id", "spid");
-
-  expect(result.status).toBe(200);
-  expect(result.body).toStrictEqual({ token: getLoginSessionToken() });
-});
-
-it("test-login for FL /test-login should always return sessionToken", async () => {
-  const result = await request
-    .post(addApiAuthV1Prefix("/test-login"))
-    .set("x-pagopa-lollipop-pub-key-hash-algo", "sha256")
-    .set(
-      "x-pagopa-lollipop-pub-key",
-      "eyJrdHkiOiJFQyIsInkiOiJuYkFGd0JLT3AvRnh4VHpITGgvbVdUL3NtSjllY0lxaElkK0dBemQxTFB3PSIsIngiOiJkdHhFZU5PK1B2RFdoVkM2ZnQyTFRLMlZvWHoxektpQmI4bkRyUy9sZGY4PSIsImNydiI6IlAtMjU2In0="
-    )
-    .set("x-pagopa-idp-id", "spid")
-    .set("x-pagopa-login-type", "LV");
-
-  expect(result.status).toBe(200);
-  expect(result.body).toStrictEqual({ token: getLoginSessionToken() });
-});
-
-describe("OneIdentity reserve", () => {
-  it("should return the parameters needed to build the authorize url", async () => {
-    const { encodedPublicKey } = await generateLollipopKey();
-
-    const response = await request
-      .post(addApiAuthV1Prefix("/reserve"))
-      .send({ lollipop_pub_key: encodedPublicKey });
-
+it.each(authPrefixers)(
+  "session ($version) should return a valid session",
+  async ({ addAuthPrefix }) => {
+    const response = await request.get(addAuthPrefix("/session"));
     expect(response.status).toBe(200);
-    expect(response.body).toStrictEqual({
-      acr_values: "https://www.spid.gov.it/SpidL2",
-      authorization_endpoint: expect.stringMatching(
-        new RegExp(`^http://.+${authorizePath}$`)
-      ),
-      client_id: expect.any(String),
-      nonce: expect.any(String),
-      redirect_uri: expect.stringMatching(
-        new RegExp(`^http://.+${ioRedirectPath}$`)
-      ),
-      state: expect.any(String)
+    const session = PublicSession.decode(response.body);
+    expect(E.isRight(session)).toBeTruthy();
+  }
+);
+
+it.each(authPrefixers)(
+  "test-login ($version) for LEGACY /test-login should always return sessionToken",
+  async ({ addAuthPrefix }) => {
+    const result = await request
+      .post(addAuthPrefix("/test-login"))
+      .set("x-pagopa-lollipop-pub-key-hash-algo", "sha256")
+      .set(
+        "x-pagopa-lollipop-pub-key",
+        "eyJrdHkiOiJFQyIsInkiOiJuYkFGd0JLT3AvRnh4VHpITGgvbVdUL3NtSjllY0lxaElkK0dBemQxTFB3PSIsIngiOiJkdHhFZU5PK1B2RFdoVkM2ZnQyTFRLMlZvWHoxektpQmI4bkRyUy9sZGY4PSIsImNydiI6IlAtMjU2In0="
+      )
+      .set("x-pagopa-idp-id", "spid");
+
+    expect(result.status).toBe(200);
+    expect(result.body).toStrictEqual({ token: getLoginSessionToken() });
+  }
+);
+
+it.each(authPrefixers)(
+  "test-login ($version) for FL /test-login should always return sessionToken",
+  async ({ addAuthPrefix }) => {
+    const result = await request
+      .post(addAuthPrefix("/test-login"))
+      .set("x-pagopa-lollipop-pub-key-hash-algo", "sha256")
+      .set(
+        "x-pagopa-lollipop-pub-key",
+        "eyJrdHkiOiJFQyIsInkiOiJuYkFGd0JLT3AvRnh4VHpITGgvbVdUL3NtSjllY0lxaElkK0dBemQxTFB3PSIsIngiOiJkdHhFZU5PK1B2RFdoVkM2ZnQyTFRLMlZvWHoxektpQmI4bkRyUy9sZGY4PSIsImNydiI6IlAtMjU2In0="
+      )
+      .set("x-pagopa-idp-id", "spid")
+      .set("x-pagopa-login-type", "LV");
+
+    expect(result.status).toBe(200);
+    expect(result.body).toStrictEqual({ token: getLoginSessionToken() });
+  }
+);
+
+describe.each(authPrefixers)(
+  "OneIdentity reserve ($version)",
+  ({ addAuthPrefix }) => {
+    it("should return the parameters needed to build the authorize url", async () => {
+      const { encodedPublicKey } = await generateLollipopKey();
+
+      const response = await request
+        .post(addAuthPrefix("/reserve"))
+        .send({ lollipop_pub_key: encodedPublicKey });
+
+      expect(response.status).toBe(200);
+      expect(response.body).toStrictEqual({
+        acr_values: "https://www.spid.gov.it/SpidL2",
+        authorization_endpoint: expect.stringMatching(
+          new RegExp(`^http://.+${authorizePath}$`)
+        ),
+        client_id: expect.any(String),
+        nonce: expect.any(String),
+        redirect_uri: expect.stringMatching(
+          new RegExp(`^http://.+${ioRedirectPath}$`)
+        ),
+        state: expect.any(String)
+      });
     });
-  });
 
-  it("should return the acr_values of the requested min_auth_level", async () => {
-    const { encodedPublicKey } = await generateLollipopKey();
+    it("should return the acr_values of the requested min_auth_level", async () => {
+      const { encodedPublicKey } = await generateLollipopKey();
 
-    const response = await request
-      .post(addApiAuthV1Prefix("/reserve"))
-      .send({ lollipop_pub_key: encodedPublicKey, min_auth_level: "SpidL3" });
+      const response = await request
+        .post(addAuthPrefix("/reserve"))
+        .send({ lollipop_pub_key: encodedPublicKey, min_auth_level: "SpidL3" });
 
-    expect(response.status).toBe(200);
-    expect(response.body.acr_values).toBe("https://www.spid.gov.it/SpidL3");
-  });
+      expect(response.status).toBe(200);
+      expect(response.body.acr_values).toBe("https://www.spid.gov.it/SpidL3");
+    });
 
-  it.each([
-    { name: "is missing", body: {} },
-    { name: "is empty", body: { lollipop_pub_key: "" } },
-    {
-      name: "is not an encoded JWK",
-      body: { lollipop_pub_key: "not-a-public-key" }
-    },
-    {
-      name: "is an encoded JSON that is not a public key",
-      body: {
-        lollipop_pub_key: Buffer.from(JSON.stringify({ kty: "EC" })).toString(
-          "base64url"
-        )
+    it.each([
+      { name: "is missing", body: {} },
+      { name: "is empty", body: { lollipop_pub_key: "" } },
+      {
+        name: "is not an encoded JWK",
+        body: { lollipop_pub_key: "not-a-public-key" }
+      },
+      {
+        name: "is an encoded JSON that is not a public key",
+        body: {
+          lollipop_pub_key: Buffer.from(JSON.stringify({ kty: "EC" })).toString(
+            "base64url"
+          )
+        }
       }
-    }
-  ])("should respond 400 when the public key $name", async ({ body }) => {
-    const response = await request
-      .post(addApiAuthV1Prefix("/reserve"))
-      .send(body);
+    ])("should respond 400 when the public key $name", async ({ body }) => {
+      const response = await request.post(addAuthPrefix("/reserve")).send(body);
 
-    expect(response.status).toBe(400);
-  });
-});
+      expect(response.status).toBe(400);
+    });
+  }
+);
 
 describe("OneIdentity authorize", () => {
   it("should redirect the reserved authorization endpoint to the IdP login with a SAMLRequest bound to the assertion ref", async () => {
@@ -445,7 +461,10 @@ it("Reset route should response 200 and contain reset text", async () => {
   expect(response.text).toContain("<h2>reset:</h2>");
 });
 
-it("logout should response 200", async () => {
-  const response = await request.post(addApiAuthV1Prefix("/logout"));
-  expect(response.status).toBe(200);
-});
+it.each(authPrefixers)(
+  "logout ($version) should response 200",
+  async ({ addAuthPrefix }) => {
+    const response = await request.post(addAuthPrefix("/logout"));
+    expect(response.status).toBe(200);
+  }
+);
