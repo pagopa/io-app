@@ -16,6 +16,7 @@ import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel";
 import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { isMixpanelEnabled } from "../../../../store/reducers/persistedPreferences";
 import { getAppVersion } from "../../../../utils/appVersion";
+import { convertUnknownToError } from "../../../../utils/errors";
 import { regenerateEphemeralKey } from "../../../lollipop";
 import { ephemeralKeyTagSelector } from "../../../lollipop/store/reducers/lollipop";
 import { testLoginCleanUp, testLoginRequest } from "../../common/store/actions";
@@ -110,7 +111,7 @@ const TestAuthenticationScreen = () => {
       await regenerateEphemeralKey(ephemeralKeyTag, mixpanelEnabled, dispatch);
     } catch (error) {
       // eslint-disable-next-line no-console
-      console.error(error instanceof Error ? error : new Error(String(error)));
+      console.error(convertUnknownToError(error));
       return undefined;
     }
 
