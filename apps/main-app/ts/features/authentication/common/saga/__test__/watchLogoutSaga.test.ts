@@ -1,22 +1,37 @@
-import { readableReport } from "@pagopa/ts-commons/lib/reporters";
-import * as E from "fp-ts/lib/Either";
+import { err, ok } from "neverthrow";
 import { testSaga } from "redux-saga-test-plan";
 import { getType } from "typesafe-actions";
 
+import { apiUrlPrefix } from "../../../../../config";
 import { resetMixpanelSaga } from "../../../../../sagas/mixpanel";
 import { startApplicationInitialization } from "../../../../../store/actions/application";
 import { startupLoadSuccess } from "../../../../../store/actions/startup";
 import { StartupStatusEnum } from "../../../../../store/reducers/startup";
 import * as error from "../../../../../utils/errors";
+import { createAuthenticatedSessionManagerClient } from "../../api";
 import {
   logoutFailure,
   logoutRequest,
   logoutSuccess
 } from "../../store/actions";
 import { bareSessionTokenSelector } from "../../store/selectors";
+import { sessionManagerBasePathSelector } from "../../store/selectors/loginConfig";
 import { logoutSaga, watchLogoutSaga } from "../watchLogoutSaga";
 
+const mockSessionManagerClient = {
+  getSessionState: jest.fn(),
+  logout: jest.fn()
+};
+
+jest.mock("../../api", () => ({
+  ...jest.requireActual("../../api"),
+  createAuthenticatedSessionManagerClient: jest.fn(
+    () => mockSessionManagerClient
+  )
+}));
+
 const sessionToken = "mock-session-token";
+const basePath = "/api/auth/v1";
 
 const logoutRequestAct = logoutRequest({ withApiCall: true });
 const logoutSuccessAct = logoutSuccess();
@@ -47,7 +62,10 @@ describe("logoutSaga", () => {
       .next()
       .select(bareSessionTokenSelector)
       .next(sessionToken)
-      .next(E.right({ status: 200 })) // Logout success
+      .select(sessionManagerBasePathSelector)
+      .next(basePath)
+      .call(mockSessionManagerClient.logout)
+      .next(ok({})) // Logout success
       .put(logoutSuccess())
       .next()
       .call(resetMixpanelSaga)
@@ -57,56 +75,25 @@ describe("logoutSaga", () => {
       .put(startApplicationInitialization())
       .next()
       .isDone();
+
+    expect(createAuthenticatedSessionManagerClient).toHaveBeenCalledWith(
+      apiUrlPrefix,
+      basePath,
+      sessionToken
+    );
   });
 
-  it("handles logout with 500 and title", () => {
-    testSaga(logoutSaga, baseAction)
-      .next()
-      .select(bareSessionTokenSelector)
-      .next(sessionToken)
-      .next(E.right({ status: 500, value: { title: "Error title" } }))
-      .put(logoutFailure({ error: new Error("Error title") }))
-      .next()
-      .call(resetMixpanelSaga)
-      .next()
-      .put(startupLoadSuccess(StartupStatusEnum.NOT_AUTHENTICATED))
-      .next()
-      .put(startApplicationInitialization())
-      .next()
-      .isDone();
-  });
-
-  it("handles logout with 500 without title", () => {
-    testSaga(logoutSaga, baseAction)
-      .next()
-      .select(bareSessionTokenSelector)
-      .next(sessionToken)
-      .next(E.right({ status: 500, value: {} }))
-      .put(logoutFailure({ error: new Error("Unknown error") }))
-      .next()
-      .call(resetMixpanelSaga)
-      .next()
-      .put(startupLoadSuccess(StartupStatusEnum.NOT_AUTHENTICATED))
-      .next()
-      .put(startApplicationInitialization())
-      .next()
-      .isDone();
-  });
-
-  it("handles logout with left", () => {
-    const validationError = {
-      context: [],
-      value: "error",
-      message: "Invalid"
-    };
-
-    const leftResponse = E.left([validationError]);
-    const expectedError = new Error(readableReport([validationError]));
+  it("handles logout with an error result", () => {
+    const leftResponse = err({ reason: "Invalid" });
+    const expectedError = new Error("Invalid");
 
     testSaga(logoutSaga, baseAction)
       .next()
       .select(bareSessionTokenSelector)
       .next(sessionToken)
+      .select(sessionManagerBasePathSelector)
+      .next(basePath)
+      .call(mockSessionManagerClient.logout)
       .next(leftResponse)
       .put(logoutFailure({ error: expectedError }))
       .next()
@@ -127,6 +114,9 @@ describe("logoutSaga", () => {
       .next()
       .select(bareSessionTokenSelector)
       .next(sessionToken)
+      .select(sessionManagerBasePathSelector)
+      .next(basePath)
+      .call(mockSessionManagerClient.logout)
       .throw(thrownError)
       .put(logoutFailure({ error: thrownError }))
       .next()
@@ -146,6 +136,8 @@ describe("logoutSaga", () => {
       .next()
       .select(bareSessionTokenSelector)
       .next(sessionToken)
+      .select(sessionManagerBasePathSelector)
+      .next(basePath)
       .put(logoutSuccess())
       .next()
       .call(resetMixpanelSaga)

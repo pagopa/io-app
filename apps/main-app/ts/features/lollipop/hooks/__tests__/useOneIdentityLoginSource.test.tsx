@@ -17,6 +17,10 @@ import * as authenticationAnalytics from "../../../authentication/common/analyti
 import { setOneIdentityEnv } from "../../../authentication/common/store/actions/loginConfig";
 import { ONE_IDENTITY_ENVS } from "../../../authentication/common/store/reducers/loginConfig";
 import {
+  SESSION_MANAGER_BASE_PATHS,
+  sessionManagerBasePathSelector
+} from "../../../authentication/common/store/selectors/loginConfig";
+import {
   AUTH_LEVELS,
   AuthLevel,
   LOGIN_TYPES
@@ -69,6 +73,13 @@ jest.mock("@react-native-cookies/cookies", () => ({
 
 jest.mock("../../../authentication/fastLogin/store/selectors", () => ({
   isFastLoginEnabledSelector: jest.fn(() => false)
+}));
+
+jest.mock("../../../authentication/common/store/selectors/loginConfig", () => ({
+  ...jest.requireActual(
+    "../../../authentication/common/store/selectors/loginConfig"
+  ),
+  sessionManagerBasePathSelector: jest.fn()
 }));
 
 const mockAppVersion = "1.2.3";
@@ -158,14 +169,39 @@ const setupTest = ({
 describe("useOneIdentityLoginSource", () => {
   beforeEach(() => {
     jest.resetAllMocks();
+    // The clients create their fetch on every call: restore it after the reset
+    jest.mocked(createRetriableFetch).mockReturnValue(mockRetriableFetch);
 
     jest.mocked(isFastLoginEnabledSelector).mockReturnValue(false);
+    jest
+      .mocked(sessionManagerBasePathSelector)
+      .mockReturnValue(SESSION_MANAGER_BASE_PATHS.V1);
     mockRegenerateEphemeralKey.mockResolvedValue(ok(mockPublicKey));
     mockIsLocalEnv = false;
   });
 
   afterEach(() => {
     jest.restoreAllMocks();
+  });
+
+  it("should call /reserve on the Session Manager base path returned by the selector", async () => {
+    jest
+      .mocked(sessionManagerBasePathSelector)
+      .mockReturnValue(SESSION_MANAGER_BASE_PATHS.V2);
+    mockRetriableFetch.mockResolvedValue(successResponse(200, reserveResponse));
+
+    const { result } = setupTest();
+
+    await waitFor(() => {
+      expect(result.current.loginSourceState.status).toBe(
+        "one-identity-authorize"
+      );
+    });
+
+    expect(mockRetriableFetch).toHaveBeenCalledWith(
+      `${apiUrlPrefix}/api/auth/v2/reserve`,
+      expect.anything()
+    );
   });
 
   it("should call POST /reserve and build the OneIdentity /authorize on success", async () => {

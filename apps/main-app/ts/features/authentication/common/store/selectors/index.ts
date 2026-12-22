@@ -1,7 +1,3 @@
-import {
-  SpidLevel,
-  SpidLevelEnum
-} from "@io-app/api-types/generated/definitions/session_manager/SpidLevel";
 import { Optional } from "@io-app/design-system";
 import * as O from "fp-ts/lib/Option";
 import { createSelector } from "reselect";
@@ -9,6 +5,7 @@ import { createSelector } from "reselect";
 import { GlobalState } from "../../../../../store/reducers/types";
 import { format } from "../../../../../utils/dates";
 import { SpidIdp } from "../../../../../utils/idps";
+import { SpidLevel } from "../../api/types";
 import { AuthenticationState, AuthenticationStateWithIdp } from "../models";
 import {
   isLoggedIn,
@@ -21,10 +18,10 @@ import {
 
 type AuthLevel = "L1" | "L2" | "L3";
 
-const AUTH_LEVEL_MAP: Record<SpidLevelEnum, AuthLevel> = {
-  [SpidLevelEnum["https://www.spid.gov.it/SpidL1"]]: "L1",
-  [SpidLevelEnum["https://www.spid.gov.it/SpidL2"]]: "L2",
-  [SpidLevelEnum["https://www.spid.gov.it/SpidL3"]]: "L3"
+const AUTH_LEVEL_MAP: Record<SpidLevel, AuthLevel> = {
+  "https://www.spid.gov.it/SpidL1": "L1",
+  "https://www.spid.gov.it/SpidL2": "L2",
+  "https://www.spid.gov.it/SpidL3": "L3"
 };
 
 export const authenticationStateSelector = (
@@ -100,7 +97,7 @@ export const spidLevelSelector = (state: GlobalState): SpidLevel | undefined =>
  *   missing.
  */
 export const extractSpidLevel = (
-  spidLevel?: SpidLevelEnum
+  spidLevel?: SpidLevel
 ): AuthLevel | undefined => (spidLevel ? AUTH_LEVEL_MAP[spidLevel] : undefined);
 
 /**

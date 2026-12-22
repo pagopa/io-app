@@ -1,10 +1,9 @@
-import { PublicSession } from "@io-app/api-types/generated/definitions/session_manager/PublicSession";
-import * as E from "fp-ts/lib/Either";
-import * as t from "io-ts";
+import { err, ok } from "neverthrow";
 import { testSaga } from "redux-saga-test-plan";
 
 import { handleSessionExpiredSaga } from "../../../fastLogin/saga/utils";
 import { isFastLoginEnabledSelector } from "../../../fastLogin/store/selectors";
+import { PublicSession } from "../../api/types";
 import {
   checkCurrentSession,
   sessionExpired,
@@ -24,10 +23,7 @@ describe("checkSession", () => {
       spidLevel: "https://www.spid.gov.it/SpidL2",
       walletToken: "ZXCVBNM098876543"
     };
-    const responseOK = E.right({
-      status: 200,
-      value: responseValue
-    });
+    const responseOK = ok(responseValue);
 
     const fields = "(zendeskToken,walletToken,lollipopAssertionRef)";
 
@@ -45,11 +41,14 @@ describe("checkSession", () => {
       .next()
       .put(sessionInformationLoadSuccess(responseValue as PublicSession))
       .next()
-      .isDone();
+      .returns(200);
   });
 
   it("if response is 401 the session is invalid", () => {
-    const responseUnauthorized = E.right({ status: 401 });
+    const responseUnauthorized = err({
+      reason: "Unexpected HTTP status 401",
+      status: 401
+    });
 
     const fields = "(zendeskToken,walletToken,lollipopAssertionRef)";
 
@@ -63,11 +62,14 @@ describe("checkSession", () => {
         })
       )
       .next()
-      .isDone();
+      .returns(401);
   });
 
   it("if response is 500 the session is valid", () => {
-    const response500 = E.right({ status: 500 });
+    const response500 = err({
+      reason: "Unexpected HTTP status 500",
+      status: 500
+    });
 
     const fields = undefined;
 
@@ -81,15 +83,26 @@ describe("checkSession", () => {
         })
       )
       .next()
-      .isDone();
+      .returns(500);
   });
 
-  it("if response is a left throws an error", () => {
-    const validatorError = {
-      value: "some error occurred",
-      context: [{ key: "", type: t.string }]
-    };
-    const responseLeft = E.left([validatorError]);
+  it("if response has an undocumented status throws an error", () => {
+    const response429 = err({
+      reason: "Unexpected HTTP status 429",
+      status: 429
+    });
+
+    testSaga(testableCheckSession!, getSessionValidity, undefined, false)
+      .next()
+      .call(getSessionValidity, { fields: undefined })
+      .next(response429)
+      .put(checkCurrentSession.failure(new Error("Unexpected HTTP status 429")))
+      .next()
+      .returns(undefined);
+  });
+
+  it("if response is an error throws an error", () => {
+    const responseLeft = err({ reason: "some error occurred" });
 
     const fields = "(zendeskToken,walletToken,lollipopAssertionRef)";
 
@@ -97,13 +110,7 @@ describe("checkSession", () => {
       .next()
       .call(getSessionValidity, { fields })
       .next(responseLeft)
-      .put(
-        checkCurrentSession.failure(
-          new Error(
-            'value ["some error occurred"] at [root] is not a valid [string]'
-          )
-        )
-      )
+      .put(checkCurrentSession.failure(new Error("some error occurred")))
       .next()
       .isDone();
   });

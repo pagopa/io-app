@@ -1,8 +1,6 @@
 /** Action types and action creator related to the Authentication. */
 
 import { IdpData } from "@io-app/api-types/generated/definitions/content/IdpData";
-import { PasswordLogin } from "@io-app/api-types/generated/definitions/session_manager/PasswordLogin";
-import { PublicSession } from "@io-app/api-types/generated/definitions/session_manager/PublicSession";
 import {
   ActionType,
   createAction,
@@ -11,6 +9,7 @@ import {
 } from "typesafe-actions";
 
 import { SpidIdp } from "../../../../../utils/idps";
+import { PasswordLogin, PublicSession } from "../../api/types";
 import { LoginConfigActions } from "./loginConfig";
 
 export type CheckSessionResult = {

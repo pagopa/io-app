@@ -1,16 +1,12 @@
-import { readableReport } from "@pagopa/ts-commons/lib/reporters";
-import * as E from "fp-ts/lib/Either";
 import { call, put, select, takeLatest } from "typed-redux-saga/macro";
 import { ActionType, getType } from "typesafe-actions";
 
-import { sessionManagerClientManager } from "../../../../api/SessionManagerClientManager";
 import { apiUrlPrefix } from "../../../../config";
 import { setMainNavigatorReady } from "../../../../navigation/NavigationService";
 import { resetMixpanelSaga } from "../../../../sagas/mixpanel";
 import { startApplicationInitialization } from "../../../../store/actions/application";
 import { startupLoadSuccess } from "../../../../store/actions/startup";
 import { StartupStatusEnum } from "../../../../store/reducers/startup";
-import { SagaCallReturnType } from "../../../../types/utils";
 import { convertUnknownToError } from "../../../../utils/errors";
 import { resetAssistanceData } from "../../../../utils/supportAssistance";
 import { deleteCurrentLollipopKeyAndGenerateNewKeyTag } from "../../../lollipop/saga";
@@ -18,8 +14,10 @@ import {
   trackUndefinedBearerToken,
   UndefinedBearerTokenPhase
 } from "../../../messages/analytics";
+import { createAuthenticatedSessionManagerClient } from "../api";
 import { logoutFailure, logoutRequest, logoutSuccess } from "../store/actions";
 import { bareSessionTokenSelector } from "../store/selectors";
+import { sessionManagerBasePathSelector } from "../store/selectors/loginConfig";
 
 export function* logoutSaga({ payload }: ActionType<typeof logoutRequest>) {
   const sessionToken = yield* select(bareSessionTokenSelector);
@@ -29,45 +27,30 @@ export function* logoutSaga({ payload }: ActionType<typeof logoutRequest>) {
     return;
   }
 
-  const { logout } = sessionManagerClientManager.getClient(apiUrlPrefix, {
-    token: sessionToken
-  });
+  const basePath = yield* select(sessionManagerBasePathSelector);
+  const sessionManagerClient = createAuthenticatedSessionManagerClient(
+    apiUrlPrefix,
+    basePath,
+    sessionToken
+  );
 
   // Issue a logout request to the backend, asking to delete the session
   // FIXME: if there's no connectivity to the backend, this request will
   //        block for a while.
   try {
     if (payload.withApiCall) {
-      const response: SagaCallReturnType<typeof logout> = yield* call(
-        logout,
-        {}
-      );
-      if (E.isRight(response)) {
-        if (response.right.status === 200) {
-          yield* put(logoutSuccess());
-        } else {
-          // We got a error, send a LOGOUT_FAILURE action so we can log it using Mixpanel
-          const error = Error(
-            response.right.status === 500 && response.right.value.title
-              ? response.right.value.title
-              : "Unknown error"
-          );
-          yield* put(logoutFailure({ error }));
-        }
+      const result = yield* call(sessionManagerClient.logout);
+      if (result.isErr()) {
+        // We got an error, send a LOGOUT_FAILURE action so we can log it using Mixpanel
+        yield* put(logoutFailure({ error: new Error(result.error.reason) }));
       } else {
-        const logoutError = {
-          error: Error(readableReport(response.left))
-        };
-        yield* put(logoutFailure(logoutError));
+        yield* put(logoutSuccess());
       }
     } else {
       yield* put(logoutSuccess());
     }
-  } catch (e) {
-    const logoutError = {
-      error: convertUnknownToError(e)
-    };
-    yield* put(logoutFailure(logoutError));
+  } catch (error) {
+    yield* put(logoutFailure({ error: convertUnknownToError(error) }));
   } finally {
     // clean up crypto keys
     yield* deleteCurrentLollipopKeyAndGenerateNewKeyTag();

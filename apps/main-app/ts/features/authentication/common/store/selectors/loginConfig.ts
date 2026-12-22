@@ -56,3 +56,13 @@ export const isSMpt4EnabledSelector = (state: GlobalState) => {
     isFeatureEnabled(getDeviceId(), rolloutPercentage, "SMpt4Rollout")
   );
 };
+
+export const SESSION_MANAGER_BASE_PATHS = {
+  V1: "/api/auth/v1",
+  V2: "/api/auth/v2"
+} as const;
+
+export const sessionManagerBasePathSelector = (state: GlobalState) =>
+  isSMpt4EnabledSelector(state)
+    ? SESSION_MANAGER_BASE_PATHS.V2
+    : SESSION_MANAGER_BASE_PATHS.V1;

@@ -1,4 +1,3 @@
-import { SpidLevelEnum } from "@io-app/api-types/generated/definitions/session_manager/SpidLevel";
 import { generate, PublicKey } from "@io-app/expo-crypto";
 import { StackActions } from "@react-navigation/native";
 import { act, fireEvent, render } from "@testing-library/react-native";
@@ -20,7 +19,7 @@ const authLoggedIn = {
   idp: { id: "", name: "", logo: { light: { uri: "" } }, profileUrl: "" },
   sessionToken: "mock-session-token",
   sessionInfo: {
-    spidLevel: SpidLevelEnum["https://www.spid.gov.it/SpidL2"]
+    spidLevel: "https://www.spid.gov.it/SpidL2"
   }
 } as ReturnType<typeof authSelectors.loggedInAuthSelector>;
 

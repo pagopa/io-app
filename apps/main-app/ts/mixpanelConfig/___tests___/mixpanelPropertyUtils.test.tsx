@@ -1,7 +1,6 @@
 import { PushNotificationsContentTypeEnum } from "@io-app/api-types/generated/definitions/identity/PushNotificationsContentType";
 import { ReminderStatusEnum } from "@io-app/api-types/generated/definitions/identity/ReminderStatus";
 import { ServicesPreferencesModeEnum } from "@io-app/api-types/generated/definitions/identity/ServicesPreferencesMode";
-import { SpidLevelEnum } from "@io-app/api-types/generated/definitions/session_manager/SpidLevel";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 
 import mockedProfile from "../../__mocks__/initializedProfile";
@@ -260,7 +259,7 @@ describe("mixpanelPropertyUtils", () => {
         idp: mockIdp,
         sessionToken: "abc",
         sessionInfo: {
-          spidLevel: SpidLevelEnum["https://www.spid.gov.it/SpidL2"]
+          spidLevel: "https://www.spid.gov.it/SpidL2"
         }
       }
     };

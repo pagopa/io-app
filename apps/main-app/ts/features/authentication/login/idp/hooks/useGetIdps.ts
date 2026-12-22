@@ -53,7 +53,7 @@ export const useGetIdps: UseGetIdps = () => {
           failure: {
             kind: "idpList",
             details: { url: idpsUrl },
-            reason: idpsResult.error
+            reason: idpsResult.error.reason
           }
         });
       }

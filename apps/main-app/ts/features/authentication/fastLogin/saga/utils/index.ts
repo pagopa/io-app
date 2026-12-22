@@ -2,11 +2,13 @@ import { IResponseType } from "@pagopa/ts-commons/lib/requests";
 import { Millisecond } from "@pagopa/ts-commons/lib/units";
 import * as E from "fp-ts/lib/Either";
 import * as t from "io-ts";
+import { Result } from "neverthrow";
 import { SagaIterator } from "redux-saga";
 import { call, delay, put, race, select, take } from "typed-redux-saga/macro";
 import { isActionOf } from "typesafe-actions";
 
 import { Action } from "../../../../../store/actions/types";
+import { ReduxSagaEffect } from "../../../../../types/utils";
 import { isDevEnv } from "../../../../../utils/environment";
 import {
   checkCurrentSession,
@@ -99,29 +101,30 @@ export function* withRefreshApiCall<R, A extends Action>(
 ): SagaIterator<t.Validation<IResponseType<401, any> | R>> {
   const response = yield* call(() => apiCall);
 
-  // eslint-disable-next-line functional/no-let
-  let action: A | undefined;
-  // eslint-disable-next-line functional/no-let
-  let errorHandling: typeof actionOrErrorHandling = {};
-
-  if (isReduxAction(actionOrErrorHandling)) {
-    action = actionOrErrorHandling;
-  } else {
-    errorHandling =
-      (actionOrErrorHandling as RefreshApiCallErrorHandlingType) ?? {};
-  }
-
-  const { errorMessage, skipThrowingError } = errorHandling;
   // BEWARE: we can cast to any only because we know for sure that f will
   // always return a Promise<IResponseType<A, B>>
   if (E.isRight(response) && (response.right as any).status === 401) {
-    if (action) {
-      yield* put(savePendingAction({ pendingAction: action }));
-    }
-    yield* call(handleSessionExpiredSaga);
-    if (!action && !skipThrowingError) {
-      throw new Error(errorMessage ?? "UNKNOWN");
-    }
+    yield* handleUnauthorizedResponse(actionOrErrorHandling);
+  }
+  return response;
+}
+
+/**
+ * Same as {@link withRefreshApiCall}, for API calls that resolve to a
+ * `neverthrow` Result whose Err value carries the HTTP status.
+ */
+export function* withRefreshResultApiCall<
+  R,
+  F extends { status?: number },
+  A extends Action
+>(
+  apiCall: Promise<Result<R, F>>,
+  actionOrErrorHandling?: A | RefreshApiCallErrorHandlingType
+): Generator<ReduxSagaEffect, Result<R, F>, unknown> {
+  const response = yield* call(() => apiCall);
+
+  if (response.isErr() && response.error.status === 401) {
+    yield* handleUnauthorizedResponse(actionOrErrorHandling);
   }
   return response;
 }
@@ -194,6 +197,36 @@ export function* withThirdPartyRefreshApiCall<R>(
   }
   // If the response is not a 401, we can return it as it is.
   return response;
+}
+
+/**
+ * Starts the session refresh after a 401, saving `actionOrErrorHandling` as the
+ * pending action when it is a Redux action, or throwing as configured
+ * otherwise.
+ */
+function* handleUnauthorizedResponse<A extends Action>(
+  actionOrErrorHandling?: A | RefreshApiCallErrorHandlingType
+) {
+  // eslint-disable-next-line functional/no-let
+  let action: A | undefined;
+  // eslint-disable-next-line functional/no-let
+  let errorHandling: typeof actionOrErrorHandling = {};
+
+  if (isReduxAction(actionOrErrorHandling)) {
+    action = actionOrErrorHandling;
+  } else {
+    errorHandling =
+      (actionOrErrorHandling as RefreshApiCallErrorHandlingType) ?? {};
+  }
+
+  const { errorMessage, skipThrowingError } = errorHandling;
+  if (action) {
+    yield* put(savePendingAction({ pendingAction: action }));
+  }
+  yield* call(handleSessionExpiredSaga);
+  if (!action && !skipThrowingError) {
+    throw new Error(errorMessage ?? "UNKNOWN");
+  }
 }
 
 function isReduxAction<A extends Action>(

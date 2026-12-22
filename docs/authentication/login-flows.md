@@ -77,7 +77,9 @@ The session length depends on the login type: standard (30 days) or fast login (
 
 The stack is chosen per device. The local flag in the Login Config Screen wins (section 7); if it is not set, the percentage rollout from remote config decides, computed on the deviceId (`isOneIdentityLoginEnabledSelector`). If the percentage is missing, or the remote config is not loaded yet, the rollout is 100% (OneIdentity stack). The stack the session was opened with is stored (`isOneIdentityLogin`).
 
-Remote config also carries a rollout percentage for SMpt4 (`SMpt4.rolloutPercentage`, read by `SMpt4RolloutPercentageSelector`). With the same rule, if it is missing or the remote config is not loaded yet, it is 100%. SMpt4 is chosen per device too, independently of the stack: the local flag in the Login Config Screen wins (section 7); if it is not set, the percentage rollout decides, computed on the deviceId (`isSMpt4EnabledSelector`). The app does not tie SMpt4 to the OneIdentity stack: with SMpt4 on and the IO stack, the calls that can go to v2 still do, and the backend answers 404. No flow reads it yet.
+Remote config also carries a rollout percentage for SMpt4 (`SMpt4.rolloutPercentage`, read by `SMpt4RolloutPercentageSelector`). With the same rule, if it is missing or the remote config is not loaded yet, it is 100%. SMpt4 is chosen per device too, independently of the stack: the local flag in the Login Config Screen wins (section 7); if it is not set, the percentage rollout decides, computed on the deviceId (`isSMpt4EnabledSelector`). The app does not tie SMpt4 to the OneIdentity stack: with SMpt4 on and the IO stack, the calls that can go to v2 still do, and the backend answers 404. SMpt4 drives the Session Manager base path (below).
+
+**Session Manager base path.** The app calls the Session Manager under `/api/auth/v2` when SMpt4 is enabled (`isSMpt4EnabledSelector`), otherwise under `/api/auth/v1`, as returned by `sessionManagerBasePathSelector`. Since the SMpt4 rollout defaults to 100%, a device without a loaded remote config, or with a remote config missing `SMpt4.rolloutPercentage`, uses `v2`. The base path is not stored: `/reserve`, `/test-login` and `/logout` read it when they run, while the session checks (`/session`) use the base path read at startup, when the clients are built with the token. After a login or a token refresh, initialization runs again, so a base path change applies to the next session calls. A token is assumed to be valid on both versions. The token refresh (`nonce` + `/fast-login`) reads the selector at every attempt, so with `v2` the new token comes from the `v2` backend, then initialization rebuilds every client with it; if the selector goes back to `v1` (rollback), the next fast login runs on `v1`. The IO stack login URLs (SPID and CIE `/login`) stay on `v1`. The app accepts the `/callback` URL on both `v1` and `v2`, since the Session Manager returns it as the OIDC `redirect_uri`.
 
 ### 4.2 IO stack (being phased out)
 
@@ -125,7 +127,7 @@ sequenceDiagram
     participant OI as OneIdentity
     participant IdP as IdP
     Note over App: generates the ephemeral Lollipop key
-    App->>BE: POST /api/auth/v1/reserve
+    App->>BE: POST /api/auth/{version}/reserve
     Note over BE: reserves the Lollipop key
     BE-->>App: OIDC parameters
     App->>WV: opens the WebView

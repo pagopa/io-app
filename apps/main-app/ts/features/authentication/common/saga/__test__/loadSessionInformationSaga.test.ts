@@ -1,9 +1,8 @@
-import { PublicSession } from "@io-app/api-types/generated/definitions/session_manager/PublicSession";
-import * as E from "fp-ts/lib/Either";
-import * as t from "io-ts";
+import { err, ok } from "neverthrow";
 import { expectSaga } from "redux-saga-test-plan";
 import * as matchers from "redux-saga-test-plan/matchers";
 
+import { PublicSession } from "../../api/types";
 import {
   sessionInformationLoadFailure,
   sessionInformationLoadSuccess
@@ -15,12 +14,7 @@ describe("loadSessionInformationSaga", () => {
     const getSession = jest.fn();
     const aPublicSession = { walletToken: "walletToken" } as PublicSession;
     return expectSaga(loadSessionInformationSaga, getSession)
-      .provide([
-        [
-          matchers.call.fn(getSession),
-          E.right({ status: 200, value: aPublicSession })
-        ]
-      ])
+      .provide([[matchers.call.fn(getSession), ok(aPublicSession)]])
       .put(sessionInformationLoadSuccess(aPublicSession))
       .run();
   });
@@ -29,21 +23,9 @@ describe("loadSessionInformationSaga", () => {
     const getSession = jest.fn();
     return expectSaga(loadSessionInformationSaga, getSession)
       .provide([
-        [
-          matchers.call.fn(getSession),
-          E.left([
-            t.getValidationError(
-              "some error occurred",
-              t.getDefaultContext(t.null)
-            )
-          ])
-        ]
+        [matchers.call.fn(getSession), err({ reason: "some error occurred" })]
       ])
-      .put(
-        sessionInformationLoadFailure(
-          Error('value ["some error occurred"] at [root] is not a valid [null]')
-        )
-      )
+      .put(sessionInformationLoadFailure(Error("some error occurred")))
       .run();
   });
 });

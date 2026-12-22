@@ -59,6 +59,12 @@ export const isNoAttemptsResponse = (
 ): response is FetchFailureResponse =>
   isFailureResponse(response) && response.reason === "no-attempts";
 
+/** A fetch that resolves to a {@link FetchResponse} instead of throwing. */
+export type RetriableFetch = (
+  input: RequestInfo,
+  init?: RequestInit
+) => Promise<FetchResponse>;
+
 export type RetriableFetchOptions = {
   /**
    * Maximum number of attempts (first call included). Defaults to
@@ -184,9 +190,9 @@ const sleep = (delayMs: number, signal?: AbortSignal): Promise<void> =>
  * - A timeout, in milliseconds, after which a single attempt fails;
  * - A maximum number of attempts (first call included, e.g. the default of 3
  *   means at most 2 retries; `maxAttempts <= 0` makes no real call);
- * - An automatic retry on "transient" status codes (default `[429, 502, 503,
- *   504]`), honoring a `Retry-After` response header in place of the
- *   exponential backoff when present;
+ * - An automatic retry on "transient" status codes (default `[429]`), honoring a
+ *   `Retry-After` response header in place of the exponential backoff when
+ *   present;
  * - An automatic retry on generic network errors;
  * - A manual abort via an external `AbortSignal` passed as `init.signal` (same
  *   convention as native `fetch`), which stops any attempt or wait in progress
@@ -196,7 +202,7 @@ const sleep = (delayMs: number, signal?: AbortSignal): Promise<void> =>
  */
 export function createRetriableFetch(
   options: RetriableFetchOptions = {}
-): (input: RequestInfo, init?: RequestInit) => Promise<FetchResponse> {
+): RetriableFetch {
   const {
     timeoutMs = DEFAULT_FETCH_TIMEOUT_MS,
     maxAttempts = DEFAULT_FETCH_MAX_ATTEMPTS,

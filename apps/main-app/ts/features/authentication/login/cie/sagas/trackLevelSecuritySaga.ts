@@ -1,7 +1,7 @@
-import { PublicSession } from "@io-app/api-types/generated/definitions/session_manager/PublicSession";
 import * as O from "fp-ts/Option";
 import { select } from "typed-redux-saga/macro";
 
+import { PublicSession } from "../../../common/api/types";
 import { extractSpidLevel, idpSelector } from "../../../common/store/selectors";
 import { IdpCIE_ID } from "../../hooks/useNavigateToLoginMethod";
 import { trackCieIdSecurityLevelMismatch } from "../analytics";

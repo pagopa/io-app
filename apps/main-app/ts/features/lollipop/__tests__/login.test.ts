@@ -1,5 +1,3 @@
-import { AssertionRef } from "@io-app/api-types/generated/definitions/session_manager/AssertionRef";
-import { PublicSession } from "@io-app/api-types/generated/definitions/session_manager/PublicSession";
 import { PublicKey } from "@io-app/expo-crypto";
 import { expectSaga } from "redux-saga-test-plan";
 import {
@@ -9,6 +7,7 @@ import {
 import { delay } from "typed-redux-saga/macro";
 
 import { restartCleanApplication } from "../../../sagas/commons";
+import { PublicSession } from "../../authentication/common/api/types";
 import { sessionInvalid } from "../../authentication/common/store/actions";
 import { checkLollipopSessionAssertionAndInvalidateIfNeeded } from "../saga";
 
@@ -28,12 +27,11 @@ const DATA_FROM_SERVER: DataFromServerType = {
   },
   publicSession: {
     ...({} as PublicSession),
-    lollipopAssertionRef:
-      "sha256-QFnISfpwAico2mmNuiOMGeIdE-qzHqpU1jM3PiI-K_Q" as AssertionRef
+    lollipopAssertionRef: "sha256-QFnISfpwAico2mmNuiOMGeIdE-qzHqpU1jM3PiI-K_Q"
   },
   publicSessionWithFakeKey: {
     ...({} as PublicSession),
-    lollipopAssertionRef: "foo" as AssertionRef
+    lollipopAssertionRef: "foo"
   },
   publicSessionWithUndefinedKey: {
     ...({} as PublicSession),

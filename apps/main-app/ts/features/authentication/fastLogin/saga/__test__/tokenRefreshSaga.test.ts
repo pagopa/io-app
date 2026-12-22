@@ -1,9 +1,11 @@
-import * as E from "fp-ts/lib/Either";
-import { call, delay, put, take, takeLatest } from "typed-redux-saga/macro";
+import { err, ok } from "neverthrow";
+import { testSaga } from "redux-saga-test-plan";
+import { call, put, takeLatest } from "typed-redux-saga/macro";
 
-import { fastLoginMaxRetries } from "../../../../../config";
+import { apiUrlPrefix, fastLoginMaxRetries } from "../../../../../config";
 import NavigationService from "../../../../../navigation/NavigationService";
 import ROUTES from "../../../../../navigation/routes";
+import { startApplicationInitialization } from "../../../../../store/actions/application";
 import { getPin } from "../../../../../utils/keychain";
 import { dismissSupport } from "../../../../../utils/supportAssistance";
 import {
@@ -11,18 +13,35 @@ import {
   identificationRequest,
   identificationSuccess
 } from "../../../../identification/store/actions";
+import { getKeyInfo } from "../../../../lollipop/saga";
 import { MESSAGES_ROUTES } from "../../../../messages/navigation/routes";
 import { logoutRequest, sessionExpired } from "../../../common/store/actions";
+import {
+  SESSION_MANAGER_BASE_PATHS,
+  sessionManagerBasePathSelector
+} from "../../../common/store/selectors/loginConfig";
+import { createFastLoginClient, createNonceClient } from "../../api";
 import {
   askUserToRefreshSessionToken,
   refreshSessionToken,
   refreshTokenNoPinError,
+  refreshTokenTransientError,
   testable
 } from "../../store/actions/tokenRefreshActions";
 import {
   testableTokenRefreshSaga,
   watchTokenRefreshSaga
 } from "../tokenRefreshSaga";
+
+const mockClient = {
+  generateNonce: jest.fn(),
+  fastLogin: jest.fn()
+};
+
+jest.mock("../../api", () => ({
+  createFastLoginClient: jest.fn(() => mockClient),
+  createNonceClient: jest.fn(() => mockClient)
+}));
 
 jest.mock("../../../../../navigation/NavigationService", () => ({
   navigate: jest.fn()
@@ -46,13 +65,11 @@ describe("tokenRefreshSaga", () => {
       "handleApplicationInitialized is not available in test environment"
     );
   }
+  const askUserConfirmationAndIdentifySaga =
+    testableTokenRefreshSaga.askUserConfirmationAndIdentifySaga;
   const handleRefreshSessionToken =
     testableTokenRefreshSaga.handleRefreshSessionToken;
   const doRefreshTokenSaga = testableTokenRefreshSaga.doRefreshTokenSaga;
-  const handleRequestError = testableTokenRefreshSaga.handleRequestError;
-  type RequestStateType = NonNullable<
-    typeof testableTokenRefreshSaga
-  >["types"]["RequestStateType"];
 
   if (!testable?.types.RefreshSessionTokenRequestPayload) {
     throw new Error(
@@ -105,62 +122,33 @@ describe("tokenRefreshSaga", () => {
       expect(gen.next().done).toBe(true);
     });
 
-    it("should wait for user confirmation and proceed if user says yes", () => {
-      const action = createAction({
+    const anInteractiveAction = () =>
+      createAction({
         withUserInteraction: true,
         showIdentificationModalAtStartup: false,
         showLoader: false
       });
 
-      const gen = handleRefreshSessionToken(action);
+    const startInteractiveRefresh = (action: ReturnType<typeof createAction>) =>
+      testSaga(handleRefreshSessionToken, action)
+        .next()
+        .call(dismissSupport)
+        .next()
+        .call(getPin)
+        .next("mocked-pin")
+        .call(askUserConfirmationAndIdentifySaga);
 
-      expect(gen.next().value).toEqual(call(dismissSupport));
-      expect(gen.next(null).value).toEqual(call(getPin));
-      expect(gen.next("147493").value).toEqual(
-        put(askUserToRefreshSessionToken.request())
-      );
-
-      expect(gen.next().value).toEqual(
-        take("ASK_USER_TO_REFRESH_SESSION_TOKEN_SUCCESS")
-      );
-
-      const mockSuccessAction = askUserToRefreshSessionToken.success("yes");
-      expect(gen.next(mockSuccessAction).value).toEqual(
-        put(identificationRequest())
-      );
-      expect(gen.next().value).toEqual(
-        take([identificationSuccess, identificationFailure])
-      );
+    it("should refresh the token when the user confirms and is identified", () => {
+      const action = anInteractiveAction();
+      startInteractiveRefresh(action)
+        .next(true)
+        .call(doRefreshTokenSaga, action)
+        .next()
+        .isDone();
     });
 
-    it('should navigate and dispatch identificationRequest if user says "no"', () => {
-      (getPin as jest.Mock).mockReturnValue("mocked-pin");
-
-      const action = createAction({
-        withUserInteraction: true,
-        showIdentificationModalAtStartup: false,
-        showLoader: false
-      });
-
-      const gen = handleRefreshSessionToken(action);
-
-      expect(gen.next().value).toEqual(call(dismissSupport));
-      expect(gen.next(null).value).toEqual(call(getPin));
-      expect(gen.next("mocked-pin").value).toEqual(
-        put(askUserToRefreshSessionToken.request())
-      );
-      expect(gen.next().value).toEqual(
-        take("ASK_USER_TO_REFRESH_SESSION_TOKEN_SUCCESS")
-      );
-
-      const userAction = askUserToRefreshSessionToken.success("no");
-      const next = gen.next(userAction).value;
-
-      expect(NavigationService.navigate).toHaveBeenCalledWith(ROUTES.MAIN, {
-        screen: MESSAGES_ROUTES.MESSAGES_HOME
-      });
-
-      expect(next).toEqual(put(identificationRequest()));
+    it("should not refresh the token when the user refuses or is not identified", () => {
+      startInteractiveRefresh(anInteractiveAction()).next(false).isDone();
     });
 
     it("should call doRefreshTokenSaga directly if withUserInteraction is false and pin is present", () => {
@@ -180,69 +168,46 @@ describe("tokenRefreshSaga", () => {
         call(doRefreshTokenSaga, action)
       );
     });
+  });
 
-    it("should NOT call doRefreshTokenSaga if identification fails", () => {
-      (getPin as jest.Mock).mockReturnValue("mocked-pin");
+  describe("askUserConfirmationAndIdentifySaga", () => {
+    test.each([
+      {
+        identificationResult: identificationSuccess({ isBiometric: true }),
+        expected: true
+      },
+      { identificationResult: identificationFailure(), expected: false }
+    ])(
+      "should identify the user after confirmation and return $expected",
+      ({ identificationResult, expected }) => {
+        testSaga(askUserConfirmationAndIdentifySaga)
+          .next()
+          .put(askUserToRefreshSessionToken.request())
+          .next()
+          .take(askUserToRefreshSessionToken.success)
+          .next(askUserToRefreshSessionToken.success("yes"))
+          .put(identificationRequest())
+          .next()
+          .take([identificationSuccess, identificationFailure])
+          .next(identificationResult)
+          .returns(expected);
+      }
+    );
 
-      const action = createAction({
-        withUserInteraction: true,
-        showIdentificationModalAtStartup: false,
-        showLoader: false
-      });
-
-      const gen = handleRefreshSessionToken(action);
-
-      expect(gen.next().value).toEqual(call(dismissSupport));
-      expect(gen.next(null).value).toEqual(call(getPin));
-      expect(gen.next("mocked-pin").value).toEqual(
-        put(askUserToRefreshSessionToken.request())
-      );
-      expect(gen.next().value).toEqual(
-        take("ASK_USER_TO_REFRESH_SESSION_TOKEN_SUCCESS")
-      );
-
-      const successAction = askUserToRefreshSessionToken.success("yes");
-      expect(gen.next(successAction).value).toEqual(
-        put(identificationRequest())
-      );
-
-      const result = { type: identificationFailure().type };
-      const next = gen.next(result).value;
-
-      expect(next).not.toEqual(call(doRefreshTokenSaga, action));
-    });
-
-    it("should call doRefreshTokenSaga if identification succeeds", () => {
-      (getPin as jest.Mock).mockReturnValue("mocked-pin");
-
-      const action = createAction({
-        withUserInteraction: true,
-        showIdentificationModalAtStartup: false,
-        showLoader: false
-      });
-
-      const gen = handleRefreshSessionToken(action);
-
-      expect(gen.next().value).toEqual(call(dismissSupport));
-      expect(gen.next(null).value).toEqual(call(getPin));
-      expect(gen.next("mocked-pin").value).toEqual(
-        put(askUserToRefreshSessionToken.request())
-      );
-      expect(gen.next().value).toEqual(
-        take("ASK_USER_TO_REFRESH_SESSION_TOKEN_SUCCESS")
-      );
-
-      const successAction = askUserToRefreshSessionToken.success("yes");
-      expect(gen.next(successAction).value).toEqual(
-        put(identificationRequest())
-      );
-
-      expect(gen.next().value).toEqual(
-        take([identificationSuccess, identificationFailure])
-      );
-
-      const result = identificationSuccess({ isBiometric: true });
-      expect(gen.next(result).value).toEqual(call(doRefreshTokenSaga, action));
+    it("should lock the app and return false when the user refuses", () => {
+      testSaga(askUserConfirmationAndIdentifySaga)
+        .next()
+        .put(askUserToRefreshSessionToken.request())
+        .next()
+        .take(askUserToRefreshSessionToken.success)
+        .next(askUserToRefreshSessionToken.success("no"))
+        .call(NavigationService.navigate, ROUTES.MAIN, {
+          screen: MESSAGES_ROUTES.MESSAGES_HOME
+        })
+        .next()
+        .put(identificationRequest())
+        .next()
+        .returns(false);
     });
   });
 
@@ -255,54 +220,174 @@ describe("tokenRefreshSaga", () => {
       }
     ) => refreshSessionToken.request(payload);
 
-    it("should retry on invalid nonce response", () => {
-      const action = createAction();
-      const gen = doRefreshTokenSaga(action);
+    const aKeyInfo = { keyTag: "keyTag" };
+    const aNonce = "fake-nonce";
+    const v1BasePath = SESSION_MANAGER_BASE_PATHS.V1;
 
-      gen.next(); // showLoader
-      gen.next(); // createNonceClient
-      const invalidNonceResponse = E.left([]);
-      gen.next(invalidNonceResponse); // performGetNonce response
+    test.each(Object.values(SESSION_MANAGER_BASE_PATHS))(
+      "should refresh the token with a nonce and a fast login on base path %s",
+      basePath => {
+        testSaga(doRefreshTokenSaga, createAction())
+          .next()
+          .select(sessionManagerBasePathSelector)
+          .next(basePath)
+          .call(mockClient.generateNonce)
+          .next(ok({ nonce: aNonce }))
+          .call(getKeyInfo)
+          .next(aKeyInfo)
+          .call(mockClient.fastLogin)
+          .next(ok({ token: "new-token" }))
+          .put(refreshSessionToken.success("new-token"))
+          .next()
+          .put(
+            startApplicationInitialization({
+              handleSessionExpiration: true,
+              showIdentificationModalAtStartup: false
+            })
+          )
+          .next()
+          .isDone();
+        expect(createNonceClient).toHaveBeenCalledWith(apiUrlPrefix, basePath);
+        expect(createFastLoginClient).toHaveBeenCalledWith(
+          apiUrlPrefix,
+          basePath,
+          { nonce: aNonce },
+          aKeyInfo
+        );
+      }
+    );
 
-      expect(gen.next().value).toEqual(delay(1000));
+    it("should read the base path again on every attempt", () => {
+      testSaga(doRefreshTokenSaga, createAction())
+        .next()
+        .select(sessionManagerBasePathSelector)
+        .next(v1BasePath)
+        .call(mockClient.generateNonce)
+        .next(err({ reason: "Network request failed" }))
+        .delay(1000)
+        .next()
+        .select(sessionManagerBasePathSelector)
+        .next(SESSION_MANAGER_BASE_PATHS.V2)
+        .call(mockClient.generateNonce);
+      expect(createNonceClient).toHaveBeenLastCalledWith(
+        apiUrlPrefix,
+        SESSION_MANAGER_BASE_PATHS.V2
+      );
+    });
+
+    test.each([
+      {
+        name: "a longer delay on 429",
+        nonceResult: err({ reason: "Unexpected HTTP status 429", status: 429 }),
+        expectedDelay: 3000
+      },
+      {
+        name: "the default delay on transport errors",
+        nonceResult: err({ reason: "Network request failed" }),
+        expectedDelay: 1000
+      },
+      {
+        name: "the default delay on 500",
+        nonceResult: err({ reason: "Unexpected HTTP status 500", status: 500 }),
+        expectedDelay: 1000
+      }
+    ])(
+      "should retry the nonce request after $name",
+      ({ nonceResult, expectedDelay }) => {
+        testSaga(doRefreshTokenSaga, createAction())
+          .next()
+          .select(sessionManagerBasePathSelector)
+          .next(v1BasePath)
+          .call(mockClient.generateNonce)
+          .next(nonceResult)
+          .delay(expectedDelay)
+          .next()
+          .select(sessionManagerBasePathSelector)
+          .next(v1BasePath)
+          .call(mockClient.generateNonce);
+      }
+    );
+
+    test.each([
+      {
+        name: "429",
+        tokenResult: err({ reason: "Unexpected HTTP status 429", status: 429 })
+      },
+      {
+        name: "a non-200 status",
+        tokenResult: err({ reason: "Unexpected HTTP status 500", status: 500 })
+      }
+    ])(
+      "should retry after the default delay when fast-login fails with $name",
+      ({ tokenResult }) => {
+        testSaga(doRefreshTokenSaga, createAction())
+          .next()
+          .select(sessionManagerBasePathSelector)
+          .next(v1BasePath)
+          .call(mockClient.generateNonce)
+          .next(ok({ nonce: aNonce }))
+          .call(getKeyInfo)
+          .next(aKeyInfo)
+          .next(tokenResult)
+          .delay(1000)
+          .next()
+          .select(sessionManagerBasePathSelector)
+          .next(v1BasePath)
+          .call(mockClient.generateNonce);
+      }
+    );
+
+    it("should retry after the default delay when an attempt throws", () => {
+      testSaga(doRefreshTokenSaga, createAction())
+        .next()
+        .select(sessionManagerBasePathSelector)
+        .next(v1BasePath)
+        .call(mockClient.generateNonce)
+        .throw(new Error("unexpected"))
+        .delay(1000)
+        .next()
+        .select(sessionManagerBasePathSelector)
+        .next(v1BasePath)
+        .call(mockClient.generateNonce);
+    });
+
+    it("should dispatch a transient error after the last failed attempt, waiting the delay first", () => {
+      const saga = testSaga(doRefreshTokenSaga, createAction()).next();
+
+      const afterLastDelay = Array.from({ length: fastLoginMaxRetries }).reduce<
+        typeof saga
+      >(
+        current =>
+          current
+            .select(sessionManagerBasePathSelector)
+            .next(v1BasePath)
+            .call(mockClient.generateNonce)
+            .next(err({ reason: "Network request failed" }))
+            .delay(1000)
+            .next(),
+        saga
+      );
+
+      afterLastDelay.put(refreshTokenTransientError()).next().isDone();
     });
 
     it("should handle session-expired response (403)", () => {
-      const action = createAction();
-      const gen = doRefreshTokenSaga(action);
-
-      // Step through the happy path up to performFastLogin, providing a valid
-      // nonce so the saga reaches the token request.
-      gen.next(); // performGetNonce
-      const nonceOk = E.right({ status: 200, value: { nonce: "fake-nonce" } });
-      gen.next(nonceOk); // getKeyInfo
-      gen.next({}); // performFastLogin
-
-      // A 403 on the token request triggers the retry delay before the error
-      // is classified as a session expiration.
-      expect(gen.next(E.right({ status: 403, value: {} })).value).toEqual(
-        delay(1000)
-      );
-
-      // Once resumed, the 403 is handled as session-expired: the saga fails the
-      // refresh and dispatches sessionExpired, then completes.
-      expect(gen.next().value).toEqual(
-        put(refreshSessionToken.failure(new Error("response status 403")))
-      );
-      expect(gen.next().value).toEqual(put(sessionExpired()));
-      expect(gen.next().done).toBe(true);
+      testSaga(doRefreshTokenSaga, createAction())
+        .next()
+        .next(v1BasePath)
+        .next(ok({ nonce: aNonce }))
+        .call(getKeyInfo)
+        .next(aKeyInfo)
+        .next(err({ reason: "Unexpected HTTP status 403", status: 403 }))
+        .delay(1000)
+        .next()
+        .put(
+          refreshSessionToken.failure(new Error("Unexpected HTTP status 403"))
+        )
+        .next()
+        .put(sessionExpired())
+        .next()
+        .isDone();
     });
-  });
-  it("should set max-retries when no response is provided", () => {
-    const requestState: RequestStateType = {
-      counter: fastLoginMaxRetries - 1,
-      status: "in-progress",
-      error: undefined
-    };
-
-    handleRequestError(requestState);
-
-    expect(requestState.status).toBe("max-retries");
-    expect(requestState.error).toBe("max retries reached");
   });
 });

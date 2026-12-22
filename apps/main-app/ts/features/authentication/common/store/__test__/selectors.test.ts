@@ -1,4 +1,3 @@
-import { SpidLevelEnum } from "@io-app/api-types/generated/definitions/session_manager/SpidLevel";
 import * as O from "fp-ts/lib/Option";
 
 import { GlobalState } from "../../../../../store/reducers/types";
@@ -130,21 +129,15 @@ describe("authentication selectors", () => {
 
 describe("extractSpidLevel", () => {
   it("should return 'L1' when spidLevel contains 'L1'", () => {
-    expect(
-      extractSpidLevel(SpidLevelEnum["https://www.spid.gov.it/SpidL1"])
-    ).toBe("L1");
+    expect(extractSpidLevel("https://www.spid.gov.it/SpidL1")).toBe("L1");
   });
 
   it("should return 'L2' when spidLevel contains 'L2'", () => {
-    expect(
-      extractSpidLevel(SpidLevelEnum["https://www.spid.gov.it/SpidL2"])
-    ).toBe("L2");
+    expect(extractSpidLevel("https://www.spid.gov.it/SpidL2")).toBe("L2");
   });
 
   it("should return 'L3' when spidLevel contains 'L3'", () => {
-    expect(
-      extractSpidLevel(SpidLevelEnum["https://www.spid.gov.it/SpidL3"])
-    ).toBe("L3");
+    expect(extractSpidLevel("https://www.spid.gov.it/SpidL3")).toBe("L3");
   });
 
   it("should return undefined when spidLevel is undefined", () => {
@@ -166,7 +159,7 @@ describe("spidLevelFromSessionInfoSelector", () => {
         idp: { entityId: "idp1", isTestIdp: false },
         sessionToken: "abc",
         sessionInfo: {
-          spidLevel: SpidLevelEnum["https://www.spid.gov.it/SpidL1"]
+          spidLevel: "https://www.spid.gov.it/SpidL1"
         }
       }
     } as any;
@@ -180,7 +173,7 @@ describe("spidLevelFromSessionInfoSelector", () => {
         idp: { entityId: "idp1", isTestIdp: false },
         sessionToken: "abc",
         sessionInfo: {
-          spidLevel: SpidLevelEnum["https://www.spid.gov.it/SpidL2"]
+          spidLevel: "https://www.spid.gov.it/SpidL2"
         }
       }
     } as any;
@@ -194,7 +187,7 @@ describe("spidLevelFromSessionInfoSelector", () => {
         idp: { entityId: "idp1", isTestIdp: false },
         sessionToken: "abc",
         sessionInfo: {
-          spidLevel: SpidLevelEnum["https://www.spid.gov.it/SpidL3"]
+          spidLevel: "https://www.spid.gov.it/SpidL3"
         }
       }
     } as any;
