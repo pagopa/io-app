@@ -167,7 +167,7 @@ export type WalletInstanceStatus = WalletInstance.WalletInstanceStatus & {
    */
   status?: {
     index: number;
-    statusListId: string;
+    status_list_id: string;
   };
 };
 

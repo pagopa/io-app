@@ -9,7 +9,7 @@ import { itwUpdateWalletInstanceStatus } from "../../actions";
 const id = "test-id";
 const status = {
   index: 0,
-  statusListId: "test-status-list-id"
+  status_list_id: "test-status-list-id"
 };
 
 describe("itwIsLegacyWalletInstanceSelector", () => {

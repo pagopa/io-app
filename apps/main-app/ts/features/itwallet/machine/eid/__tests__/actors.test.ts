@@ -389,12 +389,6 @@ describe("eID issuance actors", () => {
   });
 
   describe("createWalletInstanceActor", () => {
-    const NEW_KEY_TAG = "key-tag-01";
-
-    beforeEach(() => {
-      jest.mocked(getIntegrityHardwareKeyTag).mockResolvedValue(NEW_KEY_TAG);
-    });
-
     it.each([
       {
         name: "renews a valid wallet without resetting the stores",
@@ -408,16 +402,16 @@ describe("eID issuance actors", () => {
       }
     ])("$name", async ({ isWalletValid, expectedActions }) => {
       jest.mocked(itwLifecycleIsValidSelector).mockReturnValue(isWalletValid);
+      jest.mocked(getIntegrityHardwareKeyTag).mockResolvedValue("key-tag-01");
 
-      await runActor<string>(createWalletInstanceActor, {
-        deps,
-        itwVersion: ITW_VERSION
-      });
+      await expect(
+        runActor(createWalletInstanceActor, { deps, itwVersion: ITW_VERSION })
+      ).resolves.toBe("key-tag-01");
 
       expect(registerWalletInstance).toHaveBeenCalledWith(
         expect.anything(),
         ITW_VERSION,
-        NEW_KEY_TAG,
+        "key-tag-01",
         expect.any(String),
         { isRenewal: isWalletValid }
       );

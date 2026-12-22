@@ -157,9 +157,9 @@ export function* getStatusListStatusOrResetWalletInstance(
       itwUpdateWalletInstanceStatus.success({
         id: integrityKeyTag,
         is_revoked: isRevoked,
-        // Only wallet instances with a Status List entry get here, so `status` is built from the data of the
-        // cached Status List. The next online check will fetch the real Status List data from the Wallet Provider.
-        status: { index: idx, statusListId: uri },
+        // Only wallet instances with a status list entry get here, so `status` is built from the data of the cached status list.
+        // Note that `uri` contains the full URL, not just the list ID: this is a trade-off that is fixed on the next online check, when fetching the updated status from the Wallet Provider.
+        status: { index: idx, status_list_id: uri },
         ...(isRevoked && { revocation_reason: STATUS_LIST_REVOCATION_REASON })
       })
     );

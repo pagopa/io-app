@@ -1,9 +1,10 @@
 import * as pot from "@pagopa/ts-commons/lib/pot";
 
 import { applicationChangeState } from "../../../../../../store/actions/application";
-import { Action } from "../../../../../../store/actions/types";
 import { appReducer } from "../../../../../../store/reducers";
+import { GlobalState } from "../../../../../../store/reducers/types";
 import { NetworkError } from "../../../../../../utils/errors";
+import { reproduceSequence } from "../../../../../../utils/tests";
 import { WalletInstanceStatus } from "../../../../common/utils/itwTypesUtils";
 import { itwStoreIntegrityKeyTag } from "../../../../issuance/store/actions";
 import {
@@ -22,12 +23,6 @@ const statusList = { idx: 1, uri: "https://wallet-provider.example/status" };
 
 const statusFetched = itwUpdateWalletInstanceStatus.success(status);
 const statusFetchFailed = itwUpdateWalletInstanceStatus.failure(error);
-
-const walletInstanceAfter = (actions: ReadonlyArray<Action>) =>
-  actions.reduce(
-    appReducer,
-    appReducer(undefined, applicationChangeState("active"))
-  ).features.itWallet.walletInstance;
 
 describe("ITW wallet instance reducer", () => {
   describe.each([
@@ -48,28 +43,42 @@ describe("ITW wallet instance reducer", () => {
     }
   ])("given $name", ({ actions, expectedStatus }) => {
     it("should keep the status and the status list entry when a new attestation is stored", () => {
-      const walletInstance = walletInstanceAfter([
+      const globalState = reproduceSequence({} as GlobalState, appReducer, [
+        applicationChangeState("active"),
         ...actions,
         itwStoreWalletInstanceStatusList(statusList),
         itwWalletInstanceAttestationStore(attestation)
       ]);
 
-      expect(walletInstance.status).toEqual(expectedStatus);
-      expect(walletInstance.statusList).toEqual(statusList);
-      expect(walletInstance.attestation).toEqual(attestation);
+      expect(globalState.features.itWallet.walletInstance.status).toEqual(
+        expectedStatus
+      );
+      expect(globalState.features.itWallet.walletInstance.statusList).toEqual(
+        statusList
+      );
+      expect(globalState.features.itWallet.walletInstance.attestation).toEqual(
+        attestation
+      );
     });
 
     it("should reset the attestation, the status and the status list entry when a new integrity key tag is stored", () => {
-      const walletInstance = walletInstanceAfter([
+      const globalState = reproduceSequence({} as GlobalState, appReducer, [
+        applicationChangeState("active"),
         itwWalletInstanceAttestationStore(attestation),
         itwStoreWalletInstanceStatusList(statusList),
         ...actions,
         itwStoreIntegrityKeyTag("9556271b-2e1c-414d-b9a5-50ed8c2743e3")
       ]);
 
-      expect(walletInstance.status).toEqual(pot.none);
-      expect(walletInstance.statusList).toBeUndefined();
-      expect(walletInstance.attestation).toBeUndefined();
+      expect(globalState.features.itWallet.walletInstance.status).toEqual(
+        pot.none
+      );
+      expect(
+        globalState.features.itWallet.walletInstance.statusList
+      ).toBeUndefined();
+      expect(
+        globalState.features.itWallet.walletInstance.attestation
+      ).toBeUndefined();
     });
   });
 });

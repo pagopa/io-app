@@ -3374,7 +3374,7 @@ describe("itwEidIssuanceMachine", () => {
           const actor = startIssuance(
             {
               ...statusWithoutEntry,
-              status: { index: 1, statusListId: "status-list-id" }
+              status: { index: 1, status_list_id: "status-list-id" }
             },
             mode
           );

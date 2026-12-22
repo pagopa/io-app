@@ -291,7 +291,7 @@ describe("checkWalletInstanceStateOfflineSaga - Status List [1.3.3+]", () => {
           status: pot.some({
             id: integrityKeyTag,
             is_revoked: false,
-            status: { index: 0, statusListId: "status-list-id" }
+            status: { index: 0, status_list_id: "status-list-id" }
           })
         }
       }
@@ -324,10 +324,9 @@ describe("checkWalletInstanceStateOfflineSaga - Status List [1.3.3+]", () => {
           itwUpdateWalletInstanceStatus.success({
             id: integrityKeyTag,
             is_revoked: isRevoked,
-            // The stored status is replaced with the Status List entry
             status: {
               index: statusListEntry.idx,
-              statusListId: statusListEntry.uri
+              status_list_id: statusListEntry.uri
             },
             ...(isRevoked && {
               revocation_reason: "CERTIFICATE_REVOKED_BY_ISSUER" as const
