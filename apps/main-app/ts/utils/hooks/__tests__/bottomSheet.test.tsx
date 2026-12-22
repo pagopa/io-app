@@ -1,99 +1,58 @@
-import { render, waitFor } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import { ComponentType, PropsWithChildren } from "react";
-import { Modal, Platform, View } from "react-native";
+import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
-import * as accessibility from "../../accessibility";
 import { useIOBottomSheetModal } from "../bottomSheet";
 
 type MockBottomSheetModalProps = PropsWithChildren<{
-  containerComponent?: ComponentType<PropsWithChildren>;
+  enableDynamicSizing?: boolean;
+  enablePanDownToClose?: boolean;
+  handleComponent?: ComponentType | null;
+  snapPoints?: Array<number | string>;
 }>;
 
 const mockBottomSheetModal = jest.fn(
   ({ children }: MockBottomSheetModalProps) => children
 );
 
-jest.mock("@gorhom/bottom-sheet", () => ({
-  ...jest.requireActual("../../../__mocks__/@gorhom/bottom-sheet"),
+jest.mock("@expo/ui/community/bottom-sheet", () => ({
+  ...jest.requireActual("../../../__mocks__/@expo/ui/community/bottom-sheet"),
   BottomSheetModal: (props: MockBottomSheetModalProps) =>
     mockBottomSheetModal(props)
 }));
 
-jest.mock("../../accessibility", () => ({
-  ...jest.requireActual("../../accessibility"),
-  isScreenReaderEnabled: jest.fn(),
-  setAccessibilityFocus: jest.fn()
-}));
-
 describe(useIOBottomSheetModal, () => {
-  const originalPlatform = Platform.OS;
+  beforeEach(jest.clearAllMocks);
 
-  beforeEach(() => {
-    jest.clearAllMocks();
-    jest.mocked(accessibility.isScreenReaderEnabled).mockResolvedValue(false);
-  });
-
-  afterEach(() => jest.replaceProperty(Platform, "OS", originalPlatform));
-
-  it("uses a transparent native modal as container on Android", async () => {
-    jest.replaceProperty(Platform, "OS", "android");
+  it("renders a dynamic native Expo bottom sheet", () => {
     renderBottomSheet();
 
-    await waitFor(() => expect(mockBottomSheetModal).toHaveBeenCalled());
-    const { containerComponent: Container } =
-      mockBottomSheetModal.mock.lastCall?.[0] ?? {};
-    expect(Container).toBeDefined();
-    if (!Container) {
-      throw new Error("Android modal container is missing");
-    }
-
-    const { UNSAFE_getByType } = render(
-      <Container>
-        <View />
-      </Container>
-    );
-    expect(UNSAFE_getByType(Modal).props.transparent).toBe(true);
+    expect(mockBottomSheetModal).toHaveBeenCalled();
+    expect(mockBottomSheetModal.mock.lastCall?.[0]).toMatchObject({
+      enableDynamicSizing: true,
+      enablePanDownToClose: true,
+      handleComponent: null
+    });
   });
 
-  it("does not set a native modal container on iOS", async () => {
-    jest.replaceProperty(Platform, "OS", "ios");
-    renderBottomSheet();
-
-    await waitFor(() => expect(mockBottomSheetModal).toHaveBeenCalled());
-    expect(mockBottomSheetModal.mock.lastCall?.[0].containerComponent).toBe(
-      undefined
-    );
-  });
-
-  it("preserves the existing Android fullscreen path", async () => {
-    jest.replaceProperty(Platform, "OS", "android");
+  it("passes explicit snap points to the Expo bottom sheet", () => {
     renderBottomSheet(true);
 
-    await waitFor(() => expect(mockBottomSheetModal).toHaveBeenCalled());
-    expect(mockBottomSheetModal.mock.lastCall?.[0].containerComponent).toBe(
-      undefined
-    );
-  });
-
-  it("preserves the existing Android screen reader path", async () => {
-    jest.replaceProperty(Platform, "OS", "android");
-    jest.mocked(accessibility.isScreenReaderEnabled).mockResolvedValue(true);
-    renderBottomSheet();
-
-    await waitFor(() =>
-      expect(mockBottomSheetModal.mock.lastCall?.[0].containerComponent).toBe(
-        undefined
-      )
-    );
+    expect(mockBottomSheetModal.mock.lastCall?.[0]).toMatchObject({
+      enableDynamicSizing: false,
+      snapPoints: [300, "80%"]
+    });
   });
 });
 
-const renderBottomSheet = (forceFullscreen = false) => {
+const renderBottomSheet = (withSnapPoints = false) => {
   const Component = () => {
     const { bottomSheet } = useIOBottomSheetModal({
       component: <View />,
-      forceFullscreen,
+      snapPoint: withSnapPoints
+        ? ([300, "80%"] as [number, string])
+        : undefined,
       title: "Title"
     });
     return bottomSheet;

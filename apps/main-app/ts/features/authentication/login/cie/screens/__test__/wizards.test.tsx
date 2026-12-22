@@ -50,8 +50,10 @@ jest.mock("../../../hooks/useNavigateToLoginMethod", () => ({
   })
 }));
 
-jest.mock("@gorhom/bottom-sheet", () =>
-  jest.requireActual("../../../../../../__mocks__/@gorhom/bottom-sheet.ts")
+jest.mock("@expo/ui/community/bottom-sheet", () =>
+  jest.requireActual(
+    "../../../../../../__mocks__/@expo/ui/community/bottom-sheet.ts"
+  )
 );
 jest.mock("../../analytics");
 
