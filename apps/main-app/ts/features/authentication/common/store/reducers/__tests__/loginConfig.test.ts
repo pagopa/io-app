@@ -4,7 +4,8 @@ import { applicationChangeState } from "../../../../../../store/actions/applicat
 import { appReducer } from "../../../../../../store/reducers";
 import {
   setOneIdentityEnv,
-  setOneIdentityLocalFeatureFlag
+  setOneIdentityLocalFeatureFlag,
+  setSMpt4LocalFeatureFlag
 } from "../../actions/loginConfig";
 import {
   CURRENT_REDUX_LOGIN_CONFIG_STORE_VERSION,
@@ -20,7 +21,8 @@ describe("loginConfig reducer", () => {
     );
     expect(persistConfig.whitelist).toStrictEqual([
       "oneIdentityLocalFeatureFlag",
-      "oneIdentityEnv"
+      "oneIdentityEnv",
+      "SMpt4LocalFeatureFlag"
     ]);
   });
 
@@ -29,7 +31,8 @@ describe("loginConfig reducer", () => {
 
     expect(state.features.loginFeatures.loginConfig).toEqual({
       oneIdentityLocalFeatureFlag: undefined,
-      oneIdentityEnv: ONE_IDENTITY_ENVS.PROD
+      oneIdentityEnv: ONE_IDENTITY_ENVS.PROD,
+      SMpt4LocalFeatureFlag: undefined
     });
   });
 
@@ -43,7 +46,8 @@ describe("loginConfig reducer", () => {
 
       expect(store.getState().features.loginFeatures.loginConfig).toEqual({
         oneIdentityLocalFeatureFlag: value,
-        oneIdentityEnv: ONE_IDENTITY_ENVS.PROD
+        oneIdentityEnv: ONE_IDENTITY_ENVS.PROD,
+        SMpt4LocalFeatureFlag: undefined
       });
     }
   );
@@ -58,7 +62,24 @@ describe("loginConfig reducer", () => {
 
       expect(store.getState().features.loginFeatures.loginConfig).toEqual({
         oneIdentityLocalFeatureFlag: undefined,
-        oneIdentityEnv: value
+        oneIdentityEnv: value,
+        SMpt4LocalFeatureFlag: undefined
+      });
+    }
+  );
+
+  it.each([true, false, undefined])(
+    "should handle setSMpt4LocalFeatureFlag action with %s",
+    value => {
+      const state = appReducer(undefined, applicationChangeState("active"));
+      const store = createStore(appReducer, state as any);
+
+      store.dispatch(setSMpt4LocalFeatureFlag(value));
+
+      expect(store.getState().features.loginFeatures.loginConfig).toEqual({
+        oneIdentityLocalFeatureFlag: undefined,
+        oneIdentityEnv: ONE_IDENTITY_ENVS.PROD,
+        SMpt4LocalFeatureFlag: value
       });
     }
   );

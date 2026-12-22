@@ -1,3 +1,41 @@
+## 3.46.0-rc.6 (2026-12-21)
+
+### Features
+
+- [[IOPID-4403](https://pagopa.atlassian.net/browse/IOPID-4403)] add SMpt4 toggle to Login Config ([#9052](https://github.com/pagopa/io-app/pull/9052))
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-5750](https://pagopa.atlassian.net/browse/SIW-5750)] use IO login user agent in CieID webview ([#9031](https://github.com/pagopa/io-app/pull/9031))
+- Unformatted app.json after release ([#9055](https://github.com/pagopa/io-app/pull/9055))
+
+### Refactors
+
+- [[IOCOM-3424](https://pagopa.atlassian.net/browse/IOCOM-3424)] remove fp ts from services details' reducers ([#9028](https://github.com/pagopa/io-app/pull/9028))
+
+### ❤️ Thank You
+
+- Alessandra Lerteri @Leerti
+- Alessandro Mazzon
+- LazyAfternoons @LazyAfternoons
+- Simone Bartolini @s-bartolini
+
+## 3.46.0-rc.5 (2026-12-18)
+
+### Features
+
+- [[IOPLT-2208](https://pagopa.atlassian.net/browse/IOPLT-2208)] Enables Expo Continuous Native Generation ([#8842](https://github.com/pagopa/io-app/pull/8842))
+
+### Chores
+
+- **IT-Wallet:** [[SIW-5598](https://pagopa.atlassian.net/browse/SIW-5598)] Add handling for MRTD authentication timeout and related tracking ([#8970](https://github.com/pagopa/io-app/pull/8970))
+
+### ❤️ Thank You
+
+- Cristiano Tofani
+- Damiano Plebani
+- DavideOnano @DavideOnano
+
 ## 3.46.0-rc.4 (2026-12-17)
 
 ### Features

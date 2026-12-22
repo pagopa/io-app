@@ -4,8 +4,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pagopa/io-app/actions/workflows/publish-app-build-nightly.yml">
-    <img src="https://github.com/pagopa/io-app/actions/workflows/publish-app-build-nightly.yml/badge.svg?branch=master" alt="Nightly build" />
+  <a href="https://github.com/pagopa/io-app/actions/workflows/nightly-build.yml">
+    <img src="https://github.com/pagopa/io-app/actions/workflows/nightly-build.yml/badge.svg?branch=master" alt="Nightly build" />
   </a>
   <a href="https://codecov.io/gh/pagopa/io-app">
     <img src="https://codecov.io/gh/pagopa/io-app/branch/master/graph/badge.svg" alt="Codecov" />
@@ -70,42 +70,64 @@ Yes. You need either a [SPID account](https://www.agid.gov.it/en/platforms/spid)
 <details>
 <summary><b>Android</b></summary>
 
-| Permission                                         | Purpose                          |
-| -------------------------------------------------- | -------------------------------- |
-| `INTERNET`                                         | Network connectivity             |
-| `ACCESS_NETWORK_STATE`                             | Monitor connection quality       |
-| `CAMERA`                                           | QR code scanning                 |
-| `NFC`                                              | NFC I/O operations               |
-| `RECEIVE_BOOT_COMPLETED`                           | Push notification initialisation |
-| `VIBRATE`                                          | Haptic feedback                  |
-| `WAKE_LOCK`                                        | Push notification delivery       |
-| `READ_APP_BADGE`                                   | Notification badge on app icon   |
-| `READ_CALENDAR` / `WRITE_CALENDAR`                 | Adding reminders to calendar     |
-| `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE` | Image and document handling      |
-| `USE_FINGERPRINT`                                  | Biometric login (API 23–28)      |
-| `USE_BIOMETRIC`                                    | Biometric login (API 28+)        |
-| `SCHEDULE_EXACT_ALARM`                             | Local notifications              |
-| `DOWNLOAD_WITHOUT_NOTIFICATION`                    | Background file download         |
-| `POST_NOTIFICATIONS`                               | Push notifications (Android 13+) |
+The table and badge list cover the permissions declared in the merged manifest of the production release build. Not every declaration results in a permission prompt. _Used by_ identifies the `package.json` dependencies that use or contribute each permission, including through native libraries.
 
-Additional manufacturer-specific permissions are also declared for notification badge support on Samsung, Huawei, Sony, OPPO, and other devices.
+| Permission                                                               | Purpose                                                                                                                                  | Used by                                                                                                                                                                                                            |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `INTERNET`                                                               | Network connectivity for every backend call                                                                                              | `react-native`, `@io-app/expo-crypto`, `@io-app/expo-http-client`, `@io-app/expo-zendesk`, `@pagopa/react-native-cie`, `expo-file-system`, `expo-notifications`, `mixpanel-react-native`, `react-native-blob-util` |
+| `ACCESS_NETWORK_STATE`                                                   | Detect whether the device is online and react to connectivity changes                                                                    | `@react-native-community/netinfo`, `@io-app/expo-zendesk`, `@pagopa/react-native-cie`, `expo-background-task`, `expo-notifications`, `react-native-blob-util`                                                      |
+| `NFC`                                                                    | Read the CIE (electronic identity card) for login, IT-Wallet and SEND; locate the NFC antenna and start IT-Wallet proximity presentation | `@pagopa/react-native-cie`, `@io-app/expo-cie`, `@io-app/expo-nfc-antenna-info`, `@pagopa/io-react-native-iso18013`                                                                                                |
+| `CAMERA`                                                                 | QR code and barcode scanning                                                                                                             | `react-native-vision-camera`, `@io-app/expo-zendesk`, `expo-image-picker`                                                                                                                                          |
+| `USE_BIOMETRIC` / `USE_FINGERPRINT`                                      | Unlock the app with biometrics (`USE_FINGERPRINT` supports Android 8 and 8.1, the oldest versions IO supports)                           | `expo-local-authentication`, `react-native-keychain`                                                                                                                                                               |
+| `READ_CALENDAR` / `WRITE_CALENDAR`                                       | Add message due-date reminders to the user's calendar                                                                                    | `expo-calendar`                                                                                                                                                                                                    |
+| `POST_NOTIFICATIONS`                                                     | Show push notifications (Android 13+)                                                                                                    | `expo-notifications`                                                                                                                                                                                               |
+| `SCHEDULE_EXACT_ALARM`                                                   | Allow precisely timed local notifications on Android 12+ when special access is granted. IO does not schedule local notifications        | `expo-notifications` (permission declared in `app.json`)                                                                                                                                                           |
+| `RECEIVE_BOOT_COMPLETED`                                                 | Restore notification and background-task scheduling after a reboot                                                                       | `expo-background-task`, `expo-notifications`                                                                                                                                                                       |
+| `com.google.android.c2dm.permission.RECEIVE`                             | Receive push messages from Firebase Cloud Messaging                                                                                      | `expo-notifications`                                                                                                                                                                                               |
+| `WAKE_LOCK`                                                              | Keep the CPU awake while handling push messages, background timers, downloads, and background tasks                                      | `expo-background-task`, `expo-notifications`, `react-native-background-timer`, `react-native-blob-util`                                                                                                            |
+| `FOREGROUND_SERVICE`                                                     | Allow WorkManager to run long-running tasks in a foreground service                                                                      | `expo-background-task`                                                                                                                                                                                             |
+| `VIBRATE`                                                                | Haptic feedback                                                                                                                          | `react-native-pulsar`                                                                                                                                                                                              |
+| `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` / `BLUETOOTH_ADVERTISE`           | Present IT-Wallet credentials in proximity (ISO 18013-5) over Bluetooth Low Energy (Android 12+). Scans use `neverForLocation`           | `@pagopa/io-react-native-iso18013` (BLE transport), `react-native-ble-plx` (Bluetooth state; scan and connect only)                                                                                                |
+| `BLUETOOTH` / `BLUETOOTH_ADMIN`                                          | Same as above on Android 11 and earlier (`maxSdkVersion` 30)                                                                             | `@pagopa/io-react-native-iso18013`, `react-native-ble-plx`                                                                                                                                                         |
+| `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION`                        | IO requests fine location only for BLE scans through Android 11 (`maxSdkVersion` 30). It does not use the user's location                | `@pagopa/io-react-native-iso18013`, `react-native-ble-plx` (also declares coarse location without an SDK cap via RxAndroidBle)                                                                                     |
+| `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE`                       | Access shared storage for downloaded documents and QR code images on Android 12L and earlier (`maxSdkVersion` 32)                        | `expo-file-system`, `expo-image-picker`, `expo-screen-capture` (read only), `react-native-blob-util`                                                                                                               |
+| `DOWNLOAD_WITHOUT_NOTIFICATION`                                          | Download files through the system download manager without showing a notification                                                        | `react-native-blob-util`                                                                                                                                                                                           |
+| `DETECT_SCREEN_CAPTURE`                                                  | Support screenshot detection on Android 14+. IO blocks capture on sensitive screens rather than listening for screenshots                | `expo-screen-capture`                                                                                                                                                                                              |
+| `com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE` | Read the Play Store install referrer                                                                                                     | `expo-application`                                                                                                                                                                                                 |
+| `it.pagopa.io.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`              | Signature-level permission that protects the app's internal, non-exported broadcast receivers                                            | AndroidX Core, a transitive dependency of `react-native` and most native modules                                                                                                                                   |
+
+`expo-notifications` declares 16 permissions through `ShortcutBadger` to update the app icon badge. Besides `READ_APP_BADGE` (ZUK), it declares the following launcher-specific permissions:
+
+- Samsung: `com.sec.android.provider.badge.permission.READ` / `WRITE`
+- HTC: `com.htc.launcher.permission.READ_SETTINGS` / `UPDATE_SHORTCUT`
+- Sony: `com.sonyericsson.home.permission.BROADCAST_BADGE`, `com.sonymobile.home.permission.PROVIDER_INSERT_BADGE`
+- Apex: `com.anddoes.launcher.permission.UPDATE_COUNT`
+- Solid: `com.majeur.launcher.permission.UPDATE_BADGE`
+- Huawei: `com.huawei.android.launcher.permission.CHANGE_BADGE` / `READ_SETTINGS` / `WRITE_SETTINGS`
+- OPPO: `com.oppo.launcher.permission.READ_SETTINGS` / `WRITE_SETTINGS`
+- EvMe: `me.everything.badger.permission.BADGE_COUNT_READ` / `BADGE_COUNT_WRITE`
 
 </details>
 
 <details>
 <summary><b>iOS</b></summary>
 
-| Permission                                                             | Purpose                               |
-| ---------------------------------------------------------------------- | ------------------------------------- |
-| `NSCameraUsageDescription`                                             | QR code scanning                      |
-| `NSFaceIDUsageDescription`                                             | Face ID biometric login               |
-| `NSCalendarsUsageDescription`                                          | Adding event reminders                |
-| `NSMicrophoneUsageDescription`                                         | Voice note in the assistance flow     |
-| `NSSpeechRecognitionUsageDescription`                                  | Speech-to-text in the assistance flow |
-| `NSPhotoLibraryUsageDescription` / `NSPhotoLibraryAddUsageDescription` | QR code scanning from gallery         |
-| `NSBluetoothAlwaysUsageDescription`                                    | Bluetooth connectivity                |
-| `Remote Notification`                                                  | Push notifications                    |
-| `NFC Tag Reading`                                                      | NFC operations                        |
+The table lists the purpose strings in the generated `ios/IO/Info.plist`. A purpose string explains a potential request for access; its presence does not mean IO requests that access. _Used by_ identifies the `package.json` dependencies that reference the corresponding APIs.
+
+| Permission                                                                    | Purpose                                                                                      | Used by                                                                                                                                          |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `NSCameraUsageDescription`                                                    | QR code and barcode scanning                                                                 | `react-native-vision-camera`, `@io-app/expo-zendesk`, `@pagopa/io-react-native-iso18013`, `expo-image-picker`, `rn-qr-generator` (via ZXingObjC) |
+| `NSFaceIDUsageDescription`                                                    | Unlock the app with Face ID                                                                  | `expo-local-authentication`, `react-native-keychain`                                                                                             |
+| `NSCalendarsUsageDescription` / `NSCalendarsFullAccessUsageDescription`       | Add message due-date reminders to the user's calendar                                        | `expo-calendar`                                                                                                                                  |
+| `NSRemindersUsageDescription` / `NSRemindersFullAccessUsageDescription`       | The library supports reminders, but IO creates calendar events, not reminders                | `expo-calendar`                                                                                                                                  |
+| `NSPhotoLibraryUsageDescription`                                              | Pick an image from the gallery to scan a QR code, and attach images in support requests      | `expo-image-picker`, `react-native-permissions`, `@io-app/expo-zendesk`, `expo-file-system`                                                      |
+| `NSPhotoLibraryAddUsageDescription`                                           | The image picker supports add-only access to save photos to the gallery                      | `expo-image-picker`                                                                                                                              |
+| `NSBluetoothAlwaysUsageDescription` / `NSBluetoothPeripheralUsageDescription` | Present IT-Wallet credentials in proximity (ISO 18013-5) over Bluetooth Low Energy           | `@pagopa/io-react-native-iso18013`, `react-native-ble-plx`, `react-native-permissions`                                                           |
+| `NSMicrophoneUsageDescription`                                                | The camera library supports audio capture for video recording; IO does not record audio      | `react-native-vision-camera`                                                                                                                     |
+| `NSLocationWhenInUseUsageDescription` / `NSLocationAlwaysUsageDescription`    | The camera library supports location tagging for photos; IO does not use the user's location | `react-native-vision-camera`                                                                                                                     |
+| `NSMotionUsageDescription`                                                    | Read device rotation for animations and determine camera orientation                         | `react-native-reanimated`, `react-native-vision-camera`                                                                                          |
+| `NSSpeechRecognitionUsageDescription`                                         | Declared in `app.json`, but IO does not request speech recognition access                    | None                                                                                                                                             |
+| `NFCReaderUsageDescription`                                                   | Read the CIE (electronic identity card) for login, IT-Wallet identification and SEND         | `@io-app/expo-cie`, `@pagopa/react-native-cie`                                                                                                   |
 
 </details>
 

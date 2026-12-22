@@ -9,7 +9,7 @@
   },
   "ios": {
     "deploymentTarget": "16.4",
-    "buildNumber": "4",
+    "buildNumber": "6",
     "appleTeamId": "M2X5YQ4BJ7",
     "supportsTablet": false,
     "userInterfaceStyle": "automatic",
@@ -240,8 +240,8 @@
     }
   },
   "android": {
-    "version": "3.46.0.4",
-    "versionCode": 100155356,
+    "version": "3.46.0.6",
+    "versionCode": 100155358,
     "allowBackup": false,
     "predictiveBackGestureEnabled": false,
     "permissions": [
