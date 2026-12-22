@@ -10,7 +10,7 @@ import {
 } from "typed-redux-saga/macro";
 import { isActionOf } from "typesafe-actions";
 
-import { apiUrlPrefix, fastLoginMaxRetries } from "../../../../config";
+import { fastLoginMaxRetries } from "../../../../config";
 import NavigationService from "../../../../navigation/NavigationService";
 import ROUTES from "../../../../navigation/routes";
 import { startApplicationInitialization } from "../../../../store/actions/application";
@@ -127,7 +127,7 @@ function* attemptFastLoginSaga(): Generator<
 > {
   try {
     const basePath = yield* select(sessionManagerBasePathSelector);
-    const nonceClient = createNonceClient(apiUrlPrefix, basePath);
+    const nonceClient = createNonceClient({ basePath });
     const nonceResult = yield* call(nonceClient.generateNonce);
 
     if (nonceResult.isErr()) {
@@ -141,12 +141,11 @@ function* attemptFastLoginSaga(): Generator<
 
     const keyInfo = yield* call(getKeyInfo);
 
-    const fastLoginClient = createFastLoginClient(
-      apiUrlPrefix,
+    const fastLoginClient = createFastLoginClient({
       basePath,
-      { nonce: nonceResult.value.nonce },
-      keyInfo
-    );
+      keyInfo,
+      lollipopConfig: { nonce: nonceResult.value.nonce }
+    });
     const tokenResult = yield* call(fastLoginClient.fastLogin);
 
     if (tokenResult.isErr()) {

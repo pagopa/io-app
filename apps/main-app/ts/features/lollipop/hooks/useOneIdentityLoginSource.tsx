@@ -329,10 +329,9 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
       hashedFiscalCode
     );
 
-    const client = createPublicSessionManagerClient(
-      apiUrlPrefix,
-      sessionManagerBasePath
-    );
+    const client = createPublicSessionManagerClient({
+      basePath: sessionManagerBasePath
+    });
     const result = await client.reserve(reserveRequestBody, controller.signal);
 
     if (result.isErr()) {

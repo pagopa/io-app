@@ -1,3 +1,4 @@
+import { apiUrlPrefix } from "../../../../config";
 import { createRetriableFetch, RetriableFetch } from "../utils/fetch";
 import { createApiClient } from "./apiClient";
 import {
@@ -17,6 +18,15 @@ export type AuthenticatedSessionManagerClient = ReturnType<
 export type PublicSessionManagerClient = ReturnType<
   typeof createPublicSessionManagerClient
 >;
+
+export type SessionManagerClientOptions = {
+  /** The Session Manager base path, e.g. `/api/auth/v1` */
+  basePath: string;
+  /** The backend base URL, defaults to `apiUrlPrefix` */
+  baseUrl?: string;
+  /** The fetch the requests go through */
+  fetchApi?: RetriableFetch;
+};
 
 /**
  * Creates a retriable fetch which adds the Authorization header with the bearer
@@ -38,19 +48,14 @@ export const createBearerFetch =
 
 /**
  * Creates the client for the Session Manager calls of an authenticated user:
- * every request carries the session token.
- *
- * @param baseUrl The backend base URL, e.g. `apiUrlPrefix`
- * @param basePath The Session Manager base path, e.g. `/api/auth/v1`
- * @param token The session token sent as bearer
- * @param fetchApi The fetch the requests go through
+ * every request carries the session token as bearer.
  */
-export const createAuthenticatedSessionManagerClient = (
-  baseUrl: string,
-  basePath: string,
-  token: string,
-  fetchApi?: RetriableFetch
-) => {
+export const createAuthenticatedSessionManagerClient = ({
+  basePath,
+  baseUrl = apiUrlPrefix,
+  fetchApi,
+  token
+}: SessionManagerClientOptions & { token: string }) => {
   const api = createApiClient({
     baseUrl,
     basePath,
@@ -72,16 +77,12 @@ export const createAuthenticatedSessionManagerClient = (
 /**
  * Creates the client for the Session Manager calls made before the login, which
  * need no session token.
- *
- * @param baseUrl The backend base URL, e.g. `apiUrlPrefix`
- * @param basePath The Session Manager base path, e.g. `/api/auth/v1`
- * @param fetchApi The fetch the requests go through
  */
-export const createPublicSessionManagerClient = (
-  baseUrl: string,
-  basePath: string,
-  fetchApi?: RetriableFetch
-) => {
+export const createPublicSessionManagerClient = ({
+  basePath,
+  baseUrl = apiUrlPrefix,
+  fetchApi
+}: SessionManagerClientOptions) => {
   const api = createApiClient({ baseUrl, basePath, fetchApi });
 
   return {

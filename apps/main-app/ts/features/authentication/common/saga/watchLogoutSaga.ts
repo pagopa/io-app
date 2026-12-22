@@ -1,7 +1,6 @@
 import { call, put, select, takeLatest } from "typed-redux-saga/macro";
 import { ActionType, getType } from "typesafe-actions";
 
-import { apiUrlPrefix } from "../../../../config";
 import { setMainNavigatorReady } from "../../../../navigation/NavigationService";
 import { resetMixpanelSaga } from "../../../../sagas/mixpanel";
 import { startApplicationInitialization } from "../../../../store/actions/application";
@@ -28,11 +27,10 @@ export function* logoutSaga({ payload }: ActionType<typeof logoutRequest>) {
   }
 
   const basePath = yield* select(sessionManagerBasePathSelector);
-  const sessionManagerClient = createAuthenticatedSessionManagerClient(
-    apiUrlPrefix,
+  const sessionManagerClient = createAuthenticatedSessionManagerClient({
     basePath,
-    sessionToken
-  );
+    token: sessionToken
+  });
 
   // Issue a logout request to the backend, asking to delete the session
   // FIXME: if there's no connectivity to the backend, this request will

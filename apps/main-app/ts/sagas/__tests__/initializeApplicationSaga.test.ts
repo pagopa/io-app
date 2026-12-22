@@ -7,7 +7,6 @@ import {
   isAppSupportedSelector,
   versionInfoDataSelector
 } from "../../common/versionInfo/store/reducers/versionInfo";
-import { apiUrlPrefix } from "../../config";
 import { createAuthenticatedSessionManagerClient } from "../../features/authentication/common/api";
 import { checkSession } from "../../features/authentication/common/saga/watchCheckSessionSaga";
 import { watchForceLogoutSaga } from "../../features/authentication/common/saga/watchForceLogoutSaga";
@@ -244,11 +243,10 @@ describe("initializeApplicationSaga", () => {
       .next(false) // FastLogin FF
       .put(sessionExpired());
 
-    expect(createAuthenticatedSessionManagerClient).toHaveBeenLastCalledWith(
-      apiUrlPrefix,
-      SESSION_MANAGER_BASE_PATHS.V2,
-      aSessionToken
-    );
+    expect(createAuthenticatedSessionManagerClient).toHaveBeenLastCalledWith({
+      basePath: SESSION_MANAGER_BASE_PATHS.V2,
+      token: aSessionToken
+    });
   });
 
   it("should dispatch refreshTokenRequest if check session response is 401 & FastLogin enabled", () => {

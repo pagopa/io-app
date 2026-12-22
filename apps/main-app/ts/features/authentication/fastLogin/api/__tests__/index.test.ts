@@ -56,10 +56,10 @@ describe("fastLogin clients", () => {
       async basePath => {
         const fetchSpy = mockFetch(200, { nonce: aNonce });
 
-        const result = await createNonceClient(
+        const result = await createNonceClient({
           baseUrl,
           basePath
-        ).generateNonce();
+        }).generateNonce();
 
         const { url, init } = requestOf(fetchSpy);
         expect(url).toBe(`${baseUrl}${basePath}/fast-login/nonce/generate`);
@@ -73,15 +73,30 @@ describe("fastLogin clients", () => {
     it("should not retry on 429 and return an error with the status", async () => {
       const fetchSpy = mockFetch(429);
 
-      const result = await createNonceClient(
+      const result = await createNonceClient({
         baseUrl,
-        basePaths[0]
-      ).generateNonce();
+        basePath: basePaths[0]
+      }).generateNonce();
 
       expect(fetchSpy).toHaveBeenCalledTimes(1);
       expect(unwrapErr(result)).toEqual(
         expect.objectContaining({ status: 429 })
       );
+    });
+
+    it("should retry on a network error", async () => {
+      const fetchSpy = jest
+        .spyOn(globalThis, "fetch")
+        .mockRejectedValueOnce(new TypeError("Network request failed"))
+        .mockResolvedValueOnce(aResponse(200, { nonce: aNonce }));
+
+      const result = await createNonceClient({
+        baseUrl,
+        basePath: basePaths[0]
+      }).generateNonce();
+
+      expect(fetchSpy).toHaveBeenCalledTimes(2);
+      expect(unwrap(result)).toEqual({ nonce: aNonce });
     });
   });
 
@@ -104,12 +119,12 @@ describe("fastLogin clients", () => {
       async basePath => {
         const fetchSpy = mockFetch(200, { token: "new-token" });
 
-        const result = await createFastLoginClient(
+        const result = await createFastLoginClient({
           baseUrl,
           basePath,
           lollipopConfig,
           keyInfo
-        ).fastLogin();
+        }).fastLogin();
 
         expect(createLollipopFetch).toHaveBeenCalledWith(
           lollipopConfig,
@@ -128,18 +143,34 @@ describe("fastLogin clients", () => {
     it("should not retry and return an error with the 403 status", async () => {
       const fetchSpy = mockFetch(403);
 
-      const result = await createFastLoginClient(
+      const result = await createFastLoginClient({
         baseUrl,
-        basePaths[0],
+        basePath: basePaths[0],
         lollipopConfig,
         keyInfo
-      ).fastLogin();
+      }).fastLogin();
 
       expect(fetchSpy).toHaveBeenCalledTimes(1);
       expect(unwrapErr(result)).toEqual({
         reason: "Unexpected HTTP status 403",
         status: 403
       });
+    });
+
+    it("should not retry on a network error", async () => {
+      const fetchSpy = jest
+        .spyOn(globalThis, "fetch")
+        .mockRejectedValue(new TypeError("Network request failed"));
+
+      const result = await createFastLoginClient({
+        baseUrl,
+        basePath: basePaths[0],
+        lollipopConfig,
+        keyInfo
+      }).fastLogin();
+
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+      expect(unwrapErr(result).status).toBeUndefined();
     });
   });
 });

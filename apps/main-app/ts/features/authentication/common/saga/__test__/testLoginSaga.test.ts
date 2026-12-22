@@ -2,7 +2,6 @@ import { PublicKey } from "@io-app/expo-crypto";
 import { err, ok } from "neverthrow";
 import { testSaga } from "redux-saga-test-plan";
 
-import { apiUrlPrefix } from "../../../../../config";
 import { ephemeralPublicKeySelector } from "../../../../lollipop/store/reducers/lollipop";
 import { DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER } from "../../../../lollipop/utils/login";
 import {
@@ -85,10 +84,9 @@ describe("handleTestLogin saga", () => {
         )
         .next()
         .isDone();
-      expect(createPublicSessionManagerClient).toHaveBeenLastCalledWith(
-        apiUrlPrefix,
+      expect(createPublicSessionManagerClient).toHaveBeenLastCalledWith({
         basePath
-      );
+      });
     }
   );
 

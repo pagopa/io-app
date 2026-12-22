@@ -1,7 +1,6 @@
 import { call, put, select, takeLatest } from "typed-redux-saga/macro";
 import { ActionType } from "typesafe-actions";
 
-import { apiUrlPrefix } from "../../../../config";
 import { ReduxSagaEffect } from "../../../../types/utils";
 import { convertUnknownToError } from "../../../../utils/errors";
 import { ephemeralPublicKeySelector } from "../../../lollipop/store/reducers/lollipop";
@@ -40,7 +39,7 @@ export function* handleTestLogin({
         )
       : undefined;
 
-    const client = createPublicSessionManagerClient(apiUrlPrefix, basePath);
+    const client = createPublicSessionManagerClient({ basePath });
     const testLoginResult = yield* call(client.testLogin, {
       body: payload,
       headers

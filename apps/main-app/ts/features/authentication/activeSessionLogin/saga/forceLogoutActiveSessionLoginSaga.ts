@@ -1,7 +1,6 @@
 import { call, put, select, takeLatest } from "typed-redux-saga/macro";
 import { ActionType, getType } from "typesafe-actions";
 
-import { apiUrlPrefix } from "../../../../config";
 import { resetMixpanelSaga } from "../../../../sagas/mixpanel";
 import { startApplicationInitialization } from "../../../../store/actions/application";
 import { ReduxSagaEffect } from "../../../../types/utils";
@@ -41,11 +40,10 @@ export function* logoutUserAfterActiveSessionLoginSaga(
   }
 
   const basePath = yield* select(sessionManagerBasePathSelector);
-  const sessionManagerClient = createAuthenticatedSessionManagerClient(
-    apiUrlPrefix,
+  const sessionManagerClient = createAuthenticatedSessionManagerClient({
     basePath,
-    sessionToken
-  );
+    token: sessionToken
+  });
 
   try {
     const result = yield* call(sessionManagerClient.logout);

@@ -345,11 +345,10 @@ export function* initializeApplicationSaga(
     keyInfo
   });
   const sessionManagerBasePath = yield* select(sessionManagerBasePathSelector);
-  const sessionManagerClient = createAuthenticatedSessionManagerClient(
-    apiUrlPrefix,
-    sessionManagerBasePath,
-    sessionToken
-  );
+  const sessionManagerClient = createAuthenticatedSessionManagerClient({
+    basePath: sessionManagerBasePath,
+    token: sessionToken
+  });
 
   // The following functions all rely on the backend clients
 

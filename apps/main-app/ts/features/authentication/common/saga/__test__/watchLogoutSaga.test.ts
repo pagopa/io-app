@@ -2,7 +2,6 @@ import { err, ok } from "neverthrow";
 import { testSaga } from "redux-saga-test-plan";
 import { getType } from "typesafe-actions";
 
-import { apiUrlPrefix } from "../../../../../config";
 import { resetMixpanelSaga } from "../../../../../sagas/mixpanel";
 import { startApplicationInitialization } from "../../../../../store/actions/application";
 import { startupLoadSuccess } from "../../../../../store/actions/startup";
@@ -76,11 +75,10 @@ describe("logoutSaga", () => {
       .next()
       .isDone();
 
-    expect(createAuthenticatedSessionManagerClient).toHaveBeenCalledWith(
-      apiUrlPrefix,
+    expect(createAuthenticatedSessionManagerClient).toHaveBeenCalledWith({
       basePath,
-      sessionToken
-    );
+      token: sessionToken
+    });
   });
 
   it("handles logout with an error result", () => {

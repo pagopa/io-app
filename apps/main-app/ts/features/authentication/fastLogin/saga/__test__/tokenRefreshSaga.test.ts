@@ -2,7 +2,7 @@ import { err, ok } from "neverthrow";
 import { testSaga } from "redux-saga-test-plan";
 import { call, put, takeLatest } from "typed-redux-saga/macro";
 
-import { apiUrlPrefix, fastLoginMaxRetries } from "../../../../../config";
+import { fastLoginMaxRetries } from "../../../../../config";
 import NavigationService from "../../../../../navigation/NavigationService";
 import ROUTES from "../../../../../navigation/routes";
 import { startApplicationInitialization } from "../../../../../store/actions/application";
@@ -247,13 +247,12 @@ describe("tokenRefreshSaga", () => {
           )
           .next()
           .isDone();
-        expect(createNonceClient).toHaveBeenCalledWith(apiUrlPrefix, basePath);
-        expect(createFastLoginClient).toHaveBeenCalledWith(
-          apiUrlPrefix,
+        expect(createNonceClient).toHaveBeenCalledWith({ basePath });
+        expect(createFastLoginClient).toHaveBeenCalledWith({
           basePath,
-          { nonce: aNonce },
-          aKeyInfo
-        );
+          lollipopConfig: { nonce: aNonce },
+          keyInfo: aKeyInfo
+        });
       }
     );
 
@@ -269,10 +268,9 @@ describe("tokenRefreshSaga", () => {
         .select(sessionManagerBasePathSelector)
         .next(SESSION_MANAGER_BASE_PATHS.V2)
         .call(mockClient.generateNonce);
-      expect(createNonceClient).toHaveBeenLastCalledWith(
-        apiUrlPrefix,
-        SESSION_MANAGER_BASE_PATHS.V2
-      );
+      expect(createNonceClient).toHaveBeenLastCalledWith({
+        basePath: SESSION_MANAGER_BASE_PATHS.V2
+      });
     });
 
     test.each([

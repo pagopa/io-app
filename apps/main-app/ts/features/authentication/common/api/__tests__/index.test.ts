@@ -5,6 +5,7 @@ import {
   createBearerFetch,
   createPublicSessionManagerClient
 } from "..";
+import { apiUrlPrefix } from "../../../../../config";
 import { SESSION_MANAGER_BASE_PATHS } from "../../store/selectors/loginConfig";
 import { TestLoginParams } from "../types";
 
@@ -57,10 +58,10 @@ describe("Session Manager clients", () => {
         const fetchSpy = mockFetch(200, { token: "test-token" });
         const passwordLogin = { username: "user", password: "password" };
 
-        const result = await createPublicSessionManagerClient(
+        const result = await createPublicSessionManagerClient({
           baseUrl,
           basePath
-        ).testLogin({
+        }).testLogin({
           body: passwordLogin as TestLoginParams["body"],
           headers: { "x-pagopa-lollipop-pub-key": "key" }
         });
@@ -103,10 +104,10 @@ describe("Session Manager clients", () => {
         const fetchSpy = mockFetch(200, reserveResponse);
         const { signal } = new AbortController();
 
-        const result = await createPublicSessionManagerClient(
+        const result = await createPublicSessionManagerClient({
           baseUrl,
           basePath
-        ).reserve(body, signal);
+        }).reserve(body, signal);
 
         const { url, init } = requestOf(fetchSpy);
         expect(url).toBe(`${baseUrl}${basePath}/reserve`);
@@ -123,10 +124,10 @@ describe("Session Manager clients", () => {
     it("should return an error when the response does not match the schema", async () => {
       mockFetch(200, { state: "state" });
 
-      const result = await createPublicSessionManagerClient(
+      const result = await createPublicSessionManagerClient({
         baseUrl,
-        basePaths[0]
-      ).reserve(body);
+        basePath: basePaths[0]
+      }).reserve(body);
 
       expect(unwrapErr(result).reason).toEqual(expect.any(String));
     });
@@ -138,11 +139,11 @@ describe("Session Manager clients", () => {
       async basePath => {
         const fetchSpy = mockFetch(200, {});
 
-        await createAuthenticatedSessionManagerClient(
+        await createAuthenticatedSessionManagerClient({
           baseUrl,
           basePath,
           token
-        ).getSessionState({ fields: "(walletToken,zendeskToken)" });
+        }).getSessionState({ fields: "(walletToken,zendeskToken)" });
 
         const { url, init } = requestOf(fetchSpy);
         expect(url).toBe(
@@ -163,11 +164,11 @@ describe("Session Manager clients", () => {
         expirationDate: "2030-01-01T00:00:00.000Z"
       });
 
-      const result = await createAuthenticatedSessionManagerClient(
+      const result = await createAuthenticatedSessionManagerClient({
         baseUrl,
-        basePaths[0],
+        basePath: basePaths[0],
         token
-      ).getSessionState();
+      }).getSessionState();
 
       expect(unwrap(result)).toEqual({
         walletToken: "walletToken",
@@ -193,11 +194,11 @@ describe("Session Manager clients", () => {
       async ({ status, body, expected }) => {
         mockFetch(status, body);
 
-        const result = await createAuthenticatedSessionManagerClient(
+        const result = await createAuthenticatedSessionManagerClient({
           baseUrl,
-          basePaths[0],
+          basePath: basePaths[0],
           token
-        ).getSessionState();
+        }).getSessionState();
 
         expect(unwrapErr(result)).toEqual(expected);
       }
@@ -210,11 +211,11 @@ describe("Session Manager clients", () => {
       async basePath => {
         const fetchSpy = mockFetch(200, { message: "ok" });
 
-        const result = await createAuthenticatedSessionManagerClient(
+        const result = await createAuthenticatedSessionManagerClient({
           baseUrl,
           basePath,
           token
-        ).logout();
+        }).logout();
 
         const { url, init } = requestOf(fetchSpy);
         expect(url).toBe(`${baseUrl}${basePath}/logout`);
@@ -224,6 +225,19 @@ describe("Session Manager clients", () => {
         expect(unwrap(result)).toEqual({ message: "ok" });
       }
     );
+
+    it("should default the base URL to apiUrlPrefix", async () => {
+      const fetchSpy = mockFetch(200, {});
+
+      await createAuthenticatedSessionManagerClient({
+        basePath: basePaths[0],
+        token
+      }).logout();
+
+      expect(requestOf(fetchSpy).url).toBe(
+        `${apiUrlPrefix}${basePaths[0]}/logout`
+      );
+    });
   });
 });
 
