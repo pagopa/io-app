@@ -1,5 +1,5 @@
 import { IoToast } from "@io-app/design-system";
-import * as Calendar from "expo-calendar/legacy";
+import * as Calendar from "expo-calendar";
 import I18n from "i18next";
 import { Alert, AlertButton } from "react-native";
 import { expectSaga } from "redux-saga-test-plan";
@@ -13,9 +13,15 @@ jest.mock("@io-app/design-system", () => ({
   IoToast: { success: jest.fn(), error: jest.fn() }
 }));
 
-jest.mock("expo-calendar/legacy", () => ({
-  createEventAsync: jest.fn(),
-  getEventsAsync: jest.fn()
+jest.mock("expo-calendar", () => ({
+  EntityTypes: { EVENT: "event" },
+  ExpoCalendar: class {
+    static get = jest.fn();
+
+    createEvent = jest.fn();
+  },
+  ExpoCalendarEvent: { get: jest.fn() },
+  listEvents: jest.fn()
 }));
 
 const messageId = "01HSG6GR1JT2E23AJ5RBTAMZZP";
@@ -25,15 +31,13 @@ const title = "Promemoria per: Pagamento TARI";
 const dueDate = new Date("2026-10-20T00:00:00.000Z");
 const calendar = {
   id: "calendar-id",
-  title: "Personale",
-  allowsModifications: true,
-  source: { name: "iCloud" }
-} as Calendar.Calendar;
+  title: "Personale"
+};
 const existingEvent = {
   id: existingEventId,
   title,
   endDate: dueDate.toISOString()
-} as Calendar.Event;
+} as Calendar.ExpoCalendarEvent;
 const request = addCalendarEventRequest({
   messageId,
   dueDate,
@@ -43,10 +47,13 @@ const request = addCalendarEventRequest({
 
 const mockNativeCreateEvent = (calendarId: string) =>
   calendarId === calendar.id
-    ? Promise.resolve(eventId)
+    ? Promise.resolve({ id: eventId } as Calendar.ExpoCalendarEvent)
     : Promise.reject(
         new Error(`Couldn't find calendar with given id: ${calendarId}`)
       );
+
+const mockCalendar = new Calendar.ExpoCalendar(calendar.id);
+const mockCreateEvent = jest.mocked(mockCalendar.createEvent);
 
 const mockAlertPressing = (buttonText: string) =>
   jest
@@ -57,10 +64,11 @@ const mockAlertPressing = (buttonText: string) =>
 
 describe("handleAddCalendarEvent", () => {
   beforeEach(() => {
-    jest.mocked(Calendar.getEventsAsync).mockResolvedValue([]);
-    jest
-      .mocked(Calendar.createEventAsync)
-      .mockImplementation(mockNativeCreateEvent);
+    jest.mocked(Calendar.listEvents).mockResolvedValue([]);
+    mockCreateEvent.mockImplementation(() =>
+      mockNativeCreateEvent(calendar.id)
+    );
+    jest.mocked(Calendar.ExpoCalendar.get).mockResolvedValue(mockCalendar);
   });
 
   afterEach(() => {
@@ -73,13 +81,13 @@ describe("handleAddCalendarEvent", () => {
       .put(addCalendarEvent({ messageId, eventId }))
       .run();
 
-    expect(Calendar.getEventsAsync).toHaveBeenCalledWith(
+    expect(Calendar.listEvents).toHaveBeenCalledWith(
       [calendar.id],
       expect.any(Date),
       dueDate
     );
-    expect(Calendar.createEventAsync).toHaveBeenCalledWith(
-      calendar.id,
+    expect(Calendar.ExpoCalendar.get).toHaveBeenCalledWith(calendar.id);
+    expect(mockCreateEvent).toHaveBeenCalledWith(
       expect.objectContaining({ title })
     );
     expect(IoToast.success).toHaveBeenCalledTimes(1);
@@ -87,9 +95,7 @@ describe("handleAddCalendarEvent", () => {
   });
 
   it("should show an error toast and not store the event when the device calendar rejects the creation", async () => {
-    jest
-      .mocked(Calendar.createEventAsync)
-      .mockRejectedValue(new Error("Native failure"));
+    mockCreateEvent.mockRejectedValue(new Error("Native failure"));
 
     await expectSaga(handleAddCalendarEvent, request)
       .not.put.actionType(addCalendarEvent.toString())
@@ -103,7 +109,7 @@ describe("handleAddCalendarEvent", () => {
 
   describe("when a matching event already exists", () => {
     beforeEach(() => {
-      jest.mocked(Calendar.getEventsAsync).mockResolvedValue([existingEvent]);
+      jest.mocked(Calendar.listEvents).mockResolvedValue([existingEvent]);
     });
 
     const choices = [
@@ -143,7 +149,7 @@ describe("handleAddCalendarEvent", () => {
           expect.any(Array),
           { cancelable: false }
         );
-        expect(Calendar.createEventAsync).toHaveBeenCalledTimes(createdEvents);
+        expect(mockCreateEvent).toHaveBeenCalledTimes(createdEvents);
         expect(effects.put?.map(effect => effect.payload.action)).toEqual(
           storedEventId === undefined
             ? undefined
@@ -162,18 +168,13 @@ describe("handleAddCalendarEvent", () => {
       {
         name: "the event is being created",
         setup: () =>
-          jest
-            .mocked(Calendar.createEventAsync)
-            .mockReturnValue(new Promise(() => undefined)),
-        expectSingleRun: () =>
-          expect(Calendar.createEventAsync).toHaveBeenCalledTimes(1)
+          mockCreateEvent.mockReturnValue(new Promise(() => undefined)),
+        expectSingleRun: () => expect(mockCreateEvent).toHaveBeenCalledTimes(1)
       },
       {
         name: "the existing event confirmation is pending",
         setup: () => {
-          jest
-            .mocked(Calendar.getEventsAsync)
-            .mockResolvedValue([existingEvent]);
+          jest.mocked(Calendar.listEvents).mockResolvedValue([existingEvent]);
           jest.spyOn(Alert, "alert").mockImplementation(() => undefined);
         },
         expectSingleRun: () => expect(Alert.alert).toHaveBeenCalledTimes(1)
@@ -191,7 +192,7 @@ describe("handleAddCalendarEvent", () => {
           .dispatch(request)
           .silentRun(50);
 
-        expect(Calendar.getEventsAsync).toHaveBeenCalledTimes(1);
+        expect(Calendar.listEvents).toHaveBeenCalledTimes(1);
         expectSingleRun();
       }
     );
@@ -203,7 +204,7 @@ describe("handleAddCalendarEvent", () => {
         .dispatch(request)
         .silentRun(50);
 
-      expect(Calendar.createEventAsync).toHaveBeenCalledTimes(2);
+      expect(mockCreateEvent).toHaveBeenCalledTimes(2);
     });
   });
 });
