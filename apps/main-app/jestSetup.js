@@ -93,10 +93,14 @@ jest.mock("expo-document-picker", () => ({
 jest.mock("@react-native-cookies/cookies", () => jest.fn());
 jest.mock("expo-sharing", () => ({ shareAsync: jest.fn() }));
 jest.mock("expo-clipboard", () => mockClipboard);
-jest.mock("expo-calendar/legacy", () => ({
+jest.mock("expo-calendar", () => ({
   EntityTypes: { EVENT: "event", REMINDER: "reminder" },
-  getCalendarsAsync: jest.fn().mockResolvedValue([]),
-  getEventsAsync: jest.fn().mockResolvedValue([])
+  ExpoCalendar: { get: jest.fn() },
+  ExpoCalendarEvent: { get: jest.fn() },
+  getCalendarPermissions: jest.fn().mockResolvedValue({ status: "granted" }),
+  getCalendars: jest.fn().mockResolvedValue([]),
+  listEvents: jest.fn().mockResolvedValue([]),
+  requestCalendarPermissions: jest.fn().mockResolvedValue({ status: "granted" })
 }));
 jest.mock("expo-brightness", () => ({
   getBrightnessAsync: jest.fn().mockResolvedValue(0),
