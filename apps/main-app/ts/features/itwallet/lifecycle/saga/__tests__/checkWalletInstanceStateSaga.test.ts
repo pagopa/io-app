@@ -302,17 +302,29 @@ describe("checkWalletInstanceStateOfflineSaga - Status List [1.3.3+]", () => {
     mockGetStatus.mockReset();
   });
 
-  it.each([
-    { name: "valid", status: "VALID", isRevoked: false },
-    { name: "revoked", status: "REVOKED", isRevoked: true },
-    { name: "suspended", status: "SUSPENDED", isRevoked: true },
-    { name: "unsupported", status: "SOMETHING_ELSE", isRevoked: true }
-  ])(
-    "Resets the wallet unless the status is valid, with status $name",
-    ({ status, isRevoked }) => {
+  it("Leaves the wallet instance untouched when the status is valid", () => {
+    mockGetStatus.mockReturnValue({ status: "VALID", rawStatus: "0x00" });
+
+    return expectSaga(checkWalletInstanceStateOfflineSaga)
+      .withState(getStore(statusListEntry))
+      .provide([
+        [matchers.select(selectItwSpecsVersion), "1.3.3"],
+        [matchers.call.fn(StatusListRepository.get), statusListToken]
+      ])
+      .not.call.fn(getWalletInstanceStatus)
+      .not.call.fn(checkIntegrityServiceReadySaga)
+      .not.call.fn(handleWalletInstanceResetSaga)
+      .not.put.actionType(itwUpdateWalletInstanceStatus.success.toString())
+      .not.put.actionType(itwUpdateWalletInstanceStatus.failure.toString())
+      .run();
+  });
+
+  it.each(["REVOKED", "SUSPENDED", "SOMETHING_ELSE"])(
+    "Resets the wallet when the status is %s",
+    status => {
       mockGetStatus.mockReturnValue({ status, rawStatus: "0x01" });
 
-      const saga = expectSaga(checkWalletInstanceStateOfflineSaga)
+      return expectSaga(checkWalletInstanceStateOfflineSaga)
         .withState(getStore(statusListEntry))
         .provide([
           [matchers.select(selectItwSpecsVersion), "1.3.3"],
@@ -320,25 +332,15 @@ describe("checkWalletInstanceStateOfflineSaga - Status List [1.3.3+]", () => {
         ])
         .not.call.fn(getWalletInstanceStatus)
         .not.call.fn(checkIntegrityServiceReadySaga)
+        .call.fn(handleWalletInstanceResetSaga)
         .put(
           itwUpdateWalletInstanceStatus.success({
             id: integrityKeyTag,
-            is_revoked: isRevoked,
-            status: {
-              index: statusListEntry.idx,
-              status_list_id: statusListEntry.uri
-            },
-            ...(isRevoked && {
-              revocation_reason: "CERTIFICATE_REVOKED_BY_ISSUER" as const
-            })
+            is_revoked: true,
+            revocation_reason: "CERTIFICATE_REVOKED_BY_ISSUER"
           })
-        );
-
-      return (
-        isRevoked
-          ? saga.call.fn(handleWalletInstanceResetSaga)
-          : saga.not.call.fn(handleWalletInstanceResetSaga)
-      ).run();
+        )
+        .run();
     }
   );
 
