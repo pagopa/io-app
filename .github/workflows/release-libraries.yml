@@ -83,14 +83,15 @@ jobs:
 
           VERSION=$(node -p "require('./libs/$LIBRARY/package.json').version")
           echo "tag=$LIBRARY-v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "title=$PACKAGE_NAME@$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Set the Design System release title
-        if: inputs.library == '@pagopa/io-app-design-system'
+      - name: Set the release title
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          RELEASE_TITLE: ${{ steps.release.outputs.title }}
         run: |
-          gh release edit "$RELEASE_TAG" --title "Design System: ${RELEASE_TAG#design-system-}"
+          gh release edit "$RELEASE_TAG" --title "$RELEASE_TITLE"
 
       # Releases created with GITHUB_TOKEN don't trigger release workflows.
       - name: Dispatch publishing workflows

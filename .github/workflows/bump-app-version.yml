@@ -72,8 +72,9 @@ jobs:
       - id: github-release-creation
         run: |
           cd apps/main-app
+          APP_NAME=$(node -p -e "require('./package.json').name")
           APP_VERSION=$(node -p -e "require('./package.json').version")
           echo "CURRENT_APP_VERSION=$APP_VERSION" >> $GITHUB_OUTPUT
-          gh release create $APP_VERSION --latest --generate-notes
+          gh release create "$APP_VERSION" --title "$APP_NAME@$APP_VERSION" --latest --generate-notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
