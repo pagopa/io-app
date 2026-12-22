@@ -57,8 +57,9 @@ jobs:
           git push --no-verify origin tag $APP_VERSION
       - id: github-release-creation
         run: |
+          APP_NAME=$(node -p -e "require('./apps/main-app/package.json').name")
           APP_VERSION=$(node -p -e "require('./apps/main-app/package.json').version")
-          gh release create $APP_VERSION --generate-notes
+          gh release create "$APP_VERSION" --title "$APP_NAME@$APP_VERSION" --generate-notes
           echo "CANARY_VERSION=$APP_VERSION" >> $GITHUB_OUTPUT
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

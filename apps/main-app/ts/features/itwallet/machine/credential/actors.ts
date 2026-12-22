@@ -180,16 +180,13 @@ export const getWalletAttestationActor = fromPromise<
     // Otherwise, we attempt to recover by creating a new wallet instance,
     // which will generate a new hardware key tag,
     // and retrying the attestation with the new key tag.
-    const newHardwareKeyTag =
-      await itwAttestationUtils.getIntegrityHardwareKeyTag();
-    store.dispatch(itwStoreIntegrityKeyTag(newHardwareKeyTag));
-    await itwAttestationUtils.registerWalletInstance(
+    const newHardwareKeyTag = await itwAttestationUtils.registerWalletInstance(
       env,
       itwVersion,
-      newHardwareKeyTag,
       sessionToken,
       { isRenewal: true }
     );
+    store.dispatch(itwStoreIntegrityKeyTag(newHardwareKeyTag));
 
     return await itwAttestationUtils
       .getWalletInstanceAttestation(
