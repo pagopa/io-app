@@ -6,10 +6,7 @@ import { getType } from "typesafe-actions";
 import { Action } from "../../../../../store/actions/types";
 import { NetworkError } from "../../../../../utils/errors";
 import { ReceiptDownloadFailure } from "../../types";
-import {
-  filterTransactionsByIdAndGetIndex,
-  restoreTransactionsToOriginalOrder
-} from "../../utils";
+import { filterTransactionsByIdAndGetIndex } from "../../utils";
 import {
   getPaymentsLatestReceiptAction,
   getPaymentsReceiptAction,
@@ -33,11 +30,32 @@ export type ReceiptTransactionState = {
   transactions: pot.Pot<ReadonlyArray<NoticeListItem>, NetworkError>;
 };
 
-type CancelTransactionRecord = {
-  cancelType: "latestTransactions" | "transactions";
-  removedIndices: Array<number>;
-  removedItems: Array<NoticeListItem>;
+type ReceiptList = ReceiptTransactionState["transactions"];
+
+type ListChange = {
+  before: ReceiptList;
+  after: ReceiptList;
 };
+
+type CancelTransactionRecord = {
+  transactions: ListChange;
+  latestTransactions: ListChange;
+};
+
+const hideFromList = (before: ReceiptList, id: string): ListChange => {
+  const { filteredTransactions, removedIndices } =
+    filterTransactionsByIdAndGetIndex(before, id);
+  return {
+    before,
+    after: removedIndices.length
+      ? pot.map(before, () => filteredTransactions)
+      : before
+  };
+};
+
+// Never overwrite a newer response or a different category on failure.
+const rollback = (current: ReceiptList, change: ListChange) =>
+  current === change.after ? change.before : current;
 
 const INITIAL_STATE: ReceiptTransactionState = {
   transactions: pot.noneLoading,
@@ -157,76 +175,30 @@ const reducer = (
         return state;
       }
 
-      const { cancelType, removedItems, removedIndices } = restoreValue;
-      const currentTransactions = pot.getOrElse(state.transactions, []);
-      const currentLatestTransactions = pot.getOrElse(
-        state.latestTransactions,
-        []
-      );
-
-      const restoredTransactions =
-        cancelType === "transactions"
-          ? restoreTransactionsToOriginalOrder(
-              currentTransactions,
-              removedIndices,
-              removedItems
-            )
-          : currentTransactions;
-
-      const restoredLatestTransactions =
-        cancelType === "latestTransactions"
-          ? restoreTransactionsToOriginalOrder(
-              currentLatestTransactions,
-              removedIndices,
-              removedItems
-            )
-          : currentLatestTransactions;
-
       return {
         ...state,
-        transactions: pot.some(restoredTransactions),
-        latestTransactions: pot.some(restoredLatestTransactions),
+        transactions: rollback(state.transactions, restoreValue.transactions),
+        latestTransactions: rollback(
+          state.latestTransactions,
+          restoreValue.latestTransactions
+        ),
         cancelTransactionRecord: pot.none
       };
     }
+    case getType(hidePaymentsReceiptAction.success):
+      return { ...state, cancelTransactionRecord: pot.none };
     case getType(hidePaymentsReceiptAction.request): {
-      const { filteredTransactions, removedIndices: transactionIndices } =
-        filterTransactionsByIdAndGetIndex(
-          state.transactions,
-          action.payload.transactionId
-        );
-
-      const {
-        filteredTransactions: filteredLatestTransactions,
-        removedIndices: latestTransactionIndices
-      } = filterTransactionsByIdAndGetIndex(
+      const { transactionId } = action.payload;
+      const transactions = hideFromList(state.transactions, transactionId);
+      const latestTransactions = hideFromList(
         state.latestTransactions,
-        action.payload.transactionId
+        transactionId
       );
-
-      const hasTransactionRemovals = transactionIndices.length > 0;
-      const cancelType: "latestTransactions" | "transactions" =
-        hasTransactionRemovals ? "transactions" : "latestTransactions";
-      const removedIndices = hasTransactionRemovals
-        ? transactionIndices
-        : latestTransactionIndices;
-      const removedItems = hasTransactionRemovals
-        ? removedIndices.map(
-            index => pot.getOrElse(state.transactions, [])[index]
-          )
-        : removedIndices.map(
-            index => pot.getOrElse(state.latestTransactions, [])[index]
-          );
-
       return {
         ...state,
-        cancelTransactionRecord: pot.some({
-          removedItems,
-          removedIndices,
-          cancelType
-        }),
-        transactions: pot.some(filteredTransactions),
-        latestTransactions: pot.some(filteredLatestTransactions)
+        cancelTransactionRecord: pot.some({ transactions, latestTransactions }),
+        transactions: transactions.after,
+        latestTransactions: latestTransactions.after
       };
     }
     case getType(setNeedsHomeListRefreshAction): {
