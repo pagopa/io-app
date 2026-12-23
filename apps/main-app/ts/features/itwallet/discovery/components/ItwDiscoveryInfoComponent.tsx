@@ -3,7 +3,6 @@ import {
   ContentWrapper,
   Divider,
   FooterActions,
-  ForceScrollDownView,
   H2,
   H4,
   HStack,
@@ -12,7 +11,6 @@ import {
   IoMarkdownLite,
   IoToast,
   useIOColors,
-  useIOThemeContext,
   VSpacer,
   VStack
 } from "@io-app/design-system";
@@ -26,7 +24,8 @@ import Feature3Image from "../../../../../img/features/itWallet/discovery/featur
 import Feature4Image from "../../../../../img/features/itWallet/discovery/feature_4.svg";
 import Feature5Image from "../../../../../img/features/itWallet/discovery/feature_5.svg";
 import { AnimatedImage } from "../../../../components/AnimatedImage.tsx";
-import IoMarkdown from "../../../../components/IoMarkdown/index.tsx";
+import IoMarkdown from "../../../../components/IOMarkdown/index.tsx";
+import { IoScrollView } from "../../../../components/ui/IOScrollView.tsx";
 import { useHeaderSecondLevel } from "../../../../hooks/useHeaderSecondLevel.tsx";
 import { useIOSelector } from "../../../../store/hooks.ts";
 import { ITW_PRIVACY_URL, ITW_TOS_URL } from "../../../../urls.ts";
@@ -171,102 +170,86 @@ export const ItwDiscoveryInfoComponent = ({
 
   return (
     <>
-      <View style={styles.container} testID="itwDiscoveryInfoComponentTestID">
-        <ForceScrollDownView
-          buttonAccessibilityLabel={I18n.t(
-            "global.accessibility.scrollToBottom"
-          )}
-          footerActions={{
-            actions: {
-              type: "TwoButtons",
-              primary: {
-                loading: isLoading,
-                disabled: itwActivationDisabled,
-                label: I18n.t(
-                  "features.itWallet.discovery.screen.itw.actions.primary"
-                ),
-                accessibilityLabel: I18n.t(
-                  "features.itWallet.discovery.screen.itw.actions.primary"
-                ),
-                onPress: handleContinuePress
-              },
-              secondary: {
-                label: I18n.t(
-                  "features.itWallet.discovery.screen.itw.actions.secondary"
-                ),
-                accessibilityLabel: I18n.t(
-                  "features.itWallet.discovery.screen.itw.actions.secondary"
-                ),
-                onPress: handleOpenItwDetailsBottomSheet
-              }
-            }
-          }}
-        >
-          <HeroImage />
+      <IoScrollView
+        actions={{
+          type: "TwoButtons",
+          primary: {
+            loading: isLoading,
+            disabled: itwActivationDisabled,
+            label: I18n.t(
+              "features.itWallet.discovery.screen.itw.actions.primary"
+            ),
+            accessibilityLabel: I18n.t(
+              "features.itWallet.discovery.screen.itw.actions.primary"
+            ),
+            onPress: handleContinuePress
+          },
+          secondary: {
+            label: I18n.t(
+              "features.itWallet.discovery.screen.itw.actions.secondary"
+            ),
+            accessibilityLabel: I18n.t(
+              "features.itWallet.discovery.screen.itw.actions.secondary"
+            ),
+            onPress: handleOpenItwDetailsBottomSheet
+          }
+        }}
+        includeContentMargins={false}
+        testID="itwDiscoveryInfoComponentTestID"
+      >
+        <AnimatedImage
+          source={require("../../../../../img/features/itWallet/discovery/itw_hero.png")}
+          style={styles.hero}
+        />
+        <VSpacer size={24} />
+        <ContentWrapper>
+          <H2>{I18n.t("features.itWallet.discovery.screen.itw.title")}</H2>
           <VSpacer size={24} />
-          <ContentWrapper>
-            <H2>{I18n.t("features.itWallet.discovery.screen.itw.title")}</H2>
-            <VSpacer size={24} />
-            <VStack space={16}>
-              <FeatureBlock
-                content={I18n.t(
-                  "features.itWallet.discovery.screen.itw.features.1"
-                )}
-                image={<Feature1Image height={48} width={48} />}
-              />
-              <FeatureBlock
-                content={I18n.t(
-                  "features.itWallet.discovery.screen.itw.features.2"
-                )}
-                image={<Feature2Image height={48} width={48} />}
-              />
-              <FeatureBlock
-                content={I18n.t(
-                  "features.itWallet.discovery.screen.itw.features.3"
-                )}
-                image={<Feature3Image height={48} width={48} />}
-              />
-              <FeatureBlock
-                content={I18n.t(
-                  "features.itWallet.discovery.screen.itw.features.4"
-                )}
-                image={<Feature4Image height={48} width={48} />}
-              />
-              <FeatureBlock
-                content={I18n.t(
-                  "features.itWallet.discovery.screen.itw.features.5"
-                )}
-                image={<Feature5Image height={48} width={48} />}
-              />
-            </VStack>
-            <VSpacer size={32} />
-            <IoMarkdownLite
+          <VStack space={16}>
+            <FeatureBlock
               content={I18n.t(
-                "features.itWallet.discovery.screen.itw.privacyAndTos",
-                { privacyUrl: ITW_PRIVACY_URL, tosUrl: ITW_TOS_URL }
+                "features.itWallet.discovery.screen.itw.features.1"
               )}
-              onLinkPress={handlePrivacyAndTosLinkPress}
-              small
+              image={<Feature1Image height={48} width={48} />}
             />
-          </ContentWrapper>
-        </ForceScrollDownView>
-      </View>
+            <FeatureBlock
+              content={I18n.t(
+                "features.itWallet.discovery.screen.itw.features.2"
+              )}
+              image={<Feature2Image height={48} width={48} />}
+            />
+            <FeatureBlock
+              content={I18n.t(
+                "features.itWallet.discovery.screen.itw.features.3"
+              )}
+              image={<Feature3Image height={48} width={48} />}
+            />
+            <FeatureBlock
+              content={I18n.t(
+                "features.itWallet.discovery.screen.itw.features.4"
+              )}
+              image={<Feature4Image height={48} width={48} />}
+            />
+            <FeatureBlock
+              content={I18n.t(
+                "features.itWallet.discovery.screen.itw.features.5"
+              )}
+              image={<Feature5Image height={48} width={48} />}
+            />
+          </VStack>
+          <VSpacer size={32} />
+          <IoMarkdownLite
+            content={I18n.t(
+              "features.itWallet.discovery.screen.itw.privacyAndTos",
+              { privacyUrl: ITW_PRIVACY_URL, tosUrl: ITW_TOS_URL }
+            )}
+            onLinkPress={handlePrivacyAndTosLinkPress}
+            small
+          />
+        </ContentWrapper>
+      </IoScrollView>
       {itwDetailsBottomSheet}
     </>
-  );
-};
-
-const HeroImage = () => {
-  const { themeType } = useIOThemeContext();
-  return (
-    <AnimatedImage
-      source={
-        themeType === "light"
-          ? require("../../../../../img/features/itWallet/discovery/itw_hero.png")
-          : require("../../../../../img/features/itWallet/discovery/itw_hero_dark.png")
-      }
-      style={styles.hero}
-    />
   );
 };
 
@@ -311,9 +294,6 @@ const DetailBlock = (props: {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1
-  },
   hero: {
     width: "100%",
     height: "auto",
