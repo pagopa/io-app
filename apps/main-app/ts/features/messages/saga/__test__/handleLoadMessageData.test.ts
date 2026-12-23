@@ -10,6 +10,7 @@ import * as matchers from "redux-saga-test-plan/matchers";
 import { Effect } from "redux-saga/effects";
 import { call, take } from "typed-redux-saga/macro";
 
+import * as mixpanel from "../../../../mixpanel";
 import { applicationChangeState } from "../../../../store/actions/application";
 import { backendStatusLoadSuccess } from "../../../../store/actions/backendStatus";
 import { appReducer } from "../../../../store/reducers";
@@ -26,7 +27,10 @@ import {
   loadThirdPartyMessage,
   upsertMessageStatusAttributes
 } from "../../store/actions";
-import { isLoadingOrUpdatingInbox } from "../../store/reducers/allPaginated";
+import {
+  allPaginatedSelector,
+  isLoadingOrUpdatingInbox
+} from "../../store/reducers/allPaginated";
 import { messageDetailsByIdSelector } from "../../store/reducers/detailsById";
 import { MessageGetStatusFailurePhaseType } from "../../store/reducers/messageGetStatus";
 import { messageRequiresAppUpdateSelector } from "../../store/reducers/messagePrecondition";
@@ -851,6 +855,56 @@ describe("dispatchSuccessAction", () => {
 });
 
 describe("loadMessageData", () => {
+  describe("inbox polling", () => {
+    const messageId = "01HGP8EMP365Y7ANBNK8AJ87WD";
+    const pollUntilLastRetry = () => {
+      const saga = testSaga(testable!.loadMessageData, {
+        messageId,
+        fromPushNotification: true
+      });
+      saga.next().select(isLoadingOrUpdatingInbox);
+      Array.from({ length: 10 }).forEach(() => {
+        saga.next(true).delay(500).next().select(isLoadingOrUpdatingInbox);
+      });
+      return saga;
+    };
+
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    it("continues loading the message and reports a single timeout if the inbox is still syncing after five seconds", () => {
+      const track = jest.spyOn(mixpanel, "mixpanelTrack").mockImplementation();
+      pollUntilLastRetry()
+        .next(true)
+        .select(allPaginatedSelector)
+        .next({ inbox: { lastRequest: "previous" } })
+        .call(testable!.getPaginatedMessage, messageId);
+
+      const timeouts = track.mock.calls.filter(
+        ([event]) => event === "MESSAGE_DATA_LOAD_INBOX_SYNC_TIMEOUT"
+      );
+      expect(timeouts).toHaveLength(1);
+      expect(timeouts[0][1]).toMatchObject({
+        event_category: "TECH",
+        fromPushNotification: "yes",
+        lastRequest: "previous"
+      });
+    });
+
+    it("does not report a timeout if the inbox finishes syncing during the last wait", () => {
+      const track = jest.spyOn(mixpanel, "mixpanelTrack").mockImplementation();
+      pollUntilLastRetry()
+        .next(false)
+        .call(testable!.getPaginatedMessage, messageId);
+
+      expect(track).not.toHaveBeenCalledWith(
+        "MESSAGE_DATA_LOAD_INBOX_SYNC_TIMEOUT",
+        expect.anything()
+      );
+    });
+  });
+
   it("should loop while isLoadingOrUpdatingInbox and dispatch a getMessageDataAction.failure if getPaginatedMessage returns a failure", () => {
     const messageId = "01HGP8EMP365Y7ANBNK8AJ87WD";
     testSaga(testable!.loadMessageData, {

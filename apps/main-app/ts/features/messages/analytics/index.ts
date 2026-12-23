@@ -28,6 +28,7 @@ import {
   messageCountForCategorySelector,
   shownMessageCategorySelector
 } from "../store/reducers/allPaginated";
+import { LastRequestValues } from "../store/reducers/allPaginated/types";
 import { MessageGetStatusFailurePhaseType } from "../store/reducers/messageGetStatus";
 import { MessageListCategory } from "../types/messageListCategory";
 import { SendFailureReason } from "../utils";
@@ -363,6 +364,19 @@ export const trackMessageDataLoadPending = (fromPushNotification: boolean) => {
   const eventName = "MESSAGE_DATA_LOAD_PENDING";
   const props = buildEventProperties("TECH", undefined, {
     fromPushNotification: booleanToYesNo(fromPushNotification)
+  });
+  void mixpanelTrack(eventName, props);
+};
+
+/** Only the wait for the inbox expired; the message can still open. */
+export const trackMessageDataLoadInboxSyncTimeout = (
+  fromPushNotification: boolean,
+  lastRequest: LastRequestValues | undefined
+) => {
+  const eventName = "MESSAGE_DATA_LOAD_INBOX_SYNC_TIMEOUT";
+  const props = buildEventProperties("TECH", undefined, {
+    fromPushNotification: booleanToYesNo(fromPushNotification),
+    lastRequest: lastRequest ?? "unknown"
   });
   void mixpanelTrack(eventName, props);
 };

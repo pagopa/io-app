@@ -14,6 +14,7 @@ import { trackPNPushOpened } from "../../pn/analytics";
 import { getServiceDetails } from "../../services/common/saga/getServiceDetails";
 import {
   trackMessageDataLoadFailure,
+  trackMessageDataLoadInboxSyncTimeout,
   trackMessageDataLoadPending,
   trackMessageDataLoadRequest,
   trackMessageDataLoadSuccess,
@@ -32,7 +33,10 @@ import {
   scheduledPreconditionStatusAction,
   toScheduledPayload
 } from "../store/actions/preconditions";
-import { isLoadingOrUpdatingInbox } from "../store/reducers/allPaginated";
+import {
+  allPaginatedSelector,
+  isLoadingOrUpdatingInbox
+} from "../store/reducers/allPaginated";
 import { messageDetailsByIdSelector } from "../store/reducers/detailsById";
 import { MessageGetStatusFailurePhaseType } from "../store/reducers/messageGetStatus";
 import { messageRequiresAppUpdateSelector } from "../store/reducers/messagePrecondition";
@@ -44,6 +48,9 @@ import {
   ctasFromLocalizedCTAs,
   localizedCTAsFromFrontMatter
 } from "../utils/ctas";
+
+const INBOX_SYNC_POLL_INTERVAL_MS = 500;
+const MAX_INBOX_SYNC_RETRIES = 10;
 
 export function* handleLoadMessageData(
   action: ActionType<typeof getMessageDataAction.request>
@@ -221,21 +228,24 @@ function* loadMessageData({
   fromPushNotification
 }: RequestGetMessageDataActionType) {
   trackMessageDataLoadRequest(fromPushNotification);
-  while (true) {
-    // Make sure that the later `loadMessageById` and `setMessageReadState`
-    // are called after any  update on the message list has ended, otherwise
-    // we may change the local "read" state of a message and later have it
-    // been rewritten by a server delayed response to the ongoing concurrent
-    // message list retrieval (this is mostly happening when not coming from
-    // an user tap on the message list, like selecting a push notification)
-    const isSynchronizingInbox = yield* select(isLoadingOrUpdatingInbox);
-    if (!isSynchronizingInbox) {
+
+  // Wait to avoid a late list response overwriting the local read status,
+  // but don't block message access indefinitely if the list request was cancelled.
+  // eslint-disable-next-line functional/no-let
+  let retries = 0;
+  while (yield* select(isLoadingOrUpdatingInbox)) {
+    if (retries >= MAX_INBOX_SYNC_RETRIES) {
+      const { inbox } = yield* select(allPaginatedSelector);
+      trackMessageDataLoadInboxSyncTimeout(
+        fromPushNotification,
+        inbox.lastRequest
+      );
       break;
     }
 
     trackMessageDataLoadPending(fromPushNotification);
-
-    yield* delay(500);
+    yield* delay(INBOX_SYNC_POLL_INTERVAL_MS);
+    retries += 1;
   }
 
   // Make sure that we have the basic message details
