@@ -1,7 +1,5 @@
 import { ServiceDetails } from "@io-app/api-types/generated/definitions/services/ServiceDetails";
 import * as pot from "@pagopa/ts-commons/lib/pot";
-import { pipe } from "fp-ts/lib/function";
-import * as O from "fp-ts/lib/Option";
 import { getType } from "typesafe-actions";
 
 import { Action } from "../../../../../store/actions/types";
@@ -41,40 +39,37 @@ const reducer = (
   action: Action
 ): ServicesDetailsState => {
   switch (action.type) {
-    case getType(loadServiceDetail.failure):
+    case getType(loadServiceDetail.failure): {
       // when a request to load a previously loaded service detail fails its state is updated
       // with a someError pot, otherwise its state is updated with a noneError pot
       const { service_id, error } = action.payload;
+      const servicePot = state.dataById[service_id];
       return {
         ...state,
         dataById: {
           ...state.dataById,
-          [service_id]: pipe(
-            state.dataById[service_id],
-            O.fromNullable,
-            O.fold(
-              () => pot.noneError(error),
-              servicePot => pot.toError(servicePot, error)
-            )
-          )
+          [service_id]: servicePot
+            ? pot.toError(servicePot, error)
+            : pot.noneError(error)
         }
       };
+    }
 
     // Get service details actions
-    case getType(loadServiceDetail.request):
+    case getType(loadServiceDetail.request): {
       // When a previously loaded service detail is loaded again, its state
       // is updated with a someLoading pot, otherwise its state is updated with a noneLoading pot
+      const servicePot = state.dataById[action.payload];
       return {
         ...state,
         dataById: {
           ...state.dataById,
-          [action.payload]: pipe(
-            state.dataById[action.payload],
-            O.fromNullable,
-            O.fold(() => pot.noneLoading, pot.toLoading)
-          )
+          [action.payload]: servicePot
+            ? pot.toLoading(servicePot)
+            : pot.noneLoading
         }
       };
+    }
 
     case getType(loadServiceDetail.success):
       // Use the ID as object key

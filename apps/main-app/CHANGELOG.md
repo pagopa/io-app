@@ -1,3 +1,48 @@
+## 3.46.0-rc.7 (2026-12-22)
+
+### Features
+
+- **IT-Wallet:** [[SIW-5745](https://pagopa.atlassian.net/browse/SIW-5745)] Retry Wallet Provider calls on 429/503 ([#9032](https://github.com/pagopa/io-app/pull/9032))
+
+### Refactors
+
+- [[IOCOM-3423](https://pagopa.atlassian.net/browse/IOCOM-3423)] remove fp ts from handleFindInstitutions saga in services search ([#9063](https://github.com/pagopa/io-app/pull/9063))
+- [[IOCOM-3422](https://pagopa.atlassian.net/browse/IOCOM-3422)] remove fp ts from handleFindInstitutionServices saga ([#9062](https://github.com/pagopa/io-app/pull/9062))
+- [[IOCOM-3421](https://pagopa.atlassian.net/browse/IOCOM-3421)] remove fp ts from handleGetFeaturedServices saga ([#9059](https://github.com/pagopa/io-app/pull/9059))
+- [[IOCOM-3420](https://pagopa.atlassian.net/browse/IOCOM-3420)] remove fp ts from handleGetFeaturedInstitutions saga ([#9033](https://github.com/pagopa/io-app/pull/9033))
+
+### Chores
+
+- [[IOPLT-000](https://pagopa.atlassian.net/browse/IOPLT-000)] Use package name and version for releases ([#9065](https://github.com/pagopa/io-app/pull/9065))
+
+### ❤️ Thank You
+
+- Alessandro Mazzon
+- LazyAfternoons @LazyAfternoons
+- Simone Bartolini @s-bartolini
+
+## 3.46.0-rc.6 (2026-12-21)
+
+### Features
+
+- [[IOPID-4403](https://pagopa.atlassian.net/browse/IOPID-4403)] add SMpt4 toggle to Login Config ([#9052](https://github.com/pagopa/io-app/pull/9052))
+
+### Bug Fixes
+
+- **IT-Wallet:** [[SIW-5750](https://pagopa.atlassian.net/browse/SIW-5750)] use IO login user agent in CieID webview ([#9031](https://github.com/pagopa/io-app/pull/9031))
+- Unformatted app.json after release ([#9055](https://github.com/pagopa/io-app/pull/9055))
+
+### Refactors
+
+- [[IOCOM-3424](https://pagopa.atlassian.net/browse/IOCOM-3424)] remove fp ts from services details' reducers ([#9028](https://github.com/pagopa/io-app/pull/9028))
+
+### ❤️ Thank You
+
+- Alessandra Lerteri @Leerti
+- Alessandro Mazzon
+- LazyAfternoons @LazyAfternoons
+- Simone Bartolini @s-bartolini
+
 ## 3.46.0-rc.5 (2026-12-18)
 
 ### Features

@@ -11,7 +11,10 @@ import {
 import LoadingSpinnerOverlay from "../../../../../components/LoadingSpinnerOverlay";
 import { useHeaderSecondLevel } from "../../../../../hooks/useHeaderSecondLevel";
 import { useIOSelector } from "../../../../../store/hooks";
-import { originSchemasWhiteList } from "../../../../authentication/common/utils";
+import {
+  defaultUserAgent,
+  originSchemasWhiteList
+} from "../../../../authentication/common/utils/cie";
 import { useItwDismissalDialog } from "../../../common/hooks/useItwDismissalDialog";
 import {
   selectItwCieIdEnvironment,
@@ -25,10 +28,6 @@ import {
   WEBVIEW_HTTP_ERROR_CODE_PREFIX
 } from "../../cie/utils/constants";
 import { useCieIdApp } from "../hooks/useCieIdApp";
-
-// To ensure the server recognizes the client as a valid mobile device, we use a custom user agent header.
-const defaultUserAgent =
-  "Mozilla/5.0 (iPhone; CPU iPhone OS 14_0_1 like Mac OS X; Linux; Android 10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1";
 
 const styles = StyleSheet.create({
   webViewWrapper: { flex: 1 }

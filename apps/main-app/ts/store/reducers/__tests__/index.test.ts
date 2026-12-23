@@ -106,7 +106,8 @@ describe("index", () => {
      *  === === === === === === === === === * */
     const loginConfigState: LoginConfigState = {
       oneIdentityLocalFeatureFlag: true,
-      oneIdentityEnv: "uat"
+      oneIdentityEnv: "uat",
+      SMpt4LocalFeatureFlag: undefined
     };
     const loginConfigPersist = { version: 0, rehydrated: true };
     const cieLoginPersist = { version: 0, rehydrated: true };
