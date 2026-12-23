@@ -5568,6 +5568,17 @@
           "defaultSubtitle": "Il pagamento non si è ancora concluso: riceverai a breve l’esito via email. L’operazione può richiedere fino a 15 minuti.",
           "subtitle": "Il pagamento non si è ancora concluso: se non ricevi l'esito positivo entro 15 minuti all'indirizzo {{email}} riprova di nuovo.",
           "title": "Attendi la conferma del pagamento"
+        },
+        "liveActivity": {
+          "defaultDescription": "Avviso di pagamento pagoPA",
+          "expired": "Completa il pagamento in IO",
+          "steps": {
+            "method": "Metodo",
+            "notice": "Avviso",
+            "result": "Esito",
+            "review": "Conferma"
+          },
+          "title": "Pagamento da completare"
         }
       },
       "psp": {
