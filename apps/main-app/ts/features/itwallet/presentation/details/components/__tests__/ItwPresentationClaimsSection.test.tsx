@@ -45,6 +45,23 @@ describe("ItwPresentationClaimsSection", () => {
     ).toHaveLength(1);
   });
 
+  it("should update the toggle accessible name when claim visibility changes", () => {
+    const hideLabel = I18n.t(
+      "features.itWallet.presentation.credentialDetails.actions.hideClaimValues"
+    );
+    const showLabel = I18n.t(
+      "features.itWallet.presentation.credentialDetails.actions.showClaimValues"
+    );
+    const component = renderComponent();
+
+    fireEvent.press(component.getByRole("button", { name: hideLabel }));
+    expect(component.queryByRole("button", { name: hideLabel })).toBeNull();
+
+    fireEvent.press(component.getByRole("button", { name: showLabel }));
+    expect(component.queryByRole("button", { name: showLabel })).toBeNull();
+    expect(component.getByRole("button", { name: hideLabel })).toBeTruthy();
+  });
+
   it("should not render the European Disability Card QR code in the claims list", () => {
     const component = renderComponent(ItwStoredCredentialsMocks.dc);
 
