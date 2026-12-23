@@ -154,6 +154,23 @@ describe("getPayerInfoLabel", () => {
 });
 
 describe("calculateTotalAmount", () => {
+  it.each([
+    ["10 EUR", "1"],
+    ["10", "1.25 EUR"],
+    ["10", "1,2.3"],
+    ["Infinity", "0"],
+    ["10", "9".repeat(400)],
+    ["9".repeat(308), "9".repeat(308)]
+  ])("rejects invalid total for amount %s and fee %s", (amount, fee) => {
+    expect(calculateTotalAmount({ amount, fee } as InfoNotice)).toBeUndefined();
+  });
+
+  it("treats a blank fee as missing", () => {
+    expect(
+      calculateTotalAmount({ amount: "12,50", fee: " " } as InfoNotice)
+    ).toBe("12.50");
+  });
+
   it("should return undefined if transactionInfo is undefined", () => {
     const result = calculateTotalAmount(undefined);
     expect(result).toBeUndefined();

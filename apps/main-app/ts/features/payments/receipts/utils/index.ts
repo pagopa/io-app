@@ -92,6 +92,15 @@ export const getPayerInfoLabel = (payer: InfoNotice["payer"]): string => {
   return payerInfo.trim();
 };
 
+const parseReceiptDecimal = (value: string): number | undefined => {
+  const normalized = value.trim().replace(",", ".");
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)) {
+    return undefined;
+  }
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) ? parsed : undefined;
+};
+
 /**
  * Function that calculates the total amount of a transaction by summing the
  * amount and the fee
@@ -103,19 +112,15 @@ export const calculateTotalAmount = (
     return undefined;
   }
 
-  const amountString = transactionInfo.amount.replace(",", ".");
-  const feeString = transactionInfo.fee?.replace(",", ".");
-
-  if (isNaN(parseFloat(amountString))) {
+  const amount = parseReceiptDecimal(transactionInfo.amount);
+  const feeText = transactionInfo.fee?.trim();
+  const fee = feeText ? parseReceiptDecimal(feeText) : 0;
+  if (amount === undefined || fee === undefined) {
     return undefined;
   }
 
-  const amount = parseFloat(amountString);
-  const fee =
-    !feeString || isNaN(parseFloat(feeString)) ? 0 : parseFloat(feeString);
   const total = amount + fee;
-
-  return total.toFixed(2);
+  return Number.isFinite(total) ? total.toFixed(2) : undefined;
 };
 
 /**
