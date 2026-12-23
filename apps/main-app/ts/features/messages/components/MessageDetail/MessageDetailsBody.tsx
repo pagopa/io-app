@@ -62,7 +62,7 @@ export const MessageDetailsBody = ({
           errorString
         );
       }}
-      rules={generateMessagesAndServicesRules(linkTo)}
+      rules={generateMessagesAndServicesRules(linkTo, "space")}
     />
   );
 };
