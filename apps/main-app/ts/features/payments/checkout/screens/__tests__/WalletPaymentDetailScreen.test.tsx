@@ -15,9 +15,13 @@ import { renderScreenWithNavigationStoreContext } from "../../../../../utils/tes
 import * as analytics from "../../analytics";
 import { PaymentsCheckoutRoutes } from "../../navigation/routes";
 import { paymentsGetPaymentDetailsAction } from "../../store/actions/networking";
+import { startPaymentLiveActivity } from "../../utils/paymentLiveActivity";
 import { WalletPaymentDetailScreen } from "../WalletPaymentDetailScreen";
 
 jest.mock("../../analytics");
+jest.mock("../../utils/paymentLiveActivity", () => ({
+  startPaymentLiveActivity: jest.fn()
+}));
 jest.mock("../../../../../utils/hooks/bottomSheet");
 
 const mockNavigation = {
@@ -87,6 +91,7 @@ describe("WalletPaymentDetailScreen", () => {
     expect(getByTestId("wallet-payment-detail-recipient")).toBeTruthy();
     expect(getByTestId("wallet-payment-detail-object")).toBeTruthy();
     expect(getByTestId("wallet-payment-detail-amount")).toBeTruthy();
+    expect(startPaymentLiveActivity).toHaveBeenCalledTimes(1);
   });
 
   it("tracks the start payment flow and store the new attempt 'Go to payment' button press", () => {

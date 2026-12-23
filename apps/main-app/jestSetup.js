@@ -32,6 +32,9 @@ const mockRNQRGenerator = {
 import "react-native-get-random-values";
 require("@shopify/flash-list/jestSetup");
 jest.mock("rn-qr-generator", () => mockRNQRGenerator);
+jest.mock("expo", () => ({
+  requireOptionalNativeModule: jest.fn(() => null)
+}));
 jest.mock("expo-screen-capture", () => ({}));
 jest.mock("expo-image-picker", () => ({
   launchImageLibraryAsync: jest
