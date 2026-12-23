@@ -72,8 +72,12 @@ const HEADINGS_MAP = {
 const PICTOGRAM_REGEXP = /^\s*>\s{0,4}\[!(.*?)\]/;
 const HEADING_REGEXP = /^\s*>\s{0,4}#{1,6}\s+(.+)/m;
 const STARTS_WITH_PICTOGRAM = new RegExp(
-  PICTOGRAM_REGEXP.source + "s*\n( {0,4})>"
+  PICTOGRAM_REGEXP.source + "[ \\t]*\\r?\\n {0,4}>"
 );
+/** Read a banner marker only when the next line continues the quote. */
+export const readPictogramMarker = (raw: string) =>
+  raw.match(STARTS_WITH_PICTOGRAM)?.[1];
+
 const PICTOGRAM_REGEXP_GLOB = new RegExp(PICTOGRAM_REGEXP.source, "g");
 const HEADING_REGEXP_GLOB_MULTI = new RegExp(HEADING_REGEXP.source, "gm");
 
@@ -379,7 +383,7 @@ export const DEFAULT_RULES: IoMarkdownRenderRules = {
    * @returns The `Banner` component configured with the `BlockQuote` content.
    */
   BlockQuote: (blockQuote: TxtBlockQuoteNode) => {
-    const pictogramName = blockQuote.raw.match(STARTS_WITH_PICTOGRAM);
+    const pictogramName = readPictogramMarker(blockQuote.raw);
     const title = HEADING_REGEXP.exec(blockQuote.raw);
     const content = blockQuote.raw
       .replace(PICTOGRAM_REGEXP_GLOB, "")
@@ -392,7 +396,7 @@ export const DEFAULT_RULES: IoMarkdownRenderRules = {
         color="neutral"
         content={content}
         key={getTxtNodeKey(blockQuote)}
-        pictogramName={getPictogramName(pictogramName?.[1])}
+        pictogramName={getPictogramName(pictogramName)}
         title={title?.[1]}
       />
     );
