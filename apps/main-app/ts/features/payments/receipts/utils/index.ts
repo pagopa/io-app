@@ -6,6 +6,7 @@ import * as E from "fp-ts/lib/Either";
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
+import groupBy from "lodash/groupBy";
 import { SectionListData } from "react-native";
 
 import { OperationResultScreenContentProps } from "../../../../components/screens/OperationResultScreenContent";
@@ -28,24 +29,16 @@ export const RECEIPT_DOCUMENT_TYPE_PREFIX = "data:application/pdf;base64,";
 export const groupTransactionsByMonth = (
   transactions: ReadonlyArray<NoticeListItem>
 ): Array<SectionListData<NoticeListItem>> => {
-  const groups = transactions.reduce(
-    (acc, element) => {
-      if (element.noticeDate !== undefined) {
-        const isCurrentYear =
-          new Date().getFullYear() ===
-          new Date(element.noticeDate).getFullYear();
-        const month = new Date(element.noticeDate).toLocaleString("default", {
-          month: "long",
-          year: isCurrentYear ? undefined : "numeric"
-        });
-        return {
-          ...acc,
-          [month]: [...(acc[month] || []), element]
-        };
-      }
-      return acc;
-    },
-    {} as { [month: string]: Array<NoticeListItem> }
+  const currentYear = new Date().getFullYear();
+  const groups = groupBy(
+    transactions.filter(item => item.noticeDate !== undefined),
+    item => {
+      const date = new Date(item.noticeDate ?? "");
+      return date.toLocaleString("default", {
+        month: "long",
+        year: date.getFullYear() === currentYear ? undefined : "numeric"
+      });
+    }
   );
 
   return Object.keys(groups).map(month => ({
