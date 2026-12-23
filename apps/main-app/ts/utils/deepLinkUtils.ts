@@ -1,4 +1,4 @@
-const CGN_ROUTE_PATH = "ioit://cgn-details/detail";
+export const CGN_ROUTE_PATH = "ioit://cgn-details/detail";
 // Internal deep link paths that require wallet update
 const WALLET_UPDATE_PATHS = [
   CGN_ROUTE_PATH,

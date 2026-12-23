@@ -39,7 +39,7 @@
     "@babel/plugin-transform-private-property-in-object": "^7.25.9",
     "@babel/plugin-transform-react-jsx": "^7.25.9",
     "@craftzdog/react-native-buffer": "^6.1.2",
-    "@expo/ui": "~58.2.0",
+    "@expo/ui": "~58.2.1",
     "@gorhom/bottom-sheet": "^5.2.14",
     "@io-app/api-types": "workspace:*",
     "@io-app/login-utils": "workspace:*",
@@ -105,6 +105,7 @@
     "expo-store-review": "~58.0.3",
     "expo-task-manager": "~58.0.16",
     "expo-web-browser": "~58.1.0",
+    "expo-widgets": "~58.0.35",
     "fp-ts": "^2.16.11",
     "front-matter": "^4.0.2",
     "hoist-non-react-statics": "^3.0.1",
@@ -243,7 +244,12 @@
     "autolinking": {
       "exclude": [
         "@pagopa/io-react-native-crypto"
-      ]
+      ],
+      "android": {
+        "exclude": [
+          "expo-widgets"
+        ]
+      }
     }
   },
   "react-native": {

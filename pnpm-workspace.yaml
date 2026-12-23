@@ -119,3 +119,6 @@ minimumReleaseAgeExclude:
   - "@pagopa/io-react-native-wallet@3.9.1"
   - "@pagopa/io-react-native-iso18013@0.9.1"
   - "@pagopa/io-react-native-integrity@1.1.0"
+  - "@expo/plist@0.10.3"
+  - "@expo/ui@58.2.1"
+  - expo-widgets@58.0.35
