@@ -1,8 +1,5 @@
 import { deleteKey } from "@io-app/expo-crypto";
-import {
-  createCryptoContextFor,
-  type ItwVersion
-} from "@pagopa/io-react-native-wallet";
+import { type ItwVersion } from "@pagopa/io-react-native-wallet";
 
 import { getAppVersion } from "../../../../utils/appVersion";
 import { assert } from "../../../../utils/assert";
@@ -10,7 +7,8 @@ import { createItWalletFetch } from "../../api/client";
 import { WALLET_SOLUTION_ID } from "./constants";
 import { Env } from "./environment.ts";
 import {
-  createKeyAttestationCryptoContextFor,
+  createLocalSignerFor,
+  generateKeyToAttest,
   regenerateCryptoKey,
   WIA_KEYTAG
 } from "./itwCryptoContextUtils";
@@ -87,7 +85,7 @@ export const getWalletInstanceAttestation = async (
 ): Promise<WalletInstanceAttestations> => {
   const ioWallet = getIoWallet(itwVersion);
   const integrityContext = getIntegrityContext(hardwareKeyTag);
-  const wiaCryptoContext = createCryptoContextFor(WIA_KEYTAG);
+  const wiaSigner = createLocalSignerFor(WIA_KEYTAG);
   const appFetch = createItWalletFetch(
     sessionToken,
     WALLET_PROVIDER_BASE_URL,
@@ -103,7 +101,7 @@ export const getWalletInstanceAttestation = async (
         walletSolutionVersion: getAppVersion()
       },
       {
-        wiaCryptoContext,
+        wiaSigner,
         integrityContext,
         appFetch
       }
@@ -244,19 +242,30 @@ export const getKeyAttestation = async (
   );
 
   const { attestation } = await withWalletRetry(
-    () =>
-      KeyAttestation.getAttestation(
+    async () => {
+      const challenge = await KeyAttestation.getChallenge(
+        { walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL },
+        { appFetch }
+      );
+
+      const keysToAttest = await Promise.all(
+        keyTags.map(keyTag => generateKeyToAttest(keyTag, challenge))
+      );
+
+      return await KeyAttestation.getAttestation(
         {
           walletSolutionId: WALLET_SOLUTION_ID,
           walletProviderBaseUrl: WALLET_PROVIDER_BASE_URL,
           walletSolutionVersion: getAppVersion()
         },
         {
-          keysToAttest: keyTags.map(createKeyAttestationCryptoContextFor),
+          challenge,
+          keysToAttest,
           integrityContext,
           appFetch
         }
-      ),
+      );
+    },
     {
       // Keys must be generated again with the new nonce, and generating a key
       // with an existing tag fails on iOS

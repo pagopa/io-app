@@ -9,7 +9,6 @@ import {
   requestIntegrityToken
 } from "@pagopa/io-react-native-integrity";
 import { CBOR } from "@pagopa/io-react-native-iso18013";
-import { addPadding, removePadding } from "@pagopa/io-react-native-jwt";
 import { IntegrityContext } from "@pagopa/io-react-native-wallet";
 import { Platform } from "react-native";
 import sha from "sha.js";
@@ -17,6 +16,7 @@ import { v4 as uuidv4 } from "uuid";
 import { z } from "zod";
 
 import { Env } from "./environment";
+import { addPadding, removePadding } from "./itwBase64Utils";
 
 /**
  * Type returned by the getHardwareSignatureWithAuthData function of
