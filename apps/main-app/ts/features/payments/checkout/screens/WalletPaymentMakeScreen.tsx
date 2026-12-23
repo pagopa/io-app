@@ -6,6 +6,7 @@ import { useIONavigation } from "../../../../navigation/params/AppParamsList";
 import { useIOSelector } from "../../../../store/hooks";
 import { WalletPaymentHeader } from "../components/WalletPaymentHeader";
 import { selectWalletPaymentCurrentStep } from "../store/selectors";
+import { updatePaymentLiveActivity } from "../utils/paymentLiveActivity";
 import { WalletPaymentConfirmScreen } from "./WalletPaymentConfirmScreen";
 import { WalletPaymentPickMethodScreen } from "./WalletPaymentPickMethodScreen";
 import { WalletPaymentPickPspScreen } from "./WalletPaymentPickPspScreen";
@@ -17,6 +18,9 @@ const WalletPaymentMakeScreen = () => {
 
   useEffect(() => {
     ref.current?.setPage(currentStep - 1);
+    if (__DEV__) {
+      updatePaymentLiveActivity(currentStep === 3 ? 3 : currentStep + 1);
+    }
   }, [ref, currentStep]);
 
   useLayoutEffect(() => {

@@ -24,7 +24,13 @@ import {
 import { pipe } from "fp-ts/lib/function";
 import * as O from "fp-ts/lib/Option";
 import I18n from "i18next";
-import { ComponentProps, useCallback, useLayoutEffect, useState } from "react";
+import {
+  ComponentProps,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useState
+} from "react";
 import { AccessibilityInfo, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -62,6 +68,7 @@ import { WalletPaymentStepEnum } from "../types";
 import { FaultCodeCategoryEnum as FaultCodeSlowdownCategoryEnum } from "../types/PaymentSlowdownErrorProblemJson";
 import { WalletPaymentFailure } from "../types/WalletPaymentFailure";
 import { formatAndValidateDueDate } from "../utils";
+import { startPaymentLiveActivity } from "../utils/paymentLiveActivity";
 
 type WalletPaymentDetailRouteProps = RouteProp<
   PaymentsCheckoutParamsList,
@@ -236,6 +243,16 @@ const WalletPaymentDetailContent = ({
   const amount = pipe(payment.amount, centsToAmount, amountValue =>
     formatNumberAmount(amountValue, true, "right")
   );
+
+  useEffect(() => {
+    if (__DEV__) {
+      startPaymentLiveActivity(
+        description ??
+          I18n.t("wallet.payment.outcome.liveActivity.defaultDescription"),
+        amount
+      );
+    }
+  }, [amount, description]);
 
   const dueDate = pipe(
     payment.dueDate,
