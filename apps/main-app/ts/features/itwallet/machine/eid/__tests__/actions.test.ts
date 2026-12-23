@@ -181,6 +181,54 @@ describe("storeL2FallbackAction", () => {
 });
 
 describe("closeIssuanceAction", () => {
+  test.each([
+    { name: "activation", mode: "issuance" },
+    { name: "upgrade", mode: "upgrade" }
+  ] as const)(
+    "returns to IT-Wallet settings from the $name intro",
+    ({ mode }) => {
+      const { args, dispatch } = buildArgs({
+        mode,
+        level: "l3",
+        event: { type: "close", surveyStep: "intro" }
+      });
+      const { navigation } = args.context.deps;
+      jest.spyOn(navigation, "getState").mockReturnValue({
+        ...navigation.getState(),
+        index: 1,
+        routes: [
+          {
+            key: "main",
+            name: ROUTES.MAIN,
+            state: { routes: [{ name: ROUTES.WALLET_HOME }] }
+          },
+          {
+            key: "itw",
+            name: ITW_ROUTES.MAIN,
+            state: {
+              index: 1,
+              routes: [
+                { name: ITW_ROUTES.SETTINGS },
+                { name: ITW_ROUTES.DISCOVERY.INFO }
+              ]
+            }
+          }
+        ]
+      });
+      const navigate = jest.spyOn(navigation, "navigate");
+      const popTo = jest.spyOn(navigation, "popTo");
+
+      closeIssuanceAction(args);
+
+      expect(navigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
+        screen: ITW_ROUTES.SETTINGS,
+        pop: true
+      });
+      expect(popTo).not.toHaveBeenCalled();
+      expect(dispatch).not.toHaveBeenCalled();
+    }
+  );
+
   // SIW-5526: the eID reissuance surveys have been removed
   test.each<{ level: EidIssuanceLevel; name: string }>([
     { name: "Documenti su IO (L2)", level: "l2" },
