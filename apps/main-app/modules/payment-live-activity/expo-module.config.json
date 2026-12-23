@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["PaymentLiveActivityModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.paymentliveactivity.PaymentLiveActivityModule"]
+  }
+}
