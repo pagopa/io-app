@@ -16,6 +16,7 @@ import withAndroidGradle from "./plugins/withAndroidGradle";
 import withCie from "./plugins/withCie";
 import withIosAppDelegate from "./plugins/withIosAppDelegate";
 import withIosPodfile from "./plugins/withIosPodfile";
+import withPaymentLiveActivity from "./plugins/withPaymentLiveActivity";
 import withReactNativeConfig from "./plugins/withReactNativeConfig";
 import withSplashScreen from "./plugins/withSplashScreen";
 
@@ -158,6 +159,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     withIosAppDelegate,
     withIosPodfile,
     withAndroidGradle,
-    withAndroidAppCustomizations
+    withAndroidAppCustomizations,
+    withPaymentLiveActivity
   ]);
 };

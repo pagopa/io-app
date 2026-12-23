@@ -41,6 +41,7 @@ import {
   WalletPaymentOutcomeEnum
 } from "../types/PaymentOutcomeEnum";
 import { getPaymentPhaseFromStep, getPreselectedPspFlagType } from "../utils";
+import { endPaymentLiveActivity } from "../utils/paymentLiveActivity";
 
 type WalletPaymentOutcomeRouteProps = RouteProp<
   PaymentsCheckoutParamsList,
@@ -74,6 +75,12 @@ const WalletPaymentOutcomeScreen = () => {
   });
 
   const reversedPaymentModal = usePaymentReversedInfoBottomSheet();
+
+  useEffect(() => {
+    if (__DEV__) {
+      endPaymentLiveActivity();
+    }
+  }, [outcome]);
 
   // TODO: This is a workaround to disable swipe back gesture on this screen
   // .. it should be removed as soon as the migration to react-navigation v6 is completed (https://pagopa.atlassian.net/browse/IOBP-522)

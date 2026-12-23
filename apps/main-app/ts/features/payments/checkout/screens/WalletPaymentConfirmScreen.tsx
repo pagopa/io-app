@@ -53,6 +53,7 @@ import {
   WalletPaymentOutcome,
   WalletPaymentOutcomeEnum
 } from "../types/PaymentOutcomeEnum";
+import { updatePaymentLiveActivity } from "../utils/paymentLiveActivity";
 
 const WalletPaymentConfirmScreen = () => {
   const navigation = useIONavigation();
@@ -112,6 +113,9 @@ const WalletPaymentConfirmScreen = () => {
           data_entry: paymentAnalyticsData?.startOrigin
         });
 
+        if (__DEV__) {
+          updatePaymentLiveActivity(4);
+        }
         startPaymentAuthorizaton({
           orderId: currentOrderId,
           paymentAmount: paymentDetail.amount as AmountEuroCents,
