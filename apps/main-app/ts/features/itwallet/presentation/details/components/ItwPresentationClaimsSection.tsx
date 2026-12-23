@@ -47,11 +47,15 @@ export const ItwPresentationClaimsSection = ({
     dispatch(itwSetClaimValuesHidden(!valuesHidden));
   };
 
+  const toggleAccessibilityLabel = I18n.t(
+    valuesHidden
+      ? "features.itWallet.presentation.credentialDetails.actions.showClaimValues"
+      : "features.itWallet.presentation.credentialDetails.actions.hideClaimValues"
+  );
+
   const renderHideValuesToggle = () => (
     <IconButton
-      accessibilityLabel={I18n.t(
-        "features.itWallet.presentation.credentialDetails.actions.hideClaimValues"
-      )}
+      accessibilityLabel={toggleAccessibilityLabel}
       icon={valuesHidden ? "eyeHide" : "eyeShow"}
       onPress={handleToggleClaimVisibility}
       testID="toggle-claim-visibility"

@@ -2005,6 +2005,7 @@
           "actions": {
             "discoverOpportunities": "Scopri le opportunità",
             "hideClaimValues": "Nascondi gli attributi del documento",
+            "showClaimValues": "Mostra gli attribudit del documento",
             "openIPatente": "Vai al saldo punti patente",
             "removeFromWallet": "Rimuovi dal Portafoglio",
             "requestAssistance": "Qualcosa non torna?",
