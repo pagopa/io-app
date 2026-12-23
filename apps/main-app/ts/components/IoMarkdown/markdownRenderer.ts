@@ -140,7 +140,7 @@ export const convertReferenceLinksToInline = (markdownText: string): string => {
   const noLinkDefResult = markdownText.replace(linkDefRegex, "");
 
   // Replace reference-style links [text][label] with inline links [text](url)
-  const refLinkRegex = /\[([^\]]+)\]\s*\[([^\]]*)\]/g;
+  const refLinkRegex = /\[([^\]]+)\][ \t]*(?:\r?\n[ \t]*)?\[([^\]]*)\]/g;
 
   return noLinkDefResult.replace(refLinkRegex, (fullMatch, linkText, label) => {
     // If label is empty, use the link text as the label
