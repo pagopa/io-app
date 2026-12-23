@@ -431,6 +431,7 @@
       }
     ],
     "expo-background-task",
+    "react-native-bottom-tabs",
     "expo-web-browser",
     [
       "expo-font",
