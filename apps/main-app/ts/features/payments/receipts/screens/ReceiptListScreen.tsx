@@ -99,8 +99,13 @@ const ReceiptListScreen = () => {
 
   const handleOnSuccess = (paginationToken?: string) => {
     setContinuationToken(paginationToken);
-    setIsRefreshing(false);
   };
+
+  useEffect(() => {
+    if (!isLoading) {
+      setIsRefreshing(false);
+    }
+  }, [isLoading]);
 
   const handleOnRefreshTransactionsList = () => {
     setIsRefreshing(true);
