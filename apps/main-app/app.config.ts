@@ -44,6 +44,28 @@ type VariantSettings = {
 
 const DEFAULT_GOOGLE_SERVICES_FILE = "./google-services-dev.json";
 
+const demoWidgetLayout = "./ts/features/widgets/IoDemoWidgets.tsx";
+const demoWidgetIos = {
+  contentMarginsDisabled: true,
+  initialLayout: demoWidgetLayout,
+  supportedFamilies: ["systemSmall", "systemMedium"]
+};
+
+const demoWidgets = [
+  {
+    name: "IoWalletDemo",
+    displayName: "Wallet (demo)",
+    description: "Anteprima di un documento nel Portafoglio.",
+    ios: demoWidgetIos
+  },
+  {
+    name: "IoCgnDemo",
+    displayName: "Carta Giovani (demo)",
+    description: "Anteprima della Carta Giovani Nazionale.",
+    ios: demoWidgetIos
+  }
+];
+
 const commonIosEntitlements = {
   "aps-environment": "development",
   "com.apple.developer.nfc.readersession.formats": ["TAG"]
@@ -124,7 +146,22 @@ const withAndroidAppName: ConfigPlugin<string> = (config, appName) =>
   }));
 
 export default ({ config }: ConfigContext): ExpoConfig => {
-  const settings = variantSettings[getAppVariant()];
+  const variant = getAppVariant();
+  const settings = variantSettings[variant];
+  const enableDemoWidgets =
+    variant === AppVariant.Canary && process.env.IO_DEMO_WIDGETS === "1";
+  const widgetPlugins: Parameters<typeof withPlugins>[1] = enableDemoWidgets
+    ? [
+        [
+          "expo-widgets",
+          {
+            bundleIdentifier: `${settings.iosBundleIdentifier}.ExpoWidgetsTarget`,
+            groupIdentifier: `group.${settings.iosBundleIdentifier}`,
+            widgets: demoWidgets
+          }
+        ]
+      ]
+    : [];
 
   const appConfig: ExpoConfig = {
     ...config,
@@ -151,6 +188,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
    * final say.
    */
   return withPlugins(appConfig, [
+    ...widgetPlugins,
     [withAndroidAppName, settings.androidAppName],
     withCie,
     withReactNativeConfig,
