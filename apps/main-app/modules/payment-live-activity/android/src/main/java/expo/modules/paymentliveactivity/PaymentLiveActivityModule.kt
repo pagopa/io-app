@@ -5,6 +5,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
+import android.content.pm.PackageManager
+import android.content.res.Configuration
+import android.graphics.Color
+import android.graphics.drawable.Icon
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import expo.modules.kotlin.modules.Module
@@ -12,6 +16,7 @@ import expo.modules.kotlin.modules.ModuleDefinition
 
 private const val CHANNEL_ID = "payment-live-activity"
 private const val NOTIFICATION_ID = 1
+private const val DEFAULT_NOTIFICATION_ICON = "expo.modules.notifications.default_notification_icon"
 
 class PaymentLiveActivityModule : Module() {
   private var liveUpdate: LiveUpdate? = null
@@ -74,16 +79,35 @@ class PaymentLiveActivityModule : Module() {
 
     val launchIntent = checkNotNull(context.packageManager.getLaunchIntentForPackage(context.packageName))
     val openApp = PendingIntent.getActivity(context, NOTIFICATION_ID, launchIntent, PendingIntent.FLAG_IMMUTABLE)
+    val appInfo = context.packageManager.getApplicationInfo(
+      context.packageName,
+      PackageManager.ApplicationInfoFlags.of(PackageManager.GET_META_DATA.toLong())
+    )
+    val smallIcon = appInfo.metaData?.getInt(DEFAULT_NOTIFICATION_ICON, appInfo.icon) ?: appInfo.icon
+    val stepTitle = update.stepTitles.getOrNull(activeStep - 1)
+      ?: error("Invalid payment Live Update step: $activeStep")
+    val stepCount = update.stepTitles.size
+    val stepCounter = "$activeStep/$stepCount"
+    val nightMode = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+    // Match the checkout Stepper's foreground.accent token.
+    val accent = if (nightMode == Configuration.UI_MODE_NIGHT_YES) {
+      Color.rgb(109, 139, 238)
+    } else {
+      Color.rgb(11, 62, 227)
+    }
     val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-      .setSmallIcon(android.R.drawable.ic_popup_sync)
-      .setContentTitle(update.title)
-      .setContentText("${update.description} · ${update.amount} · ${update.stepTitles[activeStep - 1]}")
+      .setSmallIcon(smallIcon)
+      .setLargeIcon(Icon.createWithResource(context, appInfo.icon))
+      .setContentTitle("$stepCounter · $stepTitle · ${update.amount}")
+      .setContentText("${update.title} · ${update.description}")
+      .setShortCriticalText(stepCounter)
       .setContentIntent(openApp)
       .setVisibility(Notification.VISIBILITY_PRIVATE)
       .setOngoing(true)
       .setRequestPromotedOngoing(true)
       .setOnlyAlertOnce(true)
-      .setProgress(update.stepTitles.size, activeStep, false)
+      .setColor(accent)
+      .setProgress(stepCount, activeStep, false)
       .setTimeoutAfter(update.durationMs)
       .build()
 
