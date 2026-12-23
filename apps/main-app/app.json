@@ -9,7 +9,7 @@
     "de": "./app-config/locales/de.json"
   },
   "ios": {
-    "buildNumber": "7",
+    "buildNumber": "8",
     "appleTeamId": "M2X5YQ4BJ7",
     "supportsTablet": false,
     "userInterfaceStyle": "automatic",
@@ -241,8 +241,8 @@
     }
   },
   "android": {
-    "version": "3.46.0.7",
-    "versionCode": 100155359,
+    "version": "3.46.0.8",
+    "versionCode": 100155360,
     "allowBackup": false,
     "predictiveBackGestureEnabled": false,
     "permissions": [
