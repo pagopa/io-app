@@ -2,6 +2,10 @@
 # It's published to the Play Store beta track after manual publishing through Play Console and TestFlight for external testers.
 name: Promote latest build to beta
 on: workflow_dispatch
+
+permissions:
+  contents: read
+
 jobs:
   distribute-android:
     name: Distribute Android build to closed testing track
