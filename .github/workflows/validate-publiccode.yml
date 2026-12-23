@@ -1,6 +1,9 @@
 name: Validate publiccode
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   publiccode_validation:
     name: Parse publiccode
