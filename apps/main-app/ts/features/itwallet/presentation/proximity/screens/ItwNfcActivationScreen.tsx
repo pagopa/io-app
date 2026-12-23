@@ -148,15 +148,6 @@ const showNfcActivationAlert = (onClose: () => void) =>
     [
       {
         text: I18n.t(
-          "features.itWallet.presentation.proximity.nfc.activation.alert.action"
-        ),
-        onPress: () => {
-          trackItwProximityNfcGoToSettings();
-          void openNfcPreferences();
-        }
-      },
-      {
-        text: I18n.t(
           "features.itWallet.presentation.proximity.nfc.activation.alert.close"
         ),
         onPress: () => {
@@ -164,6 +155,15 @@ const showNfcActivationAlert = (onClose: () => void) =>
           onClose();
         },
         style: "cancel"
+      },
+      {
+        text: I18n.t(
+          "features.itWallet.presentation.proximity.nfc.activation.alert.action"
+        ),
+        onPress: () => {
+          trackItwProximityNfcGoToSettings();
+          void openNfcPreferences();
+        }
       }
     ]
   );
