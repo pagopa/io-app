@@ -37,6 +37,9 @@ import { WrappedListItemMessage } from "./WrappedListItemMessage";
 const styles = StyleSheet.create({
   contentContainer: {
     flexGrow: 1
+  },
+  header: {
+    zIndex: 1
   }
 });
 type MessageListProps = {
@@ -152,6 +155,10 @@ export const MessageList = forwardRef<
       ListEmptyComponent={<EmptyList category={category} />}
       ListFooterComponent={<Footer category={category} />}
       ListHeaderComponent={ListHeader}
+      // Keeps the banner drawn above the list while its height animates
+      ListHeaderComponentStyle={
+        category === "INBOX" ? styles.header : undefined
+      }
       // FlashList anchors the viewport by default, which would hide newly
       // received or freshly archived messages above the fold instead of
       // showing them at the top of the list
