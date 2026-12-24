@@ -21,7 +21,6 @@ import { ActionType, getType } from "typesafe-actions";
 
 import { communicationClientManager } from "../api/CommunicationClientManager";
 import { identityClientManager } from "../api/IdentityClientManager";
-import { sessionManagerClientManager } from "../api/SessionManagerClientManager";
 import { versionInfoLoadSuccess } from "../common/versionInfo/store/actions/versionInfo";
 import {
   isAppSupportedSelector,
@@ -34,6 +33,7 @@ import {
 } from "../features/authentication/activeSessionLogin/saga";
 import { navigateToActiveSessionLogin } from "../features/authentication/activeSessionLogin/saga/navigateToActiveSessionLogin";
 import { showSessionExpirationBlockingScreenSelector } from "../features/authentication/activeSessionLogin/store/selectors";
+import { createAuthenticatedSessionManagerClient } from "../features/authentication/common/api";
 import { authenticationSaga } from "../features/authentication/common/saga/authenticationSaga";
 import { loadSessionInformationSaga } from "../features/authentication/common/saga/loadSessionInformationSaga";
 import {
@@ -46,6 +46,7 @@ import {
   sessionInfoSelector,
   sessionTokenSelector
 } from "../features/authentication/common/store/selectors";
+import { sessionManagerBasePathSelector } from "../features/authentication/common/store/selectors/loginConfig";
 import { refreshSessionToken } from "../features/authentication/fastLogin/store/actions/tokenRefreshActions";
 import {
   isFastLoginEnabledSelector,
@@ -343,12 +344,11 @@ export function* initializeApplicationSaga(
     token: sessionToken,
     keyInfo
   });
-  const sessionManagerClient = sessionManagerClientManager.getClient(
-    apiUrlPrefix,
-    {
-      token: sessionToken
-    }
-  );
+  const sessionManagerBasePath = yield* select(sessionManagerBasePathSelector);
+  const sessionManagerClient = createAuthenticatedSessionManagerClient({
+    basePath: sessionManagerBasePath,
+    token: sessionToken
+  });
 
   // The following functions all rely on the backend clients
 

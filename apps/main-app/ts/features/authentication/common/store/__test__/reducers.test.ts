@@ -49,7 +49,7 @@ describe("authenticationReducer", () => {
       sessionToken: "fakeToken"
     } as any;
 
-    const sessionInfo = { name: "Mario" };
+    const sessionInfo = { walletToken: "walletToken" };
     const action = sessionInformationLoadSuccess(sessionInfo);
     expect(authenticationReducer(state, action)).toEqual({
       ...state,

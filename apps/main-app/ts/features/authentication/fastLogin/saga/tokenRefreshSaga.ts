@@ -1,20 +1,22 @@
-import { FastLoginT } from "@io-app/api-types/generated/definitions/session_manager/requestTypes";
-import { readableReport } from "@pagopa/ts-commons/lib/reporters";
-import { RequestResponseTypes } from "@pagopa/ts-commons/lib/requests";
-import * as E from "fp-ts/lib/Either";
-import { pipe } from "fp-ts/lib/function";
-import * as O from "fp-ts/lib/Option";
-import { ValidationError } from "io-ts";
+import { err, ok, Result } from "neverthrow";
 import { SagaIterator } from "redux-saga";
-import { call, delay, put, take, takeLatest } from "typed-redux-saga/macro";
-import { getType } from "typesafe-actions";
+import {
+  call,
+  delay,
+  put,
+  select,
+  take,
+  takeLatest
+} from "typed-redux-saga/macro";
+import { isActionOf } from "typesafe-actions";
 
-import { apiUrlPrefix, fastLoginMaxRetries } from "../../../../config";
+import { fastLoginMaxRetries } from "../../../../config";
 import NavigationService from "../../../../navigation/NavigationService";
 import ROUTES from "../../../../navigation/routes";
 import { startApplicationInitialization } from "../../../../store/actions/application";
-import { SagaCallReturnType } from "../../../../types/utils";
+import { ReduxSagaEffect } from "../../../../types/utils";
 import { isDevEnv } from "../../../../utils/environment";
+import { unknownToString } from "../../../../utils/errors";
 import { getPin } from "../../../../utils/keychain";
 import { dismissSupport } from "../../../../utils/supportAssistance";
 import {
@@ -26,19 +28,10 @@ import {
   identificationRequest,
   identificationSuccess
 } from "../../../identification/store/actions";
-import { LollipopConfig } from "../../../lollipop";
 import { getKeyInfo } from "../../../lollipop/saga";
 import { MESSAGES_ROUTES } from "../../../messages/navigation/routes";
-import {
-  createFastLoginClient,
-  createNonceClient,
-  performFastLogin,
-  performGetNonce
-} from "../backend";
-import {
-  NonceBaseResponseType,
-  NonceResponse
-} from "../backend/mockedFunctionsAndTypes";
+import { sessionManagerBasePathSelector } from "../../common/store/selectors/loginConfig";
+import { createFastLoginClient, createNonceClient } from "../api";
 import {
   askUserToRefreshSessionToken,
   refreshSessionToken,
@@ -49,15 +42,36 @@ import {
 
 const RETRY_TIMEOUT_MS = 1000;
 const RETRY_TIMEOUT_MS_ON_429 = 3000;
-
-type RequestStateType = {
-  counter: number;
-  error: string | undefined;
-  status: "in-progress" | "max-retries" | "session-expired" | "success";
-};
+const TOO_MANY_REQUESTS_STATUS = 429;
+const SESSION_EXPIRED_STATUS = 403;
 
 export function* watchTokenRefreshSaga(): SagaIterator {
   yield* takeLatest(refreshSessionToken.request, handleRefreshSessionToken);
+}
+
+function* askUserConfirmationAndIdentifySaga(): Generator<
+  ReduxSagaEffect,
+  boolean,
+  unknown
+> {
+  yield* put(askUserToRefreshSessionToken.request());
+  const userAnswerAction = yield* take(askUserToRefreshSessionToken.success);
+
+  if (userAnswerAction.payload !== "yes") {
+    // Lock the app
+    yield* call(NavigationService.navigate, ROUTES.MAIN, {
+      screen: MESSAGES_ROUTES.MESSAGES_HOME
+    });
+    yield* put(identificationRequest());
+    return false;
+  }
+
+  yield* put(identificationRequest());
+  const identificationResult = yield* take([
+    identificationSuccess,
+    identificationFailure
+  ]);
+  return isActionOf(identificationSuccess, identificationResult);
 }
 
 function* handleRefreshSessionToken(
@@ -69,15 +83,14 @@ function* handleRefreshSessionToken(
   yield* call(dismissSupport);
 
   const maybePin = yield* call(getPin);
-  const isPinAvailable = maybePin != null;
   const { withUserInteraction } = refreshSessionTokenRequestAction.payload;
 
-  if (!isPinAvailable) {
-    if (withUserInteraction) {
-      yield* put(refreshTokenNoPinError());
-    } else {
-      yield* put(logoutRequest({ withApiCall: false }));
-    }
+  if (maybePin == null) {
+    yield* put(
+      withUserInteraction
+        ? refreshTokenNoPinError()
+        : logoutRequest({ withApiCall: false })
+    );
     return;
   }
 
@@ -86,179 +99,119 @@ function* handleRefreshSessionToken(
     return;
   }
 
-  yield* put(askUserToRefreshSessionToken.request());
-  const userAnswerAction = yield* take(
-    getType(askUserToRefreshSessionToken.success)
-  );
-  const typedAction = userAnswerAction as ReturnType<
-    typeof askUserToRefreshSessionToken.success
-  >;
-  if (typedAction.payload === "yes") {
-    yield* put(identificationRequest());
-    const result = yield* take([identificationSuccess, identificationFailure]);
-    if (result.type === getType(identificationSuccess)) {
-      yield* call(doRefreshTokenSaga, refreshSessionTokenRequestAction);
-    }
-  } else {
-    // Lock the app
-    NavigationService.navigate(ROUTES.MAIN, {
-      screen: MESSAGES_ROUTES.MESSAGES_HOME
-    });
-    yield* put(identificationRequest());
+  const userConfirmed = yield* call(askUserConfirmationAndIdentifySaga);
+  if (userConfirmed) {
+    yield* call(doRefreshTokenSaga, refreshSessionTokenRequestAction);
   }
 }
 
-const MAX_RETRIES = fastLoginMaxRetries;
+const getRetryDelayMs = (status?: number): number =>
+  status === TOO_MANY_REQUESTS_STATUS
+    ? RETRY_TIMEOUT_MS_ON_429
+    : RETRY_TIMEOUT_MS;
+
+type FastLoginTokenRefreshError = {
+  reason: string;
+  retryDelayMs: number;
+  status?: number;
+};
+
+/**
+ * A single refresh attempt: a nonce, then a fast login signed with that nonce.
+ * On failure it returns the delay to wait before the next attempt.
+ */
+function* attemptFastLoginSaga(): Generator<
+  ReduxSagaEffect,
+  Result<string, FastLoginTokenRefreshError>,
+  unknown
+> {
+  try {
+    const basePath = yield* select(sessionManagerBasePathSelector);
+    const nonceClient = createNonceClient({ basePath });
+    const nonceResult = yield* call(nonceClient.generateNonce);
+
+    if (nonceResult.isErr()) {
+      const { reason, status } = nonceResult.error;
+      return err({
+        reason,
+        status,
+        retryDelayMs: getRetryDelayMs(status)
+      });
+    }
+
+    const keyInfo = yield* call(getKeyInfo);
+
+    const fastLoginClient = createFastLoginClient({
+      basePath,
+      keyInfo,
+      lollipopConfig: { nonce: nonceResult.value.nonce }
+    });
+    const tokenResult = yield* call(fastLoginClient.fastLogin);
+
+    if (tokenResult.isErr()) {
+      const { reason, status } = tokenResult.error;
+      // Only the nonce request backs off longer on 429
+      return err({
+        reason,
+        status,
+        retryDelayMs: RETRY_TIMEOUT_MS
+      });
+    }
+
+    return ok(tokenResult.value.token);
+  } catch (e) {
+    return err({
+      reason: unknownToString(e),
+      retryDelayMs: RETRY_TIMEOUT_MS
+    });
+  }
+}
 
 function* doRefreshTokenSaga(
-  refreshSessionTokenRequestAction: ReturnType<
-    typeof refreshSessionToken.request
-  >
+  action: ReturnType<typeof refreshSessionToken.request>
 ) {
-  const { showIdentificationModalAtStartup, showLoader } =
-    refreshSessionTokenRequestAction.payload;
+  const { showIdentificationModalAtStartup, showLoader } = action.payload;
 
   if (showLoader) {
     yield* put(showRefreshTokenLoader());
   }
-  const nonceClient = createNonceClient(apiUrlPrefix);
 
-  const requestState: RequestStateType = {
-    counter: 0,
-    status: "in-progress",
-    error: undefined
-  };
+  // eslint-disable-next-line functional/no-let
+  let attempts = 0;
+  while (attempts < fastLoginMaxRetries) {
+    // eslint-disable-next-line functional/immutable-data
+    attempts++;
+    const result = yield* attemptFastLoginSaga();
 
-  while (requestState.status === "in-progress") {
-    try {
-      const nonceResponse = yield* call(performGetNonce, nonceClient);
+    if (result.isOk()) {
+      yield* put(refreshSessionToken.success(result.value));
+      // Reinit all backend clients to use the new token
+      yield* put(
+        startApplicationInitialization({
+          handleSessionExpiration: true,
+          showIdentificationModalAtStartup
+        })
+      );
+      return;
+    }
 
-      if (E.isRight(nonceResponse) && nonceResponse.right.status === 200) {
-        const nonce = nonceResponse.right.value.nonce;
-        const lollipopConfig: LollipopConfig = {
-          nonce
-        };
+    const { reason, retryDelayMs, status } = result.error;
+    yield* delay(retryDelayMs);
 
-        const keyInfo = yield* call(getKeyInfo);
-
-        const fastLoginClient = createFastLoginClient(
-          apiUrlPrefix,
-          keyInfo,
-          lollipopConfig
-        );
-
-        const tokenResponse: SagaCallReturnType<typeof performFastLogin> =
-          yield* call(performFastLogin, fastLoginClient);
-        if (E.isRight(tokenResponse) && tokenResponse.right.status === 200) {
-          // eslint-disable-next-line functional/immutable-data
-          requestState.status = "success";
-          const newToken = tokenResponse.right.value.token;
-          yield* put(refreshSessionToken.success(newToken));
-          // Reinit all backend clients to use the new token
-          yield* put(
-            startApplicationInitialization({
-              handleSessionExpiration: true,
-              showIdentificationModalAtStartup
-            })
-          );
-        } else {
-          yield* delay(RETRY_TIMEOUT_MS);
-          handleRequestError(requestState, tokenResponse);
-        }
-      } else {
-        if (E.isLeft(nonceResponse)) {
-          const status = Array.isArray(nonceResponse.left)
-            ? (nonceResponse.left[0]?.value as undefined | { status?: number })
-                ?.status
-            : undefined;
-          yield* delay(
-            status === 429 ? RETRY_TIMEOUT_MS_ON_429 : RETRY_TIMEOUT_MS
-          );
-        } else {
-          yield* delay(RETRY_TIMEOUT_MS);
-        }
-        handleRequestError(requestState, nonceResponse);
-      }
-    } catch {
-      yield* delay(RETRY_TIMEOUT_MS);
-      handleRequestError(requestState);
+    if (status === SESSION_EXPIRED_STATUS) {
+      yield* put(refreshSessionToken.failure(new Error(reason)));
+      yield* put(sessionExpired());
+      return;
     }
   }
 
-  if (requestState.status === "session-expired") {
-    yield* put(refreshSessionToken.failure(new Error(requestState.error)));
-    yield* put(sessionExpired());
-  }
-
-  if (requestState.status === "max-retries") {
-    yield* put(refreshTokenTransientError());
-  }
+  yield* put(refreshTokenTransientError());
 }
-
-const handleRequestError = (
-  requestState: RequestStateType,
-  response?: E.Either<
-    ReadonlyArray<ValidationError>,
-    NonceBaseResponseType<NonceResponse> | RequestResponseTypes<FastLoginT>
-  >
-) => {
-  const errorDescription: FastLoginTokenRefreshError = pipe(
-    response,
-    O.fromNullable,
-    O.fold(
-      () => ({
-        description: "max retries reached"
-      }),
-      // eslint-disable-next-line @typescript-eslint/no-shadow
-      response =>
-        pipe(
-          response,
-          E.fold(
-            validationErrors => ({
-              description: readableReport(validationErrors)
-            }),
-            ({ status }) => ({
-              status,
-              description: `response status ${status}`
-            })
-          )
-        )
-    )
-  );
-
-  // eslint-disable-next-line functional/immutable-data
-  requestState.error = errorDescription.description;
-
-  if (errorDescription.status === 403) {
-    // eslint-disable-next-line functional/immutable-data
-    requestState.status = "session-expired";
-    return;
-  }
-
-  if (requestState.counter === MAX_RETRIES - 1) {
-    // eslint-disable-next-line functional/immutable-data
-    requestState.status = "max-retries";
-    return;
-  }
-
-  // eslint-disable-next-line functional/immutable-data
-  requestState.status = "in-progress";
-  // eslint-disable-next-line functional/immutable-data
-  requestState.counter++;
-};
-
-type FastLoginTokenRefreshError = {
-  description: string;
-  status?: number;
-};
 
 export const testableTokenRefreshSaga = isDevEnv
   ? {
+      askUserConfirmationAndIdentifySaga,
       handleRefreshSessionToken,
-      doRefreshTokenSaga,
-      handleRequestError,
-      types: {
-        RequestStateType: {} as RequestStateType
-      }
+      doRefreshTokenSaga
     }
   : undefined;

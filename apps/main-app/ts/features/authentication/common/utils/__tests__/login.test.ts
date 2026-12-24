@@ -2,7 +2,9 @@ import { PublicKey } from "@io-app/expo-crypto";
 import { WebViewNavigation } from "react-native-webview";
 
 import {
+  AUTH_LEVELS,
   extractLoginResult,
+  getIdpLoginUri,
   getIntentFallbackUrl,
   getLoginHeaders,
   isValidCallbackUrl,
@@ -289,5 +291,13 @@ describe("isValidCallbackUrl", () => {
 
   test.each(callbackUrlCases)("%s", (_, url, expectedResult) => {
     expect(isValidCallbackUrl(url)).toBe(expectedResult);
+  });
+});
+
+describe("getIdpLoginUri", () => {
+  it("should build the v1 login URL", () => {
+    expect(getIdpLoginUri("posteid", AUTH_LEVELS.L2, mockApiUrlPrefix)).toBe(
+      `${mockApiUrlPrefix}/api/auth/v1/login?authLevel=SpidL2&entityID=posteid&RelayState=mock-relay-state`
+    );
   });
 });

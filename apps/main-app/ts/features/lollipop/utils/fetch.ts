@@ -8,7 +8,9 @@ import {
   SignPromiseResult,
   toSignatureComponents
 } from "..";
+import { unknownToString } from "../../../utils/errors";
 import { toFetchTimeout, toRetriableFetch } from "../../../utils/fetch";
+import { RetriableFetch } from "../../authentication/common/utils/fetch";
 import { generateDigestHeader } from "../httpSignature/digest";
 import {
   generateSignatureBase,
@@ -39,6 +41,35 @@ export const lollipopFetch = (
     }
   );
 };
+
+/**
+ * Creates a fetch which signs every request through lollipop before sending it
+ * with `fetchApi`. A signature failure resolves to a failure response, as the
+ * other retriable fetches do, instead of throwing.
+ */
+export const createLollipopFetch =
+  (
+    lollipopConfig: LollipopConfig,
+    keyInfo: KeyInfo,
+    fetchApi: RetriableFetch
+  ): RetriableFetch =>
+  async (input, init) => {
+    try {
+      const signedInit = await lollipopRequestInit(
+        lollipopConfig,
+        keyInfo,
+        input,
+        init
+      );
+      return fetchApi(input, signedInit);
+    } catch (error) {
+      return {
+        type: "failure",
+        reason: "network-error",
+        message: unknownToString(error)
+      };
+    }
+  };
 
 export const lollipopRequestInit = async (
   lollipopConfig: LollipopConfig,

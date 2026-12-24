@@ -7,6 +7,7 @@ import {
   isAppSupportedSelector,
   versionInfoDataSelector
 } from "../../common/versionInfo/store/reducers/versionInfo";
+import { createAuthenticatedSessionManagerClient } from "../../features/authentication/common/api";
 import { checkSession } from "../../features/authentication/common/saga/watchCheckSessionSaga";
 import { watchForceLogoutSaga } from "../../features/authentication/common/saga/watchForceLogoutSaga";
 import { sessionExpired } from "../../features/authentication/common/store/actions";
@@ -14,6 +15,10 @@ import {
   sessionInfoSelector,
   sessionTokenSelector
 } from "../../features/authentication/common/store/selectors";
+import {
+  SESSION_MANAGER_BASE_PATHS,
+  sessionManagerBasePathSelector
+} from "../../features/authentication/common/store/selectors/loginConfig";
 import { refreshSessionToken } from "../../features/authentication/fastLogin/store/actions/tokenRefreshActions";
 import { isFastLoginEnabledSelector } from "../../features/authentication/fastLogin/store/selectors";
 import { shouldTrackLevelSecurityMismatchSaga } from "../../features/authentication/login/cie/sagas/trackLevelSecuritySaga";
@@ -95,18 +100,26 @@ jest.mock("expo-sharing", () => ({
   shareAsync: jest.fn()
 }));
 
-jest.mock("../../api/SessionManagerClientManager");
 jest.mock("../../api/IdentityClientManager");
 jest.mock("../../api/CommunicationClientManager");
 
 // jest.requireMock returns the same module instance that Jest injects when the
 // saga imports these paths, so mock client references are identical at runtime.
-const { mockSessionManagerClient } = jest.requireMock(
-  "../../api/SessionManagerClientManager"
-);
 const { mockIdentityClient } = jest.requireMock(
   "../../api/IdentityClientManager"
 );
+
+const mockSessionManagerClient = {
+  getSessionState: jest.fn(),
+  logout: jest.fn()
+};
+
+jest.mock("../../features/authentication/common/api", () => ({
+  ...jest.requireActual("../../features/authentication/common/api"),
+  createAuthenticatedSessionManagerClient: jest.fn(
+    () => mockSessionManagerClient
+  )
+}));
 
 describe("initializeApplicationSaga", () => {
   it("should call handleTransientError if check session response is 200 but session is none", () => {
@@ -155,6 +168,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchForActionsDifferentFromRequestLogoutThatMustResetMixpanel)
       .next()
+      .select(sessionManagerBasePathSelector)
+      .next(SESSION_MANAGER_BASE_PATHS.V1)
       .next(200) // checkSession
       .next()
       .next()
@@ -216,6 +231,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchForActionsDifferentFromRequestLogoutThatMustResetMixpanel)
       .next()
+      .select(sessionManagerBasePathSelector)
+      .next(SESSION_MANAGER_BASE_PATHS.V2)
       .call(
         checkSession,
         mockSessionManagerClient.getSessionState,
@@ -225,6 +242,11 @@ describe("initializeApplicationSaga", () => {
       .select(isFastLoginEnabledSelector)
       .next(false) // FastLogin FF
       .put(sessionExpired());
+
+    expect(createAuthenticatedSessionManagerClient).toHaveBeenLastCalledWith({
+      basePath: SESSION_MANAGER_BASE_PATHS.V2,
+      token: aSessionToken
+    });
   });
 
   it("should dispatch refreshTokenRequest if check session response is 401 & FastLogin enabled", () => {
@@ -273,6 +295,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchForActionsDifferentFromRequestLogoutThatMustResetMixpanel)
       .next()
+      .select(sessionManagerBasePathSelector)
+      .next(SESSION_MANAGER_BASE_PATHS.V1)
       .call(
         checkSession,
         mockSessionManagerClient.getSessionState,
@@ -335,6 +359,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchForActionsDifferentFromRequestLogoutThatMustResetMixpanel)
       .next()
+      .select(sessionManagerBasePathSelector)
+      .next(SESSION_MANAGER_BASE_PATHS.V1)
       .next(200) // check session
       .next()
       .next()
@@ -408,6 +434,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchForActionsDifferentFromRequestLogoutThatMustResetMixpanel)
       .next()
+      .select(sessionManagerBasePathSelector)
+      .next(SESSION_MANAGER_BASE_PATHS.V1)
       .next(200) // check session
       .next()
       .next()
@@ -468,6 +496,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchForActionsDifferentFromRequestLogoutThatMustResetMixpanel)
       .next()
+      .select(sessionManagerBasePathSelector)
+      .next(SESSION_MANAGER_BASE_PATHS.V1)
       .next(200) // check session
       .next()
       .next()
@@ -534,6 +564,8 @@ describe("initializeApplicationSaga", () => {
       .next()
       .fork(watchForActionsDifferentFromRequestLogoutThatMustResetMixpanel)
       .next()
+      .select(sessionManagerBasePathSelector)
+      .next(SESSION_MANAGER_BASE_PATHS.V1)
       .next(200) // check session
       .next()
       .next()

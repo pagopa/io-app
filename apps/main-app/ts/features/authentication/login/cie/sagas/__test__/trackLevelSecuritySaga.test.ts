@@ -1,9 +1,8 @@
-import { PublicSession } from "@io-app/api-types/generated/definitions/session_manager/PublicSession";
-import { SpidLevelEnum } from "@io-app/api-types/generated/definitions/session_manager/SpidLevel";
 import * as O from "fp-ts/Option";
 import { expectSaga } from "redux-saga-test-plan";
 import { select } from "redux-saga/effects";
 
+import { PublicSession } from "../../../../common/api/types";
 import { idpSelector } from "../../../../common/store/selectors";
 import { AUTH_LEVELS } from "../../../../common/utils";
 import { IdpCIE_ID } from "../../../hooks/useNavigateToLoginMethod";
@@ -19,7 +18,7 @@ const mockTrack = trackCieIdSecurityLevelMismatch as jest.Mock;
 
 describe("shouldTrackLevelSecurityMismatchSaga", () => {
   const mockSession: PublicSession = {
-    spidLevel: SpidLevelEnum["https://www.spid.gov.it/SpidL2"]
+    spidLevel: "https://www.spid.gov.it/SpidL2"
   };
 
   const cieid = {

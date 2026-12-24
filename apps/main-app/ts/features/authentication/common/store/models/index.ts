@@ -1,6 +1,5 @@
-import { PublicSession } from "@io-app/api-types/generated/definitions/session_manager/PublicSession";
-
 import { SpidIdp } from "../../../../../utils/idps";
+import { PublicSession } from "../../api/types";
 
 export type AuthenticationState =
   | LoggedInWithoutSessionInfo

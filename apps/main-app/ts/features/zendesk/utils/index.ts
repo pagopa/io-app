@@ -1,11 +1,10 @@
-import { PublicSession } from "@io-app/api-types/generated/definitions/session_manager/PublicSession";
-
 import { isReady } from "../../../common/model/RemoteValue";
 import {
   AppParamsList,
   IOStackNavigationProp
 } from "../../../navigation/params/AppParamsList";
 import { isPanicModeActive } from "../../../utils/supportAssistance";
+import { PublicSession } from "../../authentication/common/api/types";
 import ZENDESK_ROUTES from "../navigation/routes";
 import { type ZendeskAssistanceType } from "../store/actions";
 import { ZendeskConfig } from "../store/reducers";
@@ -45,6 +44,17 @@ type DefaultTokenType = Exclude<TokenType, "zendeskToken">;
 
 type TokenType = keyof PublicSession;
 
+const DEFAULT_TOKENS: ReadonlyArray<DefaultTokenType> = [
+  "spidLevel",
+  "walletToken",
+  "bpdToken",
+  "fimsToken",
+  "lollipopAssertionRef",
+  // TODO: Evaluate whether it makes sense to keep this value among the default tokens or not.
+  // Depends on https://pagopa.atlassian.net/browse/IOPID-2750
+  "expirationDate"
+];
+
 /**
  * @param needToRefreshZendeskToken A boolean value defining if it is necessary
  *   to add the zendesk token or not (in case it is not contained in tokenType
@@ -61,33 +71,17 @@ type TokenType = keyof PublicSession;
  */
 export const formatRequestedTokenString = (
   needToRefreshZendeskToken = false,
-  tokenType?: Array<TokenType>
+  tokenType: ReadonlyArray<TokenType> = []
 ): string => {
-  // If tokenType is provided and contains values, return the joined tokens
-  // eslint-disable-next-line functional/no-let
-  let tokensArray;
-  if (tokenType && tokenType.length > 0) {
-    tokensArray = tokenType;
-  } else {
-    // If tokenType is not provided, return the default list excluding "zendeskToken"
-    const defaultTokens: Array<DefaultTokenType> = [
-      "spidLevel",
-      "walletToken",
-      "bpdToken",
-      "fimsToken",
-      "lollipopAssertionRef",
-      // TODO: Evaluate whether it makes sense to keep this value among the default tokens or not.
-      // Depends on https://pagopa.atlassian.net/browse/IOPID-2750
-      "expirationDate"
-    ];
-    tokensArray = defaultTokens;
+  const tokens = new Set<TokenType>(
+    tokenType.length > 0 ? tokenType : DEFAULT_TOKENS
+  );
+
+  if (needToRefreshZendeskToken) {
+    tokens.add("zendeskToken");
   }
 
-  if (needToRefreshZendeskToken && !tokensArray.includes("zendeskToken", 0)) {
-    return `(${tokensArray.join(",")},zendeskToken)`;
-  } else {
-    return `(${tokensArray.join(",")})`;
-  }
+  return `(${Array.from(tokens).join(",")})`;
 };
 
 /**

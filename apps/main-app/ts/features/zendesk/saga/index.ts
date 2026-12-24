@@ -1,18 +1,15 @@
-import { readableReport } from "@pagopa/ts-commons/lib/reporters";
 import { Millisecond } from "@pagopa/ts-commons/lib/units";
-import * as E from "fp-ts/lib/Either";
 // watch for all actions regarding Zendesk
 import { call, put, select, takeLatest } from "typed-redux-saga/macro";
 
 import { ContentClient } from "../../../api/content";
-import { SessionManagerClient } from "../../../api/SessionManagerClientManager";
 import { checkSession } from "../../../features/authentication/common/saga/watchCheckSessionSaga";
-import { SagaCallReturnType } from "../../../types/utils";
 import { dismissSupport } from "../../../utils/supportAssistance";
 import { startTimer } from "../../../utils/timer";
+import { AuthenticatedSessionManagerClient } from "../../authentication/common/api";
 import { sessionInformationLoadSuccess } from "../../authentication/common/store/actions";
 import { sessionInfoSelector } from "../../authentication/common/store/selectors";
-import { withRefreshApiCall } from "../../authentication/fastLogin/saga/utils";
+import { withRefreshResultApiCall } from "../../authentication/fastLogin/saga/utils";
 import { isFastLoginEnabledSelector } from "../../authentication/fastLogin/store/selectors";
 import { identificationRequest } from "../../identification/store/actions";
 import {
@@ -40,13 +37,13 @@ const ZENDESK_GET_SESSION_POLLING_INTERVAL = ((isDevEnv ? 10 : 60) *
   1000) as Millisecond;
 
 export function* watchGetZendeskTokenSaga(
-  getSession: SessionManagerClient["getSessionState"]
+  getSession: AuthenticatedSessionManagerClient["getSessionState"]
 ) {
   yield* takeLatest(getZendeskToken.request, getZendeskTokenSaga, getSession);
 }
 
 export function* watchZendeskGetSessionSaga(
-  getSession: SessionManagerClient["getSessionState"]
+  getSession: AuthenticatedSessionManagerClient["getSessionState"]
 ) {
   const isFastLoginEnabled = yield* select(isFastLoginEnabledSelector);
   if (isFastLoginEnabled) {
@@ -90,36 +87,30 @@ export function* watchZendeskSupportSaga() {
  *   support.
  */
 function* getZendeskTokenSaga(
-  getSession: SessionManagerClient["getSessionState"]
+  getSession: AuthenticatedSessionManagerClient["getSessionState"]
 ) {
   try {
     // Define the fields needed for the token request, in this case, the needed field is only 'zendeskToken'
     const fields = formatRequestedTokenString(false, ["zendeskToken"]);
     const isFastLogin = yield* select(isFastLoginEnabledSelector);
 
-    const response = (yield* call(
-      withRefreshApiCall,
+    const result = yield* withRefreshResultApiCall(
       getSession({ fields }),
       getZendeskToken.request()
-    )) as SagaCallReturnType<typeof getSession>;
+    );
 
-    if (E.isLeft(response)) {
-      throw Error(readableReport(response.left));
-    }
-    if (response.right.status === 200) {
+    if (result.isOk()) {
       yield* put(getZendeskToken.success());
       const currentSessionInfo = yield* select(sessionInfoSelector);
       yield* put(
         sessionInformationLoadSuccess(
-          getOnlyNotAlreadyExistentValues(
-            response.right.value,
-            currentSessionInfo
-          )
+          getOnlyNotAlreadyExistentValues(result.value, currentSessionInfo)
         )
       );
       return;
     }
-    if (!isFastLogin || response.right.status !== 401) {
+    // With fast login, a 401 is handled by the token refresh
+    if (!isFastLogin || result.error.status !== 401) {
       yield* put(getZendeskToken.failure());
     }
   } catch {
@@ -128,7 +119,7 @@ function* getZendeskTokenSaga(
 }
 
 function* zendeskGetSessionPollingLoop(
-  getSession: SessionManagerClient["getSessionState"]
+  getSession: AuthenticatedSessionManagerClient["getSessionState"]
 ) {
   // eslint-disable-next-line functional/no-let
   let zendeskPollingIsRunning = true;

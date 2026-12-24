@@ -14,7 +14,15 @@ import { getAppVersion } from "../../../utils/appVersion";
 import { isLocalEnv } from "../../../utils/environment";
 import { isActiveSessionFastLoginEnabledSelector } from "../../authentication/activeSessionLogin/store/selectors";
 import { trackLoginOIConfigurationError } from "../../authentication/common/analytics";
-import { oneIdentityEnvSelector } from "../../authentication/common/store/selectors/loginConfig";
+import { createPublicSessionManagerClient } from "../../authentication/common/api";
+import {
+  Reserve,
+  ReserveRequestBody
+} from "../../authentication/common/api/types";
+import {
+  oneIdentityEnvSelector,
+  sessionManagerBasePathSelector
+} from "../../authentication/common/store/selectors/loginConfig";
 import {
   AUTH_LEVELS,
   AuthLevel,
@@ -22,30 +30,19 @@ import {
   LOGIN_TYPES,
   SPID_AUTH_LEVEL_MAP
 } from "../../authentication/common/utils";
-import { createRetriableFetch } from "../../authentication/common/utils/fetch";
 import { LoginType } from "../../authentication/common/utils/index";
-import { jsonFetchToSchema } from "../../authentication/common/utils/jsonFetchToSchema";
 import { LoginFailure } from "../../authentication/common/utils/loginFailure";
 import { isFastLoginEnabledSelector } from "../../authentication/fastLogin/store/selectors";
 import {
   ephemeralKeyTagSelector,
   ephemeralPublicKeySelector
 } from "../store/reducers/lollipop";
-import { Reserve, ReserveSchema } from "../types";
 import { toBase64EncodedThumbprint } from "../utils/crypto";
 import {
   DEFAULT_LOLLIPOP_HASH_ALGORITHM_SERVER,
   followNativeRedirectsAndVerifySaml,
   lollipopSamlVerify
 } from "../utils/login";
-
-const fetch = createRetriableFetch();
-
-/**
- * Path of the Session Manager endpoint that reserves the public key and returns
- * the `/authorize` parameters.
- */
-const reserveEndpointPath = "/api/auth/v1/reserve";
 
 /**
  * State of the OneIdentity login source flow. At any given moment the flow is
@@ -92,7 +89,7 @@ const buildReserveRequestBody = (
   hashAlgorithm: string,
   isFastLogin: boolean,
   hashedFiscalCode?: string
-) => ({
+): ReserveRequestBody => ({
   env: env.toUpperCase(),
   min_auth_level: SPID_AUTH_LEVEL_MAP[minAuthLevel],
   lollipop_pub_key: Buffer.from(JSON.stringify(publicKey)).toString(
@@ -229,6 +226,7 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
       ? isFastLoginEnabledSelector(store.getState())
       : isActiveSessionFastLoginEnabledSelector(store.getState());
   const oneIdentityEnv = useIOSelector(oneIdentityEnvSelector);
+  const sessionManagerBasePath = useIOSelector(sessionManagerBasePathSelector);
 
   const handleFailure = useCallback(
     (failure: LoginFailure) => {
@@ -321,7 +319,7 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
 
     const publicKey = keyResult.value;
 
-    const reserveUrl = `${apiUrlPrefix}${reserveEndpointPath}`;
+    // Reserves the public key and returns the `/authorize` parameters
     const reserveRequestBody = buildReserveRequestBody(
       oneIdentityEnv,
       minAuthLevel,
@@ -331,13 +329,10 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
       hashedFiscalCode
     );
 
-    const reservePromise = fetch(reserveUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(reserveRequestBody),
-      signal: controller.signal
+    const client = createPublicSessionManagerClient({
+      basePath: sessionManagerBasePath
     });
-    const result = await jsonFetchToSchema(reservePromise, ReserveSchema);
+    const result = await client.reserve(reserveRequestBody, controller.signal);
 
     if (result.isErr()) {
       if (controller.signal.aborted) {
@@ -347,8 +342,8 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
       abortControllerRef.current = null;
       handleFailure({
         kind: "reserve",
-        details: { url: reserveUrl },
-        reason: result.error
+        details: { url: `${apiUrlPrefix}${sessionManagerBasePath}/reserve` },
+        reason: result.error.reason
       });
       return;
     }
@@ -406,7 +401,8 @@ export const useOneIdentityLoginSource: UseOneIdentityLoginSource = ({
     isFastLogin,
     hashedFiscalCode,
     handleFailure,
-    flow
+    flow,
+    sessionManagerBasePath
   ]);
 
   useEffect(() => {

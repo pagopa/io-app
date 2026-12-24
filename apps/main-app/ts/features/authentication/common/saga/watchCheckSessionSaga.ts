@@ -1,64 +1,50 @@
-import { GetSessionStateT } from "@io-app/api-types/generated/definitions/session_manager/requestTypes";
-import { readableReport } from "@pagopa/ts-commons/lib/reporters";
-import { TypeOfApiResponseStatus } from "@pagopa/ts-commons/lib/requests";
-import * as E from "fp-ts/lib/Either";
 import { SagaIterator } from "redux-saga";
 import { call, put, select, takeLatest } from "typed-redux-saga/macro";
 import { getType } from "typesafe-actions";
 
-import { SessionManagerClient } from "../../../../api/SessionManagerClientManager";
-import { ReduxSagaEffect, SagaCallReturnType } from "../../../../types/utils";
+import { ReduxSagaEffect } from "../../../../types/utils";
 import { isTestEnv } from "../../../../utils/environment";
 import { convertUnknownToError } from "../../../../utils/errors";
 import { getOnlyNotAlreadyExistentValues } from "../../../zendesk/utils";
 import { handleSessionExpiredSaga } from "../../fastLogin/saga/utils";
+import { AuthenticatedSessionManagerClient } from "../api";
 import {
   checkCurrentSession,
   sessionInformationLoadSuccess
 } from "../store/actions";
 import { sessionInfoSelector } from "../store/selectors";
 
+const SESSION_ERROR_STATUSES = [400, 401, 500];
+
 export function* checkSession(
-  getSessionValidity: SessionManagerClient["getSessionState"],
+  getSession: AuthenticatedSessionManagerClient["getSessionState"],
   fields?: string, // the `fields` parameter is optional and it defaults to an empty object
   mergeOldAndNewValues = false
-): Generator<
-  ReduxSagaEffect,
-  TypeOfApiResponseStatus<GetSessionStateT> | undefined,
-  any
-> {
+): Generator<ReduxSagaEffect, number | undefined, unknown> {
   try {
-    const response: SagaCallReturnType<typeof getSessionValidity> = yield* call(
-      getSessionValidity,
-      { fields } // Pass the optional params
-    );
-    if (E.isLeft(response)) {
-      throw Error(readableReport(response.left));
-    } else {
-      // On response we check the current status if 401 the session is invalid
-      // the result will be false and then put the session expired action
-      yield* put(
-        checkCurrentSession.success({
-          isSessionValid: response.right.status !== 401
-        })
-      );
-
-      if (response.right.status === 200) {
-        const currentSessionInfo = yield* select(sessionInfoSelector);
-
-        yield* put(
-          sessionInformationLoadSuccess(
-            mergeOldAndNewValues && currentSessionInfo != null
-              ? getOnlyNotAlreadyExistentValues(
-                  response.right.value,
-                  currentSessionInfo
-                )
-              : response.right.value
-          )
-        );
+    const result = yield* call(getSession, { fields });
+    if (result.isErr()) {
+      const { reason, status } = result.error;
+      if (status === undefined || !SESSION_ERROR_STATUSES.includes(status)) {
+        throw Error(reason);
       }
-      return response.right.status;
+      // A 401 means the session is invalid: the caller handles the expiration
+      yield* put(
+        checkCurrentSession.success({ isSessionValid: status !== 401 })
+      );
+      return status;
     }
+
+    yield* put(checkCurrentSession.success({ isSessionValid: true }));
+    const currentSessionInfo = yield* select(sessionInfoSelector);
+    yield* put(
+      sessionInformationLoadSuccess(
+        mergeOldAndNewValues && currentSessionInfo != null
+          ? getOnlyNotAlreadyExistentValues(result.value, currentSessionInfo)
+          : result.value
+      )
+    );
+    return 200;
   } catch (e) {
     // investigate here if we want to handle differently errors during session check
     // the timeout error is here
@@ -77,13 +63,23 @@ export function* checkSessionResult(
 
 // Saga that listen to check session dispatch and returns it's validity
 export function* watchCheckSessionSaga(
-  getSessionValidity: SessionManagerClient["getSessionState"],
+  getSession: AuthenticatedSessionManagerClient["getSessionState"],
   fields?: string
 ): SagaIterator {
-  yield* takeLatest(getType(checkCurrentSession.request), function* () {
-    yield* call(checkSession, getSessionValidity, fields);
-  });
+  yield* takeLatest(
+    getType(checkCurrentSession.request),
+    checkSessionRequest,
+    getSession,
+    fields
+  );
   yield* takeLatest(getType(checkCurrentSession.success), checkSessionResult);
+}
+
+function* checkSessionRequest(
+  getSession: AuthenticatedSessionManagerClient["getSessionState"],
+  fields: string | undefined
+) {
+  yield* call(checkSession, getSession, fields);
 }
 
 export const testableCheckSession = isTestEnv ? checkSession : undefined;

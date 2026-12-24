@@ -21,6 +21,12 @@ const parseWithSchema = <S extends z.ZodType>(
   return result.success ? ok(result.data) : err(z.prettifyError(result.error));
 };
 
+export type JsonFetchError = {
+  reason: string;
+  /** The HTTP status, when the server answered with a non-2xx status. */
+  status?: number;
+};
+
 /**
  * Resolves a fetch request, extracts the JSON body, and validates it against a
  * Zod schema.
@@ -32,25 +38,33 @@ const parseWithSchema = <S extends z.ZodType>(
  * @param requestPromise - A promise resolving to a custom `FetchResponse`.
  * @param schema - The Zod schema used to validate the extracted JSON body.
  * @returns A Promise resolving to an `Ok` with the strictly typed data, or an
- *   `Err` with a descriptive error message.
+ *   `Err` with a descriptive error message and, for non-2xx responses, the HTTP
+ *   status.
  */
 export const jsonFetchToSchema = async <TSchema extends z.ZodType>(
   requestPromise: Promise<FetchResponse>,
   schema: TSchema
-): Promise<Result<z.infer<TSchema>, string>> => {
+): Promise<Result<z.infer<TSchema>, JsonFetchError>> => {
   const responseResult = await requestPromise;
   if (isFailureResponse(responseResult)) {
-    return err(responseResult.message);
+    return err({
+      reason: responseResult.message,
+      status: responseResult.response?.status
+    });
   }
 
-  if (!responseResult.response.ok) {
-    return err(`Unexpected HTTP status ${responseResult.response.status}`);
+  const { response } = responseResult;
+  if (!response.ok) {
+    return err({
+      reason: `Unexpected HTTP status ${response.status}`,
+      status: response.status
+    });
   }
 
   try {
-    const json = await responseResult.response.json();
-    return parseWithSchema(schema, json);
+    const json = await response.json();
+    return parseWithSchema(schema, json).mapErr(reason => ({ reason }));
   } catch (error) {
-    return err(unknownToString(error));
+    return err({ reason: unknownToString(error) });
   }
 };

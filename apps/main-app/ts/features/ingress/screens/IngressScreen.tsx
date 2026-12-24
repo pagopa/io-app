@@ -1,6 +1,5 @@
 /* eslint-disable functional/immutable-data */
 import { InitializedProfile } from "@io-app/api-types/generated/definitions/identity/InitializedProfile";
-import { PublicSession } from "@io-app/api-types/generated/definitions/session_manager/PublicSession";
 /** An ingress screen to choose the real first screen the user must navigate to. */
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import { Millisecond } from "@pagopa/ts-commons/lib/units";
@@ -22,6 +21,7 @@ import { isMixpanelEnabled as isMixpanelEnabledSelector } from "../../../store/r
 import { StartupStatusEnum } from "../../../store/reducers/startup";
 import { setAccessibilityFocus } from "../../../utils/accessibility";
 import { useOnFirstRender } from "../../../utils/hooks/useOnFirstRender";
+import { PublicSession } from "../../authentication/common/api/types";
 import { sessionInfoSelector } from "../../authentication/common/store/selectors";
 import { isConnectedSelector } from "../../connectivity/store/selectors";
 import { identificationRequest } from "../../identification/store/actions";

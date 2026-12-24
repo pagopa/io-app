@@ -1,17 +1,11 @@
 import { BackendStatus } from "@io-app/api-types/generated/definitions/content/BackendStatus";
-import { AccessToken } from "@io-app/api-types/generated/definitions/session_manager/AccessToken";
-import { PasswordLogin } from "@io-app/api-types/generated/definitions/session_manager/PasswordLogin";
-import { PublicKey } from "@io-app/expo-crypto";
 import {
-  ApiHeaderJson,
   basicResponseDecoder,
   BasicResponseType,
   createFetchRequestForApi,
-  IGetApiRequestType,
-  IPostApiRequestType
+  IGetApiRequestType
 } from "@pagopa/ts-commons/lib/requests";
 
-import { getLoginHeaders } from "../features/authentication/common/utils";
 import { defaultRetryingFetch } from "../utils/fetch";
 
 type GetStatusT = IGetApiRequestType<
@@ -21,54 +15,6 @@ type GetStatusT = IGetApiRequestType<
   BasicResponseType<BackendStatus>
 >;
 
-type PostTestLoginT = IPostApiRequestType<
-  PasswordLogin,
-  "Content-Type",
-  never,
-  BasicResponseType<AccessToken>
->;
-
-export function BackendPublicClient(
-  baseUrl: string,
-  fetchApi: typeof fetch = defaultRetryingFetch()
-) {
-  const options = {
-    baseUrl,
-    fetchApi
-  };
-
-  const getPostLoginTestT = (
-    publicKey?: PublicKey,
-    hashAlgorithm?: string,
-    isFastLogin?: boolean,
-    idpId?: string
-  ): PostTestLoginT => ({
-    method: "post",
-    url: () => `/api/auth/v1/test-login`,
-    query: _ => ({}),
-    headers:
-      publicKey && hashAlgorithm
-        ? () => ({
-            "Content-Type": "application/json",
-            ...getLoginHeaders(publicKey, hashAlgorithm, !!isFastLogin, idpId)
-          })
-        : ApiHeaderJson,
-    body: (passwordLogin: PasswordLogin) => JSON.stringify(passwordLogin),
-    response_decoder: basicResponseDecoder(AccessToken)
-  });
-
-  return {
-    postTestLogin: (
-      publicKey?: PublicKey,
-      hashAlgorithm?: string,
-      isFastLogin?: boolean
-    ) =>
-      createFetchRequestForApi(
-        getPostLoginTestT(publicKey, hashAlgorithm, isFastLogin, "spid"),
-        options
-      )
-  };
-}
 //
 // Create client
 //

@@ -1,4 +1,3 @@
-import { PublicSession } from "@io-app/api-types/generated/definitions/session_manager/PublicSession";
 import {
   deleteKey,
   generate,
@@ -18,6 +17,7 @@ import {
   trackLollipopKeyGenerationSuccess
 } from "../../../utils/analytics";
 import { isTestEnv } from "../../../utils/environment";
+import { PublicSession } from "../../authentication/common/api/types";
 import { sessionInvalid } from "../../authentication/common/store/actions";
 import {
   lollipopKeyTagSave,

@@ -125,6 +125,9 @@ export const backendStatus: BackendStatus = {
         "https://preproduzione.idserver.servizicie.interno.gov.it"
       ]
     },
+    SMpt4: {
+      rolloutPercentage: 0
+    },
     fims: {
       domain: `${serverUrl}/fims/provider/`,
       enabled: true,

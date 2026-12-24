@@ -25,26 +25,43 @@ describe("jsonFetchToSchema", () => {
     );
   });
 
-  it("should return the failure message when the request fails at the transport level", async () => {
-    const requestPromise = Promise.resolve<FetchResponse>({
-      type: "failure",
-      reason: "network-error",
-      message: "Network Error"
-    });
+  test.each([
+    {
+      name: "without a response",
+      failure: {
+        type: "failure",
+        reason: "network-error",
+        message: "Network Error"
+      } satisfies FetchResponse,
+      expected: err({ reason: "Network Error", status: undefined })
+    },
+    {
+      name: "with the status of the last response",
+      failure: {
+        type: "failure",
+        reason: "retryable-status",
+        message: "Retryable status",
+        response: jsonResponse(429, undefined)
+      } satisfies FetchResponse,
+      expected: err({ reason: "Retryable status", status: 429 })
+    }
+  ])(
+    "should return the transport failure $name",
+    async ({ failure, expected }) => {
+      await expect(
+        jsonFetchToSchema(Promise.resolve(failure), schema)
+      ).resolves.toEqual(expected);
+    }
+  );
 
-    await expect(jsonFetchToSchema(requestPromise, schema)).resolves.toEqual(
-      err("Network Error")
-    );
-  });
-
-  it("should return a message when the HTTP response status is not ok", async () => {
+  it("should return a message with the status when the HTTP response status is not ok", async () => {
     const requestPromise = Promise.resolve<FetchResponse>({
       type: "success",
       response: jsonResponse(500, ["a", "b"])
     });
 
     await expect(jsonFetchToSchema(requestPromise, schema)).resolves.toEqual(
-      err("Unexpected HTTP status 500")
+      err({ reason: "Unexpected HTTP status 500", status: 500 })
     );
   });
 
@@ -61,7 +78,7 @@ describe("jsonFetchToSchema", () => {
     });
 
     await expect(jsonFetchToSchema(requestPromise, schema)).resolves.toEqual(
-      err(expect.stringContaining("Invalid JSON"))
+      err({ reason: expect.stringContaining("Invalid JSON") })
     );
   });
 
@@ -72,7 +89,7 @@ describe("jsonFetchToSchema", () => {
     });
 
     await expect(jsonFetchToSchema(requestPromise, schema)).resolves.toEqual(
-      err(expect.stringContaining("Invalid input"))
+      err({ reason: expect.stringContaining("Invalid input") })
     );
   });
 });

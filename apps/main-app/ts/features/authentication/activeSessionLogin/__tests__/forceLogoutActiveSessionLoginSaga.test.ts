@@ -1,5 +1,4 @@
-import { readableReport } from "@pagopa/ts-commons/lib/reporters";
-import * as E from "fp-ts/lib/Either";
+import { err, ok } from "neverthrow";
 import { testSaga } from "redux-saga-test-plan";
 import { getType } from "typesafe-actions";
 
@@ -8,8 +7,10 @@ import { startApplicationInitialization } from "../../../../store/actions/applic
 import * as error from "../../../../utils/errors";
 import * as messagesAnalytics from "../../../messages/analytics";
 import * as analytics from "../../common/analytics";
+import { createAuthenticatedSessionManagerClient } from "../../common/api";
 import { sessionCorrupted } from "../../common/store/actions";
 import { sessionTokenSelector } from "../../common/store/selectors";
+import { sessionManagerBasePathSelector } from "../../common/store/selectors/loginConfig";
 import {
   logoutUserAfterActiveSessionLoginSaga,
   watchForceLogoutActiveSessionLogin
@@ -22,23 +23,25 @@ import {
 import { cieLoginFlowSelector } from "../store/selectors";
 
 const sessionToken = "mock-session-token";
+const basePath = "/api/auth/v2";
 
 const setLoggedOutUserWithDifferentCFAction = setLoggedOutUserWithDifferentCF();
 const logoutBeforeSessionCorruptedAction = logoutBeforeSessionCorrupted();
 
-jest.mock("../../../../utils/supportAssistance", () => ({
-  resetAssistanceData: jest.fn()
+const mockSessionManagerClient = {
+  getSessionState: jest.fn(),
+  logout: jest.fn()
+};
+
+jest.mock("../../common/api", () => ({
+  ...jest.requireActual("../../common/api"),
+  createAuthenticatedSessionManagerClient: jest.fn(
+    () => mockSessionManagerClient
+  )
 }));
 
-// Mock logout function that will be extracted from session manager client
-const mockLogout = jest.fn();
-
-jest.mock("../../../../api/SessionManagerClientManager", () => ({
-  sessionManagerClientManager: {
-    getClient: jest.fn(() => ({
-      logout: mockLogout
-    }))
-  }
+jest.mock("../../../../utils/supportAssistance", () => ({
+  resetAssistanceData: jest.fn()
 }));
 
 jest.mock("../../../lollipop/saga", () => ({
@@ -63,7 +66,6 @@ jest.mock("../../../messages/analytics", () => ({
 describe("logoutUserAfterActiveSessionLoginSaga", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    mockLogout.mockClear();
   });
 
   describe("when sessionToken is missing", () => {
@@ -88,7 +90,7 @@ describe("logoutUserAfterActiveSessionLoginSaga", () => {
 
   describe("when logout API call succeeds (status 200)", () => {
     it("should track success and finalize session corrupted flow", () => {
-      const successResponse = E.right({ status: 200 });
+      const successResponse = ok({});
 
       testSaga(
         logoutUserAfterActiveSessionLoginSaga,
@@ -99,7 +101,9 @@ describe("logoutUserAfterActiveSessionLoginSaga", () => {
         .next(sessionToken)
         .select(cieLoginFlowSelector)
         .next("reauth")
-        .call(mockLogout, {})
+        .select(sessionManagerBasePathSelector)
+        .next(basePath)
+        .call(mockSessionManagerClient.logout)
         .next(successResponse) // Mock logout API success
         .put(sessionCorrupted())
         .next()
@@ -109,11 +113,15 @@ describe("logoutUserAfterActiveSessionLoginSaga", () => {
         .next()
         .isDone();
 
+      expect(createAuthenticatedSessionManagerClient).toHaveBeenCalledWith({
+        basePath,
+        token: sessionToken
+      });
       expect(analytics.trackLogoutSuccess).toHaveBeenCalledWith("reauth");
     });
 
     it("should track success and finalize different CF flow", () => {
-      const successResponse = E.right({ status: 200 });
+      const successResponse = ok({});
 
       testSaga(
         logoutUserAfterActiveSessionLoginSaga,
@@ -124,7 +132,9 @@ describe("logoutUserAfterActiveSessionLoginSaga", () => {
         .next(sessionToken)
         .select(cieLoginFlowSelector)
         .next("reauth")
-        .call(mockLogout, {})
+        .select(sessionManagerBasePathSelector)
+        .next(basePath)
+        .call(mockSessionManagerClient.logout)
         .next(successResponse) // Mock logout API success
         .put(setFinalizeLoggedOutUserWithDifferentCF())
         .next()
@@ -137,12 +147,12 @@ describe("logoutUserAfterActiveSessionLoginSaga", () => {
   });
 
   describe("when logout API call fails (status 500)", () => {
-    it("should track failure with error title and finalize session corrupted flow", () => {
-      const errorResponse = E.right({
-        status: 500,
-        value: { title: "Server Error" }
-      });
+    const errorResponse = err({
+      reason: "Unexpected HTTP status 500",
+      status: 500
+    });
 
+    it("should track failure and finalize session corrupted flow", () => {
       testSaga(
         logoutUserAfterActiveSessionLoginSaga,
         logoutBeforeSessionCorruptedAction
@@ -152,7 +162,9 @@ describe("logoutUserAfterActiveSessionLoginSaga", () => {
         .next(sessionToken)
         .select(cieLoginFlowSelector)
         .next("reauth")
-        .call(mockLogout, {})
+        .select(sessionManagerBasePathSelector)
+        .next(basePath)
+        .call(mockSessionManagerClient.logout)
         .next(errorResponse) // Mock logout API error
         .put(sessionCorrupted())
         .next()
@@ -163,17 +175,12 @@ describe("logoutUserAfterActiveSessionLoginSaga", () => {
         .isDone();
 
       expect(analytics.trackLogoutFailure).toHaveBeenCalledWith(
-        new Error("Server Error"),
+        new Error("Unexpected HTTP status 500"),
         "reauth"
       );
     });
 
-    it("should track failure with generic error when no title and finalize different CF flow", () => {
-      const errorResponse = E.right({
-        status: 500,
-        value: {}
-      });
-
+    it("should track failure and finalize different CF flow", () => {
       testSaga(
         logoutUserAfterActiveSessionLoginSaga,
         setLoggedOutUserWithDifferentCFAction
@@ -183,7 +190,9 @@ describe("logoutUserAfterActiveSessionLoginSaga", () => {
         .next(sessionToken)
         .select(cieLoginFlowSelector)
         .next("reauth")
-        .call(mockLogout, {})
+        .select(sessionManagerBasePathSelector)
+        .next(basePath)
+        .call(mockSessionManagerClient.logout)
         .next(errorResponse) // Mock logout API error
         .put(setFinalizeLoggedOutUserWithDifferentCF())
         .next()
@@ -192,21 +201,16 @@ describe("logoutUserAfterActiveSessionLoginSaga", () => {
         .isDone();
 
       expect(analytics.trackLogoutFailure).toHaveBeenCalledWith(
-        new Error("Unknown error"),
+        new Error("Unexpected HTTP status 500"),
         "reauth"
       );
     });
   });
 
-  describe("when logout API call returns validation error (E.left)", () => {
-    it("should track failure with validation error and finalize flow", () => {
-      const validationError = {
-        context: [],
-        value: "validation error",
-        message: "Invalid request"
-      };
-      const leftResponse = E.left([validationError]);
-      const expectedError = new Error(readableReport([validationError]));
+  describe("when logout API call returns an error result", () => {
+    it("should track failure with the error reason and finalize flow", () => {
+      const leftResponse = err({ reason: "Invalid request" });
+      const expectedError = new Error("Invalid request");
 
       testSaga(
         logoutUserAfterActiveSessionLoginSaga,
@@ -217,7 +221,9 @@ describe("logoutUserAfterActiveSessionLoginSaga", () => {
         .next(sessionToken)
         .select(cieLoginFlowSelector)
         .next("reauth")
-        .call(mockLogout, {})
+        .select(sessionManagerBasePathSelector)
+        .next(basePath)
+        .call(mockSessionManagerClient.logout)
         .next(leftResponse) // Mock validation error
         .put(sessionCorrupted())
         .next()
@@ -252,7 +258,9 @@ describe("logoutUserAfterActiveSessionLoginSaga", () => {
         .next(sessionToken)
         .select(cieLoginFlowSelector)
         .next("reauth")
-        .call(mockLogout, {})
+        .select(sessionManagerBasePathSelector)
+        .next(basePath)
+        .call(mockSessionManagerClient.logout)
         .throw(thrownError) // Mock exception during API call
         .put(sessionCorrupted())
         .next()
