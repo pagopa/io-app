@@ -159,6 +159,42 @@ describe("ItwNfcActivationScreen", () => {
   );
 
   test.each([
+    { name: "iOS", platform: "ios" },
+    { name: "Android", platform: "android" }
+  ] as const)(
+    "shows the close action before the NFC activation action on $name",
+    async ({ platform }) => {
+      jest.replaceProperty(Platform, "OS", platform);
+      jest.mocked(checkNfcActivation).mockResolvedValue(false);
+      const component = await renderComponent();
+
+      await fireEventAsync.press(component.getByText(continueLabel));
+      if (platform === "ios") {
+        const actor = observeMachine.mock.calls[0][0];
+        await act(async () => actor.send({ type: "nfc-stopped" }));
+      }
+
+      expect(Alert.alert).toHaveBeenCalledWith(
+        expect.any(String),
+        expect.any(String),
+        [
+          expect.objectContaining({
+            text: I18n.t(
+              "features.itWallet.presentation.proximity.nfc.activation.alert.close"
+            ),
+            style: "cancel"
+          }),
+          expect.objectContaining({
+            text: I18n.t(
+              "features.itWallet.presentation.proximity.nfc.activation.alert.action"
+            )
+          })
+        ]
+      );
+    }
+  );
+
+  test.each([
     { name: "reader availability is true", available: true },
     { name: "reader availability is false", available: false }
   ])("iOS waits for native startup when $name", async ({ available }) => {
@@ -217,11 +253,11 @@ describe("ItwNfcActivationScreen", () => {
       expect(Alert.alert).toHaveBeenCalledTimes(1);
 
       const buttons = jest.mocked(Alert.alert).mock.calls[0][2];
-      await act(async () => buttons?.[0].onPress?.());
+      await act(async () => buttons?.[1].onPress?.());
       expect(openNfcPreferences).toHaveBeenCalledTimes(1);
       expect(trackItwProximityNfcGoToSettings).toHaveBeenCalledTimes(1);
 
-      await act(async () => buttons?.[1].onPress?.());
+      await act(async () => buttons?.[0].onPress?.());
       expect(trackItwProximityNfcActivationClose).toHaveBeenCalledTimes(1);
       expect(actor.getSnapshot().context.engagementMode).toBe("qrcode");
     }
