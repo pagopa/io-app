@@ -2008,6 +2008,7 @@
             "openIPatente": "Vai al saldo punti patente",
             "removeFromWallet": "Rimuovi dal Portafoglio",
             "requestAssistance": "Qualcosa non torna?",
+            "showClaimValues": "Mostra gli attributi del documento",
             "updateDigitalCredential": "Aggiorna il documento digitale"
           },
           "ageVerification": {

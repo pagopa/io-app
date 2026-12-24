@@ -346,7 +346,7 @@ exports[`ItwPresentationClaimsSection should match the snapshot when claims are 
                             Dati del documento
                           </Text>
                           <View
-                            accessibilityLabel="Nascondi gli attributi del documento"
+                            accessibilityLabel="Mostra gli attributi del documento"
                             accessibilityRole="button"
                             accessibilityState={
                               {
