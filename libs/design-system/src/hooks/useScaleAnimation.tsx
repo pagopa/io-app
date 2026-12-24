@@ -15,10 +15,11 @@ export const useScaleAnimation = (
 ): {
   onPressIn: (event: GestureResponderEvent) => void;
   onPressOut: (event: GestureResponderEvent) => void;
+  isPressed: SharedValue<number>;
   progress: SharedValue<number>;
   scaleAnimatedStyle: AnimatedStyle<ViewStyle>;
 } => {
-  const { progress, onPressIn, onPressOut } =
+  const { isPressed, progress, onPressIn, onPressOut } =
     useSpringPressProgressValue("button");
 
   // Scaling transformation applied when the button is pressed
@@ -38,5 +39,5 @@ export const useScaleAnimation = (
     };
   });
 
-  return { progress, onPressIn, onPressOut, scaleAnimatedStyle };
+  return { isPressed, progress, onPressIn, onPressOut, scaleAnimatedStyle };
 };

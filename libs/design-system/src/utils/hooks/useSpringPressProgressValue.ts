@@ -14,6 +14,7 @@ export const useSpringPressProgressValue = (
 ): {
   onPressIn: (event: GestureResponderEvent) => void;
   onPressOut: (event: GestureResponderEvent) => void;
+  isPressed: SharedValue<number>;
   progress: SharedValue<number>;
 } => {
   const isPressed: SharedValue<number> = useSharedValue(0);
@@ -29,5 +30,5 @@ export const useSpringPressProgressValue = (
     isPressed.value = 0;
   }, [isPressed]);
 
-  return { onPressIn, onPressOut, progress };
+  return { isPressed, onPressIn, onPressOut, progress };
 };
