@@ -103,6 +103,8 @@ export const IoListView = <T,>({
   ListEmptyComponent,
   skeleton,
   ItemSeparatorComponent,
+  onEndReached,
+  onEndReachedThreshold,
   testID,
   loading
 }: IoListView<T>) => {
@@ -244,6 +246,8 @@ export const IoListView = <T,>({
         </>
       }
       ListHeaderComponent={ListHeaderComponent}
+      onEndReached={onEndReached}
+      onEndReachedThreshold={onEndReachedThreshold}
       onScroll={handleScroll}
       ref={animatedRef}
       refreshControl={RefreshControlComponent}
