@@ -95,6 +95,19 @@ describe("isExpiredDate", () => {
 });
 
 describe("getDateFromExpiryDate", () => {
+  it.each(["202500", "202513", "2025", "20251", "2025011", "2025AA", ""])(
+    "rejects invalid expiry %s",
+    input => {
+      expect(getDateFromExpiryDate(input)).toBeUndefined();
+    }
+  );
+
+  it.each(["202501", "202512"])("accepts boundary month %s", input => {
+    expect(getDateFromExpiryDate(input)).toEqual(
+      new Date(2025, Number(input.slice(4)) - 1, 1)
+    );
+  });
+
   it("should return undefined is invalid input", () => {
     const date = getDateFromExpiryDate("invalid");
     expect(date).toBeUndefined();
