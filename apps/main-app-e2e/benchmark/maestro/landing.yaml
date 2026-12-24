@@ -1,0 +1,14 @@
+# Same scenario as tests/landing.e2e.ts
+appId: it.pagopa.app.io
+name: the landing screen shows the login methods
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: LandingScreen
+    timeout: 180000
+- assertVisible:
+    id: landing-button-login-cie
+- assertVisible:
+    id: landing-button-login-spid
