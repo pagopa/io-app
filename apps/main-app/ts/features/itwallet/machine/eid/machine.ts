@@ -160,15 +160,9 @@ export const itwEidIssuanceMachine = itwEidIssuanceMachineSetup.createMachine({
         }),
         onDone: [
           {
-            // When no integrity hardware key exists or the user is upgrading to IT-Wallet
+            // When no integrity hardware key exists or the wallet instance has no Status List entry,
             // we need to create a new integrity key tag and a new wallet instance.
-            // Without an eID, the stored wallet instance might belong to different specs
-            // (e.g. an abandoned Documenti su IO activation), so it cannot be reused.
-            guard: or([
-              not("hasIntegrityKeyTag"),
-              "isUpgrade",
-              and([not("isWalletValid"), not("hasWalletInstanceForSpecs")])
-            ]),
+            guard: or([not("hasIntegrityKeyTag"), "isLegacyWalletInstance"]),
             target: "WalletInstanceCreation"
           },
           {
@@ -216,19 +210,25 @@ export const itwEidIssuanceMachine = itwEidIssuanceMachineSetup.createMachine({
         src: "createWalletInstance",
         input: ({ context }) => ({
           itwVersion: context.itwVersion,
-          isRenewal: context.mode === "upgrade",
           deps: context.deps
         }),
         onDone: {
           actions: [
             assign(({ event }) => ({
-              integrityKeyTag: event.output
+              integrityKeyTag: event.output,
+              // Clear any previous wallet instance attestation, as it is tied to the old key tag.
+              walletInstanceAttestation: undefined
             })),
             "storeIntegrityKeyTag"
           ],
           target: "WalletInstanceAttestationObtainment"
         },
         onError: [
+          {
+            guard: and(["isReissuance", "isSessionExpired"]),
+            actions: ["handleSessionExpired", "closeIssuance"],
+            target: "#itwEidIssuanceMachine.Idle"
+          },
           {
             guard: "isSessionExpired",
             actions: "handleSessionExpired",
@@ -292,7 +292,8 @@ export const itwEidIssuanceMachine = itwEidIssuanceMachineSetup.createMachine({
             guard: or(["isReissuance", "isL2Fallback"]),
             actions: [
               assign(({ event }) => ({
-                walletInstanceAttestation: event.output
+                walletInstanceAttestation: event.output.attestation,
+                integrityKeyTag: event.output.integrityKeyTag // The WI might have been recovered with a new key tag
               })),
               "storeWalletInstanceAttestation"
             ],
@@ -301,7 +302,8 @@ export const itwEidIssuanceMachine = itwEidIssuanceMachineSetup.createMachine({
           {
             actions: [
               assign(({ event }) => ({
-                walletInstanceAttestation: event.output
+                walletInstanceAttestation: event.output.attestation,
+                integrityKeyTag: event.output.integrityKeyTag // The WI might have been recovered with a new key tag
               })),
               "storeWalletInstanceAttestation"
             ],

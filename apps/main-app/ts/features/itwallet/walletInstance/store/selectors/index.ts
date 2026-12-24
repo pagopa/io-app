@@ -19,6 +19,24 @@ export const itwIsWalletInstanceStatusFailureSelector = (state: GlobalState) =>
   pot.isError(state.features.itWallet.walletInstance.status);
 
 /**
+ * Returns whether the wallet instance is legacy, i.e. it was created without a
+ * Status List entry. In the IT-Wallet flows the Wallet Provider may reject
+ * requests made with a legacy wallet instance, so it must be renewed.
+ *
+ * After a failed fetch the last known status still applies. When the status was
+ * never fetched the wallet instance is not considered legacy.
+ */
+export const itwIsLegacyWalletInstanceSelector = (state: GlobalState) => {
+  const { status } = state.features.itWallet.walletInstance;
+
+  return (
+    pot.isSome(status) &&
+    !status.value.is_revoked &&
+    status.value.status === undefined
+  );
+};
+
+/**
  * Selector that returns whether a wallet instance renewal has already failed.
  * Used to prevent re-entering the recovery block on subsequent actor retries.
  */

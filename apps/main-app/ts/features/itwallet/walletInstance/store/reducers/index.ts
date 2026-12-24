@@ -10,12 +10,14 @@ import { getType } from "typesafe-actions";
 
 import { Action } from "../../../../../store/actions/types";
 import createSecureStorage from "../../../../../store/storages/secureStorage";
+import { PotTransform } from "../../../../../store/transforms/potTransform";
 import { isDevEnv } from "../../../../../utils/environment";
 import { NetworkError } from "../../../../../utils/errors";
 import {
   WalletInstanceAttestations,
   WalletInstanceStatus
 } from "../../../common/utils/itwTypesUtils";
+import { itwStoreIntegrityKeyTag } from "../../../issuance/store/actions";
 import { itwLifecycleStoresReset } from "../../../lifecycle/store/actions";
 import {
   itwKeyAttestationsRemoveById,
@@ -160,6 +162,16 @@ const reducer = (
         renewalError: action.payload
       };
 
+    // A new key tag means a new wallet instance: the stored attestation, status and Status List entry refer to the previous one
+    case getType(itwStoreIntegrityKeyTag): {
+      return {
+        ...state,
+        attestation: undefined,
+        status: pot.none,
+        statusList: undefined
+      };
+    }
+
     case getType(itwStoreWalletInstanceStatusList): {
       return {
         ...state,
@@ -191,7 +203,6 @@ const reducer = (
     case getType(itwWalletInstanceAttestationStore): {
       return {
         ...state,
-        status: pot.none,
         attestation: action.payload,
         renewalError: false
       };
@@ -207,7 +218,8 @@ const itwWalletInstancePersistConfig: PersistConfig = {
   storage: createSecureStorage(),
   version: CURRENT_REDUX_ITW_WALLET_INSTANCE_STORE_VERSION,
   migrate: createMigrate(migrations, { debug: isDevEnv }),
-  blacklist: ["isRemotelyActive"] satisfies Array<keyof ItwWalletInstanceState>
+  blacklist: ["isRemotelyActive"] satisfies Array<keyof ItwWalletInstanceState>,
+  transforms: [PotTransform]
 };
 
 const persistedReducer = persistReducer(

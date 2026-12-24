@@ -1,11 +1,9 @@
 import { profileFiscalCodeSelector } from "../../../settings/common/store/selectors";
 import { ItwSessionExpiredError } from "../../api/client";
-import {
-  isWalletInstanceAttestationForSpecs,
-  isWalletInstanceAttestationValid
-} from "../../common/utils/itwAttestationUtils";
+import { isWalletInstanceAttestationValid } from "../../common/utils/itwAttestationUtils";
 import { getFiscalCodeFromCredential } from "../../common/utils/itwClaimsUtils";
 import { itwLifecycleIsValidSelector } from "../../lifecycle/store/selectors";
+import { itwIsLegacyWalletInstanceSelector } from "../../walletInstance/store/selectors";
 import { Context } from "./context";
 import { EidIssuanceEvents } from "./events";
 
@@ -47,13 +45,8 @@ export const hasValidWalletInstanceAttestationGuard = ({
   );
 };
 
-export const hasWalletInstanceForSpecsGuard = ({ context }: GuardArgs) => {
-  const attestation = context.walletInstanceAttestation?.jwt;
-  return (
-    attestation !== undefined &&
-    isWalletInstanceAttestationForSpecs(context.itwVersion, attestation)
-  );
-};
+export const isLegacyWalletInstanceGuard = ({ context }: GuardArgs) =>
+  itwIsLegacyWalletInstanceSelector(context.deps.store.getState());
 
 export const isWalletValidGuard = ({ context }: GuardArgs) =>
   itwLifecycleIsValidSelector(context.deps.store.getState());

@@ -1,10 +1,18 @@
 import { CredentialStatus } from "@pagopa/io-react-native-wallet";
 import { AnyActorLogic, createActor } from "xstate";
 
+import { sessionTokenSelector } from "../../../../authentication/common/store/selectors";
+import {
+  getIntegrityHardwareKeyTag,
+  getWalletInstanceAttestation,
+  registerWalletInstance
+} from "../../../common/utils/itwAttestationUtils";
 import { getIoWallet } from "../../../common/utils/itwIoWallet";
 import { ItwStoredCredentialsMocks } from "../../../common/utils/itwMocksUtils";
 import { CredentialBundle } from "../../../common/utils/itwTypesUtils";
 import { itwCredentialsReplaceByType } from "../../../credentials/store/actions";
+import { itwLifecycleStoresReset } from "../../../lifecycle/store/actions";
+import { itwLifecycleIsValidSelector } from "../../../lifecycle/store/selectors";
 import {
   getCredentialStatusFromStatusList,
   getKeysForStatusListToken
@@ -17,6 +25,8 @@ import {
 } from "../../../walletInstance/store/actions";
 import { testEidIssuanceDeps, testMachineStore } from "../../utils/testDeps";
 import {
+  createWalletInstanceActor,
+  getWalletAttestationActor,
   obtainEidStatusListActor,
   obtainStatusListActor,
   ObtainStatusListActorOutput,
@@ -26,6 +36,32 @@ import {
 
 jest.mock("../../../common/utils/itwIoWallet", () => ({
   getIoWallet: jest.fn()
+}));
+
+jest.mock("../../../common/utils/itwAttestationUtils", () => ({
+  getIntegrityHardwareKeyTag: jest.fn(),
+  getWalletInstanceAttestation: jest.fn(),
+  registerWalletInstance: jest.fn()
+}));
+
+jest.mock("../../../issuance/analytics", () => ({
+  ...jest.requireActual("../../../issuance/analytics"),
+  trackWalletInstanceRenewalFailure: jest.fn(),
+  trackWalletInstanceRenewalSuccess: jest.fn()
+}));
+
+jest.mock("../../../../authentication/common/store/selectors", () => ({
+  ...jest.requireActual("../../../../authentication/common/store/selectors"),
+  sessionTokenSelector: jest.fn()
+}));
+
+jest.mock("../../../common/utils/itwStoreUtils", () => ({
+  ensureIntegrityServiceIsStoreReadyOrThrow: jest.fn()
+}));
+
+jest.mock("../../../lifecycle/store/selectors", () => ({
+  ...jest.requireActual("../../../lifecycle/store/selectors"),
+  itwLifecycleIsValidSelector: jest.fn()
 }));
 
 jest.mock("../../../statusList/utils", () => ({
@@ -111,6 +147,7 @@ describe("eID issuance actors", () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    jest.mocked(sessionTokenSelector).mockReturnValue("session-token");
   });
 
   it("verifies the first KA status list", async () => {
@@ -349,5 +386,82 @@ describe("eID issuance actors", () => {
 
     await expect(runActor(storeEidCredentialActor, input)).rejects.toBe(error);
     expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  describe("createWalletInstanceActor", () => {
+    it.each([
+      {
+        name: "renews a valid wallet without resetting the stores",
+        isWalletValid: true,
+        expectedActions: []
+      },
+      {
+        name: "resets the stores without a valid wallet",
+        isWalletValid: false,
+        expectedActions: [[itwLifecycleStoresReset()]]
+      }
+    ])("$name", async ({ isWalletValid, expectedActions }) => {
+      jest.mocked(itwLifecycleIsValidSelector).mockReturnValue(isWalletValid);
+      jest.mocked(getIntegrityHardwareKeyTag).mockResolvedValue("key-tag-01");
+
+      await expect(
+        runActor(createWalletInstanceActor, { deps, itwVersion: ITW_VERSION })
+      ).resolves.toBe("key-tag-01");
+
+      expect(registerWalletInstance).toHaveBeenCalledWith(
+        expect.anything(),
+        ITW_VERSION,
+        "key-tag-01",
+        expect.any(String),
+        { isRenewal: isWalletValid }
+      );
+      expect(dispatch.mock.calls).toEqual(expectedActions);
+    });
+  });
+
+  describe("getWalletAttestationActor", () => {
+    const KEY_TAG = "key-tag-01";
+    const NEW_KEY_TAG = "key-tag-02";
+    const WIA = { jwt: "wia-jwt" };
+    const input = {
+      deps: testEidIssuanceDeps(),
+      integrityKeyTag: KEY_TAG,
+      itwVersion: ITW_VERSION
+    };
+
+    it("returns the attestation with the current key tag", async () => {
+      jest.mocked(getWalletInstanceAttestation).mockResolvedValueOnce(WIA);
+
+      await expect(runActor(getWalletAttestationActor, input)).resolves.toEqual(
+        {
+          attestation: WIA,
+          integrityKeyTag: KEY_TAG
+        }
+      );
+      expect(registerWalletInstance).not.toHaveBeenCalled();
+    });
+
+    it("returns the new key tag when the wallet instance is recovered", async () => {
+      jest
+        .mocked(getWalletInstanceAttestation)
+        .mockRejectedValueOnce(new Error("GENERATION_ASSERTION_FAILED"))
+        .mockResolvedValueOnce(WIA);
+      jest
+        .mocked(getIntegrityHardwareKeyTag)
+        .mockResolvedValueOnce(NEW_KEY_TAG);
+
+      await expect(runActor(getWalletAttestationActor, input)).resolves.toEqual(
+        {
+          attestation: WIA,
+          integrityKeyTag: NEW_KEY_TAG
+        }
+      );
+      expect(getWalletInstanceAttestation).toHaveBeenLastCalledWith(
+        expect.anything(),
+        ITW_VERSION,
+        NEW_KEY_TAG,
+        expect.any(String)
+      );
+    });
   });
 });
