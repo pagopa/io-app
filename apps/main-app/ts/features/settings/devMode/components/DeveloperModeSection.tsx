@@ -330,6 +330,13 @@ const PlaygroundsSection = () => {
         })
     },
     {
+      value: "FEA",
+      onPress: () =>
+        navigation.navigate(SETTINGS_ROUTES.PROFILE_NAVIGATOR, {
+          screen: SETTINGS_ROUTES.FEA_PLAYGROUND
+        })
+    },
+    {
       value: "IO Markdown",
       onPress: () =>
         navigation.navigate(SETTINGS_ROUTES.PROFILE_NAVIGATOR, {

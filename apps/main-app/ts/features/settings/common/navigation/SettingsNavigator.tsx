@@ -10,6 +10,7 @@ import { AppFeedbackPlayground } from "../../devMode/playgrounds/AppFeedbackPlay
 import { BottomSheetPlayground } from "../../devMode/playgrounds/BottomSheetPlayground";
 import CgnLandingPlayground from "../../devMode/playgrounds/CgnLandingPlayground";
 import { CiePlaygroundsNavigator } from "../../devMode/playgrounds/Cie/navigation/CiePlaygroundsNavigator";
+import { FeaPlayground } from "../../devMode/playgrounds/FeaPlayground";
 import { GuidedTourPlayground } from "../../devMode/playgrounds/GuidedTourPlayground";
 import { IdPayCodePlayGround } from "../../devMode/playgrounds/IdPayCodePlayground";
 import IdPayOnboardingPlayground from "../../devMode/playgrounds/IdPayOnboardingPlayground";
@@ -147,6 +148,10 @@ const SettingsStackNavigator = () => (
     <Stack.Screen
       component={LollipopPlayground}
       name={SETTINGS_ROUTES.LOLLIPOP_PLAYGROUND}
+    />
+    <Stack.Screen
+      component={FeaPlayground}
+      name={SETTINGS_ROUTES.FEA_PLAYGROUND}
     />
     <Stack.Screen
       component={AuthenticationPlayground}
