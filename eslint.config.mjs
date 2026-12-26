@@ -4,16 +4,10 @@ import { FlatCompat } from "@eslint/eslintrc";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
 import tseslint from "typescript-eslint";
-import importPlugin from "eslint-plugin-import";
 import functional from "eslint-plugin-functional";
-import sonarjs from "eslint-plugin-sonarjs";
 import i18Next from "eslint-plugin-i18next";
 import js from "@eslint/js";
-import delegateEffectsRule from "./scripts/eslint/delegate-effects.js";
-import noDynamicI18nKeysRule from "./scripts/eslint/no-dynamic-i18n-keys.js";
 import noUnusedI18nKeysRule from "./scripts/eslint/no-unused-i18n-keys.js";
-import noFpTsRule from "./scripts/eslint/no-fp-ts.js";
-import noHardcodedColorsRule from "./scripts/eslint/no-hardcoded-colors.js";
 import jsonParser from "./scripts/eslint/json-parser.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -69,8 +63,7 @@ export default defineConfig([
     extends: [
       js.configs.recommended,
       ...tseslint.configs.recommended,
-      ...reactNativeSanitizedConfig,
-      ...fixupConfigRules(compat.extends("plugin:react-native-a11y/all"))
+      ...reactNativeSanitizedConfig
     ],
 
     languageOptions: {
@@ -88,20 +81,8 @@ export default defineConfig([
     },
 
     plugins: {
-      // `import` plugin is retained for `import/no-extraneous-dependencies`;
-      // import ordering is handled by `perfectionist/sort-imports`.
-      import: importPlugin,
       functional,
-      sonarjs,
-      i18next: fixupPluginRules(i18Next),
-      "@io-app": {
-        rules: {
-          "i18n-no-dynamic-keys": noDynamicI18nKeysRule,
-          "no-fp-ts": noFpTsRule,
-          "no-hardcoded-colors": noHardcodedColorsRule
-        }
-      },
-      "typed-redux-saga": { rules: { "delegate-effects": delegateEffectsRule } }
+      i18next: fixupPluginRules(i18Next)
     },
 
     rules: {
@@ -130,7 +111,6 @@ export default defineConfig([
           }
         }
       ],
-      "one-var": ["error", "never"],
       "object-shorthand": "error",
       // GENERAL JS SAFETY
       // Deprecated since ESLint 5.1.0 — overrides @react-native/eslint-config warn
@@ -167,7 +147,6 @@ export default defineConfig([
         }
       ],
       "@typescript-eslint/await-thenable": "error",
-      "@typescript-eslint/dot-notation": "error",
       "@typescript-eslint/no-floating-promises": "error",
       "@typescript-eslint/restrict-plus-operands": "error",
       "@typescript-eslint/no-misused-promises": "error",
@@ -184,30 +163,13 @@ export default defineConfig([
       "react/prop-types": "off",
       "react/jsx-key": "error",
       "react/jsx-no-constructed-context-values": "error",
-      // Less relevant rule with contemporary React with hooks
-      "react/jsx-no-bind": [
-        "error",
-        {
-          allowArrowFunctions: true
-        }
-      ],
       // It could highlight performance issues,
       // with some noise on trivial cases
       "react/no-unstable-nested-components": "off",
       // REACT NATIVE
-      "react-native/no-unused-styles": "error",
       "react-native/no-inline-styles": "off",
-      "react-native/no-color-literals": "error",
-      "react-native/no-single-element-style-arrays": "error",
-
-      // ACCESSIBILITY
-      "react-native-a11y/has-accessibility-hint": "off",
-
-      // SONAR
-      "sonarjs/no-nested-template-literals": "error",
 
       // FUNCTIONAL PROGRAMMING
-      "functional/no-let": "error",
       "functional/immutable-data": [
         "error",
         {
@@ -316,18 +278,6 @@ export default defineConfig([
         }
       ],
 
-      // REDUX SAGA
-      "typed-redux-saga/delegate-effects": "error",
-
-      "import/no-extraneous-dependencies": [
-        "error",
-        {
-          devDependencies: true,
-          optionalDependencies: false,
-          peerDependencies: false
-        }
-      ],
-
       "no-restricted-imports": [
         "error",
         {
@@ -352,9 +302,6 @@ export default defineConfig([
         }
       ],
 
-      // Disallow dynamically-built i18n keys so unused-key detection stays reliable
-      "@io-app/i18n-no-dynamic-keys": "error",
-
       // A single import name lets the i18n rules above, which match `I18n.t`, see every call
       "no-restricted-syntax": [
         "error",
@@ -365,10 +312,16 @@ export default defineConfig([
         }
       ],
 
-      // Remove this after the migration of fp-ts is being completed and replaced by neverthrow;
-      "@io-app/no-fp-ts": "warn",
-
-      "@io-app/no-hardcoded-colors": "error"
+      // Run by oxlint; also off here for configs without the eslint-plugin-oxlint spread
+      "dot-notation": "off",
+      "handle-callback-err": "off",
+      "no-implied-eval": "off",
+      "no-mixed-requires": "off",
+      "no-new-object": "off",
+      "no-new-require": "off",
+      "no-path-concat": "off",
+      "react/no-did-update-set-state": "off",
+      "@react-native/no-deep-imports": "off"
     },
 
     settings: {
@@ -385,20 +338,7 @@ export default defineConfig([
       "@typescript-eslint/no-require-imports": "off",
       "i18next/no-literal-string": "off",
       "no-restricted-imports": "off",
-      "react/jsx-no-constructed-context-values": "off",
-      "@io-app/no-hardcoded-colors": "off"
-    }
-  },
-  {
-    // Color sources: generated SVG assets, third-party logos, the palettes
-    files: [
-      "**/src/components/{icons,pictograms}/svg/**/*.tsx",
-      "**/src/components/logos/**/*.tsx",
-      "**/src/core/tokens/colors/palette.ts"
-    ],
-
-    rules: {
-      "@io-app/no-hardcoded-colors": "off"
+      "react/jsx-no-constructed-context-values": "off"
     }
   },
   {
@@ -418,8 +358,7 @@ export default defineConfig([
     ],
 
     rules: {
-      "i18next/no-literal-string": "off",
-      "@io-app/no-hardcoded-colors": "off"
+      "i18next/no-literal-string": "off"
     }
   },
   {
