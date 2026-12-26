@@ -63,3 +63,7 @@ export const itwIsUpgradeCredentialsBannerLocallyEnabledSelector = (
 ) =>
   state.features.itWallet.preferences
     .isUpgradeCredentialsBannerLocallyEnabled ?? false;
+
+/** Older wallets have no custom order until the first move. */
+export const itwDocumentOrderSelector = (state: GlobalState) =>
+  itwPreferencesSelector(state).documentOrder;

@@ -82,7 +82,13 @@ export const itwSetDiscoverMoreCEDEnabled = createStandardAction(
   "ITW_SET_DISCOVER_MORE_CED_ENABLED"
 )<boolean>();
 
+/** Save the display order independently of credential contents. */
+export const itwSetDocumentOrder = createStandardAction(
+  "ITW_SET_DOCUMENT_ORDER"
+)<ReadonlyArray<string>>();
+
 export type ItwPreferencesActions =
+  | ActionType<typeof itwSetDocumentOrder>
   | ActionType<typeof itwClearCredentialUpgradeFailed>
   | ActionType<typeof itwClearWalletActivationFeedbackBannerData>
   | ActionType<typeof itwDisableItwActivation>

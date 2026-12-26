@@ -2559,6 +2559,14 @@
         "addCredentialButton": {
           "accessibilityLabel": "Aggiungi un documento",
           "label": "Aggiungi"
+        },
+        "order": {
+          "done": "Fine",
+          "down": "Sposta giù",
+          "edit": "Riordina documenti",
+          "moveDown": "Sposta giù {{document}}",
+          "moveUp": "Sposta su {{document}}",
+          "up": "Sposta su"
         }
       },
       "walletInstanceRevoked": {

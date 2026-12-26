@@ -13,6 +13,7 @@ import {
   itwSetClaimValuesHidden,
   itwSetCredentialUpgradeFailed,
   itwSetDiscoverMoreCEDEnabled,
+  itwSetDocumentOrder,
   itwSetEngagementScreenShown,
   itwSetFiscalCodeWhitelisted,
   itwSetIdentificationMode,
@@ -25,6 +26,7 @@ import {
 } from "../actions/preferences";
 
 export type ItwPreferencesState = {
+  documentOrder?: ReadonlyArray<string>;
   // Indicates the SPID/CIE authentication level used to obtain the eid
   authLevel?: ItwAuthLevel;
   // Indicates whether the claim values should be hidden in credential details
@@ -83,6 +85,9 @@ const reducer = (
   action: Action
 ): ItwPreferencesState => {
   switch (action.type) {
+    case getType(itwSetDocumentOrder):
+      return { ...state, documentOrder: action.payload };
+
     case getType(itwClearCredentialUpgradeFailed):
       return {
         ...state,
