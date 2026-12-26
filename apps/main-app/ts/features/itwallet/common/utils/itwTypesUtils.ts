@@ -115,7 +115,7 @@ export type ItwCredentialStatus =
   | "valid"
   | ItwJwtCredentialStatus;
 
-// eID status: the JWT status, or "invalid" when revoked by the PID Status List
+// eID status: the JWT status, or "invalid" when revoked by the issuer
 export type ItwEidStatus = "invalid" | ItwJwtCredentialStatus;
 
 // Digital credential status

@@ -115,10 +115,9 @@ const ContentView = ({ credentialOfferUri }: ContentViewProps) => {
 
   // The offer cannot proceed without an active wallet or with an eID that
   // needs to be renewed: both require the user to complete another flow first.
-  const isEidExpiredOrExpiring =
-    eidStatus !== undefined &&
-    ["jwtExpired", "jwtExpiring"].includes(eidStatus);
-  const isOfferBlocked = !isWalletValid || isEidExpiredOrExpiring;
+  const requiresEidReissuance =
+    eidStatus !== undefined && eidStatus !== "valid";
+  const isOfferBlocked = !isWalletValid || requiresEidReissuance;
 
   useHeaderSecondLevel({
     title: "",
@@ -245,7 +244,7 @@ const ContentView = ({ credentialOfferUri }: ContentViewProps) => {
     );
   }
 
-  if (isEidExpiredOrExpiring) {
+  if (requiresEidReissuance) {
     return (
       <OperationResultScreenContent
         action={{

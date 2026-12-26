@@ -28,7 +28,7 @@ export const isEidExpiredGuard = ({ context }: GuardArgs) => {
     context.deps.store.getState()
   );
 
-  return eidStatus === "jwtExpired";
+  return eidStatus === "jwtExpired" || eidStatus === "invalid";
 };
 
 export const hasCredentialIntroContentGuard = ({ context }: GuardArgs) => {

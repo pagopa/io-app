@@ -125,8 +125,11 @@ export const itwShouldRenderNonDismissibleUpgradeBannerSelector = (
 export const itwShouldHideEidLifecycleAlert = (state: GlobalState): boolean => {
   const eidStatus = itwCredentialsEidStatusSelector(state);
 
+  if (eidStatus === "invalid") {
+    return false;
+  }
   if (itwShouldRenderNewItWalletSelector(state)) {
-    return eidStatus !== "jwtExpired" && eidStatus !== "invalid";
+    return eidStatus !== "jwtExpired";
   }
 
   if (itwIsL3UpgradeOfferedSelector(state)) {

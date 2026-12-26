@@ -13,8 +13,7 @@ import { CredentialType } from "../../../common/utils/itwMocksUtils";
 import {
   CredentialFormat,
   CredentialMetadata,
-  ItwEidStatus,
-  ItwJwtCredentialStatus
+  ItwEidStatus
 } from "../../../common/utils/itwTypesUtils";
 import { DISPLAY_FORMAT_PRIORITY } from "../../utils/format";
 
@@ -278,16 +277,21 @@ export const itwCredentialStatusSelector = createSelector(
 /**
  * Returns the credential status for the eID.
  *
- * The eID is "invalid" when revoked by its PID Status List, otherwise the
- * status is determined only by the SD-JWT expiration.
+ * The eID is "invalid" when revoked by its issuer, otherwise the status is
+ * determined only by the SD-JWT expiration.
  *
  * @param state - The global state.
  * @returns The eID status.
  */
 export const itwCredentialsEidStatusSelector = createSelector(
   itwCredentialsEidSelector,
-  (eid): ItwEidStatus | undefined =>
-    eid ? (getCredentialStatus(eid) as ItwJwtCredentialStatus) : undefined
+  (eid): ItwEidStatus | undefined => {
+    if (!eid) {
+      return undefined;
+    }
+    const status = getCredentialStatus(eid);
+    return status === "expired" ? "jwtExpired" : (status as ItwEidStatus);
+  }
 );
 
 /**

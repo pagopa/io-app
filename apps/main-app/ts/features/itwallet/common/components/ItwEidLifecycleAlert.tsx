@@ -22,7 +22,8 @@ import { CredentialMetadata, ItwEidStatus } from "../utils/itwTypesUtils";
 const defaultLifecycleStatus: Array<ItwEidStatus> = [
   "valid",
   "jwtExpiring",
-  "jwtExpired"
+  "jwtExpired",
+  "invalid"
 ];
 
 type Props = {
@@ -192,16 +193,16 @@ export const ItwEidLifecycleAlert = ({
         };
       }
 
-      const baseProps = eIDAlertPropsMap[eidStatus];
-
-      return baseProps;
+      if (eidStatus === "invalid" && !isItwCredential) {
+        return {
+          ...eIDAlertPropsMap.jwtExpired,
+          testID: "itwEidLifecycleAlertTestID_invalid"
+        };
+      }
+      return eIDAlertPropsMap[eidStatus];
     }, [eidStatus, eid.jwt.issuedAt, eid.jwt.expiration, isItwCredential]);
 
-    if (
-      !lifecycleStatus.includes(eidStatus) ||
-      // The invalid status copy refers to IT-Wallet ID only
-      (eidStatus === "invalid" && !isItwCredential)
-    ) {
+    if (!lifecycleStatus.includes(eidStatus)) {
       return null;
     }
 
@@ -219,7 +220,9 @@ export const ItwEidLifecycleAlert = ({
   return (
     <>
       <Content eid={eid} eidStatus={maybeEidStatus} isItwCredential={isItw} />
-      {maybeEidStatus === "invalid" && eidInvalidBottomSheet.bottomSheet}
+      {isItw &&
+        maybeEidStatus === "invalid" &&
+        eidInvalidBottomSheet.bottomSheet}
     </>
   );
 };

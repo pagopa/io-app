@@ -219,16 +219,17 @@ describe("ItwEidLifecycleAlert", () => {
       });
     });
 
-    it("should not render the alert for Documenti su IO", () => {
+    it("should start L2 identification for Documenti su IO", () => {
       jest
         .spyOn(lifecycleSelectors, "itwLifecycleIsITWalletValidSelector")
         .mockReturnValue(false);
 
-      const { queryByTestId } = renderComponent({
-        lifecycleStatus: ["invalid"]
+      const { getByText } = renderComponent();
+      fireEvent.press(getByText("Inizia"));
+      expect(mockNavigation.navigate).toHaveBeenCalledWith(ITW_ROUTES.MAIN, {
+        screen: ITW_ROUTES.IDENTIFICATION.MODE_SELECTION,
+        params: { eidReissuing: true, level: "l2" }
       });
-
-      expect(queryByTestId("itwEidLifecycleAlertTestID")).toBeNull();
     });
   });
 });

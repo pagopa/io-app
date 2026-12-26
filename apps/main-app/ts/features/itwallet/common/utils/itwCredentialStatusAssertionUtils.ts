@@ -8,6 +8,7 @@ import { assert } from "../../../../utils/assert";
 import { Env } from "./environment";
 import { WIA_KEYTAG } from "./itwCryptoContextUtils";
 import { getIoWallet } from "./itwIoWallet";
+import { CredentialType } from "./itwMocksUtils";
 import {
   CredentialBundle,
   CredentialFormat,
@@ -29,12 +30,20 @@ export const getCredentialStatusAssertion = async (
     `Status assertion is not supported by IT-Wallet v${itwVersion}`
   );
 
-  // Legacy credentials carry the legacy Issuer configuration, which is incompatible with the new API.
-  // In this scenario the new configuration is fetched and used instead of `metadata.issuerConf`.
+  // Older eIDs may predate the PID provider's status assertion endpoint.
+  // Never send a PID status request to the EAA provider used for other documents.
+  const legacy = metadata.format === CredentialFormat.LEGACY_SD_JWT;
   const issuerConf =
-    metadata.format === CredentialFormat.LEGACY_SD_JWT
-      ? await fetchIssuerConfShared(env, itwVersion)
-      : metadata.issuerConf;
+    metadata.credentialType === CredentialType.PID &&
+    (legacy || !metadata.issuerConf.status_assertion_endpoint)
+      ? (
+          await ioWallet.CredentialIssuance.evaluateIssuerTrust(
+            env.WALLET_PID_PROVIDER_BASE_URL.value(itwVersion)
+          )
+        ).issuerConf
+      : legacy
+        ? await fetchIssuerConfShared(env, itwVersion)
+        : metadata.issuerConf;
 
   const credentialCryptoContext = createCryptoContextFor(metadata.keyTag);
   const wiaCryptoContext = createCryptoContextFor(WIA_KEYTAG);

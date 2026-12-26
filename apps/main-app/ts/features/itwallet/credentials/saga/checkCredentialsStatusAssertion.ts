@@ -23,6 +23,7 @@ import {
 import { getRepresentativeVaultId } from "../../common/utils/itwCredentialUtils";
 import { statusAssertionFailure } from "../../common/utils/itwFailureUtils";
 import { getIoWallet } from "../../common/utils/itwIoWallet";
+import { CredentialType } from "../../common/utils/itwMocksUtils";
 import { CredentialMetadata } from "../../common/utils/itwTypesUtils";
 import {
   itwLifecycleIsITWalletValidSelector,
@@ -33,8 +34,9 @@ import {
   itwCredentialsStore
 } from "../store/actions";
 import {
-  itwCredentialSelector,
-  itwCredentialsSelector
+  itwCredentialsAllSelector,
+  itwCredentialsEidSelector,
+  itwCredentialSelector
 } from "../store/selectors";
 import { CredentialsVault } from "../utils/vault";
 
@@ -57,7 +59,7 @@ export function* checkCredentialsStatusAssertion() {
     return;
   }
 
-  const credentials = yield* select(itwCredentialsSelector);
+  const credentials = yield* select(itwCredentialsAllSelector);
   const credentialsToCheck = Object.values(credentials).filter(
     shouldRequestStatusAssertion
   );
@@ -72,11 +74,29 @@ export function* checkCredentialsStatusAssertion() {
     )
   );
 
-  const failedCredentials = updatedCredentials.filter(
+  const eid = updatedCredentials.find(
+    c => c.credentialType === CredentialType.PID
+  );
+  // A transient failure must neither clear a revocation nor affect the document retry counter.
+  if (eid && eid.validity?.status !== "unknown") {
+    const currentEid = yield* select(itwCredentialsEidSelector);
+    // The user may have renewed or removed the eID during the request.
+    if (currentEid?.keyTag === eid.keyTag) {
+      yield* put(itwCredentialsStore([eid]));
+    }
+  }
+
+  const documents = updatedCredentials.filter(
+    c => c.credentialType !== CredentialType.PID
+  );
+  if (!documents.length) {
+    return;
+  }
+  const failedCredentials = documents.filter(
     c => c.validity?.status === "unknown"
   );
 
-  const successfulCredentials = updatedCredentials.filter(
+  const successfulCredentials = documents.filter(
     c => c.validity?.status !== "unknown"
   );
 

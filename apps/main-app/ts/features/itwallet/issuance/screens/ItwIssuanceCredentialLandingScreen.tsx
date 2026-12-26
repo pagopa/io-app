@@ -82,9 +82,8 @@ export const ItwIssuanceCredentialLandingScreen = ({
   );
 
   /** Wether the PID is not expired/expiring and still valid */
-  const isEidExpiredOrExpiring = useMemo(
-    () =>
-      pidStatus ? ["jwtExpired", "jwtExpiring"].includes(pidStatus) : false,
+  const requiresEidReissuance = useMemo(
+    () => (pidStatus ? pidStatus !== "valid" : false),
     [pidStatus]
   );
 
@@ -94,7 +93,7 @@ export const ItwIssuanceCredentialLandingScreen = ({
       return;
     }
 
-    if (isEidExpiredOrExpiring) {
+    if (requiresEidReissuance) {
       // PID not valid, show PID renewal screen before proceeding with credential issuance
       return;
     }
@@ -140,7 +139,7 @@ export const ItwIssuanceCredentialLandingScreen = ({
     credentialType,
     introContent,
     isCredentialValid,
-    isEidExpiredOrExpiring,
+    requiresEidReissuance,
     mixPanelCredential
   ]);
 
@@ -148,7 +147,7 @@ export const ItwIssuanceCredentialLandingScreen = ({
     return <LoadingScreenContent title={I18n.t("global.genericWaiting")} />;
   }
 
-  if (isEidExpiredOrExpiring) {
+  if (requiresEidReissuance) {
     const navigateToEidReissuing = () =>
       navigation.navigate(ITW_ROUTES.MAIN, {
         screen: ITW_ROUTES.IDENTIFICATION.MODE_SELECTION,
