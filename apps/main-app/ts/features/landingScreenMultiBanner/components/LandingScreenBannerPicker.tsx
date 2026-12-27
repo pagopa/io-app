@@ -5,13 +5,18 @@ import { usePushNotificationsBannerTracking } from "../../pushNotifications/hook
 import { updateLandingScreenBannerVisibility } from "../store/actions";
 import { landingScreenBannerToRenderSelector } from "../store/selectors";
 import { landingScreenBannerMap } from "../utils/landingScreenBannerMap";
+import { LandingScreenBannerSkeleton } from "./LandingScreenBannerSkeleton";
+import { LandingScreenBannerTransition } from "./LandingScreenBannerTransition";
 
 export const LandingScreenBannerPicker = () => {
   const dispatch = useIODispatch();
   const bannerToRender = useIOSelector(landingScreenBannerToRenderSelector);
   usePushNotificationsBannerTracking();
 
-  return useMemo(() => {
+  const content = useMemo(() => {
+    if (bannerToRender === "loading") {
+      return <LandingScreenBannerSkeleton />;
+    }
     if (bannerToRender === undefined) {
       return null;
     }
@@ -26,4 +31,10 @@ export const LandingScreenBannerPicker = () => {
     };
     return entry.component(closeHandler);
   }, [bannerToRender, dispatch]);
+
+  return (
+    <LandingScreenBannerTransition contentKey={bannerToRender ?? "none"}>
+      {content}
+    </LandingScreenBannerTransition>
+  );
 };
