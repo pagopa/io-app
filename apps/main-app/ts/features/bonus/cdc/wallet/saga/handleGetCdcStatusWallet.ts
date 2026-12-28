@@ -5,6 +5,7 @@ import { ActionType } from "typesafe-actions";
 import { SagaCallReturnType } from "../../../../../types/utils";
 import { getNetworkError } from "../../../../../utils/errors";
 import { withRefreshApiCall } from "../../../../authentication/fastLogin/saga/utils";
+import { handleRemoveMissingCards } from "../../../../wallet/saga/handleRemoveMissingCards";
 import { walletAddCards } from "../../../../wallet/store/actions/cards";
 import * as analytics from "../../analytics";
 import { CdcClient } from "../../common/api/client";
@@ -43,6 +44,7 @@ export function* handleGetCdcStatusWallet(
       yield* put(getCdcStatusWallet.success(cdcInfo));
       yield* call(analytics.trackCdcStatus);
     } else if (cdcStatusResponse.right.status === 404) {
+      yield* handleRemoveMissingCards(new Set<string>(), "cdc");
       yield* put(getCdcStatusWallet.cancel());
     } else {
       analytics.trackCdcCardError();
