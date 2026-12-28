@@ -1,4 +1,5 @@
-import { fireEvent } from "@testing-library/react-native";
+import { fireEvent, within } from "@testing-library/react-native";
+import I18n from "i18next";
 import configureMockStore from "redux-mock-store";
 
 import { applicationChangeState } from "../../../../../store/actions/application";
@@ -18,17 +19,7 @@ import {
   ItwDiscoveryInfoScreenProps
 } from "../ItwDiscoveryInfoScreen";
 
-jest.mock("@io-app/design-system", () => {
-  const actual = jest.requireActual("@io-app/design-system");
-  const { View } = jest.requireActual("react-native");
-
-  return {
-    ...actual,
-    ForceScrollDownView: ({ children }: import("react").PropsWithChildren) => (
-      <View>{children}</View>
-    )
-  };
-});
+jest.unmock("@io-app/design-system");
 
 describe("ItwDiscoveryInfoScreen", () => {
   beforeEach(() => {
@@ -41,6 +32,27 @@ describe("ItwDiscoveryInfoScreen", () => {
       .mockReturnValue(true);
     const { getByTestId } = renderComponent("l3");
     expect(getByTestId("itwDiscoveryInfoComponentTestID")).toBeTruthy();
+  });
+
+  it("should render both IT-Wallet actions in the fixed footer for level l3", () => {
+    jest
+      .spyOn(identificationSelectors, "itwHasNfcFeatureSelector")
+      .mockReturnValue(true);
+    const { getByTestId } = renderComponent("l3");
+    const footer = within(
+      getByTestId("itwDiscoveryInfoComponentTestID-actions")
+    );
+
+    expect(
+      footer.getByLabelText(
+        I18n.t("features.itWallet.discovery.screen.itw.actions.primary")
+      )
+    ).toBeTruthy();
+    expect(
+      footer.getByLabelText(
+        I18n.t("features.itWallet.discovery.screen.itw.actions.secondary")
+      )
+    ).toBeTruthy();
   });
 
   test.each([
