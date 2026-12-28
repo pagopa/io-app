@@ -1,4 +1,4 @@
-import { HSpacer, IODimensions } from "@io-app/design-system";
+import { HSpacer, IoDimensions } from "@io-app/design-system";
 import { FlatList, FlatListProps, StyleSheet } from "react-native";
 
 type Props<T> = Pick<
@@ -11,10 +11,10 @@ const CardSeparator = () => <HSpacer size={CARD_SPACING} />;
 
 const styles = StyleSheet.create({
   list: {
-    marginHorizontal: -IODimensions.padding.screen.default
+    marginHorizontal: -IoDimensions.padding.screen.default
   },
   content: {
-    paddingHorizontal: IODimensions.padding.screen.default
+    paddingHorizontal: IoDimensions.padding.screen.default
   }
 });
 

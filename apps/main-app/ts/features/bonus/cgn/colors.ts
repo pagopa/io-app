@@ -88,8 +88,8 @@ export const cgnColors = (s: IoColorTheme, mode: IoColorMode) => {
       subtitle: s.text.content.tertiary,
       // Darker than surface.skeleton in light mode to contrast with the card.
       skeleton: isDark
-        ? IOColorPalette.greyscale[850]
-        : IOColorPalette.greyscale[200]
+        ? IoColorPalette.greyscale[850]
+        : IoColorPalette.greyscale[200]
     },
     category: {
       iconBackground: withAlpha(IoColorPalette.greyscale.white, 0.2),

@@ -1,9 +1,9 @@
 import {
   Avatar,
   H6,
-  IODimensions,
-  IOSkeleton,
-  IOText,
+  IoDimensions,
+  IoSkeleton,
+  IoText,
   VSpacer
 } from "@io-app/design-system";
 import { PropsWithChildren } from "react";
@@ -19,12 +19,12 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     flexDirection: "row",
     alignItems: "center",
-    columnGap: IODimensions.gap.trailing,
-    paddingHorizontal: IODimensions.padding.card,
+    columnGap: IoDimensions.gap.trailing,
+    paddingHorizontal: IoDimensions.padding.card,
     paddingVertical: 12,
-    borderRadius: IODimensions.radius.card,
+    borderRadius: IoDimensions.radius.card,
     borderCurve: "continuous",
-    borderWidth: IODimensions.stroke.default
+    borderWidth: IoDimensions.stroke.default
   },
   content: { flex: 1 }
 });
@@ -79,13 +79,13 @@ export const CgnFeaturedOpportunityCard = ({
             {merchant.name}
           </H6>
           <VSpacer size={4} />
-          <IOText
+          <IoText
             color={featuredOpportunity.subtitle}
             numberOfLines={1}
             size={12}
           >
             {description}
-          </IOText>
+          </IoText>
         </View>
         {merchant.imageUrl && (
           <Avatar
@@ -109,7 +109,7 @@ export const CgnFeaturedOpportunityCardSkeleton = ({
   return (
     <CardFrame width={width}>
       <View style={styles.content}>
-        <IOSkeleton
+        <IoSkeleton
           color={featuredOpportunity.skeleton}
           height={16}
           radius={8}
@@ -117,7 +117,7 @@ export const CgnFeaturedOpportunityCardSkeleton = ({
           width="70%"
         />
         <View style={{ marginTop: 10 }}>
-          <IOSkeleton
+          <IoSkeleton
             color={featuredOpportunity.skeleton}
             height={8}
             radius={8}
@@ -126,11 +126,11 @@ export const CgnFeaturedOpportunityCardSkeleton = ({
           />
         </View>
       </View>
-      <IOSkeleton
+      <IoSkeleton
         color={featuredOpportunity.skeleton}
-        radius={IODimensions.radius.avatar.small}
+        radius={IoDimensions.radius.avatar.small}
         shape="square"
-        size={IODimensions.size.avatar.small}
+        size={IoDimensions.size.avatar.small}
       />
     </CardFrame>
   );

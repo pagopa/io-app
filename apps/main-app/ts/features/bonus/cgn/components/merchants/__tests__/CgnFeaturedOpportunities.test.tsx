@@ -1,4 +1,4 @@
-import { IODimensions } from "@io-app/design-system";
+import { IoDimensions } from "@io-app/design-system";
 import { NonEmptyString } from "@pagopa/ts-commons/lib/strings";
 import { fireEvent, render } from "@testing-library/react-native";
 import I18n from "i18next";
@@ -141,7 +141,7 @@ describe("CgnFeaturedOpportunities", () => {
 
     const list = getByTestId("CgnFeaturedOpportunities");
     expect(StyleSheet.flatten(list.props.contentContainerStyle)).toMatchObject({
-      paddingHorizontal: IODimensions.padding.screen.default
+      paddingHorizontal: IoDimensions.padding.screen.default
     });
   });
 
