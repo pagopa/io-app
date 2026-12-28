@@ -197,7 +197,7 @@ exports[`SendQRScanFlowHandlerComponent should match snapshot and track the scre
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -289,7 +289,7 @@ exports[`SendQRScanFlowHandlerComponent should match snapshot and track the scre
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,

@@ -197,7 +197,7 @@ exports[`ServiceDetailsScreenDefault should match snapshot when service has no c
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -440,7 +440,7 @@ exports[`ServiceDetailsScreenDefault should match snapshot when service has no c
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -940,7 +940,7 @@ exports[`ServiceDetailsScreenDefault should match snapshot when the service has 
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -1183,7 +1183,7 @@ exports[`ServiceDetailsScreenDefault should match snapshot when the service has 
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -2064,7 +2064,7 @@ exports[`ServiceDetailsScreenDefault should match snapshot when the service has 
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -2307,7 +2307,7 @@ exports[`ServiceDetailsScreenDefault should match snapshot when the service has 
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,

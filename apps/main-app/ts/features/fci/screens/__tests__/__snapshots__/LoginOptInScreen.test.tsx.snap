@@ -209,7 +209,7 @@ exports[`LoginOptInScreen should match the snapshot 1`] = `
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -452,7 +452,7 @@ exports[`LoginOptInScreen should match the snapshot 1`] = `
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,

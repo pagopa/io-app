@@ -209,7 +209,7 @@ exports[`ItwProximityPresentmentScreen should render QR code when ready 1`] = `
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -301,7 +301,7 @@ exports[`ItwProximityPresentmentScreen should render QR code when ready 1`] = `
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -2039,7 +2039,7 @@ exports[`ItwProximityPresentmentScreen should render error state when QR code ge
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -2131,7 +2131,7 @@ exports[`ItwProximityPresentmentScreen should render error state when QR code ge
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -4101,7 +4101,7 @@ exports[`ItwProximityPresentmentScreen should render loading skeleton when machi
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -4193,7 +4193,7 @@ exports[`ItwProximityPresentmentScreen should render loading skeleton when machi
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -5999,7 +5999,7 @@ exports[`ItwProximityPresentmentScreen when credentials are expired should rende
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -6091,7 +6091,7 @@ exports[`ItwProximityPresentmentScreen when credentials are expired should rende
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,

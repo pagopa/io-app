@@ -197,7 +197,7 @@ exports[`SendQRScanFlowScreen should match snapshot when an app update is requir
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -289,7 +289,7 @@ exports[`SendQRScanFlowScreen should match snapshot when an app update is requir
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,

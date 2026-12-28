@@ -197,7 +197,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -436,11 +436,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -1643,7 +1643,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -1882,11 +1882,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -3089,7 +3089,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -3328,11 +3328,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -4535,7 +4535,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -4774,11 +4774,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -5981,7 +5981,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -6220,11 +6220,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -7427,7 +7427,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -7666,11 +7666,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, disabled  preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -8873,7 +8873,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -9112,11 +9112,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -10319,7 +10319,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -10558,11 +10558,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -11765,7 +11765,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -12004,11 +12004,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -13211,7 +13211,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -13450,11 +13450,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -14657,7 +14657,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -14896,11 +14896,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -16103,7 +16103,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -16342,11 +16342,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, enabled   preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -17549,7 +17549,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -17788,11 +17788,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -18995,7 +18995,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -19234,11 +19234,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -20441,7 +20441,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -20680,11 +20680,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -21887,7 +21887,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -22126,11 +22126,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -23333,7 +23333,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -23572,11 +23572,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -24779,7 +24779,7 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -25018,11 +25018,11 @@ exports[`NotificationsPreferencesScreen should match snapshot, undefined preview
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="Personalizza le notifiche"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
