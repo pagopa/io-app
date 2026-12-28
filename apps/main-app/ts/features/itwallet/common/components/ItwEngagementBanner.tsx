@@ -42,13 +42,6 @@ export const ItwEngagementBanner = ({
   onDismiss,
   style
 }: WithTestID<Props>) => {
-  // Generates a complete fallbackAccessibilityLabel by concatenating the title, content, and action
-  // if they are present. Removes markdown formatting characters like asterisks.
-  const accessibilityLabel = [title, description, action]
-    .filter(Boolean)
-    .join("\n")
-    .replace(/\*/g, "");
-
   const markdownRules = useMemo(
     () => ({
       Paragraph(paragraph: TxtParagraphNode, render: Renderer) {
@@ -70,16 +63,7 @@ export const ItwEngagementBanner = ({
   );
 
   return (
-    <View
-      // A11y related props
-      accessibilityLabel={accessibilityLabel}
-      accessibilityRole={"button"}
-      accessible={true}
-      onAccessibilityTap={onPress}
-      // Styles
-      style={style}
-      testID={testID}
-    >
+    <View style={style} testID={testID}>
       <ItwBrandedBox borderRadius={8}>
         <ItWalletDeck height={145} style={styles.deck} width={105} />
         <VStack space={8}>
