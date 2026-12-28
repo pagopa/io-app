@@ -50,6 +50,7 @@ export function* handleGetReceipt(
         })
       );
     } else if (getTransactionListResult.right.status === 404) {
+      action.payload.onSuccess?.(undefined);
       yield* put(getPaymentsReceiptAction.success({ data: [] }));
     } else if (getTransactionListResult.right.status !== 401) {
       // The 401 status returned from all the pagoPA APIs need to reset the session token before refreshing the token

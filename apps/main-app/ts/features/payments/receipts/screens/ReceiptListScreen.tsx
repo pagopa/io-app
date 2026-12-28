@@ -2,13 +2,14 @@ import { NoticeListItem } from "@io-app/api-types/generated/definitions/pagopa/b
 import {
   ContentWrapper,
   Divider,
+  IoButton,
   IoDimensions,
   ListItemHeader
 } from "@io-app/design-system";
 import * as pot from "@pagopa/ts-commons/lib/pot";
 import I18n from "i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LayoutChangeEvent, SectionList, SectionListData } from "react-native";
+import { Alert, LayoutChangeEvent, SectionList, SectionListData } from "react-native";
 import Animated, {
   useAnimatedScrollHandler,
   useSharedValue
@@ -25,6 +26,7 @@ import { useIODispatch, useIOSelector } from "../../../../store/hooks";
 import { useOnFirstRender } from "../../../../utils/hooks/useOnFirstRender";
 import { isPaymentsTransactionsEmptySelector } from "../../home/store/selectors";
 import * as analytics from "../analytics";
+import { ReceiptExport } from "../components/ReceiptExport";
 import { ReceiptFadeInOutAnimationView } from "../components/ReceiptFadeInOutAnimationView";
 import { ReceiptListItemTransaction } from "../components/ReceiptListItemTransaction";
 import { ReceiptLoadingList } from "../components/ReceiptLoadingList";
@@ -45,6 +47,8 @@ const ReceiptListScreen = () => {
   const navigation = useIONavigation();
 
   const scrollTranslationY = useSharedValue(0);
+  const [collecting, setCollecting] = useState(false);
+  const requested = useRef(new Set<string>());
   const [titleHeight, setTitleHeight] = useState(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [continuationToken, setContinuationToken] = useState<
@@ -103,6 +107,7 @@ const ReceiptListScreen = () => {
   };
 
   const handleOnRefreshTransactionsList = () => {
+    setCollecting(false);
     setIsRefreshing(true);
     dispatch(
       getPaymentsReceiptAction.request({
@@ -115,6 +120,7 @@ const ReceiptListScreen = () => {
 
   const handleCategorySelected = useCallback(
     (category: ReceiptsCategoryFilter) => {
+      setCollecting(false);
       setNoticeCategory(category);
       analytics.trackReceiptFilterUsage(category);
       dispatch(
@@ -154,6 +160,41 @@ const ReceiptListScreen = () => {
       setGroupedTransactions(groupTransactionsByMonth(transactionsPot.value));
     }
   }, [transactionsPot]);
+
+  useEffect(() => {
+    if (!collecting || isLoading) {
+      return;
+    }
+    if (pot.isError(transactionsPot)) {
+      Alert.alert(I18n.t("features.payments.transactions.csv.error"));
+      setCollecting(false);
+      return;
+    }
+    if (!continuationToken) {
+      setCollecting(false);
+      return;
+    }
+    if (requested.current.has(continuationToken)) {
+      Alert.alert(I18n.t("features.payments.transactions.csv.error"));
+      setCollecting(false);
+      return;
+    }
+    requested.current.add(continuationToken);
+    dispatch(
+      getPaymentsReceiptAction.request({
+        noticeCategory,
+        continuationToken,
+        onSuccess: setContinuationToken
+      })
+    );
+  }, [
+    collecting,
+    continuationToken,
+    dispatch,
+    isLoading,
+    noticeCategory,
+    transactionsPot
+  ]);
 
   const renderLoadingFooter = () => (
     <>
@@ -205,13 +246,36 @@ const ReceiptListScreen = () => {
       ListEmptyComponent={EmptyStateList}
       ListFooterComponent={renderLoadingFooter}
       ListHeaderComponent={
-        <ReceiptSectionListHeader
-          onCategorySelected={handleCategorySelected}
-          onLayout={getTitleHeight}
-          selectedCategory={noticeCategory}
-        />
+        <>
+          <ReceiptSectionListHeader
+            onCategorySelected={handleCategorySelected}
+            onLayout={getTitleHeight}
+            selectedCategory={noticeCategory}
+          />
+          {pot.isSome(transactionsPot) &&
+            transactionsPot.value.length > 0 &&
+            (collecting || continuationToken ? (
+              <IoButton
+                label={
+                  collecting
+                    ? I18n.t("features.payments.transactions.csv.cancel")
+                    : I18n.t("features.payments.transactions.csv.load")
+                }
+                onPress={() => {
+                  requested.current.clear();
+                  setCollecting(!collecting);
+                }}
+                variant="outline"
+              />
+            ) : !isLoading && !pot.isError(transactionsPot) ? (
+              <ReceiptExport
+                key={noticeCategory}
+                receipts={transactionsPot.value}
+              />
+            ) : null)}
+        </>
       }
-      onEndReached={fetchNextPage}
+      onEndReached={collecting ? undefined : fetchNextPage}
       onEndReachedThreshold={0.25}
       onRefresh={handleOnRefreshTransactionsList}
       onScroll={scrollHandler}

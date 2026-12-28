@@ -2704,6 +2704,17 @@
       },
       "title": "Pagamenti",
       "transactions": {
+        "csv": {
+          "load": "Carica tutte le ricevute per il CSV",
+          "share": "Condividi ricevute in CSV",
+          "cancel": "Interrompi caricamento",
+          "error": "Esportazione non riuscita. Riprova.",
+          "date": "Data e ora",
+          "amount": "Importo (EUR)",
+          "recipient": "Ente creditore",
+          "year": "Anno (lascia vuoto per tutti gli anni)",
+          "empty": "Nessuna ricevuta per questo anno."
+        },
         "button": "Mostra tutte",
         "details": {
           "totalFeeUnknown": "Il totale non include i costi di commissione: puoi trovarli nel documento che hai ricevuto da {{pspName}}",
