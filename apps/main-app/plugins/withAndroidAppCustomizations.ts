@@ -5,9 +5,13 @@ import {
   withAndroidColors,
   withAndroidManifest,
   withAndroidStyles,
+  withDangerousMod,
   withMainActivity,
   withStringsXml
 } from "expo/config-plugins";
+
+import { mkdirSync, writeFileSync } from "fs";
+import path from "path";
 
 import { replaceOnce } from "./utils";
 
@@ -83,6 +87,7 @@ const STRINGS: ReadonlyArray<{
   translatable?: boolean;
   value: string;
 }> = [
+  { name: "io_driving_license", value: "Patente" },
   { name: "splash_io_name", value: "the app of public services" },
   { name: "notification_channel_name", value: "Messages" },
   {
@@ -203,6 +208,15 @@ const withManifestCustomizations: ConfigPlugin = config =>
     );
     mainActivity.$["android:launchMode"] = "singleTop";
     mainActivity.$["android:label"] = "@string/app_name";
+    const metadata = (mainActivity["meta-data"] ??= []);
+    if (!metadata.some(hasName("android.app.shortcuts"))) {
+      metadata.push({
+        $: {
+          "android:name": "android.app.shortcuts",
+          "android:resource": "@xml/io_shortcuts"
+        }
+      });
+    }
     // The splash is shown by react-native-splash-screen, see withSplashScreen
     delete mainActivity.$["android:theme"];
 
@@ -326,9 +340,39 @@ const withMainComponentName: ConfigPlugin = config =>
  * committed project: manifest entries, themes, colors, strings and the JS
  * component name.
  */
-const withAndroidAppCustomizations: ConfigPlugin = config =>
-  withMainComponentName(
+const withAndroidAppCustomizations: ConfigPlugin = config => {
+  const customized = withMainComponentName(
     withResourcesCustomizations(withManifestCustomizations(config))
   );
+  return withDangerousMod(customized, [
+    "android",
+    mod => {
+      const packageName = mod.android?.package;
+      if (!packageName) {
+        throw new Error("Missing Android package for launcher shortcuts");
+      }
+      const directory = path.join(
+        mod.modRequest.platformProjectRoot,
+        "app/src/main/res/xml"
+      );
+      mkdirSync(directory, { recursive: true });
+      writeFileSync(
+        path.join(directory, "io_shortcuts.xml"),
+        `<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="io_driving_license"
+      android:shortcutShortLabel="@string/io_driving_license">
+    <intent android:action="android.intent.action.VIEW"
+        android:targetPackage="${packageName}"
+        android:targetClass="${packageName}.MainActivity"
+        android:data="https://continua.io.pagopa.it/itw/presentation/credential-detail/mDL" />
+  </shortcut>
+</shortcuts>
+`
+      );
+      return mod;
+    }
+  ]);
+};
 
 export default withAndroidAppCustomizations;

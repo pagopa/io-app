@@ -106,6 +106,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     window = appDelegate.window
 
     if appDelegate.hasStartedReactNative {
+      if let shortcut = connectionOptions.shortcutItem {
+        _ = openShortcut(shortcut)
+        return
+      }
       connectionOptions.userActivities.forEach(forwardUniversalLink)
       self.scene(scene, openURLContexts: connectionOptions.urlContexts)
     } else {
@@ -115,11 +119,33 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         ?? connectionOptions.userActivities.first(where: {
           $0.activityType == NSUserActivityTypeBrowsingWeb && $0.webpageURL != nil
         })?.webpageURL
+        ?? connectionOptions.shortcutItem.flatMap { shortcutURL($0) }
       if let initialURL {
         launchOptions[.url] = initialURL
       }
       appDelegate.startReactNative(launchOptions: launchOptions)
     }
+  }
+
+  private func shortcutURL(_ item: UIApplicationShortcutItem) -> URL? {
+    guard item.type == "io_driving_license" else { return nil }
+    return URL(string: "https://continua.io.pagopa.it/itw/presentation/credential-detail/mDL")
+  }
+
+  private func openShortcut(_ item: UIApplicationShortcutItem) -> Bool {
+    guard let url = shortcutURL(item),
+          let delegate = UIApplication.shared.delegate as? AppDelegate else {
+      return false
+    }
+    return delegate.application(UIApplication.shared, open: url, options: [:])
+  }
+
+  func windowScene(
+    _ windowScene: UIWindowScene,
+    performActionFor shortcutItem: UIApplicationShortcutItem,
+    completionHandler: @escaping (Bool) -> Void
+  ) {
+    completionHandler(openShortcut(shortcutItem))
   }
 
   func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
@@ -214,6 +240,12 @@ const withIosAppDelegate: ConfigPlugin = config => {
   });
 
   return withInfoPlist(withDelegate, plistConfig => {
+    plistConfig.modResults.UIApplicationShortcutItems = [
+      {
+        UIApplicationShortcutItemType: "io_driving_license",
+        UIApplicationShortcutItemTitle: "Patente"
+      }
+    ];
     plistConfig.modResults.UIApplicationSceneManifest = {
       UIApplicationSupportsMultipleScenes: false,
       UISceneConfigurations: {
