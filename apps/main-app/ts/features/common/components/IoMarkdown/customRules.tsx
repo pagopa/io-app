@@ -85,7 +85,8 @@ export const handleOpenLink = (linkTo: (path: string) => void, url: string) => {
 };
 
 export const generateMessagesAndServicesRules = (
-  linkTo: (path: string) => void
+  linkTo: (path: string) => void,
+  softBreaks: "preserve" | "space" = "preserve"
 ): Partial<IoMarkdownRenderRules> => ({
   Header(
     header: TxtHeaderNode,
@@ -116,8 +117,10 @@ export const generateMessagesAndServicesRules = (
     return htmlNodeToReactNative(backwardCompatibleValue, html, html.parent);
   },
   Str(str: TxtStrNode) {
-    const backwardCompatibleValue = replaceBrWithNewline(str.value);
-    return strNodeToReactNative(backwardCompatibleValue, str);
+    // Explicit Markdown breaks have their own node. Keep legacy <br> tags.
+    const text =
+      softBreaks === "space" ? str.value.replace(/\r\n?|\n/g, " ") : str.value;
+    return strNodeToReactNative(replaceBrWithNewline(text), str);
   }
 });
 
