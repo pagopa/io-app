@@ -355,7 +355,7 @@ export const ListItemInfo = ({
         accessibilityActions={accessibilityActions}
         accessibilityElementsHidden={hideFromSwitchAccess}
         accessibilityLabel={listItemAccessibilityLabel}
-        accessibilityRole="button"
+        accessibilityRole={accessibilityRole}
         accessible={!hideFromSwitchAccess}
         importantForAccessibility={
           hideFromSwitchAccess ? "no-hide-descendants" : "auto"
