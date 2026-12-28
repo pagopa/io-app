@@ -7,7 +7,7 @@ import {
   useIOColors
 } from "@io-app/design-system";
 import { memo } from "react";
-import { Appearance, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import {
   QrCodeImage,
@@ -75,8 +75,8 @@ const ItwRetryableQRCode = ({
     );
   }
 
-  const colorScheme = Appearance.getColorScheme();
-  return <QrCodeImage {...qrCodeProps} inverted={colorScheme === "dark"} />;
+  // Keep the QR code dark on light for scanner compatibility.
+  return <QrCodeImage {...qrCodeProps} inverted={false} />;
 };
 
 const styles = StyleSheet.create({
