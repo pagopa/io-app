@@ -4,7 +4,11 @@ import { memo, useMemo } from "react";
 
 import { useIOSelector } from "../../../../store/hooks";
 import { itwIsL3EnabledSelector } from "../../common/store/selectors";
+import { useTagPropsByStatus } from "../../common/utils/itwCredentialUtils";
 import { CredentialType } from "../../common/utils/itwMocksUtils";
+import { ItwCredentialStatus } from "../../common/utils/itwTypesUtils";
+import { itwCredentialStatusSelector } from "../../credentials/store/selectors";
+import { useItwDisplayCredentialStatus } from "../../presentation/details/hooks/useItwDisplayCredentialStatus";
 
 type Props = {
   credentialName: string;
@@ -34,6 +38,17 @@ const credentialIconByType: Record<string, IoIcons> = {
   [CredentialType.EDUCATION_ATTENDANCE]: "messageLegal"
 };
 
+const badgeVariantByStatus: Record<ItwCredentialStatus, Badge["variant"]> = {
+  valid: "success",
+  expiring: "warning",
+  jwtExpiring: "warning",
+  expired: "error",
+  jwtExpired: "error",
+  invalid: "error",
+  suspended: "error",
+  unknown: "default"
+};
+
 const ItwOnboardingModuleCredential = ({
   type,
   onPress,
@@ -50,6 +65,11 @@ const ItwOnboardingModuleCredential = ({
   credentialName
 }: Props) => {
   const isL3Enabled = useIOSelector(itwIsL3EnabledSelector);
+  const { status: rawStatus } = useIOSelector(state =>
+    itwCredentialStatusSelector(state, type)
+  );
+  const status = useItwDisplayCredentialStatus(rawStatus ?? "valid", type);
+  const tagPropsByStatus = useTagPropsByStatus();
 
   const badge = useMemo((): Badge | undefined => {
     if (needsUpgrade) {
@@ -57,6 +77,11 @@ const ItwOnboardingModuleCredential = ({
         variant: "error",
         text: I18n.t("features.itWallet.card.status.upgradePending")
       };
+    }
+    // Obtained credentials show the same status label as the credential card
+    const statusText = tagPropsByStatus[status]?.text;
+    if (isActive && statusText) {
+      return { variant: badgeVariantByStatus[status], text: statusText };
     }
     if (isActive) {
       return {
@@ -100,7 +125,9 @@ const ItwOnboardingModuleCredential = ({
     isRequested,
     isUpcoming,
     isNew,
-    isL3Enabled
+    isL3Enabled,
+    status,
+    tagPropsByStatus
   ]);
 
   const handleOnPress = () => {
