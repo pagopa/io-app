@@ -1,5 +1,6 @@
 import { TransactionBarCodeResponse } from "@io-app/api-types/generated/definitions/idpay/TransactionBarCodeResponse";
 import { TransactionErrorDTO } from "@io-app/api-types/generated/definitions/idpay/TransactionErrorDTO";
+import { TransactionErrorDTO1 } from "@io-app/api-types/generated/definitions/idpay/TransactionErrorDTO1";
 import { ActionType, createAsyncAction } from "typesafe-actions";
 
 import { NetworkError } from "../../../../../utils/errors";
@@ -16,7 +17,7 @@ export const idPayGenerateBarcode = createAsyncAction(
   IdPayGenerateBarcodePayload,
   TransactionBarCodeResponse,
   {
-    error: NetworkError | TransactionErrorDTO;
+    error: NetworkError | TransactionErrorDTO | TransactionErrorDTO1;
     initiativeId: string;
   }
 >();
