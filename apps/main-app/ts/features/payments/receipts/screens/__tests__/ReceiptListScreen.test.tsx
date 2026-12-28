@@ -1,5 +1,6 @@
 import * as pot from "@pagopa/ts-commons/lib/pot";
-import { fireEvent } from "@testing-library/react-native";
+import { act, fireEvent } from "@testing-library/react-native";
+import { RefreshControl } from "react-native";
 import { createStore } from "redux";
 
 import * as AppParamsList from "../../../../../navigation/params/AppParamsList";
@@ -7,8 +8,10 @@ import { applicationChangeState } from "../../../../../store/actions/application
 import * as hooks from "../../../../../store/hooks";
 import { appReducer } from "../../../../../store/reducers";
 import { GlobalState } from "../../../../../store/reducers/types";
+import { getNetworkError } from "../../../../../utils/errors";
 import { renderScreenWithNavigationStoreContext } from "../../../../../utils/testWrapper";
 import { PaymentsReceiptRoutes } from "../../navigation/routes";
+import { getPaymentsReceiptAction } from "../../store/actions";
 import { ReceiptListScreen } from "../ReceiptListScreen";
 
 const renderComponent = (state: GlobalState) => {
@@ -24,6 +27,25 @@ const renderComponent = (state: GlobalState) => {
 
 const globalState = appReducer(undefined, applicationChangeState("active"));
 describe("ReceiptListScreen", () => {
+  it("stops refreshing when the receipt request fails", () => {
+    const store = createStore(appReducer, globalState);
+    const { getByTestId, UNSAFE_getByType } =
+      renderScreenWithNavigationStoreContext<GlobalState>(
+        ReceiptListScreen,
+        PaymentsReceiptRoutes.PAYMENT_RECEIPT_LIST_SCREEN,
+        {},
+        store
+      );
+    fireEvent(getByTestId("PaymentsTransactionsListTestID"), "refresh");
+    expect(UNSAFE_getByType(RefreshControl).props.refreshing).toBe(true);
+    act(() => {
+      store.dispatch(
+        getPaymentsReceiptAction.failure(getNetworkError(new Error("offline")))
+      );
+    });
+    expect(UNSAFE_getByType(RefreshControl).props.refreshing).toBe(false);
+  });
+
   it("should render correctly", () => {
     const component = renderComponent(globalState);
     expect(component).toBeDefined();
