@@ -197,7 +197,7 @@ exports[`SendEngagmentComponent should match snapshot when loading 1`] = `
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -289,7 +289,7 @@ exports[`SendEngagmentComponent should match snapshot when loading 1`] = `
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -1922,7 +1922,7 @@ exports[`SendEngagmentComponent should match snapshot when not loading 1`] = `
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -2014,7 +2014,7 @@ exports[`SendEngagmentComponent should match snapshot when not loading 1`] = `
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,

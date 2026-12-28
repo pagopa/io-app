@@ -197,7 +197,7 @@ exports[`ItwIpzsPrivacyScreen should match the snapshot (L3 disabled) 1`] = `
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -436,11 +436,11 @@ exports[`ItwIpzsPrivacyScreen should match the snapshot (L3 disabled) 1`] = `
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="I tuoi Documenti su IO sono al sicuro"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -1727,7 +1727,7 @@ exports[`ItwIpzsPrivacyScreen should match the snapshot (L3 enabled) 1`] = `
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -1966,11 +1966,11 @@ exports[`ItwIpzsPrivacyScreen should match the snapshot (L3 enabled) 1`] = `
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="IT-⁠Wallet: Informativa Privacy e Termini e Condizioni d’uso"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,

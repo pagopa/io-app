@@ -197,7 +197,7 @@ exports[`MessageAttachment Should match the snapshot when everything went fine 1
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -440,7 +440,7 @@ exports[`MessageAttachment Should match the snapshot when everything went fine 1
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -1515,7 +1515,7 @@ exports[`MessageAttachment Should match the snapshot when there is an error 1`] 
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -1758,7 +1758,7 @@ exports[`MessageAttachment Should match the snapshot when there is an error 1`] 
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,

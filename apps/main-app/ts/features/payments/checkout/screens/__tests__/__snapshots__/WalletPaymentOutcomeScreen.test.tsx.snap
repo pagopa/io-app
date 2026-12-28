@@ -197,7 +197,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -440,7 +440,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -3075,7 +3075,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -3318,7 +3318,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -5624,7 +5624,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -5867,7 +5867,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -7969,7 +7969,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -8212,7 +8212,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -10335,7 +10335,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -10578,7 +10578,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -12716,7 +12716,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -12959,7 +12959,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -15308,7 +15308,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -15551,7 +15551,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -18206,7 +18206,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -18449,7 +18449,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -20572,7 +20572,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -20815,7 +20815,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -22888,7 +22888,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -23131,7 +23131,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -25355,7 +25355,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -25598,7 +25598,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -27864,7 +27864,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -28107,7 +28107,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -30577,7 +30577,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -30820,7 +30820,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -33169,7 +33169,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -33412,7 +33412,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -35800,7 +35800,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -36043,7 +36043,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -38390,7 +38390,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -38633,7 +38633,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -40798,7 +40798,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -41041,7 +41041,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -43178,7 +43178,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -43421,7 +43421,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -46168,7 +46168,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -46411,7 +46411,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -48963,7 +48963,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -49206,7 +49206,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -51385,7 +51385,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -51628,7 +51628,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -54458,7 +54458,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -54701,7 +54701,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -57120,7 +57120,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -57363,7 +57363,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -59486,7 +59486,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -59729,7 +59729,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -61894,7 +61894,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -62137,7 +62137,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -64274,7 +64274,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -64517,7 +64517,7 @@ exports[`WalletPaymentOutcomeScreen for all outcomes should render the WalletPay
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,

@@ -197,7 +197,7 @@ exports[`OnboardingNavigator renders all routes (snapshot) 1`] = `
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -436,11 +436,11 @@ exports[`OnboardingNavigator renders all routes (snapshot) 1`] = `
                                 </View>
                               </View>
                               <View
-                                accessibilityElementsHidden={false}
+                                accessibilityElementsHidden={true}
                                 accessibilityLabel="I tuoi dati di utilizzo"
                                 accessibilityRole="header"
-                                accessible={true}
-                                importantForAccessibility="yes"
+                                accessible={false}
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,

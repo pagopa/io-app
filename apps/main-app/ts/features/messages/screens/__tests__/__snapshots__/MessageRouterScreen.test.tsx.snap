@@ -841,7 +841,7 @@ exports[`MessageRouterScreen renders the loading component when isLoading is tru
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -1084,7 +1084,7 @@ exports[`MessageRouterScreen renders the loading component when isLoading is tru
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,

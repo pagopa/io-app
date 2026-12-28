@@ -197,7 +197,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -289,7 +289,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -1944,7 +1944,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -2036,7 +2036,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -3692,7 +3692,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -3784,7 +3784,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -5440,7 +5440,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -5532,7 +5532,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when not
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -7188,7 +7188,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when upd
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -7280,7 +7280,7 @@ exports[`OnboardingNotificationsPreferencesScreen should match snapshot when upd
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,

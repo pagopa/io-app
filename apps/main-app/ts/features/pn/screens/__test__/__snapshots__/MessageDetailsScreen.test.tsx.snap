@@ -197,7 +197,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -289,7 +289,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -844,7 +844,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -936,7 +936,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -1491,7 +1491,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -1583,7 +1583,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -2138,7 +2138,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -2381,7 +2381,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -2917,7 +2917,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -3160,7 +3160,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -3696,7 +3696,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -3939,7 +3939,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -4475,7 +4475,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -4718,7 +4718,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -5254,7 +5254,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -5497,7 +5497,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -6033,7 +6033,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -6276,7 +6276,7 @@ exports[`MessageDetailsScreen should match the snapshot when everything went fin
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -6812,7 +6812,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error (
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -7055,7 +7055,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error (
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -7703,7 +7703,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error (
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -7946,7 +7946,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error (
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -8594,7 +8594,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error (
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -8837,7 +8837,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error (
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -9485,7 +9485,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error (
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -9728,7 +9728,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error (
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -10376,7 +10376,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error (
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -10619,7 +10619,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error (
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -11267,7 +11267,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error (
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -11510,7 +11510,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error (
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -12158,7 +12158,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error a
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -12250,7 +12250,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error a
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -12898,7 +12898,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error a
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -12990,7 +12990,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error a
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
@@ -13638,7 +13638,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error a
                           pointerEvents="box-none"
                         >
                           <View
-                            accessibilityRole="header"
+                            accessible={false}
                             collapsable={false}
                             jestAnimatedProps={
                               {
@@ -13730,7 +13730,7 @@ exports[`MessageDetailsScreen should match the snapshot when there is an error a
                                 accessibilityLabel=""
                                 accessibilityRole="header"
                                 accessible={false}
-                                importantForAccessibility="yes"
+                                importantForAccessibility="no-hide-descendants"
                                 style={
                                   {
                                     "flexGrow": 1,
