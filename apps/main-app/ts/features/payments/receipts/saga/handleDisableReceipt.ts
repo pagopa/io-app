@@ -95,13 +95,9 @@ export function* handleDisableReceipt(
       const continuationToken = yield* select(
         latestTransactionsContinuationTokenSelector
       );
-      const hasRemainingTransactions =
-        pot.isSome(latestTransactionsPot) &&
-        latestTransactionsPot.value.length > 0;
-
-      // Refresh home list if there are remaining transactions AND there's a continuation token (more receipts available)
-      // If no continuation token, the current list already contains all available receipts
-      if (hasRemainingTransactions && continuationToken) {
+      // Hiding the last visible receipt can empty the first page even
+      // though more receipts are available on the server.
+      if (pot.isSome(latestTransactionsPot) && continuationToken) {
         yield* put(setNeedsHomeListRefreshAction(true));
         yield* put(getPaymentsLatestReceiptAction.request());
       }
