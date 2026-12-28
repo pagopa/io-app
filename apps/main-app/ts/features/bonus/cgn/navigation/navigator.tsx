@@ -24,6 +24,7 @@ import CgnMerchantsListByCategory from "../screens/merchants/CgnMerchantsListByC
 import {
   CgnActivationParamsList,
   CgnDetailsParamsList,
+  CgnDiscountParamsList,
   CgnEYCAActivationParamsList
 } from "./params";
 import CGN_ROUTES from "./routes";
@@ -99,6 +100,25 @@ export const CgnActivationNavigator = () => (
 );
 
 const DetailStack = createStackNavigator<CgnDetailsParamsList>();
+const DiscountStack = createStackNavigator<CgnDiscountParamsList>();
+
+// Keep the modal transition separate from the horizontal merchant stack.
+const CgnDiscountNavigator = () => (
+  <DiscountStack.Navigator
+    initialRouteName={CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT}
+    screenOptions={{ gestureEnabled: isGestureEnabled, headerMode: "screen" }}
+  >
+    <DiscountStack.Screen
+      component={CgnDiscountDetailScreen}
+      name={CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT}
+    />
+    <DiscountStack.Screen
+      component={CgnDiscountCodeScreen}
+      name={CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE}
+      options={{ presentation: "modal" }}
+    />
+  </DiscountStack.Navigator>
+);
 
 export const CgnDetailsNavigator = () => (
   <DetailStack.Navigator
@@ -130,15 +150,9 @@ export const CgnDetailsNavigator = () => (
       options={{ headerShown: false }}
     />
     <DetailStack.Screen
-      component={CgnDiscountDetailScreen}
-      name={CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT}
-    />
-    <DetailStack.Screen
-      component={CgnDiscountCodeScreen}
-      name={CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_CODE}
-      options={{
-        presentation: "modal"
-      }}
+      component={CgnDiscountNavigator}
+      name={CGN_ROUTES.DETAILS.MERCHANTS.DISCOUNT_MAIN}
+      options={{ headerShown: false }}
     />
     <DetailStack.Screen
       component={CGNDiscountExpiredScreen}

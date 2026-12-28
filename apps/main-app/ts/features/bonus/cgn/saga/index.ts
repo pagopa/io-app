@@ -40,7 +40,7 @@ import { cgnMerchantDetailUntilCancelled } from "./networking/merchants/cgnMerch
 import { cgnOfflineMerchantsSaga } from "./networking/merchants/cgnOfflineMerchantsSaga";
 import { cgnOnlineMerchantsSaga } from "./networking/merchants/cgnOnlineMerchantsSaga";
 import { cgnSearchMerchantsSaga } from "./networking/merchants/cgnSearchMerchantsSaga";
-import { cgnGenerateOtp } from "./networking/otp";
+import { cgnGenerateOtpUntilReset } from "./networking/otp";
 import { cgnUnsubscriptionHandler } from "./networking/unsubscribe";
 import { handleCgnStartActivationSaga } from "./orchestration/activation/activationSaga";
 import { handleCgnActivationSaga } from "./orchestration/activation/handleActivationSaga";
@@ -96,7 +96,7 @@ export function* watchBonusCgnSaga(bearerToken: string): SagaIterator {
   // CGN Otp generation
   yield* takeLatest(
     getType(cgnGenerateOtpAction.request),
-    cgnGenerateOtp,
+    cgnGenerateOtpUntilReset,
     backendCGN.generateOtp
   );
 
