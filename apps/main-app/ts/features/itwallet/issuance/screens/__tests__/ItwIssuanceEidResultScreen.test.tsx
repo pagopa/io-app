@@ -190,7 +190,7 @@ describe("ItwIssuanceEidResultScreen", () => {
         ]
       }
     ])(
-      "keeps the existing result and wallet action for $name",
+      "opens the catalogue from the failure result for $name",
       ({ credentialsToUpgrade, failedCredentials }) => {
         const { getByText, queryByText } = renderComponent("l3", {
           mode: "upgrade",
@@ -222,8 +222,10 @@ describe("ItwIssuanceEidResultScreen", () => {
           )
         );
 
-        expect(mockSend).toHaveBeenCalledWith({ type: "go-to-wallet" });
-        expect(trackAddFirstCredential).not.toHaveBeenCalled();
+        expect(mockSend).toHaveBeenCalledTimes(1);
+        expect(mockSend).toHaveBeenCalledWith({ type: "add-new-credential" });
+        expect(trackAddFirstCredential).toHaveBeenCalledTimes(1);
+        expect(trackBackToWallet).not.toHaveBeenCalled();
       }
     );
 

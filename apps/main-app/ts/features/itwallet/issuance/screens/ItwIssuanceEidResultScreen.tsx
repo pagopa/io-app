@@ -260,8 +260,6 @@ const ItwIssuanceEidUpgradeResultContent = ({
     failedCredentials[0]?.credentialType
   );
 
-  const handleBackToWallet = () => machineRef.send({ type: "go-to-wallet" });
-
   const handleAddCredential = () => {
     machineRef.send({ type: "add-new-credential" });
     trackAddFirstCredential();
@@ -290,7 +288,9 @@ const ItwIssuanceEidUpgradeResultContent = ({
           label: I18n.t(
             "features.itWallet.issuance.upgrade.failure.primaryAction"
           ),
-          onPress: handleBackToWallet
+          onPress: handleAddCredential,
+          icon: "addSmall",
+          iconPosition: "end"
         }}
         pictogram="success"
         subtitle={I18n.t("features.itWallet.issuance.upgrade.failure.subtitle")}
