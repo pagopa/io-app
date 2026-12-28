@@ -1,11 +1,11 @@
-import {
-  createCryptoContextFor,
-  ItwVersion
-} from "@pagopa/io-react-native-wallet";
+import { ItwVersion } from "@pagopa/io-react-native-wallet";
 
 import { Env } from "../../common/utils/environment";
 import { WellKnownClaim } from "../../common/utils/itwClaimsUtils";
-import { WIA_KEYTAG } from "../../common/utils/itwCryptoContextUtils";
+import {
+  createLocalSignerFor,
+  WIA_KEYTAG
+} from "../../common/utils/itwCryptoContextUtils";
 import { getIoWallet } from "../../common/utils/itwIoWallet";
 import {
   CredentialMetadata,
@@ -56,8 +56,8 @@ export const getCredentialTrustmark = async (
   metadata: CredentialMetadata
 ) => {
   const ioWallet = getIoWallet(itwVersion);
-  /** Create the crypto context for the WIA */
-  const wiaCryptoContext = createCryptoContextFor(WIA_KEYTAG);
+  /** Create the signer for the WIA */
+  const wiaSigner = createLocalSignerFor(WIA_KEYTAG);
 
   /** Get the document number from the credential */
   const docNumber = getCredentialDocumentNumber(metadata.parsedCredential);
@@ -66,7 +66,7 @@ export const getCredentialTrustmark = async (
   const { jwt, expirationTime } =
     await ioWallet.Trustmark.getCredentialTrustmark({
       walletInstanceAttestation,
-      wiaCryptoContext,
+      wiaSigner,
       docNumber,
       credentialType: getCredentialTypeForTrustmark(metadata)
     });

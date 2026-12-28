@@ -1,4 +1,7 @@
-import { RemotePresentation } from "@pagopa/io-react-native-wallet";
+import {
+  isLocalKeySigner,
+  RemotePresentation
+} from "@pagopa/io-react-native-wallet";
 import { fromPromise } from "xstate";
 
 import { assert } from "../../../../../utils/assert";
@@ -6,6 +9,7 @@ import { IO_UNIVERSAL_LINK_PREFIX } from "../../../../../utils/navigation";
 import { sessionTokenSelector } from "../../../../authentication/common/store/selectors";
 import { getWalletInstanceAttestation } from "../../../common/utils/itwAttestationUtils";
 import { getRepresentativeVaultId } from "../../../common/utils/itwCredentialUtils";
+import { createLocalSignerFor } from "../../../common/utils/itwCryptoContextUtils";
 import { getIoWallet } from "../../../common/utils/itwIoWallet";
 import { ensureIntegrityServiceIsStoreReadyOrThrow } from "../../../common/utils/itwStoreUtils";
 import {
@@ -274,6 +278,7 @@ export const sendAuthorizationResponseActor = fromPromise<
       optionalCredentials.has(c.id)
   );
 
+  // TODO: [SIW-3998] Pass `mdocDeviceResponseGenerator` when MDOC remote presentation will be supported
   const remotePresentations =
     await ioWallet.RemotePresentation.prepareRemotePresentations(
       credentialsToPresent,
@@ -290,7 +295,10 @@ export const sendAuthorizationResponseActor = fromPromise<
 
   return {
     redirectUri: authResponse.redirect_uri,
-    presentedKeyTags: credentialsToPresent.map(c => c.keyTag)
+    presentedKeyTags: credentialsToPresent
+      .map(c => c.signer)
+      .filter(isLocalKeySigner)
+      .map(signer => signer.keyTag)
   };
 });
 
@@ -325,7 +333,10 @@ const prepareCredentialsForDcqlEvaluation = (
   const toEntry = (c: {
     credential: string;
     keyTag: string;
-  }): RemotePresentation.Credential4Dcql => [c.keyTag, c.credential];
+  }): RemotePresentation.Credential4Dcql => [
+    createLocalSignerFor(c.keyTag),
+    c.credential
+  ];
 
   return {
     sdJwt: credentials.filter(c => !isMdoc(c)).map(toEntry),

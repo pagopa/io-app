@@ -1,8 +1,14 @@
-import { deleteKey, generate } from "@io-app/expo-crypto";
-import { getAttestation as getAttestationIntegrity } from "@pagopa/io-react-native-integrity";
 import {
-  createCryptoContextFor,
-  KeyAttestationCryptoContext
+  deleteKey,
+  generate,
+  getPublicKeyFixed,
+  sign
+} from "@io-app/expo-crypto";
+import { getAttestation as getAttestationIntegrity } from "@pagopa/io-react-native-integrity";
+import { thumbprint } from "@pagopa/io-react-native-jwt";
+import {
+  type KeyAttestation,
+  type LocalKeySigner
 } from "@pagopa/io-react-native-wallet";
 import { Platform } from "react-native";
 
@@ -18,34 +24,47 @@ export const regenerateCryptoKey = (keyTag: string) =>
     .finally(() => generate(keyTag));
 
 /**
- * Create an extended CryptoContext bound to the provided key tag suitable for
- * Android key attestation.
- *
- * In contrast to the standard CryptoContext the key must not be generated
- * outside, as `generateKeyWithAttestation` handles key generation with
- * attestation on Android.
+ * Create a {@link LocalKeySigner} bound to a key pair stored in the device's
+ * keystore. The key pair is supposed to exist already, identified by the
+ * provided key tag.
  *
  * @param keyTag - The tag to reference the cryptographic key
- * @returns KeyAttestationCryptoContext
+ * @returns The signer
  */
-export const createKeyAttestationCryptoContextFor = (
-  keyTag: string
-): KeyAttestationCryptoContext => ({
-  ...createCryptoContextFor(keyTag),
-  generateKeyWithAttestation(challenge) {
-    return Platform.select({
-      android: async () => {
-        const attestation = await getAttestationIntegrity(challenge, keyTag);
-        return { success: true, attestation };
-      },
-      // No key attestation on iOS, only key pair creation
-      ios: async () => {
-        await generate(keyTag);
-        return { success: true };
-      },
-      default: () => {
-        throw new Error("Unsupported platform");
-      }
-    })();
-  }
+export const createLocalSignerFor = (keyTag: string): LocalKeySigner => ({
+  kind: "LOCAL",
+  keyTag,
+  getPublicKey: async () => {
+    const jwk = await getPublicKeyFixed(keyTag);
+    // Hardware-backed keys have no KID, by convention the key thumbprint is used
+    return { ...jwk, kid: await thumbprint(jwk) };
+  },
+  sign: value => sign(value, keyTag)
 });
+
+/**
+ * Generate a key pair to include in a Key Attestation request. On Android the
+ * key is generated together with its hardware attestation.
+ *
+ * @param keyTag - The tag to reference the cryptographic key
+ * @param challenge - The challenge obtained from the Wallet Provider
+ * @returns The key to attest
+ */
+export const generateKeyToAttest = (
+  keyTag: string,
+  challenge: string
+): Promise<KeyAttestation.KeyToAttest> =>
+  Platform.select({
+    android: async () => {
+      const attestation = await getAttestationIntegrity(challenge, keyTag);
+      return { attestation, signer: createLocalSignerFor(keyTag) };
+    },
+    // No key attestation on iOS, only key pair creation
+    ios: async () => {
+      await generate(keyTag);
+      return { signer: createLocalSignerFor(keyTag) };
+    },
+    default: () => {
+      throw new Error("Unsupported platform");
+    }
+  })();

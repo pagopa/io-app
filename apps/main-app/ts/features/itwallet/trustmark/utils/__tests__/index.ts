@@ -48,7 +48,7 @@ describe("ITW trustmark utils", () => {
 
       expect(ioWallet.Trustmark.getCredentialTrustmark).toHaveBeenCalledWith({
         walletInstanceAttestation: "walletInstanceAttestation",
-        wiaCryptoContext: expect.any(Object),
+        wiaSigner: expect.any(Object),
         credentialType: "MDL",
         docNumber: "RM8375131N"
       });

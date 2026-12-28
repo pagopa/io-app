@@ -1,6 +1,5 @@
 /** Utility functions for working with credential claims. */
 
-import { addPadding } from "@pagopa/io-react-native-jwt";
 import { differenceInCalendarDays, isValid } from "date-fns";
 import I18n from "i18next";
 import { truncate } from "lodash";
@@ -8,6 +7,7 @@ import { Result } from "neverthrow";
 import { z } from "zod";
 
 import { Locales } from "../../../../i18n";
+import { addPadding } from "./itwBase64Utils";
 import { parseWithSchema } from "./itwSchemaUtils";
 import { CredentialMetadata, ParsedCredential } from "./itwTypesUtils";
 

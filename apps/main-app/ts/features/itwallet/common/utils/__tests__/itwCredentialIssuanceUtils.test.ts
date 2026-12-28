@@ -17,12 +17,6 @@ import {
   CredentialOfferResolved
 } from "../itwTypesUtils";
 
-jest.mock("@pagopa/io-react-native-wallet", () => ({
-  ...jest.requireActual("@pagopa/io-react-native-wallet"),
-  createCryptoContextFor: jest.fn(() => ({
-    getPublicKey: jest.fn(() => Promise.resolve({ kid: "client-id" }))
-  }))
-}));
 jest.mock("../itwAttestationUtils", () => ({
   getKeyAttestation: jest.fn()
 }));
@@ -258,7 +252,7 @@ describe("requestCredential", () => {
       })
     );
     expect(evaluateDcqlQuery).toHaveBeenCalledWith(requestObject.dcql_query, [
-      [pid.metadata.keyTag, pid.credential]
+      [expect.objectContaining({ keyTag: pid.metadata.keyTag }), pid.credential]
     ]);
     expect(result.evaluatedDcqlQuery).toBe(evaluatedDcqlQueryResult);
   });

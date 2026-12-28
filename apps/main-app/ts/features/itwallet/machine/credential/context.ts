@@ -1,5 +1,3 @@
-import { CryptoContext } from "@pagopa/io-react-native-jwt";
-
 import {
   CredentialAccessToken,
   CredentialBundle,
@@ -61,11 +59,6 @@ export type Context = {
    * requested a new one.
    */
   walletInstanceAttestation: undefined | WalletInstanceAttestations;
-  /**
-   * The WIA crypto context, which contains the necessary cryptographic
-   * information for the issuance.
-   */
-  wiaCryptoContext: CryptoContext | undefined;
 };
 
 /**
@@ -83,7 +76,6 @@ export const InitialContext: Omit<Context, "deps"> = {
   isItWalletValid: false,
   isWalletValid: false,
   credentialType: undefined,
-  wiaCryptoContext: undefined,
   walletInstanceAttestation: undefined,
   issuerConf: undefined,
   clientId: undefined,

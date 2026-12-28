@@ -19,6 +19,7 @@ import * as envSelectors from "../../../common/store/selectors/environment";
 import { getEnv } from "../../../common/utils/environment";
 import * as catalogueUtils from "../../../common/utils/itwCredentialsCatalogueUtils";
 import { DigitalCredentialsCatalogue } from "../../../common/utils/itwCredentialsCatalogueUtils";
+import { createLocalSignerFor } from "../../../common/utils/itwCryptoContextUtils";
 import { ItwStoredCredentialsMocks } from "../../../common/utils/itwMocksUtils";
 import {
   CredentialAccessToken,
@@ -93,7 +94,7 @@ const T_EVALUATED_DCQL_QUERY: EvaluatedDcqlQueryResult = [
   {
     id: "pid",
     format: "dc+sd-jwt",
-    keyTag: "pid-key-tag",
+    signer: createLocalSignerFor("pid-key-tag"),
     credential: "pid-credential",
     requiredDisclosures: [{ name: "name", value: "John" }],
     presentationFrame: {},
